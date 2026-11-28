@@ -41,5 +41,10 @@
   "#finanzaspersonales",
   "#eleurolisto"
  ],
- "estado": "PENDIENTE de aprobación (enviado el 28-nov por la noche)"
+ "estado": "APROBADO 29-nov ~00:10 («✅» → CON portada); se publica el lun 30 a las 19:00 (aviso trig_015owUYCFXFP3zLpqFeR4bQt, 18:57)",
+ "vidiq": {
+  "con_portada": "ba5d14ea-6285-44ca-8e6f-72ff015b7e7a",
+  "sin_portada": "e963e54c-f10b-47e3-ad5a-ea86e509b2e5",
+  "commit": "b3f7e90e36aca6c47164e3373c17f240818dbe08"
+ }
 }
