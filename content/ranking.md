@@ -27,16 +27,17 @@ Actualizado: 2026-11-27 21:15 (Madrid; IG y TikTok). Generado con `python3 toolk
 | 19 | 11-21 13:30 | ¿Hacienda ve tus criptos? | R2 llamadas entrantes (3D toon) | local k_santa | ¿Crees que si no pasas tus criptos a euros, Hacienda no se entera? | 126+40 | 42 | 28 | 68 | 18 | **43** |
 | 20 | 11-20 13:30 | ¿Te piden pagar para sacar tu dinero? (estafa) | R4 móviles en abanico | local v1 | ¿Te piden pagar para sacar tu dinero? | 101+5 | 37 | 21 | 62 | 28 | **40** |
 | 21 | 11-25 19:00 | Black Friday: ese −40 % puede ser mentira (3 trampas) | R10 papel recortado | local v1 | Ese −40 % del Black Friday… puede ser mentira | 115+4 | 35 | 27 | 63 | 13 | **38** |
+| 22 | 11-28 19:00 | ¿La tele del Black Friday o la bolsa? | R3 ilustración en corte | ElevenLabs Juanjo | ¿La tele del Black Friday de 2016… o 1.500 € hoy? | 0+0 | 50 | 0 | 0 | 0 | **18** |
 
 ## Comparativas automáticas (media de la puntuación TOTAL)
 
-- **Voz premium (Javier/ElevenLabs) vs local:** premium: 57 (n=16) · local: 45 (n=5)
-- **3D vs 2D:** 3D: 54 (n=5) · 2D/otros: 54 (n=16)
-- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 55 (n=9) · afirmación: 54 (n=12)
-- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 55 (n=17)
-- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 56 (n=7)
+- **Voz premium (Javier/ElevenLabs) vs local:** premium: 55 (n=17) · local: 45 (n=5)
+- **3D vs 2D:** 3D: 54 (n=5) · 2D/otros: 52 (n=17)
+- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 51 (n=10) · afirmación: 54 (n=12)
+- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 52 (n=18)
+- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 51 (n=8)
 
-- Comentarios totales: 2 · compartidos: 4 · guardados: 13 en 21 vídeos.
+- Comentarios totales: 2 · compartidos: 4 · guardados: 13 en 22 vídeos.
 
 ## Posts de imágenes (carruseles)
 

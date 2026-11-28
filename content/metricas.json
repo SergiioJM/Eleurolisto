@@ -647,6 +647,36 @@
     "guard": 1,
     "nota": "27-nov 21:15"
    }
+  },
+  {
+   "id": "2026-11-28_1900_tele_o_bolsa",
+   "fecha": "2026-11-28",
+   "hora": "19:00",
+   "tema": "¿La tele del Black Friday o la bolsa?",
+   "pilar": "Inversión",
+   "look": "R3 ilustración en corte",
+   "voz": "ElevenLabs Juanjo",
+   "dur": 30,
+   "gancho": "¿La tele del Black Friday de 2016… o 1.500 € hoy?",
+   "ig": {
+    "code": "DgS2FdohSDQ",
+    "mediaId": "17905035090608964",
+    "vistas": 0,
+    "visto": null,
+    "skip": null,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0
+   },
+   "tt": {
+    "id": "7713283235500887335",
+    "vistas": 0,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0
+   }
   }
  ],
  "posts": [
