@@ -1,0 +1,545 @@
+{
+ "total": 30.242,
+ "voz": "ElevenLabs · Carmen (iHGx33VgO2KQ1Fdw6noG, eleven_v4)",
+ "fuente_tiempos": "ElevenLabs Scribe (tiempos exactos por palabra)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.12,
+   "dur": 4.336,
+   "text": "¿El móvil del Cyber Monday de dos mil dieciséis… o más de dos mil euros hoy?",
+   "words": [
+    {
+     "w": "¿El",
+     "start": 0.12,
+     "end": 0.262
+    },
+    {
+     "w": "móvil",
+     "start": 0.332,
+     "end": 0.545
+    },
+    {
+     "w": "del",
+     "start": 0.616,
+     "end": 0.757
+    },
+    {
+     "w": "Cyber",
+     "start": 0.828,
+     "end": 1.111
+    },
+    {
+     "w": "Monday",
+     "start": 1.182,
+     "end": 1.465
+    },
+    {
+     "w": "de",
+     "start": 1.501,
+     "end": 1.536
+    },
+    {
+     "w": "dos",
+     "start": 1.607,
+     "end": 1.678
+    },
+    {
+     "w": "mil",
+     "start": 1.819,
+     "end": 1.89
+    },
+    {
+     "w": "dieciséis…",
+     "start": 1.961,
+     "end": 2.863
+    },
+    {
+     "w": "o",
+     "start": 3.005,
+     "end": 3.111
+    },
+    {
+     "w": "más",
+     "start": 3.253,
+     "end": 3.394
+    },
+    {
+     "w": "de",
+     "start": 3.465,
+     "end": 3.536
+    },
+    {
+     "w": "dos",
+     "start": 3.607,
+     "end": 3.678
+    },
+    {
+     "w": "mil",
+     "start": 3.748,
+     "end": 3.89
+    },
+    {
+     "w": "euros",
+     "start": 3.961,
+     "end": 4.244
+    },
+    {
+     "w": "hoy?",
+     "start": 4.279,
+     "end": 4.456
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 4.598,
+   "dur": 3.186,
+   "text": "Pagaste setecientos euros por él. Hoy ya ni se actualiza.",
+   "words": [
+    {
+     "w": "Pagaste",
+     "start": 4.598,
+     "end": 4.952
+    },
+    {
+     "w": "setecientos",
+     "start": 5.023,
+     "end": 5.66
+    },
+    {
+     "w": "euros",
+     "start": 5.731,
+     "end": 6.014
+    },
+    {
+     "w": "por",
+     "start": 6.085,
+     "end": 6.155
+    },
+    {
+     "w": "él.",
+     "start": 6.226,
+     "end": 6.368
+    },
+    {
+     "w": "Hoy",
+     "start": 6.509,
+     "end": 6.722
+    },
+    {
+     "w": "ya",
+     "start": 6.863,
+     "end": 7.005
+    },
+    {
+     "w": "ni",
+     "start": 7.076,
+     "end": 7.147
+    },
+    {
+     "w": "se",
+     "start": 7.182,
+     "end": 7.217
+    },
+    {
+     "w": "actualiza.",
+     "start": 7.359,
+     "end": 7.784
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 7.925,
+   "dur": 5.876,
+   "text": "En un índice de las quinientas mayores empresas de Estados Unidos, hoy serían más de dos mil: más del triple.",
+   "words": [
+    {
+     "w": "En",
+     "start": 7.925,
+     "end": 8.067
+    },
+    {
+     "w": "un",
+     "start": 8.102,
+     "end": 8.138
+    },
+    {
+     "w": "índice",
+     "start": 8.208,
+     "end": 8.492
+    },
+    {
+     "w": "de",
+     "start": 8.527,
+     "end": 8.562
+    },
+    {
+     "w": "las",
+     "start": 8.633,
+     "end": 8.704
+    },
+    {
+     "w": "quinientas",
+     "start": 8.775,
+     "end": 9.2
+    },
+    {
+     "w": "mayores",
+     "start": 9.27,
+     "end": 9.554
+    },
+    {
+     "w": "empresas",
+     "start": 9.624,
+     "end": 9.978
+    },
+    {
+     "w": "de",
+     "start": 10.049,
+     "end": 10.085
+    },
+    {
+     "w": "Estados",
+     "start": 10.12,
+     "end": 10.474
+    },
+    {
+     "w": "Unidos,",
+     "start": 10.545,
+     "end": 10.97
+    },
+    {
+     "w": "hoy",
+     "start": 11.111,
+     "end": 11.324
+    },
+    {
+     "w": "serían",
+     "start": 11.394,
+     "end": 11.748
+    },
+    {
+     "w": "más",
+     "start": 11.819,
+     "end": 11.961
+    },
+    {
+     "w": "de",
+     "start": 12.032,
+     "end": 12.067
+    },
+    {
+     "w": "dos",
+     "start": 12.102,
+     "end": 12.244
+    },
+    {
+     "w": "mil:",
+     "start": 12.315,
+     "end": 12.881
+    },
+    {
+     "w": "más",
+     "start": 12.916,
+     "end": 13.023
+    },
+    {
+     "w": "del",
+     "start": 13.093,
+     "end": 13.235
+    },
+    {
+     "w": "triple.",
+     "start": 13.377,
+     "end": 13.801
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 13.943,
+   "dur": 6.168,
+   "text": "Y no hace falta quedarse sin móvil: con uno de trescientos, los cuatrocientos de diferencia hoy serían más de mil doscientos.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 13.943,
+     "end": 14.014
+    },
+    {
+     "w": "no",
+     "start": 14.049,
+     "end": 14.085
+    },
+    {
+     "w": "hace",
+     "start": 14.132,
+     "end": 14.226
+    },
+    {
+     "w": "falta",
+     "start": 14.297,
+     "end": 14.509
+    },
+    {
+     "w": "quedarse",
+     "start": 14.545,
+     "end": 14.863
+    },
+    {
+     "w": "sin",
+     "start": 14.934,
+     "end": 15.005
+    },
+    {
+     "w": "móvil:",
+     "start": 15.076,
+     "end": 15.394
+    },
+    {
+     "w": "con",
+     "start": 15.536,
+     "end": 15.607
+    },
+    {
+     "w": "uno",
+     "start": 15.678,
+     "end": 15.748
+    },
+    {
+     "w": "de",
+     "start": 15.819,
+     "end": 15.89
+    },
+    {
+     "w": "trescientos,",
+     "start": 15.961,
+     "end": 16.589
+    },
+    {
+     "w": "los",
+     "start": 16.739,
+     "end": 16.81
+    },
+    {
+     "w": "cuatrocientos",
+     "start": 16.881,
+     "end": 17.412
+    },
+    {
+     "w": "de",
+     "start": 17.447,
+     "end": 17.518
+    },
+    {
+     "w": "diferencia",
+     "start": 17.554,
+     "end": 18.085
+    },
+    {
+     "w": "hoy",
+     "start": 18.226,
+     "end": 18.368
+    },
+    {
+     "w": "serían",
+     "start": 18.439,
+     "end": 18.722
+    },
+    {
+     "w": "más",
+     "start": 18.793,
+     "end": 18.934
+    },
+    {
+     "w": "de",
+     "start": 19.005,
+     "end": 19.076
+    },
+    {
+     "w": "mil",
+     "start": 19.217,
+     "end": 19.359
+    },
+    {
+     "w": "doscientos.",
+     "start": 19.43,
+     "end": 20.111
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 20.253,
+   "dur": 4.327,
+   "text": "Ojo, no está garantizado: en dos mil veintidós llegó a caer un veinticinco por ciento.",
+   "words": [
+    {
+     "w": "Ojo,",
+     "start": 20.253,
+     "end": 20.536
+    },
+    {
+     "w": "no",
+     "start": 20.678,
+     "end": 20.748
+    },
+    {
+     "w": "está",
+     "start": 20.819,
+     "end": 20.996
+    },
+    {
+     "w": "garantizado:",
+     "start": 21.032,
+     "end": 21.642
+    },
+    {
+     "w": "en",
+     "start": 21.784,
+     "end": 21.855
+    },
+    {
+     "w": "dos",
+     "start": 21.925,
+     "end": 21.996
+    },
+    {
+     "w": "mil",
+     "start": 22.067,
+     "end": 22.138
+    },
+    {
+     "w": "veintidós",
+     "start": 22.173,
+     "end": 22.562
+    },
+    {
+     "w": "llegó",
+     "start": 22.704,
+     "end": 22.916
+    },
+    {
+     "w": "a",
+     "start": 22.952,
+     "end": 22.987
+    },
+    {
+     "w": "caer",
+     "start": 23.058,
+     "end": 23.2
+    },
+    {
+     "w": "un",
+     "start": 23.27,
+     "end": 23.341
+    },
+    {
+     "w": "veinticinco",
+     "start": 23.412,
+     "end": 23.978
+    },
+    {
+     "w": "por",
+     "start": 24.049,
+     "end": 24.191
+    },
+    {
+     "w": "ciento.",
+     "start": 24.226,
+     "end": 24.58
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 24.722,
+   "dur": 4.516,
+   "text": "¿Y tú? Comenta uno si estrenas móvil este Cyber Monday, o dos si aguantas el tuyo.",
+   "words": [
+    {
+     "w": "¿Y",
+     "start": 24.722,
+     "end": 24.769
+    },
+    {
+     "w": "tú?",
+     "start": 24.839,
+     "end": 25.043
+    },
+    {
+     "w": "Comenta",
+     "start": 25.185,
+     "end": 25.539
+    },
+    {
+     "w": "uno",
+     "start": 25.609,
+     "end": 25.822
+    },
+    {
+     "w": "si",
+     "start": 25.893,
+     "end": 25.963
+    },
+    {
+     "w": "estrenas",
+     "start": 26.034,
+     "end": 26.388
+    },
+    {
+     "w": "móvil",
+     "start": 26.459,
+     "end": 26.671
+    },
+    {
+     "w": "este",
+     "start": 26.778,
+     "end": 26.884
+    },
+    {
+     "w": "Cyber",
+     "start": 26.955,
+     "end": 27.167
+    },
+    {
+     "w": "Monday,",
+     "start": 27.238,
+     "end": 27.662
+    },
+    {
+     "w": "o",
+     "start": 27.804,
+     "end": 27.875
+    },
+    {
+     "w": "dos",
+     "start": 28.016,
+     "end": 28.158
+    },
+    {
+     "w": "si",
+     "start": 28.3,
+     "end": 28.37
+    },
+    {
+     "w": "aguantas",
+     "start": 28.441,
+     "end": 28.795
+    },
+    {
+     "w": "el",
+     "start": 28.831,
+     "end": 28.866
+    },
+    {
+     "w": "tuyo.",
+     "start": 28.937,
+     "end": 29.238
+    }
+   ]
+  }
+ ]
+}
