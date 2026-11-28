@@ -1,8 +1,8 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2026-11-27 21:15 (Madrid; IG y TikTok). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2026-11-28 21:25 (Madrid; IG; TikTok del 27-nov). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
-**Cuenta:** IG 2 seguidores · IG 14 días: alcance 3954, vistas 5232, visitas al perfil 16, interacciones 92
+**Cuenta:** IG 2 seguidores · IG 14 días: alcance 4105, vistas 5438, visitas al perfil 16, interacciones 95
 
 | # | Fecha | Tema | Look | Voz | Gancho (0–3 s) | Vistas IG+TT | GANCHO | RETENC. | ALCANCE | INTERAC. | **TOTAL** |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -16,26 +16,26 @@ Actualizado: 2026-11-27 21:15 (Madrid; IG y TikTok). Generado con `python3 toolk
 | 8 | 11-22 18:00 | GTA 6 parte 3: ¿1 empresa o 500? | R8b neón tropical de noche | ElevenLabs Juanjo | ¿1 empresa o 500? (GTA, parte tres) | 149+733 | 52 | 36 | 90 | 31 | **57** |
 | 9 | 11-17 20:30 | Regla 50/30/20 (cocina, tres tarros) | 3D de bloques (R7) | Javier | Regla 50/30/20 con una nómina de 1.400 € | 160+0 | 63 | 52 | 67 | 28 | **57** |
 | 10 | 11-16 20:30 | Estos dos cobran lo mismo (págate primero) | 2D A vs B con personajes | Javier | Estos dos cobran lo mismo | 149+1 | 42 | 34 | 66 | 100 | **57** |
-| 11 | 11-27 19:00 | La paga extra no es un regalo (12 → 14 pagas) | R11 plano técnico | ElevenLabs Lucía | La paga extra no es un regalo de tu empresa | 139+270 | 43 | 30 | 79 | 66 | **55** |
-| 12 | 11-22 20:30 | ¿Comprar o alquilar e invertir? (polémica) | R1 monigotes | ElevenLabs Lucía | Alquilar ya se come el 39 %… comprar, el 29 %. ¿Entonces compro? | 134+697 | 48 | 31 | 89 | 32 | **54** |
-| 13 | 11-23 13:30 | El Gordo no son 400.000 € (Lotería, parte 1) | R9 cómic | ElevenLabs Juanjo | El Gordo no son 400.000 € | 141+0 | 47 | 42 | 65 | 53 | **52** |
-| 14 | 11-19 13:30 | ¿Cuánto efectivo puedes guardar en casa? | R6 pixel art | local k_santa | ¿Cuánto dinero en efectivo puedes guardar en casa? | 163+13 | 55 | 41 | 68 | 26 | **52** |
-| 15 | 11-18 20:30 | Subida de sueldo: ahorra la mitad | Tipografía cinética v2 | Javier | Si te suben 150 €, ahorra al menos la mitad | 168+19 | 45 | 45 | 69 | 40 | **51** |
-| 16 | 11-18 13:30 | Bizum por error | Interfaz de móvil 2D | local v1 | Bizum por error: para recibir dinero no tienes que aceptar nada | 122+0 | 33 | 27 | 64 | 98 | **51** |
-| 17 | 11-26 19:00 | Plan de pensiones parte 2: ¿plan o fondo indexado? (polémica) | R5 3D plastilina | ElevenLabs Mateo | 1.500 € al año: ¿plan de pensiones o fondo indexado? | 118+676 | 50 | 28 | 88 | 6 | **50** |
-| 18 | 11-16 13:30 | Gastos hormiga: café de 2 € | 2D reelkit | Javier | Gastos hormiga: un café de 2 € al día son 730 € al año | 125+5 | 28 | 39 | 64 | 46 | **44** |
-| 19 | 11-21 13:30 | ¿Hacienda ve tus criptos? | R2 llamadas entrantes (3D toon) | local k_santa | ¿Crees que si no pasas tus criptos a euros, Hacienda no se entera? | 126+40 | 42 | 28 | 68 | 18 | **43** |
-| 20 | 11-20 13:30 | ¿Te piden pagar para sacar tu dinero? (estafa) | R4 móviles en abanico | local v1 | ¿Te piden pagar para sacar tu dinero? | 101+5 | 37 | 21 | 62 | 28 | **40** |
-| 21 | 11-25 19:00 | Black Friday: ese −40 % puede ser mentira (3 trampas) | R10 papel recortado | local v1 | Ese −40 % del Black Friday… puede ser mentira | 115+4 | 35 | 27 | 63 | 13 | **38** |
-| 22 | 11-28 19:00 | ¿La tele del Black Friday o la bolsa? | R3 ilustración en corte | ElevenLabs Juanjo | ¿La tele del Black Friday de 2016… o 1.500 € hoy? | 0+0 | 50 | 0 | 0 | 0 | **18** |
+| 11 | 11-27 19:00 | La paga extra no es un regalo (12 → 14 pagas) | R11 plano técnico | ElevenLabs Lucía | La paga extra no es un regalo de tu empresa | 141+270 | 44 | 31 | 80 | 66 | **55** |
+| 12 | 11-28 19:00 | ¿La tele del Black Friday o la bolsa? | R3 ilustración en corte | ElevenLabs Juanjo | ¿La tele del Black Friday de 2016… o 1.500 € hoy? | 190+0 | 68 | 42 | 69 | 16 | **55** |
+| 13 | 11-22 20:30 | ¿Comprar o alquilar e invertir? (polémica) | R1 monigotes | ElevenLabs Lucía | Alquilar ya se come el 39 %… comprar, el 29 %. ¿Entonces compro? | 134+697 | 48 | 31 | 89 | 32 | **54** |
+| 14 | 11-23 13:30 | El Gordo no son 400.000 € (Lotería, parte 1) | R9 cómic | ElevenLabs Juanjo | El Gordo no son 400.000 € | 141+0 | 47 | 42 | 65 | 53 | **52** |
+| 15 | 11-19 13:30 | ¿Cuánto efectivo puedes guardar en casa? | R6 pixel art | local k_santa | ¿Cuánto dinero en efectivo puedes guardar en casa? | 163+13 | 55 | 41 | 68 | 26 | **52** |
+| 16 | 11-18 20:30 | Subida de sueldo: ahorra la mitad | Tipografía cinética v2 | Javier | Si te suben 150 €, ahorra al menos la mitad | 168+19 | 45 | 45 | 69 | 40 | **51** |
+| 17 | 11-18 13:30 | Bizum por error | Interfaz de móvil 2D | local v1 | Bizum por error: para recibir dinero no tienes que aceptar nada | 122+0 | 33 | 27 | 64 | 98 | **51** |
+| 18 | 11-26 19:00 | Plan de pensiones parte 2: ¿plan o fondo indexado? (polémica) | R5 3D plastilina | ElevenLabs Mateo | 1.500 € al año: ¿plan de pensiones o fondo indexado? | 118+676 | 50 | 28 | 88 | 6 | **50** |
+| 19 | 11-16 13:30 | Gastos hormiga: café de 2 € | 2D reelkit | Javier | Gastos hormiga: un café de 2 € al día son 730 € al año | 125+5 | 28 | 39 | 64 | 46 | **44** |
+| 20 | 11-21 13:30 | ¿Hacienda ve tus criptos? | R2 llamadas entrantes (3D toon) | local k_santa | ¿Crees que si no pasas tus criptos a euros, Hacienda no se entera? | 126+40 | 42 | 28 | 68 | 18 | **43** |
+| 21 | 11-20 13:30 | ¿Te piden pagar para sacar tu dinero? (estafa) | R4 móviles en abanico | local v1 | ¿Te piden pagar para sacar tu dinero? | 101+5 | 37 | 21 | 62 | 28 | **40** |
+| 22 | 11-25 19:00 | Black Friday: ese −40 % puede ser mentira (3 trampas) | R10 papel recortado | local v1 | Ese −40 % del Black Friday… puede ser mentira | 115+4 | 35 | 27 | 63 | 13 | **38** |
 
 ## Comparativas automáticas (media de la puntuación TOTAL)
 
-- **Voz premium (Javier/ElevenLabs) vs local:** premium: 55 (n=17) · local: 45 (n=5)
-- **3D vs 2D:** 3D: 54 (n=5) · 2D/otros: 52 (n=17)
-- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 51 (n=10) · afirmación: 54 (n=12)
-- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 52 (n=18)
-- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 51 (n=8)
+- **Voz premium (Javier/ElevenLabs) vs local:** premium: 57 (n=17) · local: 45 (n=5)
+- **3D vs 2D:** 3D: 54 (n=5) · 2D/otros: 54 (n=17)
+- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 55 (n=10) · afirmación: 54 (n=12)
+- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 55 (n=18)
+- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 56 (n=8)
 
 - Comentarios totales: 2 · compartidos: 4 · guardados: 13 en 22 vídeos.
 

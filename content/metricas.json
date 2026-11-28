@@ -1,22 +1,22 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-11-27 21:15 (Madrid; IG y TikTok)",
+ "actualizado": "2026-11-28 21:25 (Madrid; IG; TikTok del 27-nov)",
  "cuenta": {
   "ig_seguidores": 2,
   "ig_5dias": {
-   "alcance": 3954,
-   "vistas": 5232,
+   "alcance": 4105,
+   "vistas": 5438,
    "visitas_perfil": 16,
-   "cuentas_que_interactuan": 58,
-   "interacciones": 92
+   "cuentas_que_interactuan": 60,
+   "interacciones": 95
   },
   "tt_seguidores": null,
   "ig_14dias": {
-   "alcance": 3954,
-   "vistas": 5232,
+   "alcance": 4105,
+   "vistas": 5438,
    "visitas_perfil": 16,
-   "cuentas_que_interactuan": 58,
-   "interacciones": 92
+   "cuentas_que_interactuan": 60,
+   "interacciones": 95
   }
  },
  "videos": [
@@ -597,7 +597,7 @@
     "code": "DgNslI6oQHO",
     "mediaId": "17976293202189808",
     "vistas": 118,
-    "visto": 28.3,
+    "visto": 28.4,
     "skip": 50.5,
     "likes": 1,
     "coment": 0,
@@ -629,9 +629,9 @@
    "ig": {
     "code": "DgQRXXxBy-q",
     "mediaId": "18133484956846772",
-    "vistas": 139,
-    "visto": 30.4,
-    "skip": 57.3,
+    "vistas": 141,
+    "visto": 31.0,
+    "skip": 56.3,
     "likes": 2,
     "coment": 0,
     "comp": 1,
@@ -661,10 +661,10 @@
    "ig": {
     "code": "DgS2FdohSDQ",
     "mediaId": "17905035090608964",
-    "vistas": 0,
-    "visto": null,
-    "skip": null,
-    "likes": 0,
+    "vistas": 190,
+    "visto": 42.0,
+    "skip": 32.5,
+    "likes": 2,
     "coment": 0,
     "comp": 0,
     "guard": 0
