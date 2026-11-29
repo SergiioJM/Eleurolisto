@@ -714,6 +714,25 @@
     "nota": "29-nov 11:15: NO aparece en el feed público de TikTok (~16 h tras publicarse): posible revisión / no apto para Para ti → que Sergio lo mire en la app"
    },
    "portada": true
+  },
+  {
+   "id": "2026-11-29_1900_ladron_invisible_2",
+   "fecha": "2026-11-29",
+   "hora": "19:00",
+   "tema": "El ladrón invisible 2: la inflación baja al 4,1 %",
+   "pilar": "Economía (inflación)",
+   "look": "3D de bloques (R7)",
+   "voz": "ElevenLabs Mateo",
+   "dur": 27.2,
+   "gancho": "El ladrón invisible ha vuelto… y dicen que ahora roba menos",
+   "ig": {
+    "code": "DgVa8WTBhg1",
+    "mediaId": "18178323544462069"
+   },
+   "tt": {
+    "id": "7713654500178890023",
+    "post_vidiq": "68b6cff4-0d29-4c00-9865-87773ebc460d"
+   }
   }
  ],
  "posts": [

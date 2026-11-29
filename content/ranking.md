@@ -28,16 +28,17 @@ Actualizado: 2026-11-29 11:15 (Madrid; IG y TikTok; revisión semanal). Generado
 | 20 | 11-21 13:30 | ¿Hacienda ve tus criptos? | R2 llamadas entrantes (3D toon) | local k_santa | ¿Crees que si no pasas tus criptos a euros, Hacienda no se entera? | 126+40 | 42 | 28 | 68 | 18 | **43** |
 | 21 | 11-20 13:30 | ¿Te piden pagar para sacar tu dinero? (estafa) | R4 móviles en abanico | local v1 | ¿Te piden pagar para sacar tu dinero? | 101+5 | 37 | 21 | 62 | 28 | **40** |
 | 22 | 11-25 19:00 | Black Friday: ese −40 % puede ser mentira (3 trampas) | R10 papel recortado | local v1 | Ese −40 % del Black Friday… puede ser mentira | 115+4 | 35 | 27 | 63 | 13 | **38** |
+| 23 | 11-29 19:00 | El ladrón invisible 2: la inflación baja al 4,1 % | 3D de bloques (R7) | ElevenLabs Mateo | El ladrón invisible ha vuelto… y dicen que ahora roba menos | 0+0 | 50 | 0 | 0 | 0 | **18** |
 
 ## Comparativas automáticas (media de la puntuación TOTAL)
 
-- **Voz premium (Javier/ElevenLabs) vs local:** premium: 57 (n=17) · local: 45 (n=5)
-- **3D vs 2D:** 3D: 54 (n=5) · 2D/otros: 54 (n=17)
-- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 55 (n=10) · afirmación: 54 (n=12)
-- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 55 (n=18)
-- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 56 (n=8)
+- **Voz premium (Javier/ElevenLabs) vs local:** premium: 55 (n=18) · local: 45 (n=5)
+- **3D vs 2D:** 3D: 48 (n=6) · 2D/otros: 54 (n=17)
+- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 55 (n=10) · afirmación: 51 (n=13)
+- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 53 (n=19)
+- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 52 (n=9)
 
-- Comentarios totales: 2 · compartidos: 4 · guardados: 14 en 22 vídeos.
+- Comentarios totales: 2 · compartidos: 4 · guardados: 14 en 23 vídeos.
 
 ## Posts de imágenes (carruseles)
 
