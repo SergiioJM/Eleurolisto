@@ -1,8 +1,8 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2026-11-28 21:25 (Madrid; IG; TikTok del 27-nov). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2026-11-29 11:15 (Madrid; IG y TikTok; revisión semanal). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
-**Cuenta:** IG 2 seguidores · IG 14 días: alcance 4105, vistas 5438, visitas al perfil 16, interacciones 95
+**Cuenta:** IG 2 seguidores · IG 14 días: alcance 4299, vistas 5642, visitas al perfil 16, interacciones 96
 
 | # | Fecha | Tema | Look | Voz | Gancho (0–3 s) | Vistas IG+TT | GANCHO | RETENC. | ALCANCE | INTERAC. | **TOTAL** |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -16,14 +16,14 @@ Actualizado: 2026-11-28 21:25 (Madrid; IG; TikTok del 27-nov). Generado con `pyt
 | 8 | 11-22 18:00 | GTA 6 parte 3: ¿1 empresa o 500? | R8b neón tropical de noche | ElevenLabs Juanjo | ¿1 empresa o 500? (GTA, parte tres) | 149+733 | 52 | 36 | 90 | 31 | **57** |
 | 9 | 11-17 20:30 | Regla 50/30/20 (cocina, tres tarros) | 3D de bloques (R7) | Javier | Regla 50/30/20 con una nómina de 1.400 € | 160+0 | 63 | 52 | 67 | 28 | **57** |
 | 10 | 11-16 20:30 | Estos dos cobran lo mismo (págate primero) | 2D A vs B con personajes | Javier | Estos dos cobran lo mismo | 149+1 | 42 | 34 | 66 | 100 | **57** |
-| 11 | 11-27 19:00 | La paga extra no es un regalo (12 → 14 pagas) | R11 plano técnico | ElevenLabs Lucía | La paga extra no es un regalo de tu empresa | 141+270 | 44 | 31 | 80 | 66 | **55** |
-| 12 | 11-28 19:00 | ¿La tele del Black Friday o la bolsa? | R3 ilustración en corte | ElevenLabs Juanjo | ¿La tele del Black Friday de 2016… o 1.500 € hoy? | 190+0 | 68 | 42 | 69 | 16 | **55** |
+| 11 | 11-28 19:00 | ¿La tele del Black Friday o la bolsa? | R3 ilustración en corte | ElevenLabs Juanjo | ¿La tele del Black Friday de 2016… o 1.500 € hoy? | 390+0 | 65 | 40 | 79 | 12 | **56** |
+| 12 | 11-27 19:00 | La paga extra no es un regalo (12 → 14 pagas) | R11 plano técnico | ElevenLabs Lucía | La paga extra no es un regalo de tu empresa | 141+720 | 44 | 31 | 89 | 42 | **55** |
 | 13 | 11-22 20:30 | ¿Comprar o alquilar e invertir? (polémica) | R1 monigotes | ElevenLabs Lucía | Alquilar ya se come el 39 %… comprar, el 29 %. ¿Entonces compro? | 134+697 | 48 | 31 | 89 | 32 | **54** |
 | 14 | 11-23 13:30 | El Gordo no son 400.000 € (Lotería, parte 1) | R9 cómic | ElevenLabs Juanjo | El Gordo no son 400.000 € | 141+0 | 47 | 42 | 65 | 53 | **52** |
 | 15 | 11-19 13:30 | ¿Cuánto efectivo puedes guardar en casa? | R6 pixel art | local k_santa | ¿Cuánto dinero en efectivo puedes guardar en casa? | 163+13 | 55 | 41 | 68 | 26 | **52** |
 | 16 | 11-18 20:30 | Subida de sueldo: ahorra la mitad | Tipografía cinética v2 | Javier | Si te suben 150 €, ahorra al menos la mitad | 168+19 | 45 | 45 | 69 | 40 | **51** |
 | 17 | 11-18 13:30 | Bizum por error | Interfaz de móvil 2D | local v1 | Bizum por error: para recibir dinero no tienes que aceptar nada | 122+0 | 33 | 27 | 64 | 98 | **51** |
-| 18 | 11-26 19:00 | Plan de pensiones parte 2: ¿plan o fondo indexado? (polémica) | R5 3D plastilina | ElevenLabs Mateo | 1.500 € al año: ¿plan de pensiones o fondo indexado? | 118+676 | 50 | 28 | 88 | 6 | **50** |
+| 18 | 11-26 19:00 | Plan de pensiones parte 2: ¿plan o fondo indexado? (polémica) | R5 3D plastilina | ElevenLabs Mateo | 1.500 € al año: ¿plan de pensiones o fondo indexado? | 118+677 | 50 | 28 | 88 | 6 | **50** |
 | 19 | 11-16 13:30 | Gastos hormiga: café de 2 € | 2D reelkit | Javier | Gastos hormiga: un café de 2 € al día son 730 € al año | 125+5 | 28 | 39 | 64 | 46 | **44** |
 | 20 | 11-21 13:30 | ¿Hacienda ve tus criptos? | R2 llamadas entrantes (3D toon) | local k_santa | ¿Crees que si no pasas tus criptos a euros, Hacienda no se entera? | 126+40 | 42 | 28 | 68 | 18 | **43** |
 | 21 | 11-20 13:30 | ¿Te piden pagar para sacar tu dinero? (estafa) | R4 móviles en abanico | local v1 | ¿Te piden pagar para sacar tu dinero? | 101+5 | 37 | 21 | 62 | 28 | **40** |
@@ -37,7 +37,7 @@ Actualizado: 2026-11-28 21:25 (Madrid; IG; TikTok del 27-nov). Generado con `pyt
 - **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 55 (n=18)
 - **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 56 (n=8)
 
-- Comentarios totales: 2 · compartidos: 4 · guardados: 13 en 22 vídeos.
+- Comentarios totales: 2 · compartidos: 4 · guardados: 14 en 22 vídeos.
 
 ## Posts de imágenes (carruseles)
 
@@ -49,5 +49,6 @@ Actualizado: 2026-11-28 21:25 (Madrid; IG; TikTok del 27-nov). Generado con `pyt
 | Transparencia salarial | carrusel noticia | 5 | 3 | 2 |
 | Gasolina y luz en diciembre | carrusel noticia | 10 | 3 | 1 |
 | Semana negra en bolsa | carrusel noticia | 7 | 2 | 0 |
-| Tu semana: pensiones, euríbor y Black Friday | carrusel agenda | 4 | 1 | 19 |
-| Del pánico al rebote (Wall Street) | carrusel noticia | 0 | 0 | 10 |
+| Tu semana: pensiones, euríbor y Black Friday | carrusel agenda | 8 | 2 | 19 |
+| Del pánico al rebote (Wall Street) | carrusel noticia | 10 | 2 | 10 |
+| Pensiones 2027 +3,5 % | carrusel noticia | 21 | 2 | 4 |

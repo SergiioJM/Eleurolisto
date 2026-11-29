@@ -1,22 +1,36 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-11-28 21:25 (Madrid; IG; TikTok del 27-nov)",
+ "actualizado": "2026-11-29 11:15 (Madrid; IG y TikTok; revisión semanal)",
  "cuenta": {
   "ig_seguidores": 2,
   "ig_5dias": {
-   "alcance": 4105,
-   "vistas": 5438,
+   "alcance": 4299,
+   "vistas": 5642,
    "visitas_perfil": 16,
-   "cuentas_que_interactuan": 60,
-   "interacciones": 95
+   "cuentas_que_interactuan": 61,
+   "interacciones": 96
   },
   "tt_seguidores": null,
   "ig_14dias": {
-   "alcance": 4105,
-   "vistas": 5438,
+   "alcance": 4299,
+   "vistas": 5642,
    "visitas_perfil": 16,
-   "cuentas_que_interactuan": 60,
-   "interacciones": 95
+   "cuentas_que_interactuan": 61,
+   "interacciones": 96
+  },
+  "ig_7dias_22_29nov": {
+   "alcance": 1964,
+   "vistas": 2471,
+   "visitas_perfil": 2,
+   "cuentas_que_interactuan": 19,
+   "interacciones": 33
+  },
+  "ig_7dias_15_22nov": {
+   "alcance": 2652,
+   "vistas": 3452,
+   "visitas_perfil": 14,
+   "cuentas_que_interactuan": 46,
+   "interacciones": 68
   }
  },
  "videos": [
@@ -47,7 +61,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 0
-   }
+   },
+   "portada": null
   },
   {
    "id": "2026-11-16_2030_ana_y_leo",
@@ -76,7 +91,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 0
-   }
+   },
+   "portada": null
   },
   {
    "id": "2026-11-17_1330_inflacion",
@@ -105,7 +121,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 0
-   }
+   },
+   "portada": null
   },
   {
    "id": "2026-11-17_2030_503020",
@@ -120,7 +137,7 @@
    "ig": {
     "code": "Df2rnJdCGWJ",
     "vistas": 160,
-    "visto": 51.7,
+    "visto": 51.6,
     "skip": 36.8,
     "likes": 2,
     "coment": 0,
@@ -134,7 +151,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 0
-   }
+   },
+   "portada": false
   },
   {
    "id": "2026-11-18_1330_bizum",
@@ -163,7 +181,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 0
-   }
+   },
+   "portada": true
   },
   {
    "id": "2026-11-18_1800_gta6",
@@ -192,7 +211,8 @@
     "coment": 0,
     "comp": 1,
     "guard": 0
-   }
+   },
+   "portada": true
   },
   {
    "id": "2026-11-18_2030_subida",
@@ -221,7 +241,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 0
-   }
+   },
+   "portada": true
   },
   {
    "id": "2026-11-19_1330_efectivo",
@@ -250,7 +271,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 0
-   }
+   },
+   "portada": true
   },
   {
    "id": "2026-11-19_2030_dividendos",
@@ -279,7 +301,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 2
-   }
+   },
+   "portada": true
   },
   {
    "id": "2026-11-20_1330_estafa_pagar_retirar",
@@ -308,7 +331,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 0
-   }
+   },
+   "portada": true
   },
   {
    "id": "2026-11-20_1800_gta5_vs_acciones",
@@ -334,7 +358,8 @@
     "id": "7710298997839220001",
     "vistas": null,
     "nota": "22-nov 21:20: sigue sin aparecer en el feed público de TikTok (2 días): probablemente en revisión o no apto para Para ti → Sergio debe mirarlo en la app"
-   }
+   },
+   "portada": true
   },
   {
    "id": "2026-11-20_2030_indexados_vs_gestores",
@@ -349,7 +374,7 @@
    "ig": {
     "code": "Df-aFKInJ04",
     "vistas": 128,
-    "visto": 26.7,
+    "visto": 26.6,
     "skip": 35.8,
     "likes": 2,
     "coment": 0,
@@ -363,7 +388,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 1
-   }
+   },
+   "portada": true
   },
   {
    "id": "2026-11-21_1330_hacienda_criptos",
@@ -392,7 +418,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 0
-   }
+   },
+   "portada": true
   },
   {
    "id": "2026-11-22_1800_gta_500_empresas",
@@ -421,7 +448,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 0
-   }
+   },
+   "portada": true
   },
   {
    "id": "2026-11-22_2030_comprar_o_alquilar",
@@ -453,7 +481,8 @@
     "comp": 0,
     "guard": 2,
     "nota": "27-nov 21:15"
-   }
+   },
+   "portada": true
   },
   {
    "id": "2026-11-23_1330_loteria_gordo",
@@ -484,8 +513,9 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "27-nov 21:15"
-   }
+    "nota": "29-nov 11:15"
+   },
+   "portada": true
   },
   {
    "id": "2026-11-23_2030_plan_de_pensiones",
@@ -516,8 +546,9 @@
     "coment": 0,
     "comp": 0,
     "guard": 2,
-    "nota": "27-nov 21:15"
-   }
+    "nota": "29-nov 11:15"
+   },
+   "portada": true
   },
   {
    "id": "2026-11-24_1900_burbuja_ia",
@@ -548,8 +579,9 @@
     "coment": 0,
     "comp": 1,
     "guard": 0,
-    "nota": "27-nov 21:15"
-   }
+    "nota": "29-nov 11:15"
+   },
+   "portada": true
   },
   {
    "id": "2026-11-25_1900_black_friday",
@@ -580,8 +612,9 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "27-nov 21:15"
-   }
+    "nota": "29-nov 11:15"
+   },
+   "portada": true
   },
   {
    "id": "2026-11-26_1900_plan_vs_fondo",
@@ -608,13 +641,14 @@
    "tt": {
     "id": "7712541299374689569",
     "post_vidiq": "e9d78338-e426-4a21-bcaf-31a1e4f0ff24",
-    "vistas": 676,
+    "vistas": 677,
     "likes": 2,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "27-nov 21:15"
-   }
+    "nota": "29-nov 11:15"
+   },
+   "portada": true
   },
   {
    "id": "2026-11-27_1900_paga_extra",
@@ -640,13 +674,14 @@
    },
    "tt": {
     "id": "7712912312629349665",
-    "vistas": 270,
-    "likes": 3,
+    "vistas": 720,
+    "likes": 5,
     "coment": 0,
     "comp": 0,
-    "guard": 1,
-    "nota": "27-nov 21:15"
-   }
+    "guard": 2,
+    "nota": "29-nov 11:15"
+   },
+   "portada": true
   },
   {
    "id": "2026-11-28_1900_tele_o_bolsa",
@@ -661,22 +696,24 @@
    "ig": {
     "code": "DgS2FdohSDQ",
     "mediaId": "17905035090608964",
-    "vistas": 190,
-    "visto": 42.0,
-    "skip": 32.5,
-    "likes": 2,
+    "vistas": 390,
+    "visto": 39.8,
+    "skip": 34.6,
+    "likes": 3,
     "coment": 0,
     "comp": 0,
     "guard": 0
    },
    "tt": {
     "id": "7713283235500887335",
-    "vistas": 0,
+    "vistas": null,
     "likes": 0,
     "coment": 0,
     "comp": 0,
-    "guard": 0
-   }
+    "guard": 0,
+    "nota": "29-nov 11:15: NO aparece en el feed público de TikTok (~16 h tras publicarse): posible revisión / no apto para Para ti → que Sergio lo mire en la app"
+   },
+   "portada": true
   }
  ],
  "posts": [
@@ -771,8 +808,8 @@
    "tema": "Tu semana: pensiones, euríbor y Black Friday",
    "ig": {
     "code": "DgE5moKljQn",
-    "vistas": 4,
-    "alcance": 1,
+    "vistas": 8,
+    "alcance": 2,
     "likes": 0
    },
    "tt": {
@@ -787,14 +824,28 @@
    "tema": "Del pánico al rebote (Wall Street)",
    "ig": {
     "code": "DgF-RjtCcIy",
-    "vistas": 0,
-    "alcance": 0,
+    "vistas": 10,
+    "alcance": 2,
     "likes": 0
    },
    "tt": {
     "id": "7711428041368472854",
     "vistas": 10,
     "likes": 0
+   }
+  },
+  {
+   "tema": "Pensiones 2027 +3,5 %",
+   "tipo": "carrusel noticia",
+   "fecha": "2026-11-28",
+   "ig": {
+    "vistas": 21,
+    "alcance": 2,
+    "likes": 1
+   },
+   "tt": {
+    "id": "7713203649492684054",
+    "vistas": 4
    }
   }
  ]
