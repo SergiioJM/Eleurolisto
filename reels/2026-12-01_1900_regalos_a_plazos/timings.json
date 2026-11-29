@@ -1,0 +1,578 @@
+{
+ "total": 32.317,
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 2.473,
+   "text": "¿Mil euros en regalos... o más de mil quinientos?",
+   "words": [
+    {
+     "w": "¿Mil",
+     "start": 0.25,
+     "end": 0.531
+    },
+    {
+     "w": "euros",
+     "start": 0.531,
+     "end": 0.822
+    },
+    {
+     "w": "en",
+     "start": 0.822,
+     "end": 0.962
+    },
+    {
+     "w": "regalos...",
+     "start": 0.962,
+     "end": 1.399
+    },
+    {
+     "w": "o",
+     "start": 1.399,
+     "end": 1.489
+    },
+    {
+     "w": "más",
+     "start": 1.489,
+     "end": 1.757
+    },
+    {
+     "w": "de",
+     "start": 1.757,
+     "end": 1.904
+    },
+    {
+     "w": "mil",
+     "start": 1.904,
+     "end": 2.169
+    },
+    {
+     "w": "quinientos?",
+     "start": 2.169,
+     "end": 2.723
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 2.903,
+   "dur": 2.485,
+   "text": "Depende de cómo pagues. Mira los tres finales.",
+   "words": [
+    {
+     "w": "Depende",
+     "start": 2.903,
+     "end": 3.327
+    },
+    {
+     "w": "de",
+     "start": 3.327,
+     "end": 3.503
+    },
+    {
+     "w": "cómo",
+     "start": 3.503,
+     "end": 3.751
+    },
+    {
+     "w": "pagues.",
+     "start": 3.751,
+     "end": 4.048
+    },
+    {
+     "w": "Mira",
+     "start": 4.048,
+     "end": 4.44
+    },
+    {
+     "w": "los",
+     "start": 4.44,
+     "end": 4.698
+    },
+    {
+     "w": "tres",
+     "start": 4.698,
+     "end": 4.97
+    },
+    {
+     "w": "finales.",
+     "start": 4.97,
+     "end": 5.389
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 5.569,
+   "dur": 2.067,
+   "text": "Uno: al contado. Pagas mil, y fin.",
+   "words": [
+    {
+     "w": "Uno:",
+     "start": 5.569,
+     "end": 5.849
+    },
+    {
+     "w": "al",
+     "start": 5.849,
+     "end": 6.062
+    },
+    {
+     "w": "contado.",
+     "start": 6.062,
+     "end": 6.545
+    },
+    {
+     "w": "Pagas",
+     "start": 6.545,
+     "end": 6.88
+    },
+    {
+     "w": "mil,",
+     "start": 6.88,
+     "end": 7.211
+    },
+    {
+     "w": "y",
+     "start": 7.211,
+     "end": 7.335
+    },
+    {
+     "w": "fin.",
+     "start": 7.335,
+     "end": 7.635
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 7.815,
+   "dur": 4.493,
+   "text": "Dos: en tres plazos sin intereses. También mil... si la TAE es cero y pagas a tiempo.",
+   "words": [
+    {
+     "w": "Dos:",
+     "start": 7.815,
+     "end": 8.014
+    },
+    {
+     "w": "en",
+     "start": 8.014,
+     "end": 8.182
+    },
+    {
+     "w": "tres",
+     "start": 8.182,
+     "end": 8.447
+    },
+    {
+     "w": "plazos",
+     "start": 8.447,
+     "end": 8.831
+    },
+    {
+     "w": "sin",
+     "start": 8.831,
+     "end": 9.139
+    },
+    {
+     "w": "intereses.",
+     "start": 9.139,
+     "end": 9.676
+    },
+    {
+     "w": "También",
+     "start": 9.676,
+     "end": 10.111
+    },
+    {
+     "w": "mil...",
+     "start": 10.111,
+     "end": 10.377
+    },
+    {
+     "w": "si",
+     "start": 10.377,
+     "end": 10.609
+    },
+    {
+     "w": "la",
+     "start": 10.609,
+     "end": 10.769
+    },
+    {
+     "w": "TAE",
+     "start": 10.769,
+     "end": 10.978
+    },
+    {
+     "w": "es",
+     "start": 10.978,
+     "end": 11.157
+    },
+    {
+     "w": "cero",
+     "start": 11.157,
+     "end": 11.435
+    },
+    {
+     "w": "y",
+     "start": 11.435,
+     "end": 11.537
+    },
+    {
+     "w": "pagas",
+     "start": 11.537,
+     "end": 11.807
+    },
+    {
+     "w": "a",
+     "start": 11.807,
+     "end": 11.951
+    },
+    {
+     "w": "tiempo.",
+     "start": 11.951,
+     "end": 12.309
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 12.489,
+   "dur": 3.897,
+   "text": "Tres: con la tarjeta revolving, en cuota mínima de treinta euros al mes.",
+   "words": [
+    {
+     "w": "Tres:",
+     "start": 12.489,
+     "end": 12.751
+    },
+    {
+     "w": "con",
+     "start": 12.751,
+     "end": 12.989
+    },
+    {
+     "w": "la",
+     "start": 12.989,
+     "end": 13.162
+    },
+    {
+     "w": "tarjeta",
+     "start": 13.162,
+     "end": 13.583
+    },
+    {
+     "w": "revolving,",
+     "start": 13.583,
+     "end": 14.064
+    },
+    {
+     "w": "en",
+     "start": 14.064,
+     "end": 14.228
+    },
+    {
+     "w": "cuota",
+     "start": 14.228,
+     "end": 14.523
+    },
+    {
+     "w": "mínima",
+     "start": 14.523,
+     "end": 14.956
+    },
+    {
+     "w": "de",
+     "start": 14.956,
+     "end": 15.127
+    },
+    {
+     "w": "treinta",
+     "start": 15.127,
+     "end": 15.567
+    },
+    {
+     "w": "euros",
+     "start": 15.567,
+     "end": 15.905
+    },
+    {
+     "w": "al",
+     "start": 15.905,
+     "end": 16.096
+    },
+    {
+     "w": "mes.",
+     "start": 16.096,
+     "end": 16.385
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 16.565,
+   "dur": 5.412,
+   "text": "Con un interés medio del veintitrés por ciento, el primer mes, casi dieciocho son solo intereses.",
+   "words": [
+    {
+     "w": "Con",
+     "start": 16.565,
+     "end": 16.758
+    },
+    {
+     "w": "un",
+     "start": 16.758,
+     "end": 16.931
+    },
+    {
+     "w": "interés",
+     "start": 16.931,
+     "end": 17.402
+    },
+    {
+     "w": "medio",
+     "start": 17.402,
+     "end": 17.802
+    },
+    {
+     "w": "del",
+     "start": 17.802,
+     "end": 18.053
+    },
+    {
+     "w": "veintitrés",
+     "start": 18.053,
+     "end": 18.613
+    },
+    {
+     "w": "por",
+     "start": 18.613,
+     "end": 18.786
+    },
+    {
+     "w": "ciento,",
+     "start": 18.786,
+     "end": 19.247
+    },
+    {
+     "w": "el",
+     "start": 19.247,
+     "end": 19.4
+    },
+    {
+     "w": "primer",
+     "start": 19.4,
+     "end": 19.702
+    },
+    {
+     "w": "mes,",
+     "start": 19.702,
+     "end": 19.992
+    },
+    {
+     "w": "casi",
+     "start": 19.992,
+     "end": 20.251
+    },
+    {
+     "w": "dieciocho",
+     "start": 20.251,
+     "end": 20.773
+    },
+    {
+     "w": "son",
+     "start": 20.773,
+     "end": 21.074
+    },
+    {
+     "w": "solo",
+     "start": 21.074,
+     "end": 21.398
+    },
+    {
+     "w": "intereses.",
+     "start": 21.398,
+     "end": 21.977
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 22.157,
+   "dur": 3.347,
+   "text": "Tardas más de cuatro años... y pagas mil quinientos veintiuno.",
+   "words": [
+    {
+     "w": "Tardas",
+     "start": 22.157,
+     "end": 22.541
+    },
+    {
+     "w": "más",
+     "start": 22.541,
+     "end": 22.864
+    },
+    {
+     "w": "de",
+     "start": 22.864,
+     "end": 23.036
+    },
+    {
+     "w": "cuatro",
+     "start": 23.036,
+     "end": 23.366
+    },
+    {
+     "w": "años...",
+     "start": 23.366,
+     "end": 23.661
+    },
+    {
+     "w": "y",
+     "start": 23.661,
+     "end": 23.761
+    },
+    {
+     "w": "pagas",
+     "start": 23.761,
+     "end": 24.09
+    },
+    {
+     "w": "mil",
+     "start": 24.09,
+     "end": 24.36
+    },
+    {
+     "w": "quinientos",
+     "start": 24.36,
+     "end": 24.929
+    },
+    {
+     "w": "veintiuno.",
+     "start": 24.929,
+     "end": 25.503
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "start": 25.683,
+   "dur": 3.471,
+   "text": "Comenta cuota y te hago la parte dos: cómo salir de una revolving.",
+   "words": [
+    {
+     "w": "Comenta",
+     "start": 25.683,
+     "end": 26.106
+    },
+    {
+     "w": "cuota",
+     "start": 26.106,
+     "end": 26.455
+    },
+    {
+     "w": "y",
+     "start": 26.455,
+     "end": 26.552
+    },
+    {
+     "w": "te",
+     "start": 26.552,
+     "end": 26.69
+    },
+    {
+     "w": "hago",
+     "start": 26.69,
+     "end": 26.916
+    },
+    {
+     "w": "la",
+     "start": 26.916,
+     "end": 27.116
+    },
+    {
+     "w": "parte",
+     "start": 27.116,
+     "end": 27.443
+    },
+    {
+     "w": "dos:",
+     "start": 27.443,
+     "end": 27.646
+    },
+    {
+     "w": "cómo",
+     "start": 27.646,
+     "end": 27.899
+    },
+    {
+     "w": "salir",
+     "start": 27.899,
+     "end": 28.216
+    },
+    {
+     "w": "de",
+     "start": 28.216,
+     "end": 28.394
+    },
+    {
+     "w": "una",
+     "start": 28.394,
+     "end": 28.632
+    },
+    {
+     "w": "revolving.",
+     "start": 28.632,
+     "end": 29.154
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "start": 29.334,
+   "dur": 1.883,
+   "text": "Así que dime: ¿mil... o mil quinientos?",
+   "words": [
+    {
+     "w": "Así",
+     "start": 29.334,
+     "end": 29.623
+    },
+    {
+     "w": "que",
+     "start": 29.623,
+     "end": 29.755
+    },
+    {
+     "w": "dime:",
+     "start": 29.755,
+     "end": 30.038
+    },
+    {
+     "w": "¿mil...",
+     "start": 30.038,
+     "end": 30.299
+    },
+    {
+     "w": "o",
+     "start": 30.299,
+     "end": 30.398
+    },
+    {
+     "w": "mil",
+     "start": 30.398,
+     "end": 30.695
+    },
+    {
+     "w": "quinientos?",
+     "start": 30.695,
+     "end": 31.217
+    }
+   ]
+  }
+ ]
+}

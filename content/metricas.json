@@ -1,22 +1,22 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-11-29 11:15 (Madrid; IG y TikTok; revisión semanal)",
+ "actualizado": "2026-11-29 21:15 (Madrid; IG; TikTok de la revisión semanal de las 11:15)",
  "cuenta": {
   "ig_seguidores": 2,
   "ig_5dias": {
-   "alcance": 4299,
-   "vistas": 5642,
+   "alcance": 4523,
+   "vistas": 5889,
    "visitas_perfil": 16,
-   "cuentas_que_interactuan": 61,
-   "interacciones": 96
+   "cuentas_que_interactuan": 63,
+   "interacciones": 98
   },
   "tt_seguidores": null,
   "ig_14dias": {
-   "alcance": 4299,
-   "vistas": 5642,
+   "alcance": 4523,
+   "vistas": 5889,
    "visitas_perfil": 16,
-   "cuentas_que_interactuan": 61,
-   "interacciones": 96
+   "cuentas_que_interactuan": 63,
+   "interacciones": 98
   },
   "ig_7dias_22_29nov": {
    "alcance": 1964,
@@ -471,7 +471,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "27-nov 21:15"
+    "nota": "29-nov 21:15"
    },
    "tt": {
     "id": "7711080059188071713",
@@ -504,7 +504,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 1,
-    "nota": "27-nov 21:15"
+    "nota": "29-nov 21:15"
    },
    "tt": {
     "id": "7711342835227692321",
@@ -537,7 +537,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "27-nov 21:15"
+    "nota": "29-nov 21:15"
    },
    "tt": {
     "id": "7711450948660448545",
@@ -570,7 +570,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "27-nov 21:15"
+    "nota": "29-nov 21:15"
    },
    "tt": {
     "id": "7711798946884046113",
@@ -603,7 +603,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "27-nov 21:15"
+    "nota": "29-nov 21:15"
    },
    "tt": {
     "id": "7712169967264795943",
@@ -630,13 +630,13 @@
     "code": "DgNslI6oQHO",
     "mediaId": "17976293202189808",
     "vistas": 118,
-    "visto": 28.4,
+    "visto": 28.3,
     "skip": 50.5,
     "likes": 1,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "27-nov 21:15"
+    "nota": "29-nov 21:15"
    },
    "tt": {
     "id": "7712541299374689569",
@@ -670,7 +670,7 @@
     "coment": 0,
     "comp": 1,
     "guard": 1,
-    "nota": "27-nov 21:15"
+    "nota": "29-nov 21:15"
    },
    "tt": {
     "id": "7712912312629349665",
@@ -696,13 +696,14 @@
    "ig": {
     "code": "DgS2FdohSDQ",
     "mediaId": "17905035090608964",
-    "vistas": 390,
-    "visto": 39.8,
-    "skip": 34.6,
-    "likes": 3,
+    "vistas": 488,
+    "visto": 40.9,
+    "skip": 33.6,
+    "likes": 5,
     "coment": 0,
     "comp": 0,
-    "guard": 0
+    "guard": 0,
+    "nota": "29-nov 21:15"
    },
    "tt": {
     "id": "7713283235500887335",
@@ -727,7 +728,15 @@
    "gancho": "El ladrón invisible ha vuelto… y dicen que ahora roba menos",
    "ig": {
     "code": "DgVa8WTBhg1",
-    "mediaId": "18178323544462069"
+    "mediaId": "18178323544462069",
+    "vistas": 150,
+    "visto": 82.2,
+    "skip": 32.6,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "29-nov 21:15"
    },
    "tt": {
     "id": "7713654500178890023",

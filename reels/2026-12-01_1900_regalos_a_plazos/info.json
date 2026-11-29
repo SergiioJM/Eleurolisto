@@ -1,0 +1,24 @@
+{
+ "fecha": "2026-12-01",
+ "hora": "19:00",
+ "titulo": "Pagar a plazos: tus regalos, ¿1.000 € o 1.500 €? (la trampa de la cuota mínima)",
+ "pilar": "Deudas y crédito (pilar sin estrenar) + temporada (regalos de Navidad)",
+ "look": "R1 · Selector de estados con monigotes 2D (2.ª vez; decorado NUEVO: salón de noche con árbol de luces fijas, ventana y pila de regalos) + Listo 'plano'",
+ "formato": "HTML/canvas 2D con motor.mjs. Pestañas AL CONTADO / 3 PLAZOS / CUOTA MÍNIMA; la misma escena (tú con la tarjeta + 1.000 € de regalos) con 3 finales: 1) monedas a los regalos, 1.000 € y sello Y FIN; 2) MES 1/2/3 × 333 € = 1.000 € y ✓ SI LA TAE ES 0 % / ✓ Y PAGAS A TIEMPO; 3) tarjeta revolving, 30 €/mes, ≈23 % TAE media (Asufin), barra del 1.er mes 17,63 € intereses vs 12,37 € deuda, rejilla de 51 meses que se llena, odómetro TOTAL PAGADO 1.521 € y sello +521 € DE INTERESES. Final: COMENTA «CUOTA» (bocadillo ámbar gigante; pastilla «COMENTA «CUOTA» → PARTE 2» desde la mitad del vídeo) y bucle al gancho; Listo pulsa + SEGUIR. Subtítulo karaoke abajo con cifras.",
+ "gancho": "¿Mil euros en regalos… o más de mil quinientos? (texto en pantalla: TUS REGALOS: ¿1.000 € O 1.500 €?)",
+ "ganchos_candidatos": [
+  "Tus regalos: ¿1.000 € o 1.500 €? (elegido: dos cifras como la serie «¿X o N €?», skip ~33 %, + miedo concreto)",
+  "Pagar 30 € al mes… durante 4 años",
+  "«Sin intereses»… ¿seguro?",
+  "De cada 30 €, 18 son intereses",
+  "La cuota mínima te cuesta 521 €"
+ ],
+ "listo": "salta y señala el gancho (sorpresa) → piensa con idea en «mira los 3 finales» → celebra y salta al contado → manos en jarras y piensa en la TAE → brazos cruzados preocupado con la revolving → tiembla con el 23 % → modo arruinado (gorro roto, se desinfla) en los 1.521 € → giro, saludo, firma (guiño + mano redonda en alto) y + SEGUIR",
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa), length_scale 0.82 → 32,3 s. ElevenLabs con 1.746 caracteres hasta el 18-dic (se guardan para el miércoles) y Creative Claw con 2 créditos",
+ "etiqueta_ia": true,
+ "cta": "palabra",
+ "guion": "¿Mil euros en regalos... o más de mil quinientos? Depende de cómo pagues. Mira los tres finales. Uno: al contado. Pagas mil, y fin. Dos: en tres plazos sin intereses. También mil... si la TAE es cero y pagas a tiempo. Tres: con la tarjeta revolving, en cuota mínima de treinta euros al mes. Con un interés medio del veintitrés por ciento, el primer mes, casi dieciocho son solo intereses. Tardas más de cuatro años... y pagas mil quinientos veintiuno. Comenta cuota y te hago la parte dos: cómo salir de una revolving. Así que dime: ¿mil... o mil quinientos?",
+ "datos": "TAE media de las tarjetas revolving: 23,34 % (ASUFIN, IX Barómetro de Tarjetas Revolving, dic-2025, datos del 14 al 17-nov-2025; frente al 18,34 % de las tarjetas de crédito) https://www.asufin.com/wp-content/uploads/2026/02/251212_IX_BAROMETRO_REVOLVING_DICIEMBRE_2025.pdf . Cuotas mínimas del barómetro: p. ej. «1,50 %, mínimo 30,00 €». Cálculo propio (Python): 1.000 €, cuota fija 30 €/mes, TAE 23,34 % → tipo mensual 1,7635 %; 1.er mes 17,63 € de intereses y 12,37 € de capital; 51 meses (4 años y 3 meses), total 1.521,09 € (521,09 € de intereses). 3 plazos: 333,33 € × 3 = 1.000 € con TIN y TAE del 0 % y sin retrasos.",
+ "caption": "Pagar a plazos: tus regalos de 1.000 € pueden acabar costándote 1.521 € 💳\nAl contado: 1.000 €. En 3 plazos «sin intereses»: también 1.000 €… si la TAE es 0 % y pagas a tiempo (mira la TAE, no solo el TIN). Pero con una tarjeta revolving en cuota mínima de 30 €/mes y la TAE media del 23,34 % (Barómetro de Asufin, nov-2025), el primer mes casi 18 € son intereses: tardas 51 meses (4 años y 3 meses) y pagas 1.521 € (+521 €). Ejemplo orientativo: cuota fija, sin nuevas compras ni comisiones.\nComenta CUOTA y hago la parte 2: cómo salir de una revolving 👇 Pásaselo a quien va a pagar la Navidad «en cómodos plazos».\nContenido educativo, no es asesoramiento financiero.\n#tarjetarevolving #pagaraplazos #deudas #finanzaspersonales #eleurolisto",
+ "estado": "PENDIENTE de aprobación"
+}
