@@ -20,5 +20,14 @@
  "guion": "¿Mil euros en regalos... o más de mil quinientos? Depende de cómo pagues. Mira los tres finales. Uno: al contado. Pagas mil, y fin. Dos: en tres plazos sin intereses. También mil... si la TAE es cero y pagas a tiempo. Tres: con la tarjeta revolving, en cuota mínima de treinta euros al mes. Con un interés medio del veintitrés por ciento, el primer mes, casi dieciocho son solo intereses. Tardas más de cuatro años... y pagas mil quinientos veintiuno. Comenta cuota y te hago la parte dos: cómo salir de una revolving. Así que dime: ¿mil... o mil quinientos?",
  "datos": "TAE media de las tarjetas revolving: 23,34 % (ASUFIN, IX Barómetro de Tarjetas Revolving, dic-2025, datos del 14 al 17-nov-2025; frente al 18,34 % de las tarjetas de crédito) https://www.asufin.com/wp-content/uploads/2026/02/251212_IX_BAROMETRO_REVOLVING_DICIEMBRE_2025.pdf . Cuotas mínimas del barómetro: p. ej. «1,50 %, mínimo 30,00 €». Cálculo propio (Python): 1.000 €, cuota fija 30 €/mes, TAE 23,34 % → tipo mensual 1,7635 %; 1.er mes 17,63 € de intereses y 12,37 € de capital; 51 meses (4 años y 3 meses), total 1.521,09 € (521,09 € de intereses). 3 plazos: 333,33 € × 3 = 1.000 € con TIN y TAE del 0 % y sin retrasos.",
  "caption": "Pagar a plazos: tus regalos de 1.000 € pueden acabar costándote 1.521 € 💳\nAl contado: 1.000 €. En 3 plazos «sin intereses»: también 1.000 €… si la TAE es 0 % y pagas a tiempo (mira la TAE, no solo el TIN). Pero con una tarjeta revolving en cuota mínima de 30 €/mes y la TAE media del 23,34 % (Barómetro de Asufin, nov-2025), el primer mes casi 18 € son intereses: tardas 51 meses (4 años y 3 meses) y pagas 1.521 € (+521 €). Ejemplo orientativo: cuota fija, sin nuevas compras ni comisiones.\nComenta CUOTA y hago la parte 2: cómo salir de una revolving 👇 Pásaselo a quien va a pagar la Navidad «en cómodos plazos».\nContenido educativo, no es asesoramiento financiero.\n#tarjetarevolving #pagaraplazos #deudas #finanzaspersonales #eleurolisto",
- "estado": "PENDIENTE de aprobación"
+ "estado": "PENDIENTE de aprobación (enviado 29-nov ~21:45 en «Reels nocturnos del 29-nov»)",
+ "vidiq": {
+  "con_portada": {
+   "uploadId": "27611ef7-e019-49a0-842d-8344c42d23b0"
+  },
+  "sin_portada": {
+   "uploadId": "e9553066-1aa9-4b22-a822-df7a61bd8634"
+  },
+  "raw_sha": "7e247ccee297d7dd1644ee438cc8f191de0dbc23"
+ }
 }
