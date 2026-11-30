@@ -1,0 +1,47 @@
+{
+ "fecha": "2026-12-02",
+ "hora": "19:00",
+ "titulo": "«¿X o la bolsa?» #3: ¿el viaje del puente de 2016 o más de 1.800 € hoy?",
+ "serie": "¿X o la bolsa? #3",
+ "pilar": "Inversión (temporada: puente de diciembre, 5–8-dic) — serie «¿X o la bolsa?», el mejor gancho de la cuenta",
+ "look": "R3 · Ilustración plana en plano de corte (plantilla de la serie, la de «la tele»): decorado NUEVO «TU PUENTE» con maleta que envejece, corcho con las fotos del viaje y perchero; rascacielos «ÍNDICE · 500 EMPRESAS» y silo de cristal",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla reels/2026-11-28_1900_tele_o_bolsa): gancho gigante «¿EL VIAJE DE 2016… / …O 1.800 € HOY?» con la etiqueta de serie «¿X O LA BOLSA? · #3» desde el fotograma 0 → píldoras HOTEL / GASOLINA / CENAS, calendario 2016→2026, maleta con polvo y telaraña, 3 fotos que se clavan en el corcho y sello «HOY: SOLO LAS FOTOS» → monedas por el tubo al silo (600 € → 1.800 €+), tarjeta «LOS 600 € DEL VIAJE, HOY: MÁS DE 1.800 €» + sello «×3 · MÁS DEL TRIPLE» → «⚠ NO ESTÁ GARANTIZADO» con gráfica aproximada del S&P 500 (−34 % 2020, −25 % 2022) → «SI LO DISFRUTASTE: ✓ VALIÓ LA PENA» + «ESTE PUENTE… ¿VIAJE O BOLSA?» → «COMENTA / VIAJE (gigante) / Y HAGO LA PARTE 2» + «SÍGUEME · MAÑANA: ¿CUÁNTO SE LLEVA EL BAR DE TU CAÑA?» y Listo pulsando «+ SEGUIR». El kicker gira a mitad de vídeo y pasa a «COMENTA «VIAJE» → PARTE 2» (CTA B del experimento).",
+ "gancho": "¿El viaje del puente de 2016… o más de 1.800 € hoy?",
+ "ganchos_candidatos": [
+  "¿El viaje del puente de 2016… o más de 1.800 € hoy? (ELEGIDO: fórmula de dos cifras de la tele, 33,6 % de skip; tema de la semana —el puente— y escena ilustrada sin pantallas en el fotograma 0)",
+  "Ese puente de 2016 hoy serían 1.800 € (afirmación, sin pregunta)",
+  "Tu escapada de 2016 te costó 1.800 € (roza el gancho engañoso)",
+  "¿Viaje o bolsa? (sin cifra)",
+  "Lo que te costó de verdad el puente de diciembre (vago, sin dato)"
+ ],
+ "guion": [
+  "¿El viaje del puente de dos mil dieciséis… o más de mil ochocientos euros hoy?",
+  "Seiscientos euros entre hotel, gasolina y cenas. Hoy solo te quedan las fotos.",
+  "En un índice de las quinientas mayores empresas de Estados Unidos, hoy serían más de mil ochocientos: más del triple.",
+  "Ojo, no está garantizado: en dos mil veintidós llegó a caer un veinticinco por ciento.",
+  "Si lo disfrutaste, valió la pena. Pero este puente… ¿viaje o bolsa?",
+  "Comenta viaje y hago la parte dos. Y sígueme: mañana, ¿cuánto se lleva el bar de tu caña?"
+ ],
+ "voz": "ElevenLabs · Juanjo Viral (30jLfQdV8RTduXvosh02, eleven_v4), una toma de 520 caracteres (34,4 s); transcripción Scribe idéntica al guion; silencios dentro de las palabras recortados por energía, 11 pausas > 0,22 s acortadas y atempo 1,12 → 30,0 s",
+ "etiqueta_ia": true,
+ "datos": "S&P 500: cierre del 2-dic-2016 (viernes antes del puente) 2.191,95 (2.191,73 a las 15:47 en el marcador semanal de hedgefundmgr.blogspot.com) y del 25-nov-2026 7.182,78 (El Financiero, el mismo dato de los reels de la tele y del móvil). 7.182,78 / 2.191,95 = 3,2769. 600 € × 3,2769 = 1.966 (en dólares, sin dividendos); con el cambio euro-dólar (≈1,066 el 2-dic-2016 y 1,0966 el 19-nov-2026, Bolsamanía) ≈ 1.912 € → «más de 1.800 €» y «más del triple» valen en los dos casos con margen. Caída de 2022: 4.796,56 (3-ene) → 3.577,03 (12-oct) = −25,4 %; 2020 ≈ −34 %. 600 € es un importe de ejemplo (sin cifras de gasto inventadas para hotel, gasolina y cenas). Puente: 6 y 8-dic-2016 cayeron en martes y jueves; en 2026, el 6 es domingo y el 8 martes (comprobado con Python).",
+ "fuentes": [
+  "https://hedgefundmgr.blogspot.com/2016/12/weekly-scoreboard.html",
+  "https://www.elfinanciero.com.mx/mercados/2026/11/25/bmv-wall-street-hoy-25-de-noviembre-de-2026/"
+ ],
+ "listo": "Listo 'ilustrado': asoma sorprendido con gafas de turista y brazos abiertos junto a la maleta, señala, salta en «mil ochocientos», enseña la moneda en «seiscientos», mira atrás (mirarAtras) con nostalgia cuando salen las fotos, presentador en la esquina (señala, piensa con idea), salto en modo vacilón (gafas + cadena que caen) en «triple», brazos cruzados y temblor en el −25 %, baile en «si lo disfrutaste», piensa con idea en «¿viaje o bolsa?», giro, firma (guiño + mano redonda en alto) y señala + SEGUIR. Portada: sorprendido con gafas junto a la maleta.",
+ "musica": "chill 92 bpm (seed 33), baja; 62 efectos sincronizados de la biblioteca",
+ "mezcla": "sonido.py: audio.mezclar (música + efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,0 medido)",
+ "brillo": "54x96 gris: 61–99 en todo el vídeo, salto máximo entre fotogramas 4,4 (< 8)",
+ "duracion": 30.0,
+ "cta": "palabra",
+ "caption": "¿El viaje del puente o la bolsa? ✈️📈 Si los 600 € de un viaje del puente de diciembre de 2016 (hotel, gasolina y cenas; importe de ejemplo) hubieran ido a un índice con las 500 mayores empresas de EE. UU. (S&P 500: unos 2.192 puntos el 2-dic-2016 → 7.183 el 25-nov-2026), hoy serían más de 1.800 €: más del triple (sin dividendos, comisiones ni impuestos). Pero no está garantizado: en 2022 llegó a caer un 25 %. Y si lo disfrutaste, valió la pena.\nComenta VIAJE y hago la parte 2. Mándaselo a quien ya está mirando hoteles para este puente 🧳 Y sígueme: mañana, ¿cuánto se lleva el bar de tu caña? 🍺\nEjemplo hipotético; los datos históricos no garantizan rentabilidades futuras. Contenido educativo, no es asesoramiento financiero.\n#puentedediciembre #oLaBolsa #invertir #finanzaspersonales #eleurolisto\n🎙 elevenlabs.io",
+ "hashtags": [
+  "#puentedediciembre",
+  "#oLaBolsa",
+  "#invertir",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "estado": "PENDIENTE DE APROBACIÓN (enviado el 30-nov por la noche)"
+}

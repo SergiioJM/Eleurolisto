@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-11-29 21:15 (Madrid; IG; TikTok de la revisión semanal de las 11:15)",
+ "actualizado": "2026-11-30 21:30 (Madrid; IG con vidiq_instagram_my_post_analytics, 5 créditos; TikTok de la revisión del 29-nov)",
  "cuenta": {
   "ig_seguidores": 2,
   "ig_5dias": {
@@ -604,7 +604,7 @@
     "mediaId": "18078627761479709",
     "vistas": 115,
     "visto": 26.9,
-    "skip": 65.0,
+    "skip": 65,
     "likes": 1,
     "coment": 0,
     "comp": 0,
@@ -737,9 +737,9 @@
    "ig": {
     "code": "DgVa8WTBhg1",
     "mediaId": "18178323544462069",
-    "vistas": 150,
-    "visto": 82.2,
-    "skip": 32.6,
+    "vistas": 257,
+    "visto": 70.1,
+    "skip": 33.6,
     "likes": 0,
     "coment": 0,
     "comp": 0,
@@ -764,10 +764,10 @@
    "ig": {
     "code": "DgX_utWK4Tn",
     "mediaId": "18090951557294709",
-    "vistas": 0,
-    "visto": null,
-    "skip": null,
-    "likes": 0,
+    "vistas": 27,
+    "visto": 34.7,
+    "skip": 52.4,
+    "likes": 1,
     "coment": 0,
     "comp": 0,
     "guard": 0
