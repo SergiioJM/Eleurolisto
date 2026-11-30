@@ -43,5 +43,10 @@
   "#finanzaspersonales",
   "#eleurolisto"
  ],
- "estado": "PENDIENTE DE APROBACIÓN (enviado el 30-nov por la noche)"
+ "estado": "PENDIENTE DE APROBACIÓN (enviado el 30-nov por la noche)",
+ "vidiq": {
+  "con_portada": "868813e0-65ba-4acd-aac4-ecf141d91d48",
+  "sin_portada": "57eb31df-c80e-42cc-8160-8dbb5d9f90a9",
+  "commit": "e8547bb3092b823ad3d65d955f595692309f1cdb"
+ }
 }

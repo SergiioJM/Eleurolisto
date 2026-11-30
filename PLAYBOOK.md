@@ -72,6 +72,7 @@ Cada noche, ANTES de elegir temas:
      - **Serie «¿X o la bolsa?»** (un objeto cotidiano de hace ~10 años → cuánto sería hoy en un índice, con el matiz de riesgo): es el mejor gancho de la cuenta (skip 38 % frente a 50 % de media; mediana IG 390 frente a 138; n = 3). Una por semana mientras mantenga el skip ≤ 40 %.
      - **Una secuela repite la emoción del gancho, no solo el tema**: pensiones parte 1 («Hacienda te devuelve 450 €… y luego te los cobra») 1.125 en IG; la parte 2 («¿plan o fondo?», comparación sin dolor) 118.
 4. **En el mensaje a Sergio**: una línea "Ranking: top 3 / peor + la lección de hoy" y, si un vídeo despega (más de 3× la media en IG o TikTok), proponle en el mismo mensaje la parte 2 o el especial ya hecho.
+5. **⚠️ 30-nov: `vidiq_instagram_owner_insights` ya no existe**; lo sustituye `vidiq_instagram_my_post_analytics` (`mediaType: "reels"`, `limit` 14), que **cuesta 5 créditos** (y `vidiq_instagram_my_account_analytics`, otros 5). Con menos de 30 créditos, las métricas de IG pasan a la revisión del domingo (y a la noche siguiente a un reel que pueda haber despegado), no cada noche.
 5. **Presupuesto vidIQ** (150 créditos al mes, se renuevan el 15): TikTok cada noche (5) y la búsqueda de virales en noches alternas (5) mientras `vidiq_balance` ≥ 30; por debajo de 30, TikTok también en noches alternas y virales con búsquedas web gratis.
 
 ## 3. Elegir los dos temas
