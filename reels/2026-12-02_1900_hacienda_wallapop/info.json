@@ -1,0 +1,49 @@
+{
+ "fecha": "2026-12-02",
+ "hora": "19:00",
+ "titulo": "«Lo que se queda Hacienda» #1: ¿cuánto se queda Hacienda de lo que vendes en Wallapop?",
+ "serie": "Lo que se queda Hacienda #1",
+ "sustituye_a": "reels/2026-12-02_1900_viaje_o_bolsa (rechazado por Sergio el 30-nov: «hemos hecho muchos seguidos del mismo tipo y hablando siempre del sp500»)",
+ "pilar": "Dinero y ley / impuestos (temporada: vaciar el armario y vender antes de Navidad)",
+ "look": "R9 · Cómic (plantilla de la serie, la del Gordo): página de papel fija, 6 viñetas pastel con empuje lateral, garra de HACIENDA, onomatopeyas y cartela de narrador; Listo 'comic' rompiendo la viñeta",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla reels/2026-11-23_1330_loteria_gordo): 1) ¿CUÁNTO SE QUEDA / HACIENDA + estallido «DE LO QUE VENDES EN WALLAPOP?» y la garra que baja sobre una caja «VENDIDO» (desde el fotograma 0); 2) TU MÓVIL VIEJO (dibujado, sin pantalla) + «VENDES: 200 €» / «TE COSTÓ: 700 €» / «PIERDES 500 €»; 3) la garra baja y se va vacía: estallido «0 €», «SI PIERDES DINERO, NO PAGAS NADA», «¡NADA!»; 4) zapatilla «100 € → 300 €» y barra: 100 € coste, 200 € ganancia, × 19 % = 38 € para Hacienda; 5) OJO: 30 cajitas que se llenan, «30 VENTAS» o «+2.000 €», el sobre que viaja de LA APP a HACIENDA, «MODELO 238», «AUNQUE NO DEBAS NADA»; 6) COMENTA / VENDO (estallido) / Y HAGO LA PARTE 2 + «SÍGUEME · MAÑANA: ¿CUÁNTO SE LLEVA EL BAR DE TU CAÑA?» y Listo pulsando + SEGUIR. Cabecera fija «LO QUE SE QUEDA HACIENDA · #1».",
+ "gancho": "¿Cuánto se queda Hacienda de lo que vendes en Wallapop?",
+ "ganchos_candidatos": [
+  "¿Cuánto se queda Hacienda de lo que vendes en Wallapop? (ELEGIDO: serie nueva, miedo a Hacienda + plataforma que la gente usa y busca; escena de cómic con la garra, sin pantallas)",
+  "Vendes 30 cosas en Wallapop: Hacienda ya lo sabe (más alarmista, el matiz de que no siempre se paga llega tarde)",
+  "Wallapop le chiva a Hacienda tus ventas (roza el gancho engañoso: solo a partir de 30 ventas o 2.000 €)",
+  "Tu móvil viejo: Hacienda se queda 0 € (sin tensión)",
+  "¿Hay que declarar lo de Wallapop? (pregunta sin cifra)"
+ ],
+ "guion": [
+  "¿Cuánto se queda Hacienda de lo que vendes en Wallapop?",
+  "Vendes tu móvil viejo por doscientos euros, y te costó setecientos.",
+  "Hacienda se queda cero: si pierdes dinero, no pagas nada.",
+  "Pero si unas zapatillas de cien las vendes por trescientos, ganas doscientos, y Hacienda se lleva treinta y ocho: el diecinueve por ciento.",
+  "Y ojo: con treinta ventas, o más de dos mil euros al año, la app se lo cuenta a Hacienda, aunque no debas nada.",
+  "Comenta vendo y hago la parte dos. Y sígueme: mañana, ¿cuánto se lleva el bar de tu caña?"
+ ],
+ "voz": "local v1 (Hombre 1, Piper davefx), length_scale 0.88 → 29,2 s; «Wallapop» se sintetiza como «Uálapop» y se muestra bien escrito. ElevenLabs con 1.226 caracteres hasta el 18-dic (no llega con 1.000 de margen) y Creative Claw sin créditos",
+ "etiqueta_ia": true,
+ "datos": "DAC7 (Directiva (UE) 2021/514, Ley 13/2023): las plataformas informan a Hacienda (modelo 238, en enero) de los vendedores con 30 ventas o más, o más de 2.000 € al año; quedan fuera solo los que tienen menos de 30 ventas Y no pasan de 2.000 € (wwwhatsnew 25-oct-2026, El Español 3-oct-2026, Infobae 25-jun-2026; la subida a 3.000 € es una propuesta de la Comisión Europea, no aprobada). Vender por menos de lo que costó: no hay ganancia y la pérdida por consumo no computa (art. 33.5 Ley IRPF). Vender por más: ganancia patrimonial en la base del ahorro, 19 % para los primeros 6.000 €. 200 × 0,19 = 38 €; 300 − 100 = 200; 700 − 200 = 500 (comprobado con Python). Revender de forma habitual = actividad económica.",
+ "fuentes": [
+  "https://wwwhatsnew.com/2026/10/25/vender-wallapop-vinted-hacienda-dac7/",
+  "https://www.elespanol.com/sociedad/20261003/hacienda-avisa-comercio-segunda-mano-vendedores-declarar-partir-eur-td/1003744407562_0.html",
+  "https://www.infobae.com/espana/2026/06/25/el-limite-para-informar-a-hacienda-sobre-las-ventas-realizadas-en-vinted-o-wallapop-aumenta-a-3000-euros-al-ano/"
+ ],
+ "listo": "Listo 'comic': asoma sorprendido con brazos abiertos (rebote) junto a la caja, enseña la moneda al vender el móvil y se desinfla con «setecientos», salta y celebra con el «0 €», piensa con idea con las zapatillas y tiembla con brazos cruzados cuando la garra se lleva los 38 €, señala las 30 ventas y mira atrás (mirarAtras) cuando la app «se lo cuenta a Hacienda», giro, firma (guiño + mano redonda en alto) y señala + SEGUIR. Portada: sorprendido con los brazos abiertos frente a la garra que se lleva la caja.",
+ "musica": "upbeat 108 bpm (seed 41), baja; 49 efectos de cómic sincronizados (pasar página, garra, golpes, ticks de las 30 ventas, sobre, chime final)",
+ "mezcla": "sonido.py: audio.mezclar (música + efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,6 medido)",
+ "brillo": "54x96 gris: 197–213 en todo el vídeo, salto máximo entre fotogramas 4,1 (< 8)",
+ "duracion": 29.2,
+ "cta": "palabra",
+ "caption": "Lo que se queda Hacienda de lo que vendes en Wallapop 🧾📦 Si vendes algo por menos de lo que te costó (tu móvil viejo: 700 € → 200 €), no hay ganancia: Hacienda se queda 0 €. Si lo vendes por más (unas zapatillas de 100 € por 300 €), los 200 € de ganancia van a la base del ahorro de la renta: al 19 %, 38 €. Y con 30 ventas o más de 2.000 € al año, la plataforma informa de tus ventas a Hacienda (DAC7, modelo 238), aunque no debas nada. Si compras para revender, ya es una actividad económica.\nComenta VENDO y hago la parte 2. Mándaselo a quien está vaciando el armario para Navidad 📦 Y sígueme: mañana, ¿cuánto se lleva el bar de tu caña? 🍺\nCálculo orientativo (19 % para los primeros 6.000 € de ganancias del año; guarda el tique de compra). Contenido educativo, no es asesoramiento fiscal.\n#wallapop #hacienda #loquesequedahacienda #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#wallapop",
+  "#hacienda",
+  "#loquesequedahacienda",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "estado": "PENDIENTE DE APROBACIÓN (enviado el 30-nov por la noche, tras rechazar el del viaje)"
+}

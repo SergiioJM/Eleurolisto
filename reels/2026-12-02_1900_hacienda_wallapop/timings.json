@@ -1,0 +1,534 @@
+{
+ "total": 29.171,
+ "voz": "local v1 (Hombre 1, Piper davefx)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 2.187,
+   "text": "¿Cuánto se queda Hacienda de lo que vendes en Wallapop?",
+   "words": [
+    {
+     "w": "¿Cuánto",
+     "start": 0.25,
+     "end": 0.545
+    },
+    {
+     "w": "se",
+     "start": 0.545,
+     "end": 0.734
+    },
+    {
+     "w": "queda",
+     "start": 0.734,
+     "end": 0.928
+    },
+    {
+     "w": "Hacienda",
+     "start": 0.928,
+     "end": 1.343
+    },
+    {
+     "w": "de",
+     "start": 1.343,
+     "end": 1.482
+    },
+    {
+     "w": "lo",
+     "start": 1.482,
+     "end": 1.634
+    },
+    {
+     "w": "que",
+     "start": 1.634,
+     "end": 1.741
+    },
+    {
+     "w": "vendes",
+     "start": 1.741,
+     "end": 2.026
+    },
+    {
+     "w": "en",
+     "start": 2.026,
+     "end": 2.196
+    },
+    {
+     "w": "Wallapop?",
+     "start": 2.196,
+     "end": 2.437
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 2.657,
+   "dur": 3.752,
+   "text": "Vendes tu móvil viejo por doscientos euros, y te costó setecientos.",
+   "words": [
+    {
+     "w": "Vendes",
+     "start": 2.657,
+     "end": 3.049
+    },
+    {
+     "w": "tu",
+     "start": 3.049,
+     "end": 3.199
+    },
+    {
+     "w": "móvil",
+     "start": 3.199,
+     "end": 3.561
+    },
+    {
+     "w": "viejo",
+     "start": 3.561,
+     "end": 3.932
+    },
+    {
+     "w": "por",
+     "start": 3.932,
+     "end": 4.111
+    },
+    {
+     "w": "doscientos",
+     "start": 4.111,
+     "end": 4.71
+    },
+    {
+     "w": "euros,",
+     "start": 4.71,
+     "end": 5.046
+    },
+    {
+     "w": "y",
+     "start": 5.046,
+     "end": 5.144
+    },
+    {
+     "w": "te",
+     "start": 5.144,
+     "end": 5.264
+    },
+    {
+     "w": "costó",
+     "start": 5.264,
+     "end": 5.613
+    },
+    {
+     "w": "setecientos.",
+     "start": 5.613,
+     "end": 6.409
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 6.629,
+   "dur": 3.114,
+   "text": "Hacienda se queda cero: si pierdes dinero, no pagas nada.",
+   "words": [
+    {
+     "w": "Hacienda",
+     "start": 6.629,
+     "end": 7.137
+    },
+    {
+     "w": "se",
+     "start": 7.137,
+     "end": 7.354
+    },
+    {
+     "w": "queda",
+     "start": 7.354,
+     "end": 7.603
+    },
+    {
+     "w": "cero:",
+     "start": 7.603,
+     "end": 7.914
+    },
+    {
+     "w": "si",
+     "start": 7.914,
+     "end": 8.148
+    },
+    {
+     "w": "pierdes",
+     "start": 8.148,
+     "end": 8.526
+    },
+    {
+     "w": "dinero,",
+     "start": 8.526,
+     "end": 8.872
+    },
+    {
+     "w": "no",
+     "start": 8.872,
+     "end": 9.099
+    },
+    {
+     "w": "pagas",
+     "start": 9.099,
+     "end": 9.411
+    },
+    {
+     "w": "nada.",
+     "start": 9.411,
+     "end": 9.742
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 9.962,
+   "dur": 6.922,
+   "text": "Pero si unas zapatillas de cien las vendes por trescientos, ganas doscientos, y Hacienda se lleva treinta y ocho: el diecinueve por ciento.",
+   "words": [
+    {
+     "w": "Pero",
+     "start": 9.962,
+     "end": 10.193
+    },
+    {
+     "w": "si",
+     "start": 10.193,
+     "end": 10.4
+    },
+    {
+     "w": "unas",
+     "start": 10.4,
+     "end": 10.707
+    },
+    {
+     "w": "zapatillas",
+     "start": 10.707,
+     "end": 11.224
+    },
+    {
+     "w": "de",
+     "start": 11.224,
+     "end": 11.378
+    },
+    {
+     "w": "cien",
+     "start": 11.378,
+     "end": 11.672
+    },
+    {
+     "w": "las",
+     "start": 11.672,
+     "end": 11.933
+    },
+    {
+     "w": "vendes",
+     "start": 11.933,
+     "end": 12.288
+    },
+    {
+     "w": "por",
+     "start": 12.288,
+     "end": 12.466
+    },
+    {
+     "w": "trescientos,",
+     "start": 12.466,
+     "end": 13.032
+    },
+    {
+     "w": "ganas",
+     "start": 13.032,
+     "end": 13.298
+    },
+    {
+     "w": "doscientos,",
+     "start": 13.298,
+     "end": 13.853
+    },
+    {
+     "w": "y",
+     "start": 13.853,
+     "end": 13.958
+    },
+    {
+     "w": "Hacienda",
+     "start": 13.958,
+     "end": 14.414
+    },
+    {
+     "w": "se",
+     "start": 14.414,
+     "end": 14.611
+    },
+    {
+     "w": "lleva",
+     "start": 14.611,
+     "end": 14.893
+    },
+    {
+     "w": "treinta",
+     "start": 14.893,
+     "end": 15.304
+    },
+    {
+     "w": "y",
+     "start": 15.304,
+     "end": 15.39
+    },
+    {
+     "w": "ocho:",
+     "start": 15.39,
+     "end": 15.62
+    },
+    {
+     "w": "el",
+     "start": 15.62,
+     "end": 15.764
+    },
+    {
+     "w": "diecinueve",
+     "start": 15.764,
+     "end": 16.282
+    },
+    {
+     "w": "por",
+     "start": 16.282,
+     "end": 16.458
+    },
+    {
+     "w": "ciento.",
+     "start": 16.458,
+     "end": 16.885
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 17.105,
+   "dur": 6.208,
+   "text": "Y ojo: con treinta ventas, o más de dos mil euros al año, la app se lo cuenta a Hacienda, aunque no debas nada.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 17.105,
+     "end": 17.218
+    },
+    {
+     "w": "ojo:",
+     "start": 17.218,
+     "end": 17.45
+    },
+    {
+     "w": "con",
+     "start": 17.45,
+     "end": 17.697
+    },
+    {
+     "w": "treinta",
+     "start": 17.697,
+     "end": 18.161
+    },
+    {
+     "w": "ventas,",
+     "start": 18.161,
+     "end": 18.585
+    },
+    {
+     "w": "o",
+     "start": 18.585,
+     "end": 18.688
+    },
+    {
+     "w": "más",
+     "start": 18.688,
+     "end": 18.978
+    },
+    {
+     "w": "de",
+     "start": 18.978,
+     "end": 19.146
+    },
+    {
+     "w": "dos",
+     "start": 19.146,
+     "end": 19.344
+    },
+    {
+     "w": "mil",
+     "start": 19.344,
+     "end": 19.614
+    },
+    {
+     "w": "euros",
+     "start": 19.614,
+     "end": 19.938
+    },
+    {
+     "w": "al",
+     "start": 19.938,
+     "end": 20.106
+    },
+    {
+     "w": "año,",
+     "start": 20.106,
+     "end": 20.313
+    },
+    {
+     "w": "la",
+     "start": 20.313,
+     "end": 20.467
+    },
+    {
+     "w": "app",
+     "start": 20.467,
+     "end": 20.725
+    },
+    {
+     "w": "se",
+     "start": 20.725,
+     "end": 20.958
+    },
+    {
+     "w": "lo",
+     "start": 20.958,
+     "end": 21.11
+    },
+    {
+     "w": "cuenta",
+     "start": 21.11,
+     "end": 21.494
+    },
+    {
+     "w": "a",
+     "start": 21.494,
+     "end": 21.628
+    },
+    {
+     "w": "Hacienda,",
+     "start": 21.628,
+     "end": 22.123
+    },
+    {
+     "w": "aunque",
+     "start": 22.123,
+     "end": 22.421
+    },
+    {
+     "w": "no",
+     "start": 22.421,
+     "end": 22.666
+    },
+    {
+     "w": "debas",
+     "start": 22.666,
+     "end": 23.003
+    },
+    {
+     "w": "nada.",
+     "start": 23.003,
+     "end": 23.312
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 23.532,
+   "dur": 4.538,
+   "text": "Comenta vendo y hago la parte dos. Y sígueme: mañana, ¿cuánto se lleva el bar de tu caña?",
+   "words": [
+    {
+     "w": "Comenta",
+     "start": 23.532,
+     "end": 23.983
+    },
+    {
+     "w": "vendo",
+     "start": 23.983,
+     "end": 24.293
+    },
+    {
+     "w": "y",
+     "start": 24.293,
+     "end": 24.375
+    },
+    {
+     "w": "hago",
+     "start": 24.375,
+     "end": 24.605
+    },
+    {
+     "w": "la",
+     "start": 24.605,
+     "end": 24.793
+    },
+    {
+     "w": "parte",
+     "start": 24.793,
+     "end": 25.132
+    },
+    {
+     "w": "dos.",
+     "start": 25.132,
+     "end": 25.315
+    },
+    {
+     "w": "Y",
+     "start": 25.315,
+     "end": 25.41
+    },
+    {
+     "w": "sígueme:",
+     "start": 25.41,
+     "end": 25.836
+    },
+    {
+     "w": "mañana,",
+     "start": 25.836,
+     "end": 26.247
+    },
+    {
+     "w": "¿cuánto",
+     "start": 26.247,
+     "end": 26.627
+    },
+    {
+     "w": "se",
+     "start": 26.627,
+     "end": 26.815
+    },
+    {
+     "w": "lleva",
+     "start": 26.815,
+     "end": 27.081
+    },
+    {
+     "w": "el",
+     "start": 27.081,
+     "end": 27.235
+    },
+    {
+     "w": "bar",
+     "start": 27.235,
+     "end": 27.455
+    },
+    {
+     "w": "de",
+     "start": 27.455,
+     "end": 27.629
+    },
+    {
+     "w": "tu",
+     "start": 27.629,
+     "end": 27.783
+    },
+    {
+     "w": "caña?",
+     "start": 27.783,
+     "end": 28.071
+    }
+   ]
+  }
+ ]
+}
