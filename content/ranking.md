@@ -38,6 +38,12 @@ Actualizado: 2026-11-29 21:15 (Madrid; IG; TikTok de la revisión semanal de las
 - **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 55 (n=19)
 - **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 57 (n=9)
 
+**Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
+
+- Lo que se queda Hacienda: TOTAL medio 63 (n=1) · vistas IG+TT 1837 · comentarios 0 · compartidos 0
+- Polémica: TOTAL medio 55 (n=4) · vistas IG+TT 4411 · comentarios 0 · compartidos 1
+- ¿X o la bolsa?: TOTAL medio 61 (n=3) · vistas IG+TT 2665 · comentarios 0 · compartidos 1
+
 - Comentarios totales: 2 · compartidos: 4 · guardados: 14 en 23 vídeos.
 
 ## Posts de imágenes (carruseles)

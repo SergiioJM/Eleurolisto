@@ -359,7 +359,8 @@
     "vistas": null,
     "nota": "22-nov 21:20: sigue sin aparecer en el feed público de TikTok (2 días): probablemente en revisión o no apto para Para ti → Sergio debe mirarlo en la app"
    },
-   "portada": true
+   "portada": true,
+   "serie": "¿X o la bolsa?"
   },
   {
    "id": "2026-11-20_2030_indexados_vs_gestores",
@@ -389,7 +390,8 @@
     "comp": 0,
     "guard": 1
    },
-   "portada": true
+   "portada": true,
+   "serie": "Polémica"
   },
   {
    "id": "2026-11-21_1330_hacienda_criptos",
@@ -449,7 +451,8 @@
     "comp": 0,
     "guard": 0
    },
-   "portada": true
+   "portada": true,
+   "serie": "¿X o la bolsa?"
   },
   {
    "id": "2026-11-22_2030_comprar_o_alquilar",
@@ -482,7 +485,8 @@
     "guard": 2,
     "nota": "27-nov 21:15"
    },
-   "portada": true
+   "portada": true,
+   "serie": "Polémica"
   },
   {
    "id": "2026-11-23_1330_loteria_gordo",
@@ -548,7 +552,8 @@
     "guard": 2,
     "nota": "29-nov 11:15"
    },
-   "portada": true
+   "portada": true,
+   "serie": "Lo que se queda Hacienda"
   },
   {
    "id": "2026-11-24_1900_burbuja_ia",
@@ -581,7 +586,8 @@
     "guard": 0,
     "nota": "29-nov 11:15"
    },
-   "portada": true
+   "portada": true,
+   "serie": "Polémica"
   },
   {
    "id": "2026-11-25_1900_black_friday",
@@ -648,7 +654,8 @@
     "guard": 0,
     "nota": "29-nov 11:15"
    },
-   "portada": true
+   "portada": true,
+   "serie": "Polémica"
   },
   {
    "id": "2026-11-27_1900_paga_extra",
@@ -714,7 +721,8 @@
     "guard": 0,
     "nota": "29-nov 11:15: NO aparece en el feed público de TikTok (~16 h tras publicarse): posible revisión / no apto para Para ti → que Sergio lo mire en la app"
    },
-   "portada": true
+   "portada": true,
+   "serie": "¿X o la bolsa?"
   },
   {
    "id": "2026-11-29_1900_ladron_invisible_2",
@@ -876,5 +884,6 @@
     "vistas": 4
    }
   }
- ]
+ ],
+ "_nota_series": "Desde el reenfoque del 30-nov cada vídeo lleva \"serie\": «¿Cuánto se lleva…?», «¿X o la bolsa?», «Lo que se queda Hacienda» o «Polémica» (los anteriores se han etiquetado a posteriori cuando encajaban). Y \"cta\": \"1o2\" o \"palabra\" para el experimento de comentarios."
 }

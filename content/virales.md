@@ -3,6 +3,21 @@
 Investigación semanal con vidIQ (`vidiq_instagram_tiktok_outlier_search`, 5 créditos). Aquí se guardan los patrones, no se copian vídeos:
 cada recreación usa guion, cifras, diseño y voz propios de El Euro Listo.
 
+## 30-nov-2026 · búsqueda para el REENFOQUE (concepto «el dinero detrás de la cultura pop y de los negocios»; español, audiencia España, cuentas ≤ 100 K, ≥ 20 K vistas, últimos 30 días)
+| Cuenta | Vistas (x su mediana; seguidores) | Gancho (0–3 s) | Formato / edición |
+|---|---|---|---|
+| @libertaddesdecero (TikTok) | 416 K (415x; 271 seguidores) | «¿80 € EN UN VIDEOJUEGO? ¿TÚ ESTÁS TONTO O QUÉ?» (madre vs hijo, GTA 6) | Animación sin cara, diálogo de dos personajes, desglose del coste, en bucle, 91 s |
+| @gcmasesores (IG) | 365 K (89x; 38,5 K) | «Lo que se quedó Hacienda del bote de Pasapalabra» | Pantalla partida: clip de la noticia arriba, creador abajo con rótulos que guían |
+| @errequeerre.tv (IG) | 325 K (6,5x; 73,6 K) | «¿Cómo ganan dinero con GTA VI si lo venden a 80 € y ha costado más de 2.000 millones?» | Diálogo creador + experta, b-roll y gráficos, cortes rápidos |
+| @capitolinsiders_es (TikTok) | 131 K (2,8x; 12,3 K) | Gráfico de barras + clip de tele: cuánto ha facturado cada año el evento de un streamer | Ensayo con visualización de datos animada, pantalla partida |
+| @negociosdesmontados (IG) | 100 K (32,4x; **796 seguidores**) | «¿CUÁNTO SE LLEVA EL DUEÑO DE LA PISTA?» (pádel, 32 €/hora) + monedas animadas | Infografía animada sin cara: ingresos → costes → beneficio, en bucle, CTA «mándaselo a tu grupo de pádel» |
+| @roams_vip (IG) | 92,5 K (11x; 28,8 K) | «¿Sabías que una churrería tiene que vender un churro cada 20 segundos para no cerrar?» | Creador comiendo el producto + contador de gastos en pantalla |
+| @kukooclipin (TikTok) | 89 K (62x; 74 seguidores) | «GTA 6 YA HA GANADO MÁS QUE ENDGAME Y QUE MADRID Y BARÇA JUNTOS» | Comentario sobre noticia con pantalla partida |
+
+### Lo que dice
+- **El ángulo «el dinero detrás de…» está explotando en España y cuentas diminutas sin cara lo revientan** (796 y 271 seguidores → 100 K y 416 K). Tres fórmulas: **«¿Cuánto se lleva…?»** (negocio cotidiano desmontado), **«¿Cómo gana dinero X / es tirar el dinero?»** (cultura pop: GTA, streamers) y **«Lo que se queda Hacienda»** (premios de la tele).
+- Encaja con lo que mejor nos ha funcionado (GTA 5 o acciones, la tele o la bolsa, pensiones con Hacienda) → base del **reenfoque del 30-nov** (ver PLAYBOOK). Recrear con nuestro toque: nunca el mismo tema que el viral en la misma semana (nada de la pista de pádel ni la churrería ahora), personajes y diseño propios, CTA de compartir con un grupo concreto («mándaselo a tu grupo de…»).
+
 ## 26-nov-2026 · jueves sin búsqueda de outliers (vidIQ 25 créditos hasta el 15-dic: se guardan para TikTok en noches alternas)
 - Recreada esta noche la fórmula del n.º 1 de NUESTRA cuenta («¿GTA 5 o acciones?», 1.295 IG) con la temporada: «¿La tele del Black Friday de 2016… o 1.500 € hoy?» (coste de oportunidad con datos y matiz de riesgo).
 

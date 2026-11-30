@@ -52,6 +52,13 @@ for t, gs in grupos.items():
         m, n = media("total", fil)
         if n: partes.append(f"{nombre}: {m:.0f} (n={n})")
     L.append(f"- **{t}:** " + " · ".join(partes))
+series = sorted({v.get("serie") for v in V if v.get("serie")})
+if series:
+    L += ["", "**Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**", ""]
+    for se in series:
+        xs = [v for v in V if v.get("serie") == se]
+        vis = sum(v["vistas"] for v in xs)
+        L.append(f"- {se}: TOTAL medio {sum(v['total'] for v in xs)/len(xs):.0f} (n={len(xs)}) · vistas IG+TT {vis} · comentarios {sum(v['coment_tot'] for v in xs)} · compartidos {sum(v['comp_tot'] for v in xs)}")
 L += ["", f"- Comentarios totales: {sum(v['coment_tot'] for v in V)} · compartidos: {sum(v['comp_tot'] for v in V)} · guardados: {sum(v['guard_tot'] for v in V)} en {len(V)} vídeos.", ""]
 if D.get("posts"):
     L += ["## Posts de imágenes (carruseles)", "", "| Post | Tipo | Vistas IG | Alcance IG | Vistas TikTok |", "|---|---|---|---|---|"]
