@@ -29,14 +29,15 @@ Actualizado: 2026-11-29 21:15 (Madrid; IG; TikTok de la revisión semanal de las
 | 21 | 11-21 13:30 | ¿Hacienda ve tus criptos? | R2 llamadas entrantes (3D toon) | local k_santa | ¿Crees que si no pasas tus criptos a euros, Hacienda no se entera? | 126+40 | 42 | 28 | 68 | 18 | **43** |
 | 22 | 11-20 13:30 | ¿Te piden pagar para sacar tu dinero? (estafa) | R4 móviles en abanico | local v1 | ¿Te piden pagar para sacar tu dinero? | 101+5 | 37 | 21 | 62 | 28 | **40** |
 | 23 | 11-25 19:00 | Black Friday: ese −40 % puede ser mentira (3 trampas) | R10 papel recortado | local v1 | Ese −40 % del Black Friday… puede ser mentira | 115+4 | 35 | 27 | 63 | 13 | **38** |
+| 24 | 11-30 19:00 | Cyber Monday: ¿el móvil o la bolsa? (parte 2 de la tele) | R12 vaporwave | ElevenLabs Carmen | ¿El móvil del Cyber Monday de 2016… o 2.000 € hoy? | 0+0 | 50 | 0 | 0 | 0 | **18** |
 
 ## Comparativas automáticas (media de la puntuación TOTAL)
 
-- **Voz premium (Javier/ElevenLabs) vs local:** premium: 57 (n=18) · local: 45 (n=5)
-- **3D vs 2D:** 3D: 55 (n=6) · 2D/otros: 54 (n=17)
-- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 55 (n=10) · afirmación: 54 (n=13)
-- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 55 (n=19)
-- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 57 (n=9)
+- **Voz premium (Javier/ElevenLabs) vs local:** premium: 55 (n=19) · local: 45 (n=5)
+- **3D vs 2D:** 3D: 55 (n=6) · 2D/otros: 52 (n=18)
+- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 52 (n=11) · afirmación: 54 (n=13)
+- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 53 (n=20)
+- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 53 (n=10)
 
 **Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
 
@@ -44,7 +45,7 @@ Actualizado: 2026-11-29 21:15 (Madrid; IG; TikTok de la revisión semanal de las
 - Polémica: TOTAL medio 55 (n=4) · vistas IG+TT 4411 · comentarios 0 · compartidos 1
 - ¿X o la bolsa?: TOTAL medio 61 (n=3) · vistas IG+TT 2665 · comentarios 0 · compartidos 1
 
-- Comentarios totales: 2 · compartidos: 4 · guardados: 14 en 23 vídeos.
+- Comentarios totales: 2 · compartidos: 4 · guardados: 14 en 24 vídeos.
 
 ## Posts de imágenes (carruseles)
 
