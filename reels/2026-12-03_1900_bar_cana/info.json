@@ -1,0 +1,51 @@
+{
+ "fecha": "2026-12-03",
+ "hora": "19:00",
+ "titulo": "«¿Cuánto se lleva…?» #1: el bar de tu caña",
+ "serie": "¿Cuánto se lleva…? #1 (estreno de la serie)",
+ "pilar": "Economía del día a día (el dinero detrás de lo cotidiano)",
+ "look": "R11 · Plano técnico (estreno en un reel; plantilla de la serie): hoja de plano azul FIJA con cuadrícula que se desplaza con la cámara, la caña dibujada como un plano con cota de 200 ml, cada coste es un corte rayado del vaso con su cota y una ficha (Hacienda, cerveza, camarero, local y luz), contador «LE QUEDA AL BAR» que baja 2,50 → 2,27 → 1,82 → 1,09 → 0,59 €, tique que se imprime «LO QUE SE LLEVA 0,59 €» + sello «ANTES DE IMPUESTOS», empuje lateral de la hoja al CTA. Cabecera fija tipo cajetín «¿CUÁNTO SE LLEVA…? #1».",
+ "formato": "HTML/canvas 2D con motor.mjs (estructura de la plantilla del cómic de Wallapop) · 29,1 s · CTA A «comenta 1 o 2» con botones (experimento de la semana) · cierre «sígueme: el próximo, ¿cuánto se lleva el que te vende el árbol de Navidad?» + Listo pulsando + SEGUIR (bucle con el gancho).",
+ "gancho": "¿Cuánto se lleva el bar de tu caña? (fotograma 0: título gigante + caña de plano con «PAGAS 2,50 €»)",
+ "ganchos_candidatos": [
+  "¿Cuánto se lleva el bar de tu caña? + «PAGAS 2,50 €» (ELEGIDO: fórmula del outlier «¿Cuánto se lleva el dueño de la pista de pádel?», objeto cotidiano físico en el fotograma 0, cifra, sin pantallas)",
+  "Tu caña: 2,50 €. La cerveza: 0,45 € (dos cifras, pero invita a la indignación antes del matiz)",
+  "El bar gana 59 céntimos con tu caña (destripa el final)",
+  "¿Quién se queda tus 2,50 € de la caña? (sin la palabra de la serie)",
+  "Lo que no ves de tu caña de 2,50 € (sin pregunta ni cifra final)"
+ ],
+ "guion": [
+  "¿Cuánto se lleva el bar de cada caña que te tomas?",
+  "Pagas dos euros cincuenta. Primero, Hacienda: veintitrés céntimos de IVA.",
+  "La cerveza del barril, con el gas y el vaso limpio, le cuesta unos cuarenta y cinco.",
+  "El camarero, setenta y tres. Y el local, la luz y lo demás, cincuenta.",
+  "Al bar le quedan casi sesenta céntimos por caña... y aún le toca pagar sus impuestos.",
+  "¿Te parece mucho o poco? Comenta uno o dos.",
+  "Y sígueme: el próximo, ¿cuánto se lleva el que te vende el árbol de Navidad?"
+ ],
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa), length_scale 0.86 → 29,1 s. ElevenLabs con 1.226 caracteres hasta el 18-dic (no deja 1.000 de margen) y Creative Claw con 2 créditos",
+ "etiqueta_ia": true,
+ "datos": "Precio: 2,50 € (caña de barrio: A Coruña «en torno a 2,50 €», El Español 6-jun-2026; Barcelona 2,50–3,50 €, DrinksBarcelona 2026; Madrid 2,20 € en un bar, elDiario.es 2026). IVA de hostelería 10 % → 2,50/1,10 = 2,2727 → IVA 0,2273. Cerveza por caña de 200 ml 0,42–0,48 € sin IVA (barril de 30 l a 54 € sin IVA, 135–142 cañas con merma del 5–10 %, CO₂ y lavado; DrinksBarcelona) → 0,45. Personal «30 y pico» % y gastos generales 20–22 % de la venta; margen final del sector 7–8 % con un 40 % de materia prima (Ferran Adrià, Directo al Paladar, 26-sep-2026) → 32 % × 2,2727 = 0,7273 y 22 % × 2,2727 = 0,50. Queda 2,2727 − 0,45 − 0,7273 − 0,50 = 0,5955; con los redondeos mostrados 2,50 − 0,23 − 0,45 − 0,73 − 0,50 = 0,59 (comprobado con Python). Coherencia: la cerveza pesa un 19,8 % de la venta frente al 40 % de materia prima medio, así que el margen de la caña (≈ 26 % sin IVA) es ≈ 20 puntos mayor que el 7–8 % medio. Antes de impuestos sobre el beneficio.",
+ "fuentes": [
+  "https://www.drinksbarcelona.es/blog/cuanto-cobrar-cana-barcelona-2026",
+  "https://www.directoalpaladar.com/consumidores/ferran-adria-montas-bar-sois-tres-tienes-que-facturar-300-000-euros-para-tener-beneficio-cara-ojos/amp",
+  "https://www.elespanol.com/quincemil/vivir/gastrocoruna/20260606/euros-cambiado-precio-cana-coruna/1003744275928_0.html",
+  "https://www.eldiario.es/viajes/cana-peligro-extincion-vez-bares-sirven_1_13009484.html",
+  "https://www.qamarero.com/blog/cuantas-canas-salen-de-un-barril-de-cerveza/"
+ ],
+ "listo": "Listo 'plano_tecnico': rebota sorprendido con los brazos abiertos junto a la caña desde el fotograma 0 y salta con idea en «caña»; señala el vaso y tiembla preocupado con el IVA; enseña la moneda y salta sorprendido con los 45 céntimos; en jarras con PAJARITA de camarero (accesorio que cae) y brazos cruzados con el local y la luz; celebra con un salto los 0,59 € y se desinfla con «impuestos»; salta con el empuje de la hoja y señala los botones 1/2; giro, firma (guiño + mano redonda en alto) y señala + SEGUIR. Portada: sorprendido con los brazos abiertos junto a la caña.",
+ "musica": "chill 100 bpm (seed 53), baja; 53 efectos sincronizados (lápiz, rotulador en cada corte, tijera en cada cifra, ticks del contador, máquina e impresión del tique, sello, clics de los botones, chime final)",
+ "mezcla": "sonido.py: audio.mezclar (música + efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,7 medido)",
+ "brillo": "54x96 gris: 59–93 en todo el vídeo (sube despacio con el tique blanco), salto máximo entre fotogramas 3,9 (< 8)",
+ "duracion": 29.1,
+ "cta": "1o2",
+ "caption": "¿Cuánto se lleva el bar de tu caña? 🍺 Cálculo aproximado de una caña de 2,50 € en un bar de barrio: 0,23 € de IVA (10 %) para Hacienda, unos 0,45 € de cerveza (barril, gas y lavado del vaso), 0,73 € de camarero y 0,50 € de local, luz y lo demás. Al bar le quedan unos 0,59 € por caña… y aún le toca pagar sus impuestos.\n¿Te parece mucho o poco? Comenta 1 (mucho) o 2 (poco) 👇 Mándaselo a quien dice que los bares se forran. Y sígueme: el próximo, ¿cuánto se lleva el que te vende el árbol de Navidad? 🎄\nSupuestos: caña de 2,50 € con IVA; cerveza ≈ 0,45 € por caña (escandallo de un distribuidor, 2026); personal ≈ 32 % y gastos generales ≈ 22 % de la venta sin IVA (la estructura de costes que da Ferran Adrià para la hostelería, sep-2026). Si el dueño atiende la barra, parte del «camarero» también es suyo. Contenido educativo.\n#cuantoselleva #hosteleria #cerveza #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#cuantoselleva",
+  "#hosteleria",
+  "#cerveza",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "estado": "ENVIADO a Sergio para aprobar (1-dic noche)"
+}
