@@ -47,5 +47,10 @@
   "#finanzaspersonales",
   "#eleurolisto"
  ],
- "estado": "ENVIADO a Sergio para aprobar (1-dic noche)"
+ "estado": "APROBADO por Sergio el 1-dic ~21:40 («✅», con portada como el 28-nov); aviso de publicación trig_01Cve58AQLaYpaKUQymPbJKP el 3-dic a las 18:57 (uploadId 2f796c66-bfd6-4238-8ec2-66ea63477ea0)",
+ "vidiq": {
+  "con_portada": "2f796c66-bfd6-4238-8ec2-66ea63477ea0",
+  "sin_portada": "7e7641f0-687b-44e8-8849-1be1e3aefea9",
+  "commit": "2d2cc0dde469ed8e9384df0b00babc910f6b8f05"
+ }
 }
