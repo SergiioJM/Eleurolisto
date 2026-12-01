@@ -781,6 +781,27 @@
     "comp": 0,
     "guard": 0
    }
+  },
+  {
+   "id": "2026-12-01_1900_regalos_a_plazos",
+   "fecha": "2026-12-01",
+   "hora": "19:00",
+   "tema": "Pagar a plazos: ¿1.000 € o 1.500 €? (revolving, cuota mínima)",
+   "pilar": "Deudas y crédito",
+   "look": "R1 monigotes",
+   "voz": "local k_santa",
+   "dur": 32.4,
+   "gancho": "Tus regalos: ¿1.000 € o 1.500 €?",
+   "cta": "palabra",
+   "ig": {
+    "code": "DgakfKDSpZd",
+    "mediaId": "18229721524340088"
+   },
+   "tt": {
+    "id": "7714396549811326247",
+    "post_vidiq": "52246539-fbef-4c75-b148-734c0a13712e"
+   },
+   "portada": true
   }
  ],
  "posts": [
