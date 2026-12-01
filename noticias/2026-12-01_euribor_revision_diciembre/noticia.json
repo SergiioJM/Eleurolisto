@@ -1,0 +1,72 @@
+{
+ "fecha": "1 dic 2026 · media de noviembre con 20 de 21 sesiones; la oficial del Banco de España llega estos días",
+ "fuente": "Euríbor: Rankia y Qué! (30-nov) · Nov. 2025: Banco de España · BCE: Qué! · Cuotas: cálculo propio",
+ "etiqueta": "TU HIPOTECA EN DICIEMBRE",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titular": "¿Tu hipoteca se revisa en diciembre? Esto es lo que te va a <em>subir</em>",
+   "bajada": "El euríbor cierra noviembre en torno al 3,31&nbsp;%, la media más alta del año. Busca tu caso en 10 segundos."
+  },
+  {
+   "tipo": "vs",
+   "etiqueta": "HACE UN AÑO VS AHORA",
+   "titulo": "El euríbor, media de noviembre",
+   "izq": {
+    "lab": "NOV. 2025",
+    "icono": "🧊",
+    "nombre": "Lo que te aplicaron hace un año",
+    "cifra": "2,217&nbsp;%",
+    "texto": "dato oficial del Banco de España",
+    "color": "azul"
+   },
+   "der": {
+    "lab": "NOV. 2026",
+    "icono": "🔥",
+    "nombre": "Lo que te van a aplicar ahora",
+    "cifra": "≈3,31&nbsp;%",
+    "texto": "media de 20 de 21 sesiones",
+    "color": "rojo"
+   },
+   "nota": "Sube <em>casi 1,1 puntos</em> en un año. Rankia da 3,313&nbsp;% y espera que cierre entre 3,312 y 3,316&nbsp;%."
+  },
+  {
+   "tipo": "cifra",
+   "etiqueta": "EN EUROS",
+   "cifra": "+88&nbsp;€",
+   "cifraTam": 210,
+   "texto": "más al mes si tu hipoteca variable se revisa ahora",
+   "nota": "Ejemplo: <em>150.000&nbsp;€ pendientes a 25 años</em>, euríbor + 0,75. De ~709&nbsp;€ a ~797&nbsp;€ al mes: unos <em>1.060&nbsp;€ más al año</em>. Revisión anual; cálculo orientativo."
+  },
+  {
+   "tipo": "puntos",
+   "etiqueta": "BUSCA TU CASO",
+   "titulo": "Cuánto sube al mes (25 años, euríbor + 0,75)",
+   "puntos": [
+    "<em>100.000&nbsp;€</em> → +59&nbsp;€/mes · +705&nbsp;€/año",
+    "<em>150.000&nbsp;€</em> → +88&nbsp;€/mes · +1.060&nbsp;€/año",
+    "<em>200.000&nbsp;€</em> → +118&nbsp;€/mes · +1.410&nbsp;€/año",
+    "<em>250.000&nbsp;€</em> → +147&nbsp;€/mes · +1.765&nbsp;€/año",
+    "<em>300.000&nbsp;€</em> → +176&nbsp;€/mes · +2.120&nbsp;€/año"
+   ]
+  },
+  {
+   "tipo": "mito",
+   "etiqueta": "MITO VS REALIDAD",
+   "mito": "Me aplican el euríbor del día en que me revisan la hipoteca",
+   "realidad": "Se usa una media mensual (la que publica el Banco de España), muchas veces de uno o dos meses antes. Qué mes exactamente lo dice tu escritura.",
+   "nota": "Si tu revisión es cada 6 meses, se compara con hace medio año: la subida es menor que en la tabla."
+  },
+  {
+   "tipo": "cierre",
+   "etiqueta": "QUÉ PUEDES HACER HOY",
+   "titulo": "3 cosas en 5 minutos",
+   "puntos": [
+    "Mira en tu app o escritura <em>cuándo se revisa</em> y qué mes de euríbor usa",
+    "Si es variable, <em>aparta ya la diferencia</em>: que la subida no te pille en enero",
+    "Apunta el <em>17 de diciembre</em>: decide el BCE y el mercado espera otra subida (del 2,50 al 2,75&nbsp;%)"
+   ],
+   "cta": "Mándaselo a quien revise la hipoteca este mes 🏠"
+  }
+ ]
+}
