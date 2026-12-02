@@ -802,6 +802,40 @@
     "post_vidiq": "52246539-fbef-4c75-b148-734c0a13712e"
    },
    "portada": true
+  },
+  {
+   "id": "2026-12-02_1900_hacienda_wallapop",
+   "fecha": "2026-12-02",
+   "hora": "19:00",
+   "tema": "Lo que se queda Hacienda #1: Wallapop",
+   "pilar": "Dinero y ley",
+   "look": "R9 cómic",
+   "voz": "local v1",
+   "dur": 29.2,
+   "gancho": "¿Cuánto se queda Hacienda de lo que vendes en Wallapop?",
+   "serie": "Hacienda",
+   "cta": "palabra",
+   "portada": true,
+   "ig": {
+    "code": "DgdJSy5heWn",
+    "mediaId": "18134050561876599",
+    "vistas": 0,
+    "visto": null,
+    "skip": null,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0
+   },
+   "tt": {
+    "id": "7714767648852118817",
+    "post_vidiq": "95a4458f-ccbd-4034-8833-fe10de8fb9f0",
+    "vistas": 0,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0
+   }
   }
  ],
  "posts": [
