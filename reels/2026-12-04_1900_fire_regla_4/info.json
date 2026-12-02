@@ -46,6 +46,10 @@
   "#finanzaspersonales",
   "#eleurolisto"
  ],
- "estado": "ENVIADO a Sergio el 2-dic (pendiente de aprobación)",
- "vidiq": {}
+ "estado": "ENVIADO a Sergio el 2-dic ~21:25 en «Reels nocturnos del mié 2-dic» (pendiente de aprobación)",
+ "vidiq": {
+  "con_portada": "bb214f8c-61ca-429c-bf98-e5fe52cb3d36",
+  "sin_portada": "c92aa737-57d5-41c2-a75f-f68776a26274",
+  "sha": "4bfa987a24acfb261c42691803ed871ced8575c1"
+ }
 }
