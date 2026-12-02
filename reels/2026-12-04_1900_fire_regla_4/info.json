@@ -1,0 +1,51 @@
+{
+ "fecha": "2026-12-04",
+ "hora": "19:00",
+ "titulo": "«Polémica» #1: FIRE y la regla del 4 %",
+ "serie": "Polémica #1 (estreno de la serie)",
+ "pilar": "Inversión (polémica: FIRE / jubilación anticipada)",
+ "look": "Terminal de bolsa (plantilla de la serie, base burbuja IA del 24-nov): fondo negro FIJO con rejilla y cinta de cotizaciones; paneles con empuje lateral: cartera 500.000 € (odómetro + barra LIBERTAD + «SUELDO 0 € · JEFE: NINGUNO») → la cuenta (20.000 × 25) → 30 barras de retiradas (ilustrativo, IPC 2 %) + sello «EL DINERO AGUANTA» → ficha del estudio (Bengen, 1994, EE. UU., 30 años) → línea de vida 40→70→90 + sello HACIENDA 19–30 % → barras 4 % vs 3 % (500.000 vs 666.667 €) → pestañas LIBERTAD vs TRAMPA + caja «COMENTA FIRE». Subtítulos de terminal letra a letra. Encabezados de sección grandes (LA CUENTA, CÓMO FUNCIONA, DE DÓNDE SALE, EL MATIZ, MÁS PRUDENTE).",
+ "formato": "HTML/canvas 2D con motor.mjs · 32,4 s · CTA B «Comenta FIRE y hago la parte 2» (chip desde la mitad + caja gigante al final) · cierre «Sígueme: cada viernes, una polémica» + Listo y botón + SEGUIR (bucle con el gancho).",
+ "gancho": "¿Dejar de trabajar con 500.000 €? (fotograma 0: titular gigante + cartera con odómetro 440.000→500.000 € y Listo neón sorprendido; nada de móviles)",
+ "ganchos_candidatos": [
+  "¿Dejar de trabajar con 500.000 €? (ELEGIDO: pregunta + cifra + deseo, fórmula de los mejores ganchos; polémica implícita)",
+  "Gastas 20.000 €/año → necesitas 500.000 € (dos cifras, pero sin deseo ni conflicto)",
+  "¿Jubilarte a los 40? (deseo, sin cifra)",
+  "La regla del 4 %: ¿libertad o trampa? (polémica, pero «4 %» no engancha a quien no la conoce)",
+  "500.000 € y no vuelves a trabajar (afirmación que el vídeo luego matiza: roza el gancho engañoso)"
+ ],
+ "guion": [
+  "¿Dejar de trabajar para siempre con quinientos mil euros?",
+  "Es la regla del cuatro por ciento, la biblia del FIRE.",
+  "Si gastas veinte mil euros al año, multiplica por veinticinco: quinientos mil.",
+  "Sacas el cuatro por ciento y lo subes con la inflación: el dinero aguanta.",
+  "Pero sale de un estudio americano de los noventa, pensado para treinta años.",
+  "Si paras a los cuarenta, son cincuenta años. Y aquí, Hacienda se lleva su parte.",
+  "Con un tres por ciento, más prudente, necesitas más de seiscientos sesenta y seis mil.",
+  "¿Libertad o trampa? Comenta FIRE y hago la parte dos. Sígueme: cada viernes, una polémica."
+ ],
+ "voz": "local v1 (Hombre 1, Piper davefx), length_scale 0.85 → 32,4 s. ElevenLabs con 1.226 caracteres hasta el 18-dic (no deja 1.000 de margen) y Creative Claw con 2 créditos",
+ "etiqueta_ia": true,
+ "datos": "20.000 × 25 = 500.000; 4 % de 500.000 = 20.000; 20.000 / 0,03 = 666.666,67 → 666.667 €; diferencia 166.666,67 → 166.667 € (Python). Bengen, «Determining Withdrawal Rates Using Historical Data», Journal of Financial Planning, oct-1994: con datos históricos de EE. UU. (bolsa y bonos), un 4 % inicial ajustado por inflación aguantó todos los periodos de 30 años (peor caso, 1968). Morningstar (The State of Retirement Income / «What's a Safe Retirement Withdrawal Rate for 2026?»): 3,9 % para 30 años con 90 % de probabilidad y 30–50 % en bolsa. Base del ahorro del IRPF (ganancias al vender/reembolsar): 19 % hasta 6.000 €, 21 %, 23 %, 27 % y 30 % por encima de 300.000 € (AEAT). Barras de retiradas: ilustrativas con IPC 2 %/año (rotulado en pantalla).",
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/William_Bengen",
+  "https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026",
+  "https://sede.agenciatributaria.gob.es/"
+ ],
+ "listo": "Listo 'neon': cae del cielo (entrada) sorprendido con los brazos abiertos junto a la cartera en el fotograma 0; con «para siempre» le caen corona, gafas, cadena y billetes (modo millonario) y baila con «FIRE»; asoma en la esquina y salta sorprendido con los 500.000; celebra y despega (cohete) con «el dinero aguanta»; mira atrás con «estudio de los noventa» y cruza los brazos preocupado con «30 años»; tiembla con «50 años» y se le salen los bolsillos con Hacienda; se desinfla con los 666.667; giro al centro, firma (guiño + mano redonda en alto) y señala + SEGUIR. Portada: sorprendido, brazos abiertos, modo millonario.",
+ "musica": "chill 90 bpm (seed 67), baja; 57 efectos sincronizados (ticks del odómetro y de las barras, máquina de escribir en la ficha, golpes en 500.000/30 años/50 años/Hacienda/666.667, clics de LIBERTAD/TRAMPA, chime final)",
+ "mezcla": "sonido.py: audio.mezclar (música + efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,4 medido)",
+ "brillo": "54x96 gris: 9–26,5 (fondo negro fijo), salto máximo entre fotogramas 3,7 (< 8)",
+ "duracion": 32.4,
+ "cta": "palabra",
+ "caption": "FIRE y la regla del 4 %: ¿dejar de trabajar con 500.000 €? 🔥 (Polémica #1)\n\nGastas 20.000 € al año × 25 = 500.000 €. Sacas el 4 % y lo subes con la inflación… y el dinero aguanta. ¿Seguro?\n📌 Sale de un estudio de 1994 (Bengen) con bolsa y bonos de EE. UU. y para 30 años.\n📌 Si paras a los 40, son 50 años. Y aquí Hacienda tributa lo que ganas (19–30 %).\n📌 Al 3 %, ya necesitas 666.667 €. Morningstar pone hoy el «seguro» en el 3,9 % para 30 años.\n\n¿Libertad o trampa? Comenta FIRE y hago la parte 2. Pásaselo a quien quiere jubilarse a los 40.\n\nDatos históricos, no garantizados. Contenido educativo, no es asesoramiento financiero.\n\n#fire #independenciafinanciera #jubilacionanticipada #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#fire",
+  "#independenciafinanciera",
+  "#jubilacionanticipada",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "estado": "ENVIADO a Sergio el 2-dic (pendiente de aprobación)",
+ "vidiq": {}
+}

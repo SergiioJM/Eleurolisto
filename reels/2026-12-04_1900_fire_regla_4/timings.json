@@ -1,0 +1,590 @@
+{
+ "total": 32.41,
+ "voz": "local v1 (Hombre 1, Piper davefx)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 2.644,
+   "text": "¿Dejar de trabajar para siempre con quinientos mil euros?",
+   "words": [
+    {
+     "w": "¿Dejar",
+     "start": 0.25,
+     "end": 0.554
+    },
+    {
+     "w": "de",
+     "start": 0.554,
+     "end": 0.695
+    },
+    {
+     "w": "trabajar",
+     "start": 0.695,
+     "end": 1.08
+    },
+    {
+     "w": "para",
+     "start": 1.08,
+     "end": 1.312
+    },
+    {
+     "w": "siempre",
+     "start": 1.312,
+     "end": 1.703
+    },
+    {
+     "w": "con",
+     "start": 1.703,
+     "end": 1.893
+    },
+    {
+     "w": "quinientos",
+     "start": 1.893,
+     "end": 2.385
+    },
+    {
+     "w": "mil",
+     "start": 2.385,
+     "end": 2.636
+    },
+    {
+     "w": "euros?",
+     "start": 2.636,
+     "end": 2.894
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 3.054,
+   "dur": 2.72,
+   "text": "Es la regla del cuatro por ciento, la biblia del FIRE.",
+   "words": [
+    {
+     "w": "Es",
+     "start": 3.054,
+     "end": 3.22
+    },
+    {
+     "w": "la",
+     "start": 3.22,
+     "end": 3.388
+    },
+    {
+     "w": "regla",
+     "start": 3.388,
+     "end": 3.687
+    },
+    {
+     "w": "del",
+     "start": 3.687,
+     "end": 3.9
+    },
+    {
+     "w": "cuatro",
+     "start": 3.9,
+     "end": 4.209
+    },
+    {
+     "w": "por",
+     "start": 4.209,
+     "end": 4.375
+    },
+    {
+     "w": "ciento,",
+     "start": 4.375,
+     "end": 4.801
+    },
+    {
+     "w": "la",
+     "start": 4.801,
+     "end": 4.971
+    },
+    {
+     "w": "biblia",
+     "start": 4.971,
+     "end": 5.307
+    },
+    {
+     "w": "del",
+     "start": 5.307,
+     "end": 5.518
+    },
+    {
+     "w": "FIRE.",
+     "start": 5.518,
+     "end": 5.774
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 5.934,
+   "dur": 3.776,
+   "text": "Si gastas veinte mil euros al año, multiplica por veinticinco: quinientos mil.",
+   "words": [
+    {
+     "w": "Si",
+     "start": 5.934,
+     "end": 6.14
+    },
+    {
+     "w": "gastas",
+     "start": 6.14,
+     "end": 6.489
+    },
+    {
+     "w": "veinte",
+     "start": 6.489,
+     "end": 6.816
+    },
+    {
+     "w": "mil",
+     "start": 6.816,
+     "end": 7.054
+    },
+    {
+     "w": "euros",
+     "start": 7.054,
+     "end": 7.331
+    },
+    {
+     "w": "al",
+     "start": 7.331,
+     "end": 7.471
+    },
+    {
+     "w": "año,",
+     "start": 7.471,
+     "end": 7.675
+    },
+    {
+     "w": "multiplica",
+     "start": 7.675,
+     "end": 8.256
+    },
+    {
+     "w": "por",
+     "start": 8.256,
+     "end": 8.407
+    },
+    {
+     "w": "veinticinco:",
+     "start": 8.407,
+     "end": 8.99
+    },
+    {
+     "w": "quinientos",
+     "start": 8.99,
+     "end": 9.481
+    },
+    {
+     "w": "mil.",
+     "start": 9.481,
+     "end": 9.71
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 9.87,
+   "dur": 3.824,
+   "text": "Sacas el cuatro por ciento y lo subes con la inflación: el dinero aguanta.",
+   "words": [
+    {
+     "w": "Sacas",
+     "start": 9.87,
+     "end": 10.222
+    },
+    {
+     "w": "el",
+     "start": 10.222,
+     "end": 10.375
+    },
+    {
+     "w": "cuatro",
+     "start": 10.375,
+     "end": 10.699
+    },
+    {
+     "w": "por",
+     "start": 10.699,
+     "end": 10.871
+    },
+    {
+     "w": "ciento",
+     "start": 10.871,
+     "end": 11.298
+    },
+    {
+     "w": "y",
+     "start": 11.298,
+     "end": 11.395
+    },
+    {
+     "w": "lo",
+     "start": 11.395,
+     "end": 11.545
+    },
+    {
+     "w": "subes",
+     "start": 11.545,
+     "end": 11.851
+    },
+    {
+     "w": "con",
+     "start": 11.851,
+     "end": 12.043
+    },
+    {
+     "w": "la",
+     "start": 12.043,
+     "end": 12.208
+    },
+    {
+     "w": "inflación:",
+     "start": 12.208,
+     "end": 12.77
+    },
+    {
+     "w": "el",
+     "start": 12.77,
+     "end": 12.936
+    },
+    {
+     "w": "dinero",
+     "start": 12.936,
+     "end": 13.263
+    },
+    {
+     "w": "aguanta.",
+     "start": 13.263,
+     "end": 13.694
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 13.854,
+   "dur": 3.749,
+   "text": "Pero sale de un estudio americano de los noventa, pensado para treinta años.",
+   "words": [
+    {
+     "w": "Pero",
+     "start": 13.854,
+     "end": 14.061
+    },
+    {
+     "w": "sale",
+     "start": 14.061,
+     "end": 14.339
+    },
+    {
+     "w": "de",
+     "start": 14.339,
+     "end": 14.494
+    },
+    {
+     "w": "un",
+     "start": 14.494,
+     "end": 14.648
+    },
+    {
+     "w": "estudio",
+     "start": 14.648,
+     "end": 15.03
+    },
+    {
+     "w": "americano",
+     "start": 15.03,
+     "end": 15.514
+    },
+    {
+     "w": "de",
+     "start": 15.514,
+     "end": 15.672
+    },
+    {
+     "w": "los",
+     "start": 15.672,
+     "end": 15.922
+    },
+    {
+     "w": "noventa,",
+     "start": 15.922,
+     "end": 16.368
+    },
+    {
+     "w": "pensado",
+     "start": 16.368,
+     "end": 16.718
+    },
+    {
+     "w": "para",
+     "start": 16.718,
+     "end": 16.963
+    },
+    {
+     "w": "treinta",
+     "start": 16.963,
+     "end": 17.332
+    },
+    {
+     "w": "años.",
+     "start": 17.332,
+     "end": 17.603
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 17.763,
+   "dur": 3.763,
+   "text": "Si paras a los cuarenta, son cincuenta años. Y aquí, Hacienda se lleva su parte.",
+   "words": [
+    {
+     "w": "Si",
+     "start": 17.763,
+     "end": 17.978
+    },
+    {
+     "w": "paras",
+     "start": 17.978,
+     "end": 18.243
+    },
+    {
+     "w": "a",
+     "start": 18.243,
+     "end": 18.366
+    },
+    {
+     "w": "los",
+     "start": 18.366,
+     "end": 18.561
+    },
+    {
+     "w": "cuarenta,",
+     "start": 18.561,
+     "end": 18.928
+    },
+    {
+     "w": "son",
+     "start": 18.928,
+     "end": 19.159
+    },
+    {
+     "w": "cincuenta",
+     "start": 19.159,
+     "end": 19.685
+    },
+    {
+     "w": "años.",
+     "start": 19.685,
+     "end": 19.9
+    },
+    {
+     "w": "Y",
+     "start": 19.9,
+     "end": 19.996
+    },
+    {
+     "w": "aquí,",
+     "start": 19.996,
+     "end": 20.233
+    },
+    {
+     "w": "Hacienda",
+     "start": 20.233,
+     "end": 20.657
+    },
+    {
+     "w": "se",
+     "start": 20.657,
+     "end": 20.82
+    },
+    {
+     "w": "lleva",
+     "start": 20.82,
+     "end": 21.057
+    },
+    {
+     "w": "su",
+     "start": 21.057,
+     "end": 21.246
+    },
+    {
+     "w": "parte.",
+     "start": 21.246,
+     "end": 21.526
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 21.686,
+   "dur": 4.322,
+   "text": "Con un tres por ciento, más prudente, necesitas más de seiscientos sesenta y seis mil.",
+   "words": [
+    {
+     "w": "Con",
+     "start": 21.686,
+     "end": 21.901
+    },
+    {
+     "w": "un",
+     "start": 21.901,
+     "end": 22.032
+    },
+    {
+     "w": "tres",
+     "start": 22.032,
+     "end": 22.254
+    },
+    {
+     "w": "por",
+     "start": 22.254,
+     "end": 22.422
+    },
+    {
+     "w": "ciento,",
+     "start": 22.422,
+     "end": 22.801
+    },
+    {
+     "w": "más",
+     "start": 22.801,
+     "end": 23.029
+    },
+    {
+     "w": "prudente,",
+     "start": 23.029,
+     "end": 23.42
+    },
+    {
+     "w": "necesitas",
+     "start": 23.42,
+     "end": 23.998
+    },
+    {
+     "w": "más",
+     "start": 23.998,
+     "end": 24.239
+    },
+    {
+     "w": "de",
+     "start": 24.239,
+     "end": 24.364
+    },
+    {
+     "w": "seiscientos",
+     "start": 24.364,
+     "end": 24.912
+    },
+    {
+     "w": "sesenta",
+     "start": 24.912,
+     "end": 25.389
+    },
+    {
+     "w": "y",
+     "start": 25.389,
+     "end": 25.488
+    },
+    {
+     "w": "seis",
+     "start": 25.488,
+     "end": 25.779
+    },
+    {
+     "w": "mil.",
+     "start": 25.779,
+     "end": 26.008
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "start": 26.168,
+   "dur": 5.142,
+   "text": "¿Libertad o trampa? Comenta FIRE y hago la parte dos. Sígueme: cada viernes, una polémica.",
+   "words": [
+    {
+     "w": "¿Libertad",
+     "start": 26.168,
+     "end": 26.741
+    },
+    {
+     "w": "o",
+     "start": 26.741,
+     "end": 26.869
+    },
+    {
+     "w": "trampa?",
+     "start": 26.869,
+     "end": 27.297
+    },
+    {
+     "w": "Comenta",
+     "start": 27.297,
+     "end": 27.817
+    },
+    {
+     "w": "FIRE",
+     "start": 27.817,
+     "end": 28.198
+    },
+    {
+     "w": "y",
+     "start": 28.198,
+     "end": 28.313
+    },
+    {
+     "w": "hago",
+     "start": 28.313,
+     "end": 28.546
+    },
+    {
+     "w": "la",
+     "start": 28.546,
+     "end": 28.746
+    },
+    {
+     "w": "parte",
+     "start": 28.746,
+     "end": 29.141
+    },
+    {
+     "w": "dos.",
+     "start": 29.141,
+     "end": 29.36
+    },
+    {
+     "w": "Sígueme:",
+     "start": 29.36,
+     "end": 29.802
+    },
+    {
+     "w": "cada",
+     "start": 29.802,
+     "end": 30.058
+    },
+    {
+     "w": "viernes,",
+     "start": 30.058,
+     "end": 30.511
+    },
+    {
+     "w": "una",
+     "start": 30.511,
+     "end": 30.786
+    },
+    {
+     "w": "polémica.",
+     "start": 30.786,
+     "end": 31.31
+    }
+   ]
+  }
+ ]
+}
