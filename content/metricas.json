@@ -836,6 +836,40 @@
     "comp": 0,
     "guard": 0
    }
+  },
+  {
+   "id": "2026-12-03_1900_bar_cana",
+   "fecha": "2026-12-03",
+   "hora": "19:00",
+   "tema": "¿Cuánto se lleva…? #1: el bar de tu caña",
+   "pilar": "Economía del día a día",
+   "look": "R11 plano técnico",
+   "voz": "local k_santa",
+   "dur": 29.1,
+   "gancho": "¿Cuánto se lleva el bar de tu caña?",
+   "serie": "Cuánto se lleva",
+   "cta": "1o2",
+   "portada": true,
+   "ig": {
+    "code": "DgfuGkWhH-y",
+    "mediaId": "18142207582634116",
+    "vistas": 0,
+    "visto": null,
+    "skip": null,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0
+   },
+   "tt": {
+    "id": "7715138773675265319",
+    "post_vidiq": "1483c42d-c285-4c71-9225-499259cd733e",
+    "vistas": 0,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0
+   }
   }
  ],
  "posts": [

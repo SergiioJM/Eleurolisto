@@ -32,23 +32,25 @@ Actualizado: 2026-11-30 21:30 (Madrid; IG con vidiq_instagram_my_post_analytics,
 | 24 | 11-25 19:00 | Black Friday: ese −40 % puede ser mentira (3 trampas) | R10 papel recortado | local v1 | Ese −40 % del Black Friday… puede ser mentira | 115+4 | 35 | 27 | 63 | 13 | **38** |
 | 25 | 12-01 19:00 | Pagar a plazos: ¿1.000 € o 1.500 €? (revolving, cuota mínima) | R1 monigotes | local k_santa | Tus regalos: ¿1.000 € o 1.500 €? | 0+0 | 50 | 0 | 0 | 0 | **18** |
 | 26 | 12-02 19:00 | Lo que se queda Hacienda #1: Wallapop | R9 cómic | local v1 | ¿Cuánto se queda Hacienda de lo que vendes en Wallapop? | 0+0 | 50 | 0 | 0 | 0 | **18** |
+| 27 | 12-03 19:00 | ¿Cuánto se lleva…? #1: el bar de tu caña | R11 plano técnico | local k_santa | ¿Cuánto se lleva el bar de tu caña? | 0+0 | 50 | 0 | 0 | 0 | **18** |
 
 ## Comparativas automáticas (media de la puntuación TOTAL)
 
-- **Voz premium (Javier/ElevenLabs) vs local:** premium: 57 (n=19) · local: 37 (n=7)
-- **3D vs 2D:** 3D: 55 (n=6) · 2D/otros: 50 (n=20)
-- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 48 (n=13) · afirmación: 54 (n=13)
-- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 51 (n=22)
-- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 49 (n=12)
+- **Voz premium (Javier/ElevenLabs) vs local:** premium: 57 (n=19) · local: 35 (n=8)
+- **3D vs 2D:** 3D: 55 (n=6) · 2D/otros: 49 (n=21)
+- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 46 (n=14) · afirmación: 54 (n=13)
+- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 50 (n=23)
+- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 47 (n=13)
 
 **Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
 
+- Cuánto se lleva: TOTAL medio 18 (n=1) · vistas IG+TT 0 · comentarios 0 · compartidos 0
 - Hacienda: TOTAL medio 18 (n=1) · vistas IG+TT 0 · comentarios 0 · compartidos 0
 - Lo que se queda Hacienda: TOTAL medio 63 (n=1) · vistas IG+TT 1837 · comentarios 0 · compartidos 0
 - Polémica: TOTAL medio 55 (n=4) · vistas IG+TT 4411 · comentarios 0 · compartidos 1
 - ¿X o la bolsa?: TOTAL medio 61 (n=3) · vistas IG+TT 2665 · comentarios 0 · compartidos 1
 
-- Comentarios totales: 2 · compartidos: 4 · guardados: 14 en 26 vídeos.
+- Comentarios totales: 2 · compartidos: 4 · guardados: 14 en 27 vídeos.
 
 ## Posts de imágenes (carruseles)
 
