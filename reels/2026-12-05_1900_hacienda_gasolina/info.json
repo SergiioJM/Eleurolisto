@@ -46,5 +46,10 @@
   "#finanzaspersonales",
   "#eleurolisto"
  ],
- "estado": "PENDIENTE de aprobación (enviado el 3-dic por la noche)"
+ "estado": "PENDIENTE de aprobación (enviado el 3-dic ~21:35 en «Reels nocturnos del jue 3-dic»)",
+ "vidiq": {
+  "con_portada": "373c4ce3-6f3f-46f6-a7da-fe4b62bb57f2",
+  "sin_portada": "c797f71d-2edf-4b51-8384-c88c5c29ae8d",
+  "commit": "53b87b3a09163acd8c64918f06cae68f140d2ad6"
+ }
 }
