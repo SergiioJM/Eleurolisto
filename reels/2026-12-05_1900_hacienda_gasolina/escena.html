@@ -1,0 +1,335 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="../../toolkit/mascota/listo2d.js"></script>
+<style>
+@font-face{font-family:"Archivo Black";src:url("../../toolkit/fuentes/archivo-black-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo Black";src:url("../../toolkit/fuentes/archivo-black-latin-ext-400-normal.woff2") format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f3e9d2}
+canvas{position:absolute;inset:0}
+</style></head>
+<body><canvas id="cv" width="1080" height="1920"></canvas>
+<script>
+// «LO QUE SE QUEDA HACIENDA» #2 · Look R9 CÓMIC (plantilla de la serie): página de cómic sobre papel FIJO, viñetas pastel con
+// contorno negro y trama que entran con empuje lateral, garra de HACIENDA, onomatopeyas, cartela de narrador para los subtítulos
+// y Listo 'comic' rompiendo la viñeta. Tema: tu lleno de gasolina (50 l a 1,476 €/l = 73,80 €; impuesto de hidrocarburos con la
+// rebaja de 20 cént./l = 0,27269 €/l → 13,63 €; IVA 21 % también sobre ese impuesto → 12,81 €; total 26,44 € = 35,8 %;
+// en enero sin prórroga, mismo precio antes de impuestos: 85,90 € y 38,54 € para Hacienda). Todo depende de t y de timings.json.
+const TIM = window.TIM, S = TIM.segments, DUR = TIM.total;
+const P = !!window.PORTADA;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, prog = (t, a, d) => clamp((t - a) / d);
+const eout = (k) => 1 - Math.pow(1 - k, 3), eio = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const eback = (k, s = 1.7) => { k = clamp(k); return k <= 0 ? 0 : 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
+const limpia = (w) => w.toLowerCase().replace(/[¿?¡!.,:;…]/g, "");
+const pal = (i, f, n = 0) => { const ws = S[i].words.filter((w) => limpia(w.w) === f); const w = ws[n] || ws[0]; if (!w) console.warn("falta", f); return w ? w.start : S[i].start; };
+const T = {
+  hacienda0: pal(0, "hacienda"), lleno0: pal(0, "lleno"), gasolina: pal(0, "gasolina"),
+  s1: S[1].start, litros: pal(1, "litros"), setenta: pal(1, "setenta"), euros1: pal(1, "euros"),
+  s2: S[2].start, impuesto2: pal(2, "impuesto"), hidro: pal(2, "hidrocarburos"), catorce: pal(2, "catorce"),
+  s3: S[3].start, iva: pal(3, "iva"), veintiuno: pal(3, "veintiuno"), tambien: pal(3, "también"), impuesto3: pal(3, "impuesto"), trece: pal(3, "trece"),
+  s4: S[4].start, veintiseis: pal(4, "veintiséis"), uno4: pal(4, "uno"), tres: pal(4, "tres"), hacienda4: pal(4, "hacienda"),
+  s5: S[5].start, ojo: pal(5, "ojo"), rebaja: pal(5, "rebaja"), veinte: pal(5, "veinte"), acaba: pal(5, "acaba"), diciembre: pal(5, "diciembre"),
+  prorroga: pal(5, "prórroga"), enero5: pal(5, "enero"), llevaria: pal(5, "llevaría"), treinta5: pal(5, "treinta", 1), medio: pal(5, "medio"),
+  s6: S[6].start, llenas: pal(6, "llenas"), comenta: pal(6, "comenta"), uno6: pal(6, "uno"), dos6: pal(6, "dos"), sigueme: pal(6, "sígueme"), proximo: pal(6, "próximo"), arbol: pal(6, "árbol"),
+};
+const FIN = S[6].start + S[6].dur;
+const cv = document.getElementById("cv"), X = cv.getContext("2d"), W = 1080, H = 1920;
+const CB = (px) => `${px}px "Archivo Black"`, PP = (peso, px) => `${peso} ${px}px Poppins`;
+const eur = (v, d = 2) => v.toFixed(d).replace(".", ",");
+const C = { tinta: "#111111", ambar: "#F59E0B", verde: "#22C55E", rojo: "#EF4444", azul: "#3B82F6", papel: "#f3e9d2", granate: "#991b1b" };
+const PX = 50, PY = 318, PW = 980, PH = 900;
+const FONDOS = ["#ffe066", "#a5d8ff", "#ffc9c9", "#b2f2bb", "#d0bfff", "#ffe066"];
+// viñetas: 0 gancho · 1 surtidor · 2 depósito (hidrocarburos + IVA) · 3 tique + 26 € · 4 enero · 5 CTA
+const INI = [0, T.s1 - 0.12, T.s2 - 0.12, T.s4 - 0.12, T.s5 - 0.12, T.s6 - 0.12];
+const TR = 0.42;
+// cifras (comprobadas con Python): lleno 73,80 · IEH 13,63 · IVA 12,81 · Hacienda 26,44 (35,8 %) · enero 85,90 / 38,54
+const LLENO = 73.80, IEH = 13.63, IVA = 12.81, HAC = 26.44, BASE = LLENO - IEH - IVA, LLENO_E = 85.90, HAC_E = 38.54;
+
+// ---------- utilidades ----------
+function rr(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+function letra(s, x, y, px, fill, borde = C.tinta, bw = 12, sombra = null, align = "center", font = null) {
+  X.save(); X.font = font || CB(px); X.textAlign = align; X.textBaseline = "middle"; X.lineJoin = "round";
+  if (sombra) { X.fillStyle = sombra; X.strokeStyle = sombra; X.lineWidth = bw; X.strokeText(s, x + px * 0.06, y + px * 0.07); X.fillText(s, x + px * 0.06, y + px * 0.07); }
+  X.strokeStyle = borde; X.lineWidth = bw; X.strokeText(s, x, y); X.fillStyle = fill; X.fillText(s, x, y); X.restore();
+}
+function texto(s, x, y, font, color, align = "center", alpha = 1) { if (alpha <= 0) return; X.save(); X.globalAlpha *= alpha; X.font = font; X.fillStyle = color; X.textAlign = align; X.textBaseline = "middle"; X.fillText(s, x, y); X.restore(); }
+function estallido(cx, cy, r1, r2, n, fill, rot = 0, k = 1) {
+  if (k <= 0) return; X.save(); X.translate(cx, cy); X.rotate(rot); X.scale(k, k); X.beginPath();
+  for (let i = 0; i < n * 2; i++) { const a = (i / (n * 2)) * Math.PI * 2, r = i % 2 ? r2 : r1; X.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+  X.closePath(); X.fillStyle = fill; X.fill(); X.lineWidth = 9; X.strokeStyle = C.tinta; X.lineJoin = "round"; X.stroke(); X.restore();
+}
+function boton(cx, cy, w, h, s, fill, k, on, px = 52) {
+  if (k <= 0) return; const e = eback(k, 2); X.save(); X.translate(cx, cy); X.scale(e, e);
+  rr(-w / 2 + 8, -h / 2 + 10, w, h, h / 2); X.fillStyle = C.tinta; X.fill();
+  rr(-w / 2, -h / 2 + (on ? 6 : 0), w, h, h / 2); X.fillStyle = fill; X.fill(); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+  letra(s, 0, (on ? 6 : 0) + 3, px, "#fff", C.tinta, 9); X.restore();
+}
+const trama = (() => { const c = document.createElement("canvas"); c.width = c.height = 24; const g = c.getContext("2d"); g.fillStyle = "rgba(0,0,0,0.07)"; g.beginPath(); g.arc(6, 6, 3.2, 0, 7); g.fill(); g.beginPath(); g.arc(18, 18, 3.2, 0, 7); g.fill(); return c; })();
+const tramaP = X.createPattern(trama, "repeat");
+const papelC = document.createElement("canvas"); papelC.width = W; papelC.height = H;
+(function pintarPapel() {
+  const g = papelC.getContext("2d"); g.fillStyle = C.papel; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 2600; i++) { const x = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * W, y = (Math.sin(i * 78.233) * 12345.678 % 1 + 1) % 1 * H; g.fillStyle = i % 2 ? "rgba(120,90,40,0.05)" : "rgba(255,255,255,0.18)"; g.fillRect(x, y, 3, 3); }
+  g.fillStyle = "rgba(120,90,40,0.06)"; for (let y = 0; y < H; y += 30) for (let x = (y / 30) % 2 * 15; x < W; x += 30) { g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); }
+})();
+
+// ---------- objetos ----------
+function bidon(x, y, s = 1, rot = 0) { // bidón de gasolina rojo (genérico, sin marcas)
+  X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s); X.lineJoin = "round";
+  rr(-110 + 12, -120 + 14, 220, 260, 22); X.fillStyle = C.tinta; X.fill();
+  rr(-110, -120, 220, 260, 22); X.fillStyle = "#dc2626"; X.fill(); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+  X.lineWidth = 7; X.beginPath(); X.moveTo(-80, -90); X.lineTo(80, 110); X.moveTo(80, -90); X.lineTo(-80, 110); X.strokeStyle = "rgba(0,0,0,0.25)"; X.stroke();
+  X.strokeStyle = C.tinta; rr(-90, -175, 110, 70, 18); X.lineWidth = 8; X.stroke(); // asa
+  X.save(); X.translate(70, -130); X.rotate(0.5); rr(-22, -60, 44, 70, 8); X.fillStyle = "#facc15"; X.fill(); X.lineWidth = 7; X.stroke(); X.restore(); // boquilla
+  rr(-80, 10, 160, 56, 8); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 5; X.stroke(); texto("GASOLINA", 0, 39, CB(26), C.tinta);
+  X.restore();
+}
+function surtidor(x, y, s, eurV, litV, kPrecio = 1) { // surtidor genérico: cuerpo, marcador mecánico, manguera y boquerel
+  X.save(); X.translate(x, y); X.scale(s, s); X.lineJoin = "round";
+  // manguera
+  X.strokeStyle = C.tinta; X.lineWidth = 22; X.beginPath(); X.moveTo(130, 120); X.bezierCurveTo(240, 160, 250, 380, 170, 420); X.stroke();
+  X.strokeStyle = "#334155"; X.lineWidth = 12; X.beginPath(); X.moveTo(130, 120); X.bezierCurveTo(240, 160, 250, 380, 170, 420); X.stroke();
+  X.save(); X.translate(170, 420); X.rotate(-0.4); rr(-30, -24, 110, 48, 12); X.fillStyle = "#facc15"; X.fill(); X.lineWidth = 6; X.strokeStyle = C.tinta; X.stroke(); rr(70, -10, 60, 18, 6); X.fillStyle = "#94a3b8"; X.fill(); X.stroke(); X.restore();
+  // cuerpo
+  rr(-150 + 12, -280 + 14, 300, 720, 26); X.fillStyle = C.tinta; X.fill();
+  rr(-150, -280, 300, 720, 26); X.fillStyle = "#16a34a"; X.fill(); X.lineWidth = 9; X.strokeStyle = C.tinta; X.stroke();
+  X.save(); rr(-150, -280, 300, 720, 26); X.clip(); X.fillStyle = tramaP; X.fillRect(-150, -280, 300, 720); X.restore();
+  rr(-170, 400, 340, 50, 10); X.fillStyle = "#64748b"; X.fill(); X.lineWidth = 8; X.stroke();
+  // marcador
+  rr(-120, -240, 240, 250, 14); X.fillStyle = "#f8fafc"; X.fill(); X.lineWidth = 7; X.stroke();
+  const fila = (yy, lab, val, col) => { texto(lab, -100, yy - 34, CB(22), "#475569", "left"); rr(-104, yy - 14, 208, 62, 8); X.fillStyle = "#1e293b"; X.fill(); X.lineWidth = 5; X.stroke(); texto(val, 92, yy + 18, CB(40), col, "right"); };
+  fila(-176, "IMPORTE €", eur(eurV), "#fbbf24");
+  fila(-76, "LITROS", eur(litV), "#86efac");
+  X.save(); X.globalAlpha = kPrecio; rr(-104, 30, 208, 54, 8); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 5; X.stroke(); texto("1,476 €/L", 0, 58, CB(32), C.tinta); X.restore();
+  texto("SP 95", 0, 150, CB(54), "#fff");
+  X.restore();
+}
+function garra(x, y, ab = 0.4, carga = null) { // la garra de HACIENDA (la de la serie)
+  X.save(); X.translate(x, y);
+  X.fillStyle = "#9ca3af"; X.strokeStyle = C.tinta; X.lineWidth = 7; X.fillRect(-26, -900, 52, 900); X.strokeRect(-26, -900, 52, 900);
+  rr(-150, -250, 300, 86, 14); X.fillStyle = "#334155"; X.fill(); X.stroke(); texto("HACIENDA", 0, -206, CB(46), "#fff");
+  if (carga) carga();
+  for (const sg of [-1, 1]) { X.save(); X.rotate(sg * ab); X.beginPath(); X.moveTo(0, 0); X.lineTo(sg * 150, 40); X.lineTo(sg * 150, 110); X.lineTo(sg * 120, 120); X.lineTo(sg * 110, 64); X.lineTo(0, 30); X.closePath(); X.fillStyle = "#cbd5e1"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke(); X.restore(); }
+  X.beginPath(); X.arc(0, 0, 34, 0, 7); X.fillStyle = "#64748b"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+  X.restore();
+}
+function billete(x, y, s, w = 170, h = 74) {
+  rr(x - w / 2 + 6, y - h / 2 + 7, w, h, 8); X.fillStyle = C.tinta; X.fill();
+  rr(x - w / 2, y - h / 2, w, h, 8); X.fillStyle = "#4ade80"; X.fill(); X.lineWidth = 5; X.strokeStyle = C.tinta; X.stroke(); texto(s, x, y + 2, CB(30), "#14532d");
+}
+function etiqueta(x, y, s1, col, k, rot = -0.05, px = 56) {
+  if (k <= 0) return; X.save(); X.translate(x, y); X.rotate(rot); const e = eback(k, 2.2); X.scale(e, e);
+  X.font = CB(px); const w = X.measureText(s1).width + 60, h = px * 1.86;
+  rr(-w / 2 + 8, -h / 2 + 8, w, h, 14); X.fillStyle = C.tinta; X.fill();
+  rr(-w / 2, -h / 2, w, h, 14); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+  texto(s1, 0, 2, CB(px), col); X.restore();
+}
+function sello(x, y, l1, l2, k, rot = -0.14, sc = 1) { // sello de goma que cae
+  if (k <= 0) return; const e = (k < 1 ? lerp(2.2, 1, eout(k)) : 1) * sc; X.save(); X.translate(x, y); X.rotate(rot); X.scale(e, e); X.globalAlpha *= clamp(k * 3);
+  rr(-250, -78, 500, 156, 14); X.lineWidth = 10; X.strokeStyle = C.granate; X.stroke(); rr(-236, -64, 472, 128, 8); X.lineWidth = 4; X.stroke();
+  texto(l1, 0, -24, CB(44), C.granate); texto(l2, 0, 32, CB(44), C.granate); X.restore();
+}
+function moneda(x, y, r, roja, k = 1) {
+  X.save(); X.translate(x, y); X.scale(k, 1); X.beginPath(); X.arc(6, 8, r, 0, 7); X.fillStyle = C.tinta; X.fill();
+  X.beginPath(); X.arc(0, 0, r, 0, 7); X.fillStyle = roja ? C.rojo : "#fbbf24"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+  X.beginPath(); X.arc(0, 0, r * 0.72, 0, 7); X.lineWidth = 4; X.stroke(); texto("€", 0, 4, CB(r * 0.9), roja ? "#fff" : "#92400e"); X.restore();
+}
+
+// depósito como barra apilada: base (gasolina + gasolinera), impuesto de hidrocarburos e IVA
+function deposito(bx, by0, bw, bh, kLleno, kIEH, kIVA) {
+  rr(bx, by0 - bh, bw, bh, 18); X.fillStyle = "#fff"; X.fill();
+  const hB = bh * BASE / LLENO, hI = bh * IEH / LLENO, hV = bh * IVA / LLENO, hTot = bh * eout(kLleno);
+  X.save(); rr(bx, by0 - bh, bw, bh, 18); X.clip();
+  X.fillStyle = "#fbbf24"; X.fillRect(bx, by0 - hTot, bw, hTot);
+  if (kIEH > 0) { X.fillStyle = C.rojo; const hh = hI * eout(kIEH); X.fillRect(bx, by0 - hB - hI, bw, hh); }
+  if (kIVA > 0) { X.fillStyle = C.granate; const hh = hV * eout(kIVA); X.fillRect(bx, by0 - bh, bw, hh); }
+  X.fillStyle = tramaP; X.fillRect(bx, by0 - bh, bw, bh);
+  // olas del líquido
+  X.strokeStyle = "rgba(255,255,255,0.55)"; X.lineWidth = 5; for (let k = 1; k < 4; k++) { const yy = by0 - hTot + k * 60; if (yy > by0 - 20) break; X.beginPath(); X.moveTo(bx + 30, yy); X.quadraticCurveTo(bx + bw / 2, yy - 12, bx + bw - 30, yy); X.stroke(); }
+  X.restore();
+  rr(bx, by0 - bh, bw, bh, 18); X.lineWidth = 9; X.strokeStyle = C.tinta; X.stroke();
+  X.lineWidth = 6; for (const yy of [by0 - hB, by0 - hB - hI]) { if (kIEH > 0) { X.beginPath(); X.moveTo(bx, yy); X.lineTo(bx + bw, yy); X.stroke(); } }
+  rr(bx + bw / 2 - 50, by0 - bh - 34, 100, 40, 8); X.fillStyle = "#94a3b8"; X.fill(); X.lineWidth = 6; X.stroke(); // tapón
+  return { hB, hI, hV };
+}
+
+// ---------- contenido de cada viñeta (coordenadas relativas a la viñeta) ----------
+function vineta(i, t) {
+  if (i === 0) { // ¿CUÁNTO SE QUEDA HACIENDA DE TU LLENO?
+    X.save(); X.strokeStyle = "rgba(0,0,0,0.10)"; X.lineWidth = 6; for (let k = 0; k < 28; k++) { const a = (k / 28) * Math.PI * 2; X.beginPath(); X.moveTo(380 + Math.cos(a) * 240, 600 + Math.sin(a) * 240); X.lineTo(380 + Math.cos(a) * 900, 600 + Math.sin(a) * 900); X.stroke(); } X.restore();
+    if (P) { // PORTADA: viñeta alta con la garra llevándose el bidón (el título lo pone portada.mjs)
+      X.save(); X.strokeStyle = "rgba(0,0,0,0.10)"; X.lineWidth = 6; for (let k = 0; k < 32; k++) { const a = (k / 32) * Math.PI * 2; X.beginPath(); X.moveTo(480 + Math.cos(a) * 260, 900 + Math.sin(a) * 260); X.lineTo(480 + Math.cos(a) * 1100, 900 + Math.sin(a) * 1100); X.stroke(); } X.restore();
+      bidon(710, 1050, 1.2, 0.06); garra(710, 850, 0.2); return;
+    }
+    const bob = Math.sin(t * 3) * 14, kd = eout(prog(t, 0, 0.6)), cerrar = lerp(0.55, 0.18, prog(t, T.gasolina, 0.3));
+    bidon(680, 690, 0.8, 0.05);
+    garra(680, lerp(-300, 560, kd) + bob, cerrar);
+    const kb = 0.92 + 0.08 * eback(prog(t, 0, 0.35), 2.5);
+    X.save(); X.translate(PW / 2, 105); X.scale(kb, kb); letra("¿CUÁNTO SE QUEDA", 0, 0, 86, "#fff", C.tinta, 15, C.rojo); X.restore();
+    X.save(); X.translate(PW / 2 - 150, 235); X.rotate(-0.04); X.scale(kb, kb); letra("HACIENDA", 0, 0, 118, C.ambar, C.tinta, 16, C.tinta); X.restore();
+    const pul = 1 + 0.03 * Math.sin(t * 9);
+    estallido(320, 565, 290, 218, 14, "#fff", 0.1, (0.85 + 0.15 * eback(prog(t, 0, 0.4), 2)) * pul);
+    texto("DE TU LLENO DE", 320, 505, CB(36), C.tinta);
+    letra("GASOLINA?", 320, 590, 70, C.rojo, C.tinta, 13);
+  }
+  if (i === 1) { // EL SURTIDOR: 50 L → 73,80 €
+    const kc = eio(prog(t, T.s1 - 0.05, T.euros1 - T.s1 + 0.1));
+    surtidor(250, 420, 0.95, LLENO * kc, 50 * kc, eout(prog(t, T.s1, 0.4)));
+    letra("TU LLENO", 690, 95, 84, "#fff", C.tinta, 14, C.azul);
+    etiqueta(690, 300, "50 LITROS", "#1d4ed8", prog(t, T.litros - 0.12, 0.35), -0.05);
+    const kp = eback(prog(t, T.setenta - 0.12, 0.35), 2.4);
+    if (kp > 0) { X.save(); X.translate(700, 560); X.rotate(0.05); X.scale(kp, kp); estallido(0, 0, 210, 160, 14, "#fff"); letra("73,80 €", 0, 6, 78, C.rojo, C.tinta, 13); X.restore(); }
+    texto("precio medio del 2-dic", 700, 780, PP(700, 30), "#1e3a8a", "center", eout(prog(t, T.euros1, 0.4)));
+  }
+  if (i === 2) { // DEPÓSITO: hidrocarburos 13,63 € + IVA 12,81 € (también sobre el impuesto)
+    const bx = 70, bw = 250, by0 = 830, bh = 640;
+    const kL = prog(t, T.s2 - 0.1, 0.6), kI = prog(t, T.impuesto2 - 0.05, 0.45), kV = prog(t, T.iva - 0.05, 0.45);
+    const d = deposito(bx, by0, bw, bh, kL, kI, kV);
+    texto("TU LLENO: 73,80 €", bx + bw / 2, by0 + 40, CB(30), C.tinta);
+    const etq = (y, s1, s2, col, k) => { if (k <= 0) return; X.save(); X.globalAlpha = clamp(k * 2); X.translate((1 - eout(k)) * 60, 0);
+      X.strokeStyle = C.tinta; X.lineWidth = 5; X.beginPath(); X.moveTo(bx + bw + 10, y); X.lineTo(bx + bw + 46, y); X.stroke();
+      rr(bx + bw + 46, y - 66, 560, 132, 16); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 6; X.stroke();
+      texto(s1, bx + bw + 70, y - 24, CB(40), col, "left"); texto(s2, bx + bw + 70, y + 32, PP(700, 29), C.tinta, "left"); X.restore(); };
+    etq(by0 - d.hB / 2 + 40, "47,36 €", "gasolina y gasolinera", "#b45309", prog(t, T.catorce + 0.2, 0.4));
+    etq(by0 - d.hB - d.hI / 2 + 30, t < T.catorce - 0.12 ? "≈ 14 €" : "13,63 €", "impuesto de hidrocarburos", C.rojo, prog(t, T.hidro - 0.1, 0.4));
+    etq(by0 - bh + d.hV / 2 - 40, "12,81 €", "IVA del 21 %", C.granate, prog(t, T.trece - 0.12, 0.4));
+    // la garra baja sobre el depósito con «hidrocarburos» y se cierra con «catorce»
+    const kg = eout(prog(t, T.hidro - 0.2, 0.5)), sube = eio(prog(t, T.iva - 0.3, 0.6)), sube2 = eio(prog(t, T.trece + 0.4, 0.6));
+    if (kg > 0) garra(bx + bw / 2, lerp(-320, by0 - bh - 60, kg) - sube * 140 + Math.sin(t * 3) * 8 - sube2 * 500, lerp(0.55, 0.12, prog(t, T.catorce - 0.1, 0.25)));
+    const kH = eback(prog(t, T.impuesto2 - 0.1, 0.35), 2.2);
+    if (kH > 0 && t < T.iva) { X.save(); X.translate(640, 120); X.rotate(-0.05); X.scale(kH, kH); letra("0,27 €/L × 50 L", 0, 0, 52, "#fff", C.tinta, 12, C.rojo); X.restore(); }
+    // «también sobre ese impuesto»: sello IMPUESTO SOBRE IMPUESTO
+    sello(660, 165, "IMPUESTO", "SOBRE IMPUESTO", prog(t, T.tambien - 0.05, 0.22), -0.1);
+    const kp = eback(prog(t, T.veintiuno - 0.1, 0.3), 2.4);
+    if (kp > 0 && t < T.tambien) { X.save(); X.translate(640, 120); X.rotate(0.04); X.scale(kp, kp); letra("IVA 21 %", 0, 0, 64, "#fff", C.tinta, 12, C.granate); X.restore(); }
+  }
+  if (i === 3) { // TIQUE + 26 € PARA HACIENDA · 1 DE CADA 3 €
+    const kT = eio(prog(t, T.s4 - 0.1, 1.0));
+    const tx = 50, ty = 90, tw = 390, th = 720 * kT;
+    X.save(); X.translate(tx, ty); X.rotate(-0.04);
+    rr(10, 12, tw, th, 6); X.fillStyle = "rgba(0,0,0,0.35)"; X.fill();
+    rr(0, 0, tw, th, 6); X.fillStyle = "#fffdf5"; X.fill(); X.lineWidth = 6; X.strokeStyle = C.tinta; X.stroke();
+    X.save(); X.beginPath(); X.rect(0, 0, tw, th); X.clip();
+    const L = [["GASOLINERA", "", C.tinta, 34, "c"], ["SP 95 · 50,00 L", "", "#334155", 26, "c"], ["- - - - - - - - - -", "", "#94a3b8", 26, "c"],
+      ["TOTAL", "73,80", C.tinta, 32], ["Gasolina y", "", "#475569", 25], ["gasolinera", "47,36", "#475569", 25], ["Imp. hidroc.", "13,63", C.rojo, 27], ["IVA 21 %", "12,81", C.granate, 27],
+      ["- - - - - - - - - -", "", "#94a3b8", 26, "c"], ["HACIENDA", "26,44", C.rojo, 36]];
+    L.forEach((l, j) => { const y = 54 + j * 64; if (l[4] === "c") texto(l[0], tw / 2, y, CB(l[3]), l[2]); else { texto(l[0], 26, y, CB(l[3]), l[2], "left"); if (l[1]) texto(l[1], tw - 26, y, CB(l[3]), l[2], "right"); } });
+    X.restore(); X.restore();
+    const kz = eback(prog(t, T.veintiseis - 0.08, 0.35), 2.6);
+    if (kz > 0) { X.save(); X.translate(700, 250); X.rotate(-0.07); X.scale(kz, kz); estallido(0, 0, 220, 168, 14, "#fff"); letra("26 €", 0, -10, 120, C.rojo, C.tinta, 16); texto("PARA HACIENDA", 0, 82, CB(30), C.tinta); X.restore(); }
+    const kc = prog(t, T.uno4 - 0.15, 0.4);
+    if (kc > 0) { X.save(); X.globalAlpha = clamp(kc * 2);
+      for (let j = 0; j < 3; j++) { const ke = eback(prog(t, T.uno4 - 0.15 + j * 0.1, 0.35), 2.2); const gira = j === 0 ? Math.cos(Math.PI * prog(t, T.tres - 0.05, 0.3)) : 1;
+        if (ke > 0) moneda(560 + j * 150, 560, 62 * ke, j === 0 && t > T.tres + 0.1, Math.abs(gira) * ke); }
+      texto("MÁS DE 1 DE CADA 3 €", 710, 690, CB(42), C.tinta, "center", eout(prog(t, T.tres, 0.35)));
+      texto("(35,8 % de lo que pagas)", 710, 745, PP(700, 30), "#475569", "center", eout(prog(t, T.tres + 0.2, 0.35)));
+      X.restore(); }
+  }
+  if (i === 4) { // OJO: LA REBAJA ACABA EL 31-DIC → ENERO: 38,5 €
+    letra("OJO", 130, 92, 96, "#fff", C.tinta, 15, C.rojo);
+    // calendario de taco
+    const kc = eback(prog(t, T.s5 - 0.05, 0.4), 2), pasa = eio(prog(t, T.enero5 - 0.2, 0.5));
+    if (kc > 0) { X.save(); X.translate(250, 300); X.rotate(-0.04); X.scale(kc, kc);
+      rr(-150 + 10, -140 + 12, 300, 300, 14); X.fillStyle = C.tinta; X.fill();
+      rr(-150, -140, 300, 300, 14); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+      // hoja de debajo: 1 ENE
+      rr(-150, -140, 300, 80, 14); X.fillStyle = "#1d4ed8"; X.fill(); X.stroke(); texto("ENERO", 0, -98, CB(42), "#fff"); texto("1", 0, 60, CB(150), C.tinta);
+      // hoja de encima: 31 DIC (se arranca y cae)
+      if (pasa < 1) { X.save(); X.translate(0, -140); X.rotate(-pasa * 0.9); X.translate(pasa * 260, pasa * 420); X.globalAlpha *= 1 - pasa * 0.6;
+        rr(-150, 0, 300, 300, 14); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 8; X.stroke(); rr(-150, 0, 300, 80, 14); X.fillStyle = C.rojo; X.fill(); X.stroke();
+        texto("DICIEMBRE", 0, 42, CB(38), "#fff"); texto("31", 0, 200, CB(150), C.tinta); X.restore(); }
+      X.restore(); }
+    const kr = eback(prog(t, T.veinte - 0.12, 0.35), 2.2);
+    if (kr > 0 && t < T.prorroga + 0.2) { X.save(); X.translate(720, 205); X.rotate(0.05); X.scale(kr, kr); estallido(0, 0, 170, 128, 13, "#b2f2bb"); texto("REBAJA", 0, -36, CB(34), C.tinta); letra("−20 cént./L", 0, 20, 44, "#15803d", C.tinta, 9); X.restore();
+      const kx = eout(prog(t, T.acaba - 0.1, 0.3)); if (kx > 0) { X.save(); X.translate(720, 205); X.strokeStyle = C.rojo; X.lineWidth = 16; X.lineCap = "round"; X.beginPath(); X.moveTo(-110, -90); X.lineTo(-110 + 220 * kx, -90 + 180 * kx); X.stroke(); X.restore(); } }
+    sello(230, 610, "SIN", "PRÓRROGA", prog(t, T.prorroga - 0.1, 0.22), -0.08, 0.8);
+    // HOY vs ENERO (lo que se queda Hacienda de tu lleno)
+    const kb = eout(prog(t, T.ojo, 0.5)), ke = eout(prog(t, T.llevaria - 0.1, 0.7));
+    const base = 840, esc = 7.2;
+    const col = (cx, v, lab, sub, fill, k, kv) => { if (k <= 0) return; const h = v * esc * k;
+      rr(cx - 95 + 10, base - h + 10, 190, h, 12); X.fillStyle = C.tinta; X.fill();
+      rr(cx - 95, base - h, 190, h, 12); X.fillStyle = fill; X.fill(); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+      X.save(); rr(cx - 95, base - h, 190, h, 12); X.clip(); X.fillStyle = tramaP; X.fillRect(cx - 95, base - h, 190, h); X.restore();
+      texto(lab, cx, base + 28, CB(30), C.tinta, "center", k); texto(sub, cx, base - h - 92, PP(700, 26), "#334155", "center", kv);
+      if (kv > 0) { X.save(); X.translate(cx, base - h - 44); X.scale(eback(kv, 2), eback(kv, 2)); letra(v === HAC ? "26,4 €" : "38,5 €", 0, 0, 56, "#fff", C.tinta, 11, v === HAC ? C.rojo : C.granate); X.restore(); } };
+    col(530, HAC, "HOY", "lleno 73,80 €", C.rojo, kb, prog(t, T.ojo + 0.2, 0.35));
+    col(720, HAC_E, "ENERO", "lleno 85,90 €", C.granate, ke, prog(t, T.treinta5 - 0.1, 0.35));
+    if (ke > 0) garra(720, base - HAC_E * esc * ke - 230 + Math.sin(t * 3) * 8 - eio(prog(t, T.medio + 0.3, 0.6)) * 400, lerp(0.5, 0.15, prog(t, T.medio - 0.1, 0.3)));
+  }
+  if (i === 5) { // ¿LLENAS ANTES DE ENERO? COMENTA 1 O 2 + SÍGUEME
+    const kq = eback(prog(t, T.s6 - 0.05, 0.4), 2);
+    X.save(); X.translate(PW / 2, 88); X.scale(Math.max(0.001, kq), Math.max(0.001, kq)); letra("¿LLENAS ANTES", 0, 0, 74, "#fff", C.tinta, 14, C.rojo); X.restore();
+    X.save(); X.translate(PW / 2, 188); X.scale(Math.max(0.001, kq), Math.max(0.001, kq)); letra("DE ENERO?", 0, 0, 74, C.ambar, C.tinta, 14, C.tinta); X.restore();
+    texto("COMENTA 1 O 2", PW / 2, 300, CB(44), C.tinta, "center", eout(prog(t, T.comenta - 0.15, 0.3)));
+    const p1 = prog(t, T.uno6 - 0.05, 0.12) * (1 - prog(t, T.uno6 + 0.25, 0.12)), p2 = prog(t, T.dos6 - 0.05, 0.12) * (1 - prog(t, T.dos6 + 0.25, 0.12));
+    boton(270, 420, 400, 110, "1 · SÍ, ANTES", C.verde, prog(t, T.comenta - 0.05, 0.35), p1 > 0.5, 44);
+    boton(710, 420, 400, 110, "2 · ME DA IGUAL", C.azul, prog(t, T.comenta + 0.05, 0.35), p2 > 0.5, 40);
+    const ks = eout(prog(t, T.sigueme - 0.15, 0.4));
+    if (ks > 0) { X.save(); X.globalAlpha = ks; X.translate(0, (1 - ks) * 40); rr(50, 560, 690, 250, 18); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+      texto("SÍGUEME · EL PRÓXIMO:", 395, 604, CB(32), C.rojo);
+      const km = eout(prog(t, T.proximo + 0.05, 0.35)); texto("¿CUÁNTO SE LLEVA EL DEL", 395, 676, CB(42), C.tinta, "center", km); texto("ÁRBOL DE NAVIDAD?", 395, 746, CB(50), "#15803d", "center", km); X.restore(); }
+  }
+}
+
+function subtitulos(t) {
+  if (P) return; let si = S.findIndex((s, k) => t >= s.start - 0.05 && (k === S.length - 1 || t < S[k + 1].start - 0.05)); if (si < 0) return;
+  const ws = S[si].words; let wi = ws.findIndex((w, k) => t >= w.start - 0.03 && (k === ws.length - 1 || t < ws[k + 1].start - 0.03)); if (wi < 0) wi = 0;
+  const trozos = []; let cur = [];
+  ws.forEach((w, k) => { const len = cur.map((x) => ws[x].w).join(" ").length; if (cur.length && len + w.w.length > 22) { trozos.push(cur); cur = []; } cur.push(k); }); if (cur.length) trozos.push(cur);
+  const tr = trozos.find((g) => g.includes(wi)) || trozos[0];
+  X.font = CB(50); const partes = tr.map((k) => ws[k].w.toUpperCase()); const sp = 28;
+  const anchos = partes.map((p) => X.measureText(p).width), total = anchos.reduce((a, b) => a + b, 0) + sp * (partes.length - 1);
+  const y = 1318, bw = Math.max(520, total + 80);
+  X.save(); X.translate(W / 2, y); X.rotate(-0.012);
+  rr(-bw / 2 + 8, -58, bw, 116, 6); X.fillStyle = C.tinta; X.fill();
+  rr(-bw / 2, -66, bw, 116, 6); X.fillStyle = "#fff8dc"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+  let x = -total / 2; partes.forEach((p, j) => { const k = tr[j]; const act = k === wi; const pas = k < wi;
+    X.textAlign = "left"; X.textBaseline = "middle"; X.font = CB(50); X.fillStyle = act ? C.rojo : pas ? C.tinta : "rgba(17,17,17,0.35)";
+    const e = act ? 1 + 0.07 * (1 - prog(t, ws[k].start, 0.15)) : 1; X.save(); X.translate(x + anchos[j] / 2, -6); X.scale(e, e); X.fillText(p, -anchos[j] / 2, 0); X.restore(); x += anchos[j] + sp; });
+  X.restore();
+}
+
+function renderAt(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.drawImage(papelC, 0, 0);
+  if (!P) { X.save(); X.translate(W / 2, 236); X.rotate(-0.025); rr(-360, -38, 720, 76, 6); X.fillStyle = "#334155"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+    texto("LO QUE SE QUEDA HACIENDA · #2", 0, 3, CB(36), "#fff"); X.restore(); }
+  let cur = 0; for (let k = 0; k < INI.length; k++) if (t >= INI[k]) cur = k;
+  const kt = P || cur === 0 ? 1 : eio(prog(t, INI[cur], TR));
+  const ph = P ? 1380 : PH;
+  const dib = (k, off, rot) => { if (k < 0) return; X.save(); X.translate(PX + PW / 2 + off, PY + ph / 2); X.rotate(rot); X.translate(-PW / 2, -ph / 2);
+    rr(14, 16, PW, ph, 18); X.fillStyle = C.tinta; X.fill();
+    rr(0, 0, PW, ph, 18); X.fillStyle = FONDOS[k]; X.fill(); X.save(); X.clip(); X.fillStyle = tramaP; X.fillRect(0, 0, PW, ph); vineta(k, t); X.restore();
+    rr(0, 0, PW, ph, 18); X.lineWidth = 11; X.strokeStyle = C.tinta; X.stroke(); X.restore(); };
+  if (cur > 0 && kt < 1) dib(cur - 1, -kt * (W + 60), -0.05 * kt);
+  dib(cur, (1 - kt) * (W + 60), 0.05 * (1 - kt));
+
+  // --- LISTO (modelado 'comic'), rompe la viñeta por abajo ---
+  const o = { x: 860, y: 1252, s: 0.74, t, estilo: "comic", expr: "sorpresa", pose: "saludo", mira: [-0.6, -0.3] };
+  if (cur === 0) { o.x = 900; o.anim = t < 0.9 ? "asoma" : "rebote"; o.animT = t < 0.9 ? t + 0.2 : t; o.pose = "brazosAbiertos"; o.expr = "sorpresa"; }
+  else if (cur === 1) { o.x = 880; if (t < T.setenta - 0.1) { o.pose = "moneda"; o.expr = "feliz"; } else { o.pose = "brazosAbiertos"; o.expr = "sorpresa"; o.anim = "salto"; o.animT = t - T.setenta + 0.1; } }
+  else if (cur === 2) { o.x = 955; o.s = 0.62;
+    if (t < T.impuesto2 - 0.1) { o.pose = "piensa"; o.expr = "normal"; }
+    else if (t < T.catorce - 0.1) { o.pose = "senalaIzq"; o.expr = "normal"; }
+    else if (t < T.iva - 0.1) { o.pose = "brazosCruzados"; o.expr = "preocupado"; o.anim = "temblor"; o.animT = t - T.catorce; }
+    else if (t < T.trece - 0.1) { o.pose = "manosCadera"; o.expr = "preocupado"; if (t > T.tambien - 0.1) { o.anim = "sellazo"; o.animT = t - T.tambien + 0.1; } }
+    else { o.pose = "brazosAbiertos"; o.expr = "preocupado"; o.anim = "desinfla"; o.animT = t - T.trece + 0.1; } }
+  else if (cur === 3) { o.x = 930; o.s = 0.66; if (t < T.uno4 - 0.1) { o.pose = "senalaIzq"; o.expr = "sorpresa"; o.anim = "salto"; o.animT = t - T.veintiseis + 0.1; } else { o.pose = "piensa"; o.expr = "idea"; } }
+  else if (cur === 4) { o.x = 955; o.s = 0.56;
+    if (t < T.enero5 - 0.1) { o.pose = "senalaIzq"; o.expr = "normal"; }
+    else { o.pose = "brazosAbiertos"; o.expr = "preocupado"; o.modo = "arruinado"; o.accK = { gorroRoto: eout(prog(t, T.enero5, 0.5)) }; o.glow = 0.75; if (t > T.medio - 0.1) { o.anim = "desinfla"; o.animT = t - T.medio + 0.1; } } }
+  else { o.x = 840; o.s = 0.8;
+    if (t < T.s6 + 0.9) { o.anim = "giro"; o.animT = t - T.s6 + 0.1; o.pose = "saludo"; o.expr = "feliz"; }
+    else if (t < FIN - 1.0) { o.pose = "pulgar"; o.expr = "guino"; }
+    else { o.pose = "senalaIzq"; o.expr = "feliz"; } }
+  if (P) { o.anim = null; o.x = 300; o.y = 1430; o.s = 1.0; o.pose = "brazosAbiertos"; o.expr = "sorpresa"; o.mira = [0.6, -0.3]; }
+  Listo2D.dibujar(X, o);
+  if (!P) { const ks = prog(t, FIN - 1.15, 0.35); if (ks > 0) { const press = prog(t, FIN - 0.45, 0.12) * (1 - prog(t, FIN - 0.2, 0.15));
+    X.save(); X.translate(430, 1196); const e = eback(ks, 2) * (1 - 0.08 * press); X.scale(e, e); rr(-200, -52, 400, 104, 52); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+    texto("+ SEGUIR", 0, 2, CB(46), C.tinta); X.restore(); } }
+  subtitulos(t);
+  if (!P) { texto("SP95 1,476 €/l (media 2-dic) · hidrocarburos 0,27 €/l con rebaja · IVA 21 % · aprox. · educativo", W / 2, 1438, PP(600, 19), "rgba(60,45,20,0.7)");
+    texto("@eleurolisto", W / 2, 1484, CB(30), "rgba(17,17,17,0.6)"); }
+}
+window.DURACION = DUR;
+window.renderAt = renderAt;
+Promise.all([document.fonts.load('40px "Archivo Black"'), document.fonts.load("700 40px Poppins"), document.fonts.load("600 20px Poppins")]).then(() => document.fonts.ready).then(() => { renderAt(0); window.listo = true; });
+</script></body></html>

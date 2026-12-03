@@ -1,0 +1,552 @@
+{
+ "total": 32.276,
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 2.52,
+   "text": "¿Cuánto se queda Hacienda de tu lleno de gasolina?",
+   "words": [
+    {
+     "w": "¿Cuánto",
+     "start": 0.25,
+     "end": 0.62
+    },
+    {
+     "w": "se",
+     "start": 0.62,
+     "end": 0.831
+    },
+    {
+     "w": "queda",
+     "start": 0.831,
+     "end": 1.079
+    },
+    {
+     "w": "Hacienda",
+     "start": 1.079,
+     "end": 1.532
+    },
+    {
+     "w": "de",
+     "start": 1.532,
+     "end": 1.699
+    },
+    {
+     "w": "tu",
+     "start": 1.699,
+     "end": 1.828
+    },
+    {
+     "w": "lleno",
+     "start": 1.828,
+     "end": 2.095
+    },
+    {
+     "w": "de",
+     "start": 2.095,
+     "end": 2.254
+    },
+    {
+     "w": "gasolina?",
+     "start": 2.254,
+     "end": 2.77
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 2.97,
+   "dur": 2.522,
+   "text": "Cincuenta litros: unos setenta y cuatro euros.",
+   "words": [
+    {
+     "w": "Cincuenta",
+     "start": 2.97,
+     "end": 3.565
+    },
+    {
+     "w": "litros:",
+     "start": 3.565,
+     "end": 3.967
+    },
+    {
+     "w": "unos",
+     "start": 3.967,
+     "end": 4.249
+    },
+    {
+     "w": "setenta",
+     "start": 4.249,
+     "end": 4.734
+    },
+    {
+     "w": "y",
+     "start": 4.734,
+     "end": 4.839
+    },
+    {
+     "w": "cuatro",
+     "start": 4.839,
+     "end": 5.167
+    },
+    {
+     "w": "euros.",
+     "start": 5.167,
+     "end": 5.493
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 5.693,
+   "dur": 3.241,
+   "text": "Primero, el impuesto de hidrocarburos: casi catorce euros.",
+   "words": [
+    {
+     "w": "Primero,",
+     "start": 5.693,
+     "end": 6.114
+    },
+    {
+     "w": "el",
+     "start": 6.114,
+     "end": 6.306
+    },
+    {
+     "w": "impuesto",
+     "start": 6.306,
+     "end": 6.839
+    },
+    {
+     "w": "de",
+     "start": 6.839,
+     "end": 7.015
+    },
+    {
+     "w": "hidrocarburos:",
+     "start": 7.015,
+     "end": 7.736
+    },
+    {
+     "w": "casi",
+     "start": 7.736,
+     "end": 8.038
+    },
+    {
+     "w": "catorce",
+     "start": 8.038,
+     "end": 8.573
+    },
+    {
+     "w": "euros.",
+     "start": 8.573,
+     "end": 8.934
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 9.134,
+   "dur": 4.592,
+   "text": "Y encima, el IVA del veintiuno por ciento, también sobre ese impuesto: casi trece más.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 9.134,
+     "end": 9.24
+    },
+    {
+     "w": "encima,",
+     "start": 9.24,
+     "end": 9.634
+    },
+    {
+     "w": "el",
+     "start": 9.634,
+     "end": 9.792
+    },
+    {
+     "w": "IVA",
+     "start": 9.792,
+     "end": 10.003
+    },
+    {
+     "w": "del",
+     "start": 10.003,
+     "end": 10.234
+    },
+    {
+     "w": "veintiuno",
+     "start": 10.234,
+     "end": 10.759
+    },
+    {
+     "w": "por",
+     "start": 10.759,
+     "end": 10.912
+    },
+    {
+     "w": "ciento,",
+     "start": 10.912,
+     "end": 11.356
+    },
+    {
+     "w": "también",
+     "start": 11.356,
+     "end": 11.751
+    },
+    {
+     "w": "sobre",
+     "start": 11.751,
+     "end": 12.086
+    },
+    {
+     "w": "ese",
+     "start": 12.086,
+     "end": 12.344
+    },
+    {
+     "w": "impuesto:",
+     "start": 12.344,
+     "end": 12.833
+    },
+    {
+     "w": "casi",
+     "start": 12.833,
+     "end": 13.105
+    },
+    {
+     "w": "trece",
+     "start": 13.105,
+     "end": 13.468
+    },
+    {
+     "w": "más.",
+     "start": 13.468,
+     "end": 13.726
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 13.926,
+   "dur": 2.973,
+   "text": "Veintiséis euros: más de uno de cada tres, para Hacienda.",
+   "words": [
+    {
+     "w": "Veintiséis",
+     "start": 13.926,
+     "end": 14.51
+    },
+    {
+     "w": "euros:",
+     "start": 14.51,
+     "end": 14.81
+    },
+    {
+     "w": "más",
+     "start": 14.81,
+     "end": 15.101
+    },
+    {
+     "w": "de",
+     "start": 15.101,
+     "end": 15.266
+    },
+    {
+     "w": "uno",
+     "start": 15.266,
+     "end": 15.512
+    },
+    {
+     "w": "de",
+     "start": 15.512,
+     "end": 15.674
+    },
+    {
+     "w": "cada",
+     "start": 15.674,
+     "end": 15.924
+    },
+    {
+     "w": "tres,",
+     "start": 15.924,
+     "end": 16.191
+    },
+    {
+     "w": "para",
+     "start": 16.191,
+     "end": 16.433
+    },
+    {
+     "w": "Hacienda.",
+     "start": 16.433,
+     "end": 16.898
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 17.098,
+   "dur": 7.767,
+   "text": "Y ojo: la rebaja de veinte céntimos acaba el treinta y uno de diciembre. Sin prórroga, en enero, Hacienda se llevaría treinta y ocho y medio.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 17.098,
+     "end": 17.203
+    },
+    {
+     "w": "ojo:",
+     "start": 17.203,
+     "end": 17.453
+    },
+    {
+     "w": "la",
+     "start": 17.453,
+     "end": 17.652
+    },
+    {
+     "w": "rebaja",
+     "start": 17.652,
+     "end": 18.067
+    },
+    {
+     "w": "de",
+     "start": 18.067,
+     "end": 18.245
+    },
+    {
+     "w": "veinte",
+     "start": 18.245,
+     "end": 18.637
+    },
+    {
+     "w": "céntimos",
+     "start": 18.637,
+     "end": 19.119
+    },
+    {
+     "w": "acaba",
+     "start": 19.119,
+     "end": 19.463
+    },
+    {
+     "w": "el",
+     "start": 19.463,
+     "end": 19.644
+    },
+    {
+     "w": "treinta",
+     "start": 19.644,
+     "end": 20.057
+    },
+    {
+     "w": "y",
+     "start": 20.057,
+     "end": 20.182
+    },
+    {
+     "w": "uno",
+     "start": 20.182,
+     "end": 20.408
+    },
+    {
+     "w": "de",
+     "start": 20.408,
+     "end": 20.593
+    },
+    {
+     "w": "diciembre.",
+     "start": 20.593,
+     "end": 21.086
+    },
+    {
+     "w": "Sin",
+     "start": 21.086,
+     "end": 21.396
+    },
+    {
+     "w": "prórroga,",
+     "start": 21.396,
+     "end": 21.817
+    },
+    {
+     "w": "en",
+     "start": 21.817,
+     "end": 21.977
+    },
+    {
+     "w": "enero,",
+     "start": 21.977,
+     "end": 22.302
+    },
+    {
+     "w": "Hacienda",
+     "start": 22.302,
+     "end": 22.814
+    },
+    {
+     "w": "se",
+     "start": 22.814,
+     "end": 23.029
+    },
+    {
+     "w": "llevaría",
+     "start": 23.029,
+     "end": 23.499
+    },
+    {
+     "w": "treinta",
+     "start": 23.499,
+     "end": 23.958
+    },
+    {
+     "w": "y",
+     "start": 23.958,
+     "end": 24.063
+    },
+    {
+     "w": "ocho",
+     "start": 24.063,
+     "end": 24.331
+    },
+    {
+     "w": "y",
+     "start": 24.331,
+     "end": 24.435
+    },
+    {
+     "w": "medio.",
+     "start": 24.435,
+     "end": 24.865
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 25.065,
+   "dur": 6.111,
+   "text": "¿Llenas antes de enero? Comenta uno o dos. Y sígueme: el próximo, ¿cuánto se lleva el que te vende el árbol de Navidad?",
+   "words": [
+    {
+     "w": "¿Llenas",
+     "start": 25.065,
+     "end": 25.413
+    },
+    {
+     "w": "antes",
+     "start": 25.413,
+     "end": 25.784
+    },
+    {
+     "w": "de",
+     "start": 25.784,
+     "end": 25.974
+    },
+    {
+     "w": "enero?",
+     "start": 25.974,
+     "end": 26.301
+    },
+    {
+     "w": "Comenta",
+     "start": 26.301,
+     "end": 26.716
+    },
+    {
+     "w": "uno",
+     "start": 26.716,
+     "end": 26.95
+    },
+    {
+     "w": "o",
+     "start": 26.95,
+     "end": 27.056
+    },
+    {
+     "w": "dos.",
+     "start": 27.056,
+     "end": 27.27
+    },
+    {
+     "w": "Y",
+     "start": 27.27,
+     "end": 27.391
+    },
+    {
+     "w": "sígueme:",
+     "start": 27.391,
+     "end": 27.832
+    },
+    {
+     "w": "el",
+     "start": 27.832,
+     "end": 27.969
+    },
+    {
+     "w": "próximo,",
+     "start": 27.969,
+     "end": 28.447
+    },
+    {
+     "w": "¿cuánto",
+     "start": 28.447,
+     "end": 28.821
+    },
+    {
+     "w": "se",
+     "start": 28.821,
+     "end": 29.038
+    },
+    {
+     "w": "lleva",
+     "start": 29.038,
+     "end": 29.33
+    },
+    {
+     "w": "el",
+     "start": 29.33,
+     "end": 29.477
+    },
+    {
+     "w": "que",
+     "start": 29.477,
+     "end": 29.613
+    },
+    {
+     "w": "te",
+     "start": 29.613,
+     "end": 29.73
+    },
+    {
+     "w": "vende",
+     "start": 29.73,
+     "end": 30.054
+    },
+    {
+     "w": "el",
+     "start": 30.054,
+     "end": 30.244
+    },
+    {
+     "w": "árbol",
+     "start": 30.244,
+     "end": 30.529
+    },
+    {
+     "w": "de",
+     "start": 30.529,
+     "end": 30.7
+    },
+    {
+     "w": "Navidad?",
+     "start": 30.7,
+     "end": 31.176
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "fecha": "2026-12-05",
+ "hora": "19:00",
+ "titulo": "«Lo que se queda Hacienda» #2: ¿cuánto se queda Hacienda de tu lleno de gasolina?",
+ "serie": "Lo que se queda Hacienda #2",
+ "pilar": "Dinero y ley / impuestos (actualidad: la rebaja de 20 cént./l acaba el 31-dic)",
+ "look": "R9 · Cómic (plantilla de la serie): página de papel fija, 6 viñetas pastel con empuje lateral, garra de HACIENDA, onomatopeyas, sellos y cartela de narrador; Listo 'comic' rompiendo la viñeta",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla reels/2026-12-02_1900_hacienda_wallapop): 1) ¿CUÁNTO SE QUEDA / HACIENDA + estallido «DE TU LLENO DE GASOLINA?» y la garra que baja sobre un bidón (desde el fotograma 0); 2) surtidor genérico que cuenta hasta 73,80 € y 50 L + «50 LITROS» y estallido 73,80 €; 3) el depósito como barra apilada: 47,36 € gasolina y gasolinera, 13,63 € impuesto de hidrocarburos (0,27 €/L × 50 L, la garra lo pinza) y 12,81 € de IVA 21 % + sello «IMPUESTO SOBRE IMPUESTO»; 4) tique de gasolinera que se imprime (HACIENDA 26,44) + estallido «26 € PARA HACIENDA» y 3 monedas, una se vuelve roja: «MÁS DE 1 DE CADA 3 €»; 5) OJO: calendario de taco 31 DIC que se arranca y queda 1 ENERO, estallido «REBAJA −20 cént./L» que se tacha, sello «SIN PRÓRROGA» y columnas HOY 26,4 € vs ENERO 38,5 € con la garra; 6) ¿LLENAS ANTES DE ENERO? + botones 1 · SÍ, ANTES / 2 · ME DA IGUAL + «SÍGUEME · EL PRÓXIMO: ¿CUÁNTO SE LLEVA EL DEL ÁRBOL DE NAVIDAD?» y Listo pulsando + SEGUIR. Cabecera fija «LO QUE SE QUEDA HACIENDA · #2».",
+ "gancho": "¿Cuánto se queda Hacienda de tu lleno de gasolina?",
+ "ganchos_candidatos": [
+  "¿Cuánto se queda Hacienda de tu lleno de gasolina? (ELEGIDO: fórmula de la serie, miedo a Hacienda + gasto que todo el mundo hace; bidón y garra en el fotograma 0, sin pantallas; las cifras 73,80 € / 26 € llegan en 3–15 s)",
+  "De tus 74 € de gasolina, 26 € son para Hacienda (afirmación con dos cifras: buena, pero rompe la plantilla de la serie; va a la portada como etiquetas)",
+  "1 de cada 3 € de tu gasolina es para Hacienda (potente, pero sin la etiqueta de la serie)",
+  "En enero, tu lleno, 12 € más caro (depende de que no haya prórroga: más incierto para el fotograma 0)",
+  "Pagas IVA… sobre un impuesto (curioso, pero menos claro sin contexto)"
+ ],
+ "guion": [
+  "¿Cuánto se queda Hacienda de tu lleno de gasolina?",
+  "Cincuenta litros: unos setenta y cuatro euros.",
+  "Primero, el impuesto de hidrocarburos: casi catorce euros.",
+  "Y encima, el IVA del veintiuno por ciento, también sobre ese impuesto: casi trece más.",
+  "Veintiséis euros: más de uno de cada tres, para Hacienda.",
+  "Y ojo: la rebaja de veinte céntimos acaba el treinta y uno de diciembre. Sin prórroga, en enero, Hacienda se llevaría treinta y ocho y medio.",
+  "¿Llenas antes de enero? Comenta uno o dos. Y sígueme: el próximo, ¿cuánto se lleva el que te vende el árbol de Navidad?"
+ ],
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa), length_scale 0.82 → 32,3 s; «iva» se muestra como «IVA». ElevenLabs con 1.226 caracteres hasta el 18-dic (no llega con 1.000 de margen), Creative Claw con 2 créditos",
+ "etiqueta_ia": true,
+ "datos": "Gasolina 95: 1,476 €/l, precio medio del 2-dic-2026 en la Península y Baleares (Motorpasión, 2-dic); el 20-nov era 1,569 (MITECO vía Demócrata). Impuesto especial sobre hidrocarburos de la gasolina: 0,47269 €/l (472,69 €/1.000 l, Ley 38/1992) con la rebaja de 20 cént./l del RDL 25/2026 → 0,27269 €/l; la rebaja (20/13/6 cént. en oct/nov/dic) se queda en 20 cént. en diciembre porque el IPC de octubre de los carburantes subió más de un 15 % (gasolina +20,7 %) y acaba el 31-dic sin tipo rebajado para 2027 (AEAT 30-sep act. 5-nov; tarifaluzhora 13-nov; Motorpasión 2-dic). IVA de los carburantes: 21 % (la rebaja al 10 % del RDL 25/2026 es solo para luz, gas, pellets y leña; el 10 % de los carburantes fue de marzo a junio); la base del IVA incluye el impuesto especial. Cálculo (Python): 50 × 1,476 = 73,80; IEH 50 × 0,27269 = 13,63; IVA 73,80 × 21/121 = 12,81; Hacienda 26,44 (35,8 %); resto 47,36. Enero sin prórroga y mismo precio antes de impuestos: +0,20 × 1,21 = +0,242 €/l → 1,718 €/l; lleno 85,90; IEH 23,63 + IVA 14,91 = 38,54 (44,9 %).",
+ "fuentes": [
+  "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/septiembre/30/nuevas-medidas-marco-plan-integral-medio.html",
+  "https://tarifaluzhora.es/noticias/gasolina-diesel-2026-diciembre-rebaja-20-centimos",
+  "https://www.motorpasion.com/industria/precios-gasolina-hoy-1-diciembre",
+  "https://laadministracionaldia.inap.es/noticia.asp?id=1519775"
+ ],
+ "listo": "Listo 'comic': asoma sorprendido con los brazos abiertos y rebota junto al bidón; enseña la moneda mientras el surtidor cuenta y salta sorprendido con los 73,80 €; piensa, señala el depósito, tiembla con los brazos cruzados cuando la garra pinza los 13,63 €, en jarras con el IVA y sellazo con «impuesto sobre impuesto», se desinfla con «trece más»; salta señalando los 26 € e idea con «uno de cada tres»; señala el calendario y modo arruinado (le cae el gorro roto) en «enero», se desinfla con «treinta y ocho y medio»; giro, firma (guiño + mano redonda en alto) y señala + SEGUIR. Portada: sorprendido con los brazos abiertos frente a la garra que se lleva el bidón.",
+ "musica": "upbeat 104 bpm (seed 53), baja; 64 efectos de cómic sincronizados (pasar página, ticks del surtidor, garra, sellos, monedas, calendario, botones, chime final)",
+ "mezcla": "sonido.py: audio.mezclar (música + efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,6 medido)",
+ "brillo": "54x96 gris: 193–212 en todo el vídeo, salto máximo entre fotogramas 5,2 (< 8)",
+ "duracion": 32.3,
+ "cta": "1o2",
+ "caption": "Lo que se queda Hacienda de tu lleno de gasolina ⛽🧾 50 litros de gasolina 95 a 1,476 €/l (precio medio del 2-dic): 73,80 €. De ahí, 13,63 € son impuesto de hidrocarburos (0,27 €/l con la rebaja de 20 céntimos) y 12,81 € de IVA al 21 %, que se cobra también sobre ese impuesto. Total: 26,44 €, más de 1 de cada 3 € que pagas (35,8 %).\nLa rebaja acaba el 31 de diciembre: sin prórroga, en enero el mismo lleno costaría 85,90 € y Hacienda se llevaría 38,54 € (con el mismo precio antes de impuestos).\n¿Llenas antes de enero? Comenta 1 (sí, antes) o 2 (me da igual). Mándaselo a quien coge el coche cada día 🚗 Y sígueme: el próximo, ¿cuánto se lleva el que te vende el árbol de Navidad? 🎄\nCálculo aproximado para la Península y Baleares (Canarias, Ceuta y Melilla tienen otros impuestos). Contenido educativo, no es asesoramiento fiscal.\n#gasolina #hacienda #loquesequedahacienda #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#gasolina",
+  "#hacienda",
+  "#loquesequedahacienda",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "estado": "PENDIENTE de aprobación (enviado el 3-dic por la noche)"
+}
