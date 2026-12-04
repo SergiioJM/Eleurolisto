@@ -1,0 +1,50 @@
+{
+ "fecha": "2026-12-06",
+ "hora": "19:00",
+ "titulo": "«¿Cuánto se lleva…?» #2: el castañero",
+ "serie": "¿Cuánto se lleva…? #2",
+ "pilar": "Economía del día a día (el dinero detrás de lo cotidiano) + temporada",
+ "look": "R11 · Plano técnico (plantilla de la serie, 2.ª vez): hoja azul FIJA con cuadrícula, el cucurucho de castañas dibujado en sección (montón de castañas tostadas con humo que sube), cada coste es un corte rayado con su cota y una ficha (Hacienda, castañas, fuego, puesto), contador «LE QUEDA AL CASTAÑERO» 4,00 → 1,99 € y luego «AL DÍA · 60 DOCENAS» que sube a ≈ 120 €, tique «LO QUE SE LLEVA 1,99 €», sellos «¡LA MITAD!» (sobre la franja verde) y «ES SU SUELDO», nieve de plano al «frío», empuje lateral al CTA «COMENTA «ÁRBOL»» + ficha del #3.",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla de la caña) · 31,2 s · CTA B palabra clave «ÁRBOL» (experimento de la semana) · cierre «y el próximo, el #3: ¿cuánto se lleva el que te vende el árbol de Navidad?» + Listo pulsando + SEGUIR (bucle con el gancho).",
+ "gancho": "¿Cuánto se lleva el castañero? (fotograma 0: título gigante + cucurucho en sección humeando + «PAGAS · LA DOCENA 4,00 €» + Listo con un cucurucho)",
+ "ganchos_candidatos": [
+  "¿Cuánto se lleva el castañero? + «PAGAS 4,00 €» (ELEGIDO: fórmula de la serie, objeto físico de temporada en el fotograma 0, cifra, sin pantallas)",
+  "12 castañas, 4 €… ¿y para él? (dos cifras, pero sin la palabra de la serie)",
+  "El castañero se lleva la mitad (destripa el final)",
+  "Las castañas a 4 €: ¿robo o sueldo? (polariza, pero promete más de lo que da)",
+  "Lo que no ves de tu cucurucho de castañas (sin cifra ni pregunta)"
+ ],
+ "guion": [
+  "¿Cuánto se lleva el castañero de cada docena que le compras?",
+  "Pagas cuatro euros. Primero, Hacienda: treinta y seis céntimos de IVA.",
+  "Las castañas, unos doscientos gramos con las que salen malas: un euro con cinco céntimos.",
+  "El fuego y el cucurucho, veinte céntimos. Y el puesto, el seguro y su cuota de autónomo, cuarenta.",
+  "Le quedan casi dos euros por docena. ¡La mitad!",
+  "Pero ojo: aquí no hay camarero, es su sueldo. Con sesenta docenas al día, unos ciento veinte euros... de pie y al frío.",
+  "Comenta árbol y el próximo es el que te vende el árbol de Navidad. Sígueme."
+ ],
+ "voz": "local v1 (Hombre 1, Piper davefx), length_scale 0.86 → 31,2 s. ElevenLabs con 1.226 caracteres hasta el 18-dic (no deja 1.000 de margen), Creative Claw 2 créditos",
+ "etiqueta_ia": true,
+ "datos": "Precio: docena a 3,50 € en La Rioja y hasta 4 € en Madrid y Barcelona (Santiago Palacios, El Castañero, en COPE; Directo al Paladar 24-nov-2026 y Qué! 26-nov-2026). Castaña al por mayor: 4,76 €/kg de media el 20-nov-2026 (4,28 € en nov-2025, +11,2 %; El Español 30-nov-2026). IVA 10 % (alimento preparado/tostado) → 4/1,10 = 3,6364 → IVA 0,3636 ≈ 0,36. Castañas: supuesto 12 castañas grandes ≈ 200 g (≈ 60 por kilo) → 0,2 × 4,76 = 0,952 + 10 % de merma = 1,047 ≈ 1,05. Fuego (carbón o gas) y cucurucho: supuesto 0,20. Puesto (licencia/tasa municipal, seguro de RC —Pamplona exige 300.000 € de cobertura, alta en IAE y SS—), cuota de autónomo y transporte: supuesto 0,40 por docena con 60 docenas al día (≈ 720 €/mes). Queda 4 − 0,36 − 1,05 − 0,20 − 0,40 = 1,99 (49,7 %; 54,6 % sin IVA); × 60 docenas = 119,4 ≈ 120 €/día, antes de IRPF (comprobado con Python). Temporada desde principios de octubre.",
+ "fuentes": [
+  "https://www.directoalpaladar.com/consumidores/santiago-castanero-riojano-44-anos-experiencia-antes-8-castanas-costaban-100-pesetas-ahora-docena-ronda-4-euros",
+  "https://www.que.es/2026/11/26/precio-castanas-asadas-docena/",
+  "https://www.elespanol.com/sociedad/20261130/yolanda-castanera-precio-castana-subido-docena-euros-ano/1003744472110_0.html",
+  "https://www.pamplona.es/actualidad/noticias/nueve-puestos-de-venta-de-castanas-ambientan-las-calles-de-pamplona-en-este"
+ ],
+ "listo": "Listo 'plano_tecnico' con DOS accesorios NUEVOS (cucurucho de castañas humeante y gorro de lana con pompón): rebota sorprendido con los brazos abiertos y el cucurucho en la mano desde el fotograma 0 y salta con idea en «castañero»; señala el cucurucho y tiembla preocupado con el IVA; enseña la moneda y salta sorprendido con 1,05 €; piensa con el fuego y brazos cruzados con el puesto; celebra con salto y giro «¡la mitad!»; en jarras con «su sueldo», señala el contador «al día»; le cae el gorro de lana y tiembla de frío con la nieve; salta con el empuje, señala «ÁRBOL», giro, firma (guiño + mano redonda en alto) y señala + SEGUIR. Portada: sorprendido con la mano en alto y el cucurucho.",
+ "musica": "chill 96 bpm (seed 61), baja; 63 efectos sincronizados (lápiz, arena al tostar, rotulador en cada corte, tijera en cada cifra, ticks del contador, máquina e impresión del tique, dos sellos, ticks del contador al día, viento al frío, clic del botón, chime final)",
+ "mezcla": "sonido.py: audio.mezclar (música + efectos) + voice.wav con amix y loudnorm −14 LUFS (−13,9 medido)",
+ "brillo": "54x96 gris: 58,8–91,8 en todo el vídeo, salto máximo entre fotogramas 4,2 (< 8)",
+ "duracion": 31.2,
+ "cta": "palabra",
+ "caption": "¿Cuánto se lleva el castañero de cada docena? 🌰 Cálculo aproximado de una docena de 4 €: 0,36 € de IVA (10 %) para Hacienda, 1,05 € de castañas (unos 200 g al precio de mercado de este año, más las que salen malas), 0,20 € de fuego y cucurucho y 0,40 € de puesto, seguro y cuota de autónomo. Le quedan unos 1,99 € por docena: la mitad… pero ese es su sueldo, que aquí no hay camarero y el frío lo pasa él.\nComenta ÁRBOL 🎄 y el próximo es ¿cuánto se lleva el que te vende el árbol de Navidad? Mándaselo a quien dice que las castañas están carísimas. Y sígueme.\nSupuestos: docena a 4 € (Madrid y Barcelona, según El Castañero, nov-2026); castaña a 4,76 €/kg de media en los mercas (20-nov-2026); 12 castañas ≈ 200 g y un 10 % de merma; 60 docenas al día. Contenido educativo.\n#cuantoselleva #castañasasadas #autonomos #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#cuantoselleva",
+  "#castañasasadas",
+  "#autonomos",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "estado": "PENDIENTE de aprobación (enviado a Sergio el 4-dic por la noche)"
+}

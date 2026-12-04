@@ -1,0 +1,572 @@
+{
+ "total": 31.152,
+ "voz": "local v1 (Hombre 1, Piper davefx)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 2.452,
+   "text": "¿Cuánto se lleva el castañero de cada docena que le compras?",
+   "words": [
+    {
+     "w": "¿Cuánto",
+     "start": 0.25,
+     "end": 0.523
+    },
+    {
+     "w": "se",
+     "start": 0.523,
+     "end": 0.688
+    },
+    {
+     "w": "lleva",
+     "start": 0.688,
+     "end": 0.929
+    },
+    {
+     "w": "el",
+     "start": 0.929,
+     "end": 1.043
+    },
+    {
+     "w": "castañero",
+     "start": 1.043,
+     "end": 1.475
+    },
+    {
+     "w": "de",
+     "start": 1.475,
+     "end": 1.619
+    },
+    {
+     "w": "cada",
+     "start": 1.619,
+     "end": 1.803
+    },
+    {
+     "w": "docena",
+     "start": 1.803,
+     "end": 2.151
+    },
+    {
+     "w": "que",
+     "start": 2.151,
+     "end": 2.253
+    },
+    {
+     "w": "le",
+     "start": 2.253,
+     "end": 2.404
+    },
+    {
+     "w": "compras?",
+     "start": 2.404,
+     "end": 2.702
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 2.862,
+   "dur": 4.069,
+   "text": "Pagas cuatro euros. Primero, Hacienda: treinta y seis céntimos de IVA.",
+   "words": [
+    {
+     "w": "Pagas",
+     "start": 2.862,
+     "end": 3.212
+    },
+    {
+     "w": "cuatro",
+     "start": 3.212,
+     "end": 3.599
+    },
+    {
+     "w": "euros.",
+     "start": 3.599,
+     "end": 3.958
+    },
+    {
+     "w": "Primero,",
+     "start": 3.958,
+     "end": 4.405
+    },
+    {
+     "w": "Hacienda:",
+     "start": 4.405,
+     "end": 4.935
+    },
+    {
+     "w": "treinta",
+     "start": 4.935,
+     "end": 5.397
+    },
+    {
+     "w": "y",
+     "start": 5.397,
+     "end": 5.494
+    },
+    {
+     "w": "seis",
+     "start": 5.494,
+     "end": 5.862
+    },
+    {
+     "w": "céntimos",
+     "start": 5.862,
+     "end": 6.476
+    },
+    {
+     "w": "de",
+     "start": 6.476,
+     "end": 6.659
+    },
+    {
+     "w": "IVA.",
+     "start": 6.659,
+     "end": 6.931
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 7.091,
+   "dur": 4.981,
+   "text": "Las castañas, unos doscientos gramos con las que salen malas: un euro con cinco céntimos.",
+   "words": [
+    {
+     "w": "Las",
+     "start": 7.091,
+     "end": 7.37
+    },
+    {
+     "w": "castañas,",
+     "start": 7.37,
+     "end": 7.829
+    },
+    {
+     "w": "unos",
+     "start": 7.829,
+     "end": 8.14
+    },
+    {
+     "w": "doscientos",
+     "start": 8.14,
+     "end": 8.739
+    },
+    {
+     "w": "gramos",
+     "start": 8.739,
+     "end": 9.126
+    },
+    {
+     "w": "con",
+     "start": 9.126,
+     "end": 9.353
+    },
+    {
+     "w": "las",
+     "start": 9.353,
+     "end": 9.636
+    },
+    {
+     "w": "que",
+     "start": 9.636,
+     "end": 9.771
+    },
+    {
+     "w": "salen",
+     "start": 9.771,
+     "end": 10.114
+    },
+    {
+     "w": "malas:",
+     "start": 10.114,
+     "end": 10.46
+    },
+    {
+     "w": "un",
+     "start": 10.46,
+     "end": 10.622
+    },
+    {
+     "w": "euro",
+     "start": 10.622,
+     "end": 10.904
+    },
+    {
+     "w": "con",
+     "start": 10.904,
+     "end": 11.131
+    },
+    {
+     "w": "cinco",
+     "start": 11.131,
+     "end": 11.54
+    },
+    {
+     "w": "céntimos.",
+     "start": 11.54,
+     "end": 12.072
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 12.232,
+   "dur": 4.436,
+   "text": "El fuego y el cucurucho, veinte céntimos. Y el puesto, el seguro y su cuota de autónomo, cuarenta.",
+   "words": [
+    {
+     "w": "El",
+     "start": 12.232,
+     "end": 12.35
+    },
+    {
+     "w": "fuego",
+     "start": 12.35,
+     "end": 12.617
+    },
+    {
+     "w": "y",
+     "start": 12.617,
+     "end": 12.716
+    },
+    {
+     "w": "el",
+     "start": 12.716,
+     "end": 12.853
+    },
+    {
+     "w": "cucurucho,",
+     "start": 12.853,
+     "end": 13.299
+    },
+    {
+     "w": "veinte",
+     "start": 13.299,
+     "end": 13.639
+    },
+    {
+     "w": "céntimos.",
+     "start": 13.639,
+     "end": 14.128
+    },
+    {
+     "w": "Y",
+     "start": 14.128,
+     "end": 14.232
+    },
+    {
+     "w": "el",
+     "start": 14.232,
+     "end": 14.369
+    },
+    {
+     "w": "puesto,",
+     "start": 14.369,
+     "end": 14.652
+    },
+    {
+     "w": "el",
+     "start": 14.652,
+     "end": 14.798
+    },
+    {
+     "w": "seguro",
+     "start": 14.798,
+     "end": 15.182
+    },
+    {
+     "w": "y",
+     "start": 15.182,
+     "end": 15.281
+    },
+    {
+     "w": "su",
+     "start": 15.281,
+     "end": 15.472
+    },
+    {
+     "w": "cuota",
+     "start": 15.472,
+     "end": 15.726
+    },
+    {
+     "w": "de",
+     "start": 15.726,
+     "end": 15.888
+    },
+    {
+     "w": "autónomo,",
+     "start": 15.888,
+     "end": 16.274
+    },
+    {
+     "w": "cuarenta.",
+     "start": 16.274,
+     "end": 16.668
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 16.828,
+   "dur": 2.581,
+   "text": "Le quedan casi dos euros por docena. ¡La mitad!",
+   "words": [
+    {
+     "w": "Le",
+     "start": 16.828,
+     "end": 17.015
+    },
+    {
+     "w": "quedan",
+     "start": 17.015,
+     "end": 17.357
+    },
+    {
+     "w": "casi",
+     "start": 17.357,
+     "end": 17.641
+    },
+    {
+     "w": "dos",
+     "start": 17.641,
+     "end": 17.843
+    },
+    {
+     "w": "euros",
+     "start": 17.843,
+     "end": 18.197
+    },
+    {
+     "w": "por",
+     "start": 18.197,
+     "end": 18.383
+    },
+    {
+     "w": "docena.",
+     "start": 18.383,
+     "end": 18.824
+    },
+    {
+     "w": "¡La",
+     "start": 18.824,
+     "end": 19.01
+    },
+    {
+     "w": "mitad!",
+     "start": 19.01,
+     "end": 19.409
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 19.569,
+   "dur": 6.951,
+   "text": "Pero ojo: aquí no hay camarero, es su sueldo. Con sesenta docenas al día, unos ciento veinte euros... de pie y al frío.",
+   "words": [
+    {
+     "w": "Pero",
+     "start": 19.569,
+     "end": 19.786
+    },
+    {
+     "w": "ojo:",
+     "start": 19.786,
+     "end": 20.059
+    },
+    {
+     "w": "aquí",
+     "start": 20.059,
+     "end": 20.372
+    },
+    {
+     "w": "no",
+     "start": 20.372,
+     "end": 20.614
+    },
+    {
+     "w": "hay",
+     "start": 20.614,
+     "end": 20.806
+    },
+    {
+     "w": "camarero,",
+     "start": 20.806,
+     "end": 21.249
+    },
+    {
+     "w": "es",
+     "start": 21.249,
+     "end": 21.438
+    },
+    {
+     "w": "su",
+     "start": 21.438,
+     "end": 21.645
+    },
+    {
+     "w": "sueldo.",
+     "start": 21.645,
+     "end": 22.05
+    },
+    {
+     "w": "Con",
+     "start": 22.05,
+     "end": 22.294
+    },
+    {
+     "w": "sesenta",
+     "start": 22.294,
+     "end": 22.876
+    },
+    {
+     "w": "docenas",
+     "start": 22.876,
+     "end": 23.38
+    },
+    {
+     "w": "al",
+     "start": 23.38,
+     "end": 23.552
+    },
+    {
+     "w": "día,",
+     "start": 23.552,
+     "end": 23.85
+    },
+    {
+     "w": "unos",
+     "start": 23.85,
+     "end": 24.183
+    },
+    {
+     "w": "ciento",
+     "start": 24.183,
+     "end": 24.68
+    },
+    {
+     "w": "veinte",
+     "start": 24.68,
+     "end": 25.077
+    },
+    {
+     "w": "euros...",
+     "start": 25.077,
+     "end": 25.434
+    },
+    {
+     "w": "de",
+     "start": 25.434,
+     "end": 25.622
+    },
+    {
+     "w": "pie",
+     "start": 25.622,
+     "end": 25.846
+    },
+    {
+     "w": "y",
+     "start": 25.846,
+     "end": 25.972
+    },
+    {
+     "w": "al",
+     "start": 25.972,
+     "end": 26.185
+    },
+    {
+     "w": "frío.",
+     "start": 26.185,
+     "end": 26.519
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 26.679,
+   "dur": 3.373,
+   "text": "Comenta árbol y el próximo es el que te vende el árbol de Navidad. Sígueme.",
+   "words": [
+    {
+     "w": "Comenta",
+     "start": 26.679,
+     "end": 27.074
+    },
+    {
+     "w": "árbol",
+     "start": 27.074,
+     "end": 27.367
+    },
+    {
+     "w": "y",
+     "start": 27.367,
+     "end": 27.461
+    },
+    {
+     "w": "el",
+     "start": 27.461,
+     "end": 27.599
+    },
+    {
+     "w": "próximo",
+     "start": 27.599,
+     "end": 27.982
+    },
+    {
+     "w": "es",
+     "start": 27.982,
+     "end": 28.141
+    },
+    {
+     "w": "el",
+     "start": 28.141,
+     "end": 28.279
+    },
+    {
+     "w": "que",
+     "start": 28.279,
+     "end": 28.39
+    },
+    {
+     "w": "te",
+     "start": 28.39,
+     "end": 28.503
+    },
+    {
+     "w": "vende",
+     "start": 28.503,
+     "end": 28.777
+    },
+    {
+     "w": "el",
+     "start": 28.777,
+     "end": 28.897
+    },
+    {
+     "w": "árbol",
+     "start": 28.897,
+     "end": 29.161
+    },
+    {
+     "w": "de",
+     "start": 29.161,
+     "end": 29.297
+    },
+    {
+     "w": "Navidad.",
+     "start": 29.297,
+     "end": 29.7
+    },
+    {
+     "w": "Sígueme.",
+     "start": 29.7,
+     "end": 30.052
+    }
+   ]
+  }
+ ]
+}

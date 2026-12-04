@@ -16,7 +16,7 @@
 //   pegatina = { color: '#fff', grosor: 10 } añade contorno de pegatina a CUALQUIER estilo (ideal sobre vídeo real)
 //   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov) con animT = s desde que empieza
 //   dx, dy, sqx, sqy, rot = transformación manual (squash & stretch)
-//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca']
+//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic)]
 //   modo   = 'vacilon' | 'rico' | 'millonario' | 'arruinado' (atajos de acc). accK = { gafas: 0..1 } anima la entrada.
 //   Listo2D.pixel(ctx, {…, px}) = versión pixel art (R6). En 3D: toolkit/mascota/listo3d.js (toon, plastilina, lowpoly).
 // Identidad (no cambiar en ningún estilo): silueta de bombilla, € verde, ojos grandes, casquillo de rosca, zapatillas verdes.
@@ -78,12 +78,21 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
   function contorno(c, col = '#1a1410', w = 3) { if (LINEA()) return; c.strokeStyle = ST.temblor ? '#1F2937' : col; c.lineWidth = w; c.stroke(); }
   function accCabeza(c, t) { // se dibuja después de la cara
+    if (ACC.has('gorroLana')) { // NUEVO 6-dic: gorro de lana con pompón (frío, invierno, puestos de la calle); cae desde arriba con accK
+      const k = kA('gorroLana'); c.save(); c.globalAlpha *= k; c.translate(0, -(1 - k) * 70); c.rotate(-0.05 + Math.sin(t * 2.4) * 0.02);
+      c.beginPath(); c.moveTo(-76, -160); c.bezierCurveTo(-82, -270, 82, -270, 76, -160); c.closePath(); relleno(c, '#dc2626'); contorno(c, '#450a0a');
+      if (!LINEA()) { c.save(); c.clip(); c.fillStyle = '#f8fafc'; c.fillRect(-90, -214, 180, 14); c.fillRect(-90, -244, 180, 9); c.restore(); }
+      else { c.strokeStyle = ST.borde; c.lineWidth = 2; c.setLineDash([6, 6]); c.beginPath(); c.moveTo(-66, -207); c.lineTo(66, -207); c.moveTo(-48, -238); c.lineTo(48, -238); c.stroke(); c.setLineDash([]); }
+      c.beginPath(); c.roundRect(-84, -176, 168, 30, 12); relleno(c, '#f8fafc'); contorno(c, '#64748b');
+      c.strokeStyle = LINEA() ? ST.borde : '#cbd5e1'; c.lineWidth = 3; for (let x = -70; x <= 70; x += 14) { c.beginPath(); c.moveTo(x, -171); c.lineTo(x, -151); c.stroke(); }
+      const px = Math.sin(t * 3.1) * 6; c.beginPath(); c.arc(px, -268, 20, 0, 7); relleno(c, '#f8fafc'); contorno(c, '#64748b');
+      c.restore(); }
     if (ACC.has('gorroRoto')) { const k = kA('gorroRoto'); c.save(); c.globalAlpha *= k; c.translate(0, -(1 - k) * 60);
       c.beginPath(); c.moveTo(-74, -160); c.bezierCurveTo(-80, -262, 80, -262, 74, -160); c.closePath(); relleno(c, '#7a6a58'); contorno(c);
       if (!LINEA()) { c.fillStyle = '#5b4d3f'; c.beginPath(); c.ellipse(-30, -196, 9, 6, 0.3, 0, 7); c.fill(); c.beginPath(); c.ellipse(34, -184, 7, 5, -0.2, 0, 7); c.fill();
@@ -141,6 +150,18 @@
       if (!LINEA()) { c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.moveTo(-5, -4); c.lineTo(0, -10); c.stroke(); } c.restore(); }
   }
   function accMano(c, hx, hy, t) { // billetes en abanico detrás de la mano derecha (y el mando de consola)
+    if (ACC.has('cucurucho')) { // NUEVO 6-dic: cucurucho de papel con castañas asadas (genérico), la mano redonda lo sujeta; humea con movimiento
+      const k = kA('cucurucho'); c.save(); c.globalAlpha *= k; c.translate(hx + 2, hy - 8); c.rotate(-0.12 + Math.sin(t * 3.4) * 0.04); c.scale(0.5 + 0.5 * k, 0.5 + 0.5 * k);
+      const LC = LINEA() ? (ST.borde || '#4ADE80') : '#6b4f2a';
+      for (const [cx, cy] of [[-26, -66], [0, -74], [26, -66], [-12, -52], [14, -52]]) { c.beginPath(); c.ellipse(cx, cy, 17, 14, 0, 0, 7); relleno(c, '#7c3f1d'); contorno(c, '#3b1d0b', 2.5);
+        if (!LINEA()) { c.fillStyle = '#e7c9a0'; c.beginPath(); c.ellipse(cx + 2, cy - 7, 7, 4, 0.2, 0, 7); c.fill(); } }
+      c.beginPath(); c.moveTo(-50, -54); c.lineTo(50, -54); c.lineTo(4, 64); c.lineTo(-4, 64); c.closePath(); relleno(c, '#e8d9b8'); contorno(c, LC, 4);
+      if (!LINEA()) { c.strokeStyle = 'rgba(70,60,40,.35)'; c.lineWidth = 2; for (let y = -40; y < 40; y += 10) { const w = 44 * (1 - (y + 54) / 118); c.beginPath(); c.moveTo(-w + 6, y); c.lineTo(w - 6, y); c.stroke(); } }
+      c.strokeStyle = LINEA() ? LC : 'rgba(255,255,255,.55)'; c.lineWidth = 4; c.lineCap = 'round';
+      for (let i = 0; i < 2; i++) { const ph = (t * 0.9 + i * 0.5) % 1; c.save(); c.globalAlpha *= Math.sin(ph * Math.PI) * 0.8; c.beginPath(); const bx = -12 + i * 24, by = -96 - ph * 50;
+        c.moveTo(bx, by + 30); c.bezierCurveTo(bx - 14, by + 18, bx + 14, by + 8, bx, by - 6); c.stroke(); c.restore(); }
+      c.restore();
+    }
     if (ACC.has('mando')) { // NUEVO 19-nov: mando de consola genérico (sin marca), la mano redonda lo sujeta por delante
       const k = kA('mando'); c.save(); c.globalAlpha *= k; c.translate(hx - 6, hy + 22); c.rotate(-0.18 + Math.sin(t * 5) * 0.04); c.scale(0.5 + 0.5 * k, 0.5 + 0.5 * k);
       c.beginPath(); c.moveTo(-64, -22); c.quadraticCurveTo(0, -36, 64, -22); c.quadraticCurveTo(92, -16, 96, 22); c.quadraticCurveTo(98, 50, 74, 50);

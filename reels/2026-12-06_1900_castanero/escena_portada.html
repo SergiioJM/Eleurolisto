@@ -1,0 +1,321 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="../../toolkit/mascota/listo2d.js"></script>
+<style>
+@font-face{font-family:"Archivo Black";src:url("../../toolkit/fuentes/archivo-black-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo Black";src:url("../../toolkit/fuentes/archivo-black-latin-ext-400-normal.woff2") format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"JBM";font-weight:400;src:url("../../toolkit/fuentes/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"JBM";font-weight:700;src:url("../../toolkit/fuentes/jetbrains-mono-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"JBM";font-weight:800;src:url("../../toolkit/fuentes/jetbrains-mono-latin-800-normal.woff2") format("woff2")}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0d3b8c}
+canvas{position:absolute;inset:0}
+</style></head>
+<script>window.PORTADA = true;</script>
+<body><canvas id="cv" width="1080" height="1920"></canvas>
+<script>
+// «¿CUÁNTO SE LLEVA…?» #2 · Look R11 PLANO TÉCNICO (plantilla de la serie): hoja de plano azul FIJA con cuadrícula, el cucurucho
+// de castañas dibujado como un plano en sección; cada coste es una cota que se resta (IVA, castañas, fuego y papel, puesto y autónomo),
+// contador «LE QUEDA» que baja y luego sube a «AL DÍA ≈ 120 €»; tique «LO QUE SE LLEVA 1,99 €» + sellos «¡LA MITAD!» y «ES SU SUELDO»;
+// nieve de plano al «frío». Listo 'plano_tecnico' con cucurucho y gorro de lana (accesorios NUEVOS). Movimiento, nunca cambios de luz.
+const TIM = window.TIM, S = TIM.segments, DUR = TIM.total;
+const P = !!window.PORTADA;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, prog = (t, a, d) => clamp((t - a) / d);
+const eout = (k) => 1 - Math.pow(1 - k, 3), eio = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const eback = (k, s = 1.7) => { k = clamp(k); return k <= 0 ? 0 : 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
+const limpia = (w) => w.toLowerCase().replace(/[¿?¡!.,:;…]/g, "");
+const pal = (i, f, n = 0) => { const ws = S[i].words.filter((w) => limpia(w.w) === f); const w = ws[n] || ws[0]; if (!w) console.warn("falta", f); return w ? w.start : S[i].start; };
+const T = {
+  castanero: pal(0, "castañero"), docena0: pal(0, "docena"),
+  s1: S[1].start, cuatro: pal(1, "cuatro"), hacienda: pal(1, "hacienda"), treinta: pal(1, "treinta"), iva: pal(1, "iva"),
+  s2: S[2].start, castanas: pal(2, "castañas"), gramos: pal(2, "gramos"), malas: pal(2, "malas"), euro2: pal(2, "euro"),
+  s3: S[3].start, fuego: pal(3, "fuego"), cucurucho: pal(3, "cucurucho"), veinte: pal(3, "veinte"), puesto: pal(3, "puesto"), autonomo: pal(3, "autónomo"), cuarenta: pal(3, "cuarenta"),
+  s4: S[4].start, quedan: pal(4, "quedan"), dos4: pal(4, "dos"), mitad: pal(4, "mitad"),
+  s5: S[5].start, camarero: pal(5, "camarero"), sueldo: pal(5, "sueldo"), sesenta: pal(5, "sesenta"), ciento: pal(5, "ciento"), pie: pal(5, "pie"), frio: pal(5, "frío"),
+  s6: S[6].start, comenta: pal(6, "comenta"), arbol1: pal(6, "árbol", 0), proximo: pal(6, "próximo"), arbol2: pal(6, "árbol", 1), navidad: pal(6, "navidad"), sigueme: pal(6, "sígueme"),
+};
+const FIN = S[6].start + S[6].dur;
+const cv = document.getElementById("cv"), X = cv.getContext("2d"), W = 1080, H = 1920;
+const CB = (px) => `${px}px "Archivo Black"`, MO = (peso, px) => `${peso} ${px}px JBM`;
+const C = { tinta: "#0a1f4d", linea: "#e0f2fe", ambar: "#F59E0B", verde: "#22C55E", rojo: "#EF4444", azul: "#60a5fa", lila: "#a78bfa", papel: "#f8fafc", fondo: "#0d3b8c", casta: "#8a4b25", castaO: "#3b1d0b" };
+const eur = (v) => v.toFixed(2).replace(".", ",") + " €";
+
+// ---------- utilidades ----------
+function rr(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+function texto(s, x, y, font, color, align = "center", alpha = 1) { if (alpha <= 0) return; X.save(); X.globalAlpha *= alpha; X.font = font; X.fillStyle = color; X.textAlign = align; X.textBaseline = "middle"; X.fillText(s, x, y); X.restore(); }
+function letra(s, x, y, px, fill, borde = C.tinta, bw = 12, align = "center") {
+  X.save(); X.font = CB(px); X.textAlign = align; X.textBaseline = "middle"; X.lineJoin = "round";
+  X.strokeStyle = borde; X.lineWidth = bw; X.strokeText(s, x, y); X.fillStyle = fill; X.fillText(s, x, y); X.restore();
+}
+function flecha(x1, y1, x2, y2, col = C.linea, lw = 3, cab = 14) {
+  X.save(); X.strokeStyle = col; X.fillStyle = col; X.lineWidth = lw; X.beginPath(); X.moveTo(x1, y1); X.lineTo(x2, y2); X.stroke();
+  const a = Math.atan2(y2 - y1, x2 - x1); X.beginPath(); X.moveTo(x2, y2); X.lineTo(x2 - Math.cos(a - 0.4) * cab, y2 - Math.sin(a - 0.4) * cab); X.lineTo(x2 - Math.cos(a + 0.4) * cab, y2 - Math.sin(a + 0.4) * cab); X.closePath(); X.fill(); X.restore();
+}
+function cotaV(x, y0, y1, k, col = C.linea) {
+  if (k <= 0) return; const ym = (y0 + y1) / 2, h = (y1 - y0) / 2 * eout(k);
+  X.save(); X.strokeStyle = col; X.lineWidth = 3; X.beginPath(); X.moveTo(x - 16, y0); X.lineTo(x + 16, y0); X.moveTo(x - 16, y1); X.lineTo(x + 16, y1); X.globalAlpha = clamp(k * 3); X.stroke(); X.restore();
+  flecha(x, ym, x, ym - h, col, 3, 12); flecha(x, ym, x, ym + h, col, 3, 12);
+}
+const hoja = document.createElement("canvas"); hoja.width = W + 200; hoja.height = H + 200;
+(function () {
+  const g = hoja.getContext("2d"); g.fillStyle = C.fondo; g.fillRect(0, 0, hoja.width, hoja.height);
+  for (let i = 0; i < 3000; i++) { const x = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * hoja.width, y = (Math.sin(i * 78.233) * 12345.678 % 1 + 1) % 1 * hoja.height; g.fillStyle = i % 2 ? "rgba(255,255,255,0.035)" : "rgba(0,0,0,0.05)"; g.fillRect(x, y, 3, 3); }
+  g.strokeStyle = "rgba(224,242,254,0.08)"; g.lineWidth = 2; for (let k = 0; k <= hoja.height; k += 40) { g.beginPath(); g.moveTo(0, k); g.lineTo(hoja.width, k); g.stroke(); } for (let k = 0; k <= hoja.width; k += 40) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, hoja.height); g.stroke(); }
+  g.strokeStyle = "rgba(224,242,254,0.16)"; g.lineWidth = 3; for (let k = 0; k <= hoja.height; k += 200) { g.beginPath(); g.moveTo(0, k); g.lineTo(hoja.width, k); g.stroke(); } for (let k = 0; k <= hoja.width; k += 200) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, hoja.height); g.stroke(); }
+})();
+function fondo(camX, camY) { const ox = ((camX % 200) + 200) % 200, oy = ((camY % 200) + 200) % 200; X.drawImage(hoja, -ox, -oy); }
+
+// ---------- iconos de línea ----------
+function icono(tipo, x, y, s = 1, col = C.linea) {
+  X.save(); X.translate(x, y); X.scale(s, s); X.strokeStyle = col; X.fillStyle = col; X.lineWidth = 4; X.lineJoin = "round"; X.lineCap = "round"; X.beginPath();
+  if (tipo === "hacienda") { X.moveTo(-30, -12); X.lineTo(0, -32); X.lineTo(30, -12); X.closePath(); for (const cx of [-20, -7, 7, 20]) { X.moveTo(cx, -8); X.lineTo(cx, 20); } X.moveTo(-32, 26); X.lineTo(32, 26); X.stroke(); }
+  if (tipo === "castana") { X.moveTo(0, -32); X.quadraticCurveTo(30, -22, 28, 6); X.quadraticCurveTo(24, 30, 0, 30); X.quadraticCurveTo(-24, 30, -28, 6); X.quadraticCurveTo(-30, -22, 0, -32); X.stroke(); X.beginPath(); X.moveTo(-22, 14); X.quadraticCurveTo(0, 24, 22, 14); X.stroke(); X.beginPath(); X.moveTo(-8, -14); X.lineTo(8, -2); X.moveTo(8, -14); X.lineTo(-8, -2); X.stroke(); }
+  if (tipo === "fuego") { X.moveTo(0, -34); X.bezierCurveTo(26, -8, 26, 16, 12, 26); X.lineTo(-12, 26); X.bezierCurveTo(-28, 12, -20, -4, -8, -14); X.bezierCurveTo(-6, -2, 2, 0, 0, -34); X.stroke(); X.beginPath(); X.moveTo(0, 2); X.bezierCurveTo(10, 10, 10, 18, 4, 24); X.lineTo(-4, 24); X.bezierCurveTo(-10, 16, -6, 10, 0, 2); X.stroke(); X.beginPath(); X.moveTo(-30, 32); X.lineTo(30, 32); X.stroke(); }
+  if (tipo === "puesto") { X.moveTo(-34, -18); X.lineTo(34, -18); X.lineTo(26, -34); X.lineTo(-26, -34); X.closePath(); X.moveTo(-34, -18); for (let i = 0; i < 4; i++) X.quadraticCurveTo(-34 + i * 17 + 8.5, -8, -34 + (i + 1) * 17, -18); X.moveTo(-26, -12); X.lineTo(-26, 30); X.moveTo(26, -12); X.lineTo(26, 30); X.stroke(); X.beginPath(); X.rect(-32, 8, 64, 16); X.stroke(); }
+  X.restore();
+}
+
+// ---------- el cucurucho (plano en sección) ----------
+const G = { cx: 290, top: 700, bot: 1160, wt: 380, wb: 130 };
+const LIQ0 = 712, LIQ1 = 1152, PRECIO = 4.0, PXE = (LIQ1 - LIQ0) / PRECIO;
+const hw = (y) => lerp(G.wt / 2, G.wb / 2, (y - G.top) / (G.bot - G.top));
+const CORTES = [
+  { n: "HACIENDA", d: "IVA 10 %", v: 0.36, col: C.rojo, ico: "hacienda", tn: () => T.hacienda, tv: () => T.treinta, row: 400 },
+  { n: "CASTAÑAS", d: "200 g + las malas", v: 1.05, col: C.ambar, ico: "castana", tn: () => T.castanas, tv: () => T.euro2, row: 530 },
+  { n: "FUEGO", d: "carbón y cucurucho", v: 0.20, col: C.lila, ico: "fuego", tn: () => T.fuego, tv: () => T.veinte, row: 660 },
+  { n: "PUESTO", d: "licencia y autónomo", v: 0.40, col: C.azul, ico: "puesto", tn: () => T.puesto, tv: () => T.cuarenta, row: 790 },
+];
+let acu = 0; for (const c of CORTES) { c.y0 = LIQ0 + acu * PXE; acu += c.v; c.y1 = LIQ0 + acu * PXE; }
+const QUEDA = Math.round((PRECIO - acu) * 100) / 100; // 1,99
+const YB0 = LIQ0 + acu * PXE;
+function trazoCono(inset = 0) { X.beginPath(); X.moveTo(G.cx - G.wt / 2 + inset, G.top); X.lineTo(G.cx + G.wt / 2 - inset, G.top); X.lineTo(G.cx + G.wb / 2 - inset, G.bot - inset); X.lineTo(G.cx - G.wb / 2 + inset, G.bot - inset); X.closePath(); }
+function castana(x, y, r, rot = 0, tostada = 1) {
+  X.save(); X.translate(x, y); X.rotate(rot); X.beginPath(); X.moveTo(0, -r * 1.05); X.quadraticCurveTo(r * 1.05, -r * 0.7, r * 0.95, r * 0.2); X.quadraticCurveTo(r * 0.8, r, 0, r); X.quadraticCurveTo(-r * 0.8, r, -r * 0.95, r * 0.2); X.quadraticCurveTo(-r * 1.05, -r * 0.7, 0, -r * 1.05);
+  X.fillStyle = C.casta; X.fill(); X.lineWidth = 3; X.strokeStyle = C.castaO; X.stroke();
+  X.beginPath(); X.ellipse(0, r * 0.62, r * 0.7, r * 0.3, 0, 0, Math.PI); X.fillStyle = "#d9b98c"; X.fill();
+  if (tostada) { X.strokeStyle = "#f3dcb4"; X.lineWidth = 3; X.lineCap = "round"; X.beginPath(); X.moveTo(-r * 0.32, -r * 0.5); X.lineTo(r * 0.32, -r * 0.05); X.moveTo(r * 0.32, -r * 0.5); X.lineTo(-r * 0.32, -r * 0.05); X.stroke(); }
+  X.restore();
+}
+const MONTON = [[-120, -18, 0.3], [-62, -30, -0.2], [0, -36, 0.1], [62, -30, 0.25], [120, -18, -0.3], [-92, -58, -0.1], [-30, -66, 0.2], [32, -66, -0.25], [92, -58, 0.15], [-2, -96, 0.05]];
+function rayado(y0, y1, col, k) {
+  if (k <= 0) return; X.save(); X.beginPath(); X.rect(0, y0, W, y1 - y0); X.clip();
+  X.globalAlpha = 0.86 * k; X.fillStyle = col; X.fillRect(0, y0, W, y1 - y0);
+  X.globalAlpha = 0.35 * k; X.strokeStyle = "#fff"; X.lineWidth = 3; for (let x = -200; x < 700; x += 18) { X.beginPath(); X.moveTo(x, y1); X.lineTo(x + (y1 - y0), y0); X.stroke(); } X.restore();
+}
+function cono(t, ks) {
+  // humo (movimiento suave, sin destellos)
+  X.save(); X.strokeStyle = "rgba(224,242,254,0.55)"; X.lineWidth = 5; X.lineCap = "round";
+  for (let i = 0; i < 3; i++) { const ph = (t * 0.55 + i / 3) % 1, bx = G.cx - 70 + i * 70, by = G.top - 110 - ph * 120;
+    X.save(); X.globalAlpha = Math.sin(ph * Math.PI) * 0.8; X.beginPath(); X.moveTo(bx, by + 60); X.bezierCurveTo(bx - 24, by + 36, bx + 24, by + 18, bx, by - 8); X.stroke(); X.restore(); }
+  X.restore();
+  // montón de castañas que asoma por arriba
+  MONTON.forEach(([dx, dy, r], i) => castana(G.cx + dx, G.top + dy + Math.sin(t * 2 + i) * 1.5, 30, r));
+  // interior en sección
+  X.save(); trazoCono(8); X.clip();
+  X.fillStyle = "#4a2a16"; X.fillRect(0, LIQ0 - 20, W, LIQ1 - LIQ0 + 60);
+  for (let r = 0, y = LIQ0 + 26; y < LIQ1 + 30; r++, y += 50) for (let x = G.cx - 200 + (r % 2) * 28; x < G.cx + 210; x += 56) castana(x, y, 22, Math.sin(x * 0.7 + y) * 0.5, 0);
+  CORTES.forEach((c, j) => rayado(c.y0, c.y1, c.col, ks[j]));
+  rayado(YB0, LIQ1 + 30, C.verde, ks[4]);
+  X.restore();
+  // papel del cucurucho (doble línea de plano) y punta doblada
+  X.save(); X.lineJoin = "round"; X.strokeStyle = C.linea; X.lineWidth = 7; trazoCono(0); X.stroke();
+  X.lineWidth = 2; X.globalAlpha = 0.6; trazoCono(14); X.stroke(); X.globalAlpha = 1;
+  X.lineWidth = 5; X.beginPath(); X.moveTo(G.cx - G.wb / 2, G.bot); X.lineTo(G.cx + 6, G.bot + 62); X.lineTo(G.cx + G.wb / 2, G.bot); X.stroke();
+  X.setLineDash([8, 8]); X.lineWidth = 3; X.beginPath(); X.moveTo(G.cx - G.wt / 2 + 30, G.top); X.lineTo(G.cx + 10, G.bot); X.stroke(); X.restore();
+  CORTES.forEach((c, j) => { if (ks[j] > 0) { X.save(); X.setLineDash([10, 8]); X.strokeStyle = C.linea; X.lineWidth = 3; X.globalAlpha = clamp(ks[j] * 2); X.beginPath(); X.moveTo(G.cx - hw(c.y1) - 14, c.y1); X.lineTo(G.cx + hw(c.y1) + 14, c.y1); X.stroke(); X.restore(); } });
+}
+
+// ---------- tique y sellos ----------
+function sello(s, x, y, rot, col, k, w = 410) {
+  if (k <= 0) return; const e = lerp(1.9, 1, eout(k)); X.save(); X.translate(x, y); X.rotate(rot); X.scale(e, e); X.globalAlpha = clamp(k * 2.5);
+  rr(-w / 2, -40, w, 80, 10); X.fillStyle = "rgba(255,255,255,0.88)"; X.fill(); X.lineWidth = 7; X.strokeStyle = col; X.stroke();
+  texto(s, 0, 3, CB(38), col); X.restore();
+}
+function tique(t) {
+  const L = 640 * eio(prog(t, T.s4 - 0.15, T.dos4 - T.s4 + 0.2)); if (L <= 0) return;
+  const x0 = 572, w = 456, y0 = 330;
+  X.save(); rr(x0 - 20, y0 - 30, w + 40, 44, 14); X.fillStyle = "#1e293b"; X.fill(); X.lineWidth = 4; X.strokeStyle = C.linea; X.stroke(); X.restore();
+  X.save(); X.beginPath(); X.rect(x0, y0, w, L); X.clip();
+  X.fillStyle = "rgba(0,0,0,0.25)"; X.fillRect(x0 + 10, y0 + 10, w, 640);
+  X.fillStyle = C.papel; X.beginPath(); X.moveTo(x0, y0); X.lineTo(x0 + w, y0); X.lineTo(x0 + w, y0 + 628);
+  for (let k = 0; k <= 19; k++) X.lineTo(x0 + w - k * (w / 19), y0 + (k % 2 ? 640 : 628)); X.closePath(); X.fill();
+  const ink = "#111827", L1 = (s, y, col = ink, peso = 700) => texto(s, x0 + 22, y0 + y, MO(peso, 24), col, "left");
+  texto("PUESTO DE CASTAÑAS", x0 + w / 2, y0 + 44, MO(800, 26), ink);
+  texto("- - - - - - - - - - - - - - -", x0 + w / 2, y0 + 80, MO(400, 24), "#64748b");
+  L1("DOCENA (IVA incl.)     4,00 €", 116);
+  L1("IVA 10 %              −0,36 €", 158, "#b91c1c");
+  L1("CASTAÑAS              −1,05 €", 200);
+  L1("FUEGO Y PAPEL         −0,20 €", 242);
+  L1("PUESTO Y AUTÓNOMO     −0,40 €", 284);
+  texto("= = = = = = = = = = = = = = =", x0 + w / 2, y0 + 322, MO(400, 24), "#64748b");
+  texto("LO QUE SE LLEVA", x0 + w / 2, y0 + 372, CB(42), ink);
+  const kv = eback(prog(t, T.dos4 - 0.1, 0.35), 2.2);
+  if (kv > 0) { X.save(); X.translate(x0 + w / 2, y0 + 470); X.scale(kv, kv); texto(eur(QUEDA), 0, 0, CB(120), "#15803d"); X.restore(); }
+  texto("por docena · cálculo aproximado", x0 + w / 2, y0 + 560, MO(700, 22), "#475569");
+  X.restore();
+  sello("ES SU SUELDO", x0 + w / 2 + 10, y0 + 616, 0.06, "#dc2626", prog(t, T.sueldo - 0.15, 0.3), 420);
+}
+
+// ---------- nieve de plano (al «frío») ----------
+function nieve(t) {
+  const k = prog(t, T.pie - 0.3, 0.7); if (k <= 0) return;
+  X.save(); X.globalAlpha = 0.7 * k; X.strokeStyle = C.linea; X.lineWidth = 3; X.lineCap = "round";
+  for (let i = 0; i < 28; i++) { const sp = 90 + (i % 5) * 26, x0 = (i * 137.5) % W, y = ((t - T.pie + 0.3) * sp + i * 211) % 1500 + 180, x = x0 + Math.sin(t * 1.3 + i) * 22, r = 6 + (i % 3) * 3;
+    X.save(); X.translate(x, y); X.rotate(t * 0.8 + i); X.beginPath(); for (let a = 0; a < 3; a++) { const an = a * Math.PI / 3; X.moveTo(-Math.cos(an) * r, -Math.sin(an) * r); X.lineTo(Math.cos(an) * r, Math.sin(an) * r); } X.stroke(); X.restore(); }
+  X.restore();
+}
+
+// ---------- plano A: la docena desmontada ----------
+function planoA(t) {
+  const kHook = 1 - eio(prog(t, T.s1 - 0.2, 0.5));
+  if (kHook > 0 && !P) {
+    X.save(); X.translate(0, -(1 - kHook) * 520); X.globalAlpha = clamp(kHook * 1.6);
+    const kb = 0.9 + 0.1 * eback(prog(t, 0, 0.35), 2.5);
+    X.save(); X.translate(W / 2, 360); X.scale(kb, kb); letra("¿CUÁNTO SE LLEVA", 0, 0, 82, "#fff", C.tinta, 14); X.restore();
+    const kc = 0.9 + 0.1 * eback(prog(t, T.castanero - 0.15, 0.3), 2.4);
+    X.save(); X.translate(W / 2, 492); X.rotate(-0.03); X.scale(kc, kc); letra("EL CASTAÑERO?", 0, 0, 112, C.ambar, C.tinta, 18); X.restore();
+    X.restore();
+  }
+  const ks = CORTES.map((c) => eout(prog(t, c.tv() - 0.12, 0.45)));
+  ks.push(eout(prog(t, T.quedan - 0.1, 0.5)));
+  cono(t, ks);
+  // cota del cucurucho y precio (gancho)
+  const kp = P ? 1 : 1 - eio(prog(t, T.hacienda - 0.3, 0.4));
+  if (kp > 0) { X.save(); X.globalAlpha = kp;
+    cotaV(G.cx - G.wt / 2 - 34, G.top, G.bot, P ? 1 : 0.6 + 0.4 * prog(t, 0, 0.5));
+    texto("12 uds", G.cx - G.wt / 2 - 34, G.top - 28, MO(700, 24), C.linea);
+    const ke = P ? 1 : 0.9 + 0.1 * eback(prog(t, 0, 0.4), 2.2), bob = Math.sin(t * 4) * 6;
+    X.save(); X.translate(712, 860 + bob); X.rotate(-0.04); X.scale(ke, ke);
+    rr(-160, -62, 320, 124, 16); X.fillStyle = "rgba(10,31,77,0.92)"; X.fill(); X.lineWidth = 5; X.strokeStyle = C.linea; X.stroke();
+    texto("PAGAS · LA DOCENA", 0, -32, MO(800, 22), C.linea); texto("4,00 €", 0, 18, CB(64), C.ambar); X.restore();
+    flecha(552, 880, G.cx + G.wt / 2 + 14, 900, C.linea, 4, 16);
+    if (!P) { const kq = eback(prog(t, T.docena0 - 0.1, 0.35), 2.4); if (kq > 0) { X.save(); X.translate(712, 1000); X.scale(kq, kq); texto("→ ¿PARA ÉL?", 0, 0, CB(40), "#fff"); X.restore(); } }
+    X.restore(); }
+  if (P) return;
+  // contador encima del cucurucho: LE QUEDA (baja) → AL DÍA (sube)
+  const kc = eout(prog(t, T.s1 - 0.1, 0.45));
+  if (kc > 0) {
+    let v = PRECIO; CORTES.forEach((c) => { v -= c.v * eio(prog(t, c.tv() - 0.1, 0.45)); }); v = Math.max(v, QUEDA);
+    let golpe = 0; CORTES.forEach((c) => { const u = t - (c.tv() + 0.3); if (u > 0 && u < 0.3) golpe = Math.max(golpe, Math.sin(u / 0.3 * Math.PI)); });
+    const kd = eio(prog(t, T.sesenta - 0.05, T.ciento - T.sesenta + 0.5)), dia = t > T.sesenta - 0.05;
+    const fin = t > T.quedan - 0.1, col = dia ? C.ambar : fin ? C.verde : (v < PRECIO - 0.01 ? "#fff" : C.ambar);
+    let lab = t < T.treinta ? "TU DOCENA" : "LE QUEDA AL CASTAÑERO", val = eur(v);
+    if (dia) { lab = "AL DÍA · 60 DOCENAS"; const d = lerp(QUEDA, 120, kd); val = kd >= 1 ? "≈ 120 €" : (d < 10 ? eur(d) : Math.round(d) + " €"); const u = t - (T.ciento + 0.45); if (u > 0 && u < 0.3) golpe = Math.sin(u / 0.3 * Math.PI); }
+    X.save(); X.translate(G.cx, 556 + (1 - kc) * 40); X.globalAlpha = kc;
+    texto(lab, 0, -52, MO(800, 26), C.linea);
+    const e = 1 + 0.08 * golpe + (fin && !dia ? 0.06 * eback(prog(t, T.quedan - 0.1, 0.35)) : 0); X.scale(e, e);
+    letra(val, 0, 16, 92, col, C.tinta, 14); X.restore();
+  }
+  // cotas y fichas de cada coste
+  CORTES.forEach((c, j) => {
+    const kn = prog(t, c.tn() - 0.12, 0.4), kv = eback(prog(t, c.tv() - 0.12, 0.35), 2.4);
+    if (kn <= 0) return; const hide = 1 - eio(prog(t, T.s4 - 0.3, 0.4));
+    if (hide <= 0) return;
+    X.save(); X.globalAlpha = hide;
+    const xc = G.cx + G.wt / 2 + 26 + (j % 2) * 26; cotaV(xc, c.y0, c.y1, kn, c.col);
+    const ym = (c.y0 + c.y1) / 2, kl = eout(kn);
+    X.save(); X.setLineDash([8, 7]); X.strokeStyle = C.linea; X.lineWidth = 3; X.globalAlpha *= clamp(kn * 2); X.beginPath(); X.moveTo(xc + 8, ym); X.lineTo(lerp(xc + 8, 540, kl), lerp(ym, c.row, kl)); X.lineTo(lerp(xc + 8, 572, kl), lerp(ym, c.row, kl)); X.stroke(); X.restore();
+    X.save(); X.translate((1 - kl) * 120, 0); X.globalAlpha *= clamp(kn * 2.5);
+    rr(572, c.row - 56, 462, 112, 14); X.fillStyle = "rgba(10,31,77,0.9)"; X.fill(); X.lineWidth = 4; X.strokeStyle = c.col; X.stroke();
+    icono(c.ico, 626, c.row + 2, 1.05, c.col);
+    texto(c.n + " · " + c.d, 676, c.row - 26, MO(800, 19), C.linea, "left");
+    if (kv > 0) { X.save(); X.translate(676, c.row + 24); X.scale(kv, kv); texto("−" + eur(c.v), 0, 0, CB(52), c.col, "left"); X.restore(); }
+    X.restore(); X.restore();
+  });
+  tique(t);
+  sello("¡LA MITAD!", G.cx, 1050, -0.12, "#15803d", prog(t, T.mitad - 0.15, 0.3), 330);
+}
+
+// ---------- plano B: comenta ÁRBOL + el próximo ----------
+function arbol(x, y, s, k) {
+  if (k <= 0) return; X.save(); X.translate(x, y); X.scale(s, s); X.globalAlpha = clamp(k * 2); X.strokeStyle = C.linea; X.lineWidth = 4; X.lineJoin = "round";
+  const d = eout(k); X.setLineDash([600 * d, 600]);
+  X.beginPath(); X.moveTo(0, -110); X.lineTo(-45, -40); X.lineTo(-25, -40); X.lineTo(-65, 20); X.lineTo(-35, 20); X.lineTo(-80, 80); X.lineTo(80, 80); X.lineTo(35, 20); X.lineTo(65, 20); X.lineTo(25, -40); X.lineTo(45, -40); X.closePath(); X.stroke();
+  X.setLineDash([]); X.strokeRect(-14, 80, 28, 30); X.restore();
+  X.save(); X.translate(x, y); X.scale(s, s); X.globalAlpha = clamp(k * 2); cotaV(-110, -110, 110, k); X.restore();
+}
+function planoB(t) {
+  const k1 = prog(t, T.s6 - 0.2, 0.4);
+  X.save(); X.globalAlpha = clamp(k1 * 2); letra("COMENTA", W / 2, 350, 92, "#fff", C.tinta, 15); X.restore();
+  const ka = eback(prog(t, T.arbol1 - 0.1, 0.35), 2.4), pulso = 1 + 0.04 * Math.sin(Math.max(0, t - T.arbol1) * 6);
+  if (ka > 0) { X.save(); X.translate(W / 2, 500); X.scale(ka * pulso, ka * pulso);
+    rr(-330 + 10, -82 + 12, 660, 164, 30); X.fillStyle = "rgba(0,0,0,0.35)"; X.fill();
+    rr(-330, -82, 660, 164, 30); X.fillStyle = "rgba(10,31,77,0.96)"; X.fill(); X.lineWidth = 9; X.strokeStyle = C.verde; X.stroke();
+    texto("«ÁRBOL»", 0, 6, CB(112), C.verde); X.restore(); }
+  const kc = eout(prog(t, T.proximo - 0.25, 0.4));
+  if (kc > 0) { X.save(); X.globalAlpha = kc; X.translate(0, (1 - kc) * 40);
+    rr(40, 650, 1000, 270, 18); X.fillStyle = "rgba(10,31,77,0.94)"; X.fill(); X.lineWidth = 5; X.strokeStyle = C.linea; X.stroke();
+    texto("Y EL PRÓXIMO, EL #3:", 600, 694, MO(800, 28), C.ambar);
+    texto("¿CUÁNTO SE LLEVA", 600, 752, CB(44), "#fff", "center", eout(prog(t, T.proximo, 0.35)));
+    const kb = eout(prog(t, T.arbol2 - 0.15, 0.35)); texto("EL QUE TE VENDE", 600, 810, CB(44), "#fff", "center", kb); texto("EL ÁRBOL DE NAVIDAD?", 600, 868, CB(44), C.verde, "center", kb); X.restore();
+    arbol(140, 790, 0.62, prog(t, T.arbol2 - 0.2, 0.7)); }
+}
+
+// ---------- subtítulos (rótulo de plano) ----------
+function subtitulos(t) {
+  if (P) return; let si = S.findIndex((s, k) => t >= s.start - 0.05 && (k === S.length - 1 || t < S[k + 1].start - 0.05)); if (si < 0) return;
+  const ws = S[si].words; let wi = ws.findIndex((w, k) => t >= w.start - 0.03 && (k === ws.length - 1 || t < ws[k + 1].start - 0.03)); if (wi < 0) wi = 0;
+  const trozos = []; let cur = [];
+  ws.forEach((w, k) => { const len = cur.map((x) => ws[x].w).join(" ").length; if (cur.length && len + w.w.length > 22) { trozos.push(cur); cur = []; } cur.push(k); }); if (cur.length) trozos.push(cur);
+  const tr = trozos.find((g) => g.includes(wi)) || trozos[0];
+  X.font = CB(48); const partes = tr.map((k) => ws[k].w.toUpperCase()); const sp = 24;
+  const anchos = partes.map((p) => X.measureText(p).width), total = anchos.reduce((a, b) => a + b, 0) + sp * (partes.length - 1);
+  const y = 1322, bw = Math.max(520, total + 80);
+  X.save(); X.translate(W / 2, y);
+  rr(-bw / 2, -58, bw, 112, 8); X.fillStyle = "rgba(10,31,77,0.95)"; X.fill(); X.lineWidth = 4; X.strokeStyle = C.linea; X.stroke();
+  X.strokeStyle = "rgba(224,242,254,0.5)"; X.lineWidth = 2; for (const sx of [-1, 1]) { X.beginPath(); X.moveTo(sx * (bw / 2 + 14), -40); X.lineTo(sx * (bw / 2 + 14), 36); X.stroke(); }
+  let x = -total / 2; partes.forEach((p, j) => { const k = tr[j]; const act = k === wi; const pas = k < wi;
+    X.textAlign = "left"; X.textBaseline = "middle"; X.font = CB(48); X.fillStyle = act ? C.ambar : pas ? "#fff" : "rgba(255,255,255,0.4)";
+    const e = act ? 1 + 0.07 * (1 - prog(t, ws[k].start, 0.15)) : 1; X.save(); X.translate(x + anchos[j] / 2, -2); X.scale(e, e); X.fillText(p, -anchos[j] / 2, 0); X.restore(); x += anchos[j] + sp; });
+  X.restore();
+}
+
+function renderAt(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1;
+  const kPan = P ? 0 : eio(prog(t, T.s6 - 0.45, 1.1));
+  const camX = kPan * W, camY = Math.sin(t * 0.35) * 18;
+  fondo(camX, camY);
+  if (P) { X.save(); X.translate(150, 440); X.scale(1.25, 1.25); X.translate(-G.cx + 290 - 150, -G.top + 700 - 380); planoA(0.9); X.restore(); }
+  else {
+    if (kPan < 1) { X.save(); X.translate(-camX, 0); planoA(t); X.restore(); }
+    if (kPan > 0) { X.save(); X.translate(W - camX, 0); planoB(t); X.restore(); }
+    nieve(t);
+  }
+  if (!P) { X.save(); X.translate(W / 2, 236); rr(-330, -40, 660, 80, 6); X.fillStyle = "rgba(10,31,77,0.95)"; X.fill(); X.lineWidth = 4; X.strokeStyle = C.linea; X.stroke();
+    rr(-320, -30, 640, 60, 4); X.lineWidth = 2; X.stroke(); X.beginPath(); X.moveTo(190, -30); X.lineTo(190, 30); X.stroke();
+    texto("¿CUÁNTO SE LLEVA…?", -66, 3, MO(800, 34), "#fff"); texto("#2", 255, 3, CB(36), C.ambar); X.restore(); }
+
+  // --- LISTO (modelado 'plano_tecnico'; accesorios NUEVOS: cucurucho y gorro de lana) ---
+  const o = { x: 920, y: 1252, s: 0.62, t, estilo: "plano_tecnico", expr: "normal", pose: "reposo", mira: [-0.6, -0.2], acc: [], accK: {} };
+  const frio = t > T.pie - 0.25;
+  if (t < T.s1) { o.x = 880; o.y = 1250; o.s = 0.8; o.acc = ["cucurucho"];
+    if (t < T.castanero - 0.1) { o.anim = "rebote"; o.animT = t + 0.3; } else { o.anim = "salto"; o.animT = t - T.castanero + 0.1; }
+    o.pose = t < T.castanero ? "brazosAbiertos" : "pulgar"; o.expr = t < T.castanero ? "sorpresa" : "idea"; }
+  else if (t < T.s2) { o.pose = "senalaIzq"; o.expr = t < T.treinta ? "normal" : "preocupado"; if (t > T.treinta) { o.anim = "temblor"; o.animT = t - T.treinta; } }
+  else if (t < T.s3) { o.pose = t < T.euro2 ? "moneda" : "brazosAbiertos"; o.expr = t < T.euro2 ? "normal" : "sorpresa"; if (t > T.euro2 - 0.1) { o.anim = "salto"; o.animT = t - T.euro2 + 0.1; } }
+  else if (t < T.s4) { o.pose = t < T.puesto ? "piensa" : "brazosCruzados"; o.expr = t < T.puesto ? "idea" : "preocupado"; }
+  else if (t < T.s5) { o.pose = "celebra"; o.expr = "feliz"; if (t < T.mitad - 0.1) { o.anim = "salto"; o.animT = t - T.dos4 + 0.1; } else { o.anim = "giro"; o.animT = t - T.mitad + 0.1; } }
+  else if (t < T.s6 - 0.45) {
+    if (t < T.sesenta - 0.1) { o.pose = "manosCadera"; o.expr = "normal"; }
+    else if (!frio) { o.pose = "senalaIzq"; o.expr = "idea"; o.mira = [-0.8, -0.6]; }
+    else { o.pose = "brazosCruzados"; o.expr = "preocupado"; o.anim = "temblor"; o.animT = t - T.pie; } }
+  else if (t < T.s6 + 0.2) { o.x = 900; o.s = 0.66; o.anim = "salto"; o.animT = t - T.s6 + 0.45; o.pose = "senalaIzq"; o.expr = "idea"; o.mira = [-0.7, -0.6]; }
+  else { o.x = 935; o.s = 0.68;
+    if (t < T.proximo) { o.pose = "senalaIzq"; o.expr = "feliz"; o.mira = [-0.7, -0.6]; }
+    else if (t < T.proximo + 0.9) { o.anim = "giro"; o.animT = t - T.proximo; o.pose = "saludo"; o.expr = "feliz"; }
+    else if (t < FIN - 1.0) { o.pose = "pulgar"; o.expr = "guino"; }
+    else { o.pose = "senalaIzq"; o.expr = "feliz"; } }
+  if (frio) { o.acc.push("gorroLana"); o.accK.gorroLana = prog(t, T.pie - 0.25, 0.4); }
+  if (P) { o.anim = null; o.x = 800; o.y = 1600; o.s = 1.0; o.pose = "pulgar"; o.expr = "sorpresa"; o.mira = [-0.6, -0.3]; o.acc = ["cucurucho"]; o.accK = {}; }
+  Listo2D.dibujar(X, o);
+  if (!P) { const ks = prog(t, FIN - 1.15, 0.35); if (ks > 0) { const press = prog(t, FIN - 0.45, 0.12) * (1 - prog(t, FIN - 0.2, 0.15));
+    X.save(); X.translate(430, 1205); const e = eback(ks, 2) * (1 - 0.08 * press); X.scale(e, e); rr(-200, -50, 400, 100, 50); X.fillStyle = C.linea; X.fill(); X.lineWidth = 6; X.strokeStyle = C.tinta; X.stroke();
+    texto("+ SEGUIR", 0, 3, CB(46), C.tinta); X.restore(); } }
+  subtitulos(t);
+  if (!P) { texto("CÁLCULO APROXIMADO · docena de 4 € con IVA (10 %) · castaña a 4,76 €/kg (mercas, 20-nov)", W / 2, 1404, MO(700, 17), "rgba(224,242,254,0.75)");
+    texto("supuestos: 12 castañas ≈ 200 g, 10 % de merma, 60 docenas al día · educativo", W / 2, 1428, MO(400, 17), "rgba(224,242,254,0.7)");
+    texto("@eleurolisto", W / 2, 1470, CB(30), "rgba(224,242,254,0.65)"); }
+}
+window.DURACION = DUR;
+window.renderAt = renderAt;
+Promise.all([document.fonts.load('40px "Archivo Black"'), document.fonts.load("800 30px JBM"), document.fonts.load("700 30px JBM"), document.fonts.load("400 20px JBM")]).then(() => document.fonts.ready).then(() => { renderAt(0); window.listo = true; });
+</script></body></html>
