@@ -1,0 +1,72 @@
+{
+ "fecha": "4 dic 2026",
+ "fuente": "Eurostat (1-dic) vía Reuters y EITB · Banco de España · Reuters y Rankia (BCE)",
+ "etiqueta": "TUS 3 DÍAS EN 1 POST",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titular": "La inflación baja… pero tu compra <em>no</em> se abarata",
+   "bajada": "Europa cierra noviembre en el 3,7&nbsp;% y aun así el BCE prepara otra subida de tipos. Qué ha pasado y las fechas de diciembre que te tocan el bolsillo."
+  },
+  {
+   "tipo": "vs",
+   "etiqueta": "INFLACIÓN DE NOVIEMBRE",
+   "titulo": "Cuánto suben los precios en un año",
+   "izq": {
+    "lab": "EUROZONA",
+    "icono": "🇪🇺",
+    "nombre": "Octubre: 4,0&nbsp;%",
+    "cifra": "3,7&nbsp;%",
+    "texto": "se esperaba un 3,9&nbsp;%",
+    "color": "azul"
+   },
+   "der": {
+    "lab": "ESPAÑA",
+    "icono": "🇪🇸",
+    "nombre": "Octubre: 4,9&nbsp;%",
+    "cifra": "4,1&nbsp;%",
+    "texto": "por encima de la media europea",
+    "color": "rojo"
+   },
+   "nota": "Baja sobre todo por la energía, que aun así sigue un <em>18,1&nbsp;% más cara</em> que hace un año en la eurozona. Sin energía ni alimentos, la inflación queda en el 2,4&nbsp;%."
+  },
+  {
+   "tipo": "mito",
+   "etiqueta": "MITO VS REALIDAD",
+   "mito": "Si la inflación baja, los precios bajan",
+   "realidad": "Que la inflación baje significa que los precios suben <em>más despacio</em>, no que bajen. En España, lo que hace un año costaba 100&nbsp;€ hoy cuesta de media 104,10&nbsp;€.",
+   "nota": "Para que algo se abarate de verdad, la inflación tendría que ser negativa: eso se llama deflación."
+  },
+  {
+   "tipo": "cifra",
+   "etiqueta": "LO QUE VIENE: EL BCE",
+   "cifra": "2,75&nbsp;%",
+   "cifraTam": 200,
+   "texto": "es donde se espera que el BCE deje los tipos el 17 de diciembre (hoy, 2,50&nbsp;%)",
+   "nota": "Sería la <em>3.ª subida del año</em>: la inflación (3,7&nbsp;%) sigue casi al doble del objetivo del BCE (2&nbsp;%). El euríbor ya lo nota: <em>3,314&nbsp;%</em> de media en noviembre, dato oficial del Banco de España (octubre: 3,239&nbsp;%)."
+  },
+  {
+   "tipo": "puntos",
+   "etiqueta": "APUNTA ESTAS FECHAS",
+   "titulo": "Diciembre y tu bolsillo",
+   "puntos": [
+    "<em>9 dic</em> · La Fed decide los tipos en EE. UU. (mueve bolsas y dólar)",
+    "<em>15 dic</em> · IPC definitivo de noviembre: confirma la subida de las pensiones (+3,5&nbsp;%)",
+    "<em>17 dic</em> · Decide el BCE: se espera subida al 2,75&nbsp;%",
+    "<em>31 dic</em> · Se acaba la rebaja de 20 cént./l de la gasolina y el gasóleo (si no se prorroga)",
+    "<em>Enero</em> · Suben el salario mínimo (1.286&nbsp;€) y las pensiones (+3,5&nbsp;%)"
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "etiqueta": "QUÉ SIGNIFICA PARA TI",
+   "titulo": "3 cosas en 5 minutos",
+   "puntos": [
+    "¿Hipoteca variable? Mira <em>cuándo se revisa</em>: el euríbor está 1,1 puntos más alto que hace un año",
+    "¿Ahorros parados al 0&nbsp;%? Con la inflación al 4,1&nbsp;%, cada 1.000&nbsp;€ pierden <em>casi 40&nbsp;€</em> de poder de compra en un año",
+    "Guarda este post y vuelve el <em>17 de diciembre</em> para ver qué decide el BCE"
+   ],
+   "cta": "Mándaselo a quien dice que «ya está bajando todo» 🛒"
+  }
+ ]
+}
