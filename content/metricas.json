@@ -870,6 +870,40 @@
     "comp": 0,
     "guard": 0
    }
+  },
+  {
+   "id": "2026-12-04_1900_fire_regla_4",
+   "fecha": "2026-12-04",
+   "hora": "19:00",
+   "tema": "Polémica #1: FIRE y la regla del 4 %",
+   "pilar": "Inversión",
+   "look": "Terminal de bolsa",
+   "voz": "local v1",
+   "dur": 32.4,
+   "gancho": "¿Dejar de trabajar con 500.000 €?",
+   "serie": "Polémica",
+   "cta": "palabra",
+   "portada": true,
+   "ig": {
+    "code": "DgiS1zCzXgW",
+    "mediaId": "18114218171211183",
+    "vistas": 0,
+    "visto": null,
+    "skip": null,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0
+   },
+   "tt": {
+    "id": "7715509750401748263",
+    "post_vidiq": "0e510330-0223-4d65-bed4-0bd9c66e75b5",
+    "vistas": 0,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0
+   }
   }
  ],
  "posts": [

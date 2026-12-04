@@ -33,24 +33,25 @@ Actualizado: 2026-11-30 21:30 (Madrid; IG con vidiq_instagram_my_post_analytics,
 | 25 | 12-01 19:00 | Pagar a plazos: ¿1.000 € o 1.500 €? (revolving, cuota mínima) | R1 monigotes | local k_santa | Tus regalos: ¿1.000 € o 1.500 €? | 0+0 | 50 | 0 | 0 | 0 | **18** |
 | 26 | 12-02 19:00 | Lo que se queda Hacienda #1: Wallapop | R9 cómic | local v1 | ¿Cuánto se queda Hacienda de lo que vendes en Wallapop? | 0+0 | 50 | 0 | 0 | 0 | **18** |
 | 27 | 12-03 19:00 | ¿Cuánto se lleva…? #1: el bar de tu caña | R11 plano técnico | local k_santa | ¿Cuánto se lleva el bar de tu caña? | 0+0 | 50 | 0 | 0 | 0 | **18** |
+| 28 | 12-04 19:00 | Polémica #1: FIRE y la regla del 4 % | Terminal de bolsa | local v1 | ¿Dejar de trabajar con 500.000 €? | 0+0 | 50 | 0 | 0 | 0 | **18** |
 
 ## Comparativas automáticas (media de la puntuación TOTAL)
 
-- **Voz premium (Javier/ElevenLabs) vs local:** premium: 57 (n=19) · local: 35 (n=8)
-- **3D vs 2D:** 3D: 55 (n=6) · 2D/otros: 49 (n=21)
-- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 46 (n=14) · afirmación: 54 (n=13)
-- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 50 (n=23)
-- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 47 (n=13)
+- **Voz premium (Javier/ElevenLabs) vs local:** premium: 57 (n=19) · local: 33 (n=9)
+- **3D vs 2D:** 3D: 55 (n=6) · 2D/otros: 47 (n=22)
+- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 44 (n=15) · afirmación: 54 (n=13)
+- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 48 (n=24)
+- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 45 (n=14)
 
 **Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
 
 - Cuánto se lleva: TOTAL medio 18 (n=1) · vistas IG+TT 0 · comentarios 0 · compartidos 0
 - Hacienda: TOTAL medio 18 (n=1) · vistas IG+TT 0 · comentarios 0 · compartidos 0
 - Lo que se queda Hacienda: TOTAL medio 63 (n=1) · vistas IG+TT 1837 · comentarios 0 · compartidos 0
-- Polémica: TOTAL medio 55 (n=4) · vistas IG+TT 4411 · comentarios 0 · compartidos 1
+- Polémica: TOTAL medio 48 (n=5) · vistas IG+TT 4411 · comentarios 0 · compartidos 1
 - ¿X o la bolsa?: TOTAL medio 61 (n=3) · vistas IG+TT 2665 · comentarios 0 · compartidos 1
 
-- Comentarios totales: 2 · compartidos: 4 · guardados: 14 en 27 vídeos.
+- Comentarios totales: 2 · compartidos: 4 · guardados: 14 en 28 vídeos.
 
 ## Posts de imágenes (carruseles)
 
