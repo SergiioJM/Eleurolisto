@@ -1,0 +1,539 @@
+{
+ "total": 28.767,
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 5.544,
+   "text": "Más de siete de cada diez pierden dinero con esto... y las apps que lo venden están obligadas a avisarte.",
+   "words": [
+    {
+     "w": "Más",
+     "start": 0.25,
+     "end": 0.532
+    },
+    {
+     "w": "de",
+     "start": 0.532,
+     "end": 0.701
+    },
+    {
+     "w": "siete",
+     "start": 0.701,
+     "end": 1.087
+    },
+    {
+     "w": "de",
+     "start": 1.087,
+     "end": 1.235
+    },
+    {
+     "w": "cada",
+     "start": 1.235,
+     "end": 1.48
+    },
+    {
+     "w": "diez",
+     "start": 1.48,
+     "end": 1.741
+    },
+    {
+     "w": "pierden",
+     "start": 1.741,
+     "end": 2.132
+    },
+    {
+     "w": "dinero",
+     "start": 2.132,
+     "end": 2.436
+    },
+    {
+     "w": "con",
+     "start": 2.436,
+     "end": 2.666
+    },
+    {
+     "w": "esto...",
+     "start": 2.666,
+     "end": 2.968
+    },
+    {
+     "w": "y",
+     "start": 2.968,
+     "end": 3.068
+    },
+    {
+     "w": "las",
+     "start": 3.068,
+     "end": 3.34
+    },
+    {
+     "w": "apps",
+     "start": 3.34,
+     "end": 3.605
+    },
+    {
+     "w": "que",
+     "start": 3.605,
+     "end": 3.747
+    },
+    {
+     "w": "lo",
+     "start": 3.747,
+     "end": 3.909
+    },
+    {
+     "w": "venden",
+     "start": 3.909,
+     "end": 4.258
+    },
+    {
+     "w": "están",
+     "start": 4.258,
+     "end": 4.634
+    },
+    {
+     "w": "obligadas",
+     "start": 4.634,
+     "end": 5.157
+    },
+    {
+     "w": "a",
+     "start": 5.157,
+     "end": 5.274
+    },
+    {
+     "w": "avisarte.",
+     "start": 5.274,
+     "end": 5.794
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 5.954,
+   "dur": 4.066,
+   "text": "Es el apalancamiento: pones mil euros y operas como si fueran diez mil.",
+   "words": [
+    {
+     "w": "Es",
+     "start": 5.954,
+     "end": 6.139
+    },
+    {
+     "w": "el",
+     "start": 6.139,
+     "end": 6.29
+    },
+    {
+     "w": "apalancamiento:",
+     "start": 6.29,
+     "end": 7.101
+    },
+    {
+     "w": "pones",
+     "start": 7.101,
+     "end": 7.428
+    },
+    {
+     "w": "mil",
+     "start": 7.428,
+     "end": 7.717
+    },
+    {
+     "w": "euros",
+     "start": 7.717,
+     "end": 8.072
+    },
+    {
+     "w": "y",
+     "start": 8.072,
+     "end": 8.16
+    },
+    {
+     "w": "operas",
+     "start": 8.16,
+     "end": 8.561
+    },
+    {
+     "w": "como",
+     "start": 8.561,
+     "end": 8.824
+    },
+    {
+     "w": "si",
+     "start": 8.824,
+     "end": 9.049
+    },
+    {
+     "w": "fueran",
+     "start": 9.049,
+     "end": 9.48
+    },
+    {
+     "w": "diez",
+     "start": 9.48,
+     "end": 9.75
+    },
+    {
+     "w": "mil.",
+     "start": 9.75,
+     "end": 10.02
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 10.18,
+   "dur": 3.444,
+   "text": "Si el precio sube un diez por ciento, ganas mil: doblas tu dinero.",
+   "words": [
+    {
+     "w": "Si",
+     "start": 10.18,
+     "end": 10.408
+    },
+    {
+     "w": "el",
+     "start": 10.408,
+     "end": 10.55
+    },
+    {
+     "w": "precio",
+     "start": 10.55,
+     "end": 10.89
+    },
+    {
+     "w": "sube",
+     "start": 10.89,
+     "end": 11.163
+    },
+    {
+     "w": "un",
+     "start": 11.163,
+     "end": 11.351
+    },
+    {
+     "w": "diez",
+     "start": 11.351,
+     "end": 11.571
+    },
+    {
+     "w": "por",
+     "start": 11.571,
+     "end": 11.765
+    },
+    {
+     "w": "ciento,",
+     "start": 11.765,
+     "end": 12.233
+    },
+    {
+     "w": "ganas",
+     "start": 12.233,
+     "end": 12.555
+    },
+    {
+     "w": "mil:",
+     "start": 12.555,
+     "end": 12.824
+    },
+    {
+     "w": "doblas",
+     "start": 12.824,
+     "end": 13.186
+    },
+    {
+     "w": "tu",
+     "start": 13.186,
+     "end": 13.309
+    },
+    {
+     "w": "dinero.",
+     "start": 13.309,
+     "end": 13.624
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 13.784,
+   "dur": 4.868,
+   "text": "Pero si baja solo un cinco por ciento, ya pierdes quinientos... y te cierran la operación.",
+   "words": [
+    {
+     "w": "Pero",
+     "start": 13.784,
+     "end": 14.009
+    },
+    {
+     "w": "si",
+     "start": 14.009,
+     "end": 14.237
+    },
+    {
+     "w": "baja",
+     "start": 14.237,
+     "end": 14.583
+    },
+    {
+     "w": "solo",
+     "start": 14.583,
+     "end": 14.914
+    },
+    {
+     "w": "un",
+     "start": 14.914,
+     "end": 15.091
+    },
+    {
+     "w": "cinco",
+     "start": 15.091,
+     "end": 15.49
+    },
+    {
+     "w": "por",
+     "start": 15.49,
+     "end": 15.679
+    },
+    {
+     "w": "ciento,",
+     "start": 15.679,
+     "end": 16.139
+    },
+    {
+     "w": "ya",
+     "start": 16.139,
+     "end": 16.316
+    },
+    {
+     "w": "pierdes",
+     "start": 16.316,
+     "end": 16.702
+    },
+    {
+     "w": "quinientos...",
+     "start": 16.702,
+     "end": 17.251
+    },
+    {
+     "w": "y",
+     "start": 17.251,
+     "end": 17.333
+    },
+    {
+     "w": "te",
+     "start": 17.333,
+     "end": 17.465
+    },
+    {
+     "w": "cierran",
+     "start": 17.465,
+     "end": 17.936
+    },
+    {
+     "w": "la",
+     "start": 17.936,
+     "end": 18.099
+    },
+    {
+     "w": "operación.",
+     "start": 18.099,
+     "end": 18.653
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 18.813,
+   "dur": 2.749,
+   "text": "Eso sí: por ley, no puedes perder más de lo que pones.",
+   "words": [
+    {
+     "w": "Eso",
+     "start": 18.813,
+     "end": 19.059
+    },
+    {
+     "w": "sí:",
+     "start": 19.059,
+     "end": 19.28
+    },
+    {
+     "w": "por",
+     "start": 19.28,
+     "end": 19.448
+    },
+    {
+     "w": "ley,",
+     "start": 19.448,
+     "end": 19.675
+    },
+    {
+     "w": "no",
+     "start": 19.675,
+     "end": 19.9
+    },
+    {
+     "w": "puedes",
+     "start": 19.9,
+     "end": 20.187
+    },
+    {
+     "w": "perder",
+     "start": 20.187,
+     "end": 20.575
+    },
+    {
+     "w": "más",
+     "start": 20.575,
+     "end": 20.836
+    },
+    {
+     "w": "de",
+     "start": 20.836,
+     "end": 20.983
+    },
+    {
+     "w": "lo",
+     "start": 20.983,
+     "end": 21.14
+    },
+    {
+     "w": "que",
+     "start": 21.14,
+     "end": 21.266
+    },
+    {
+     "w": "pones.",
+     "start": 21.266,
+     "end": 21.562
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 21.722,
+   "dur": 5.946,
+   "text": "¿Lo probarías? Comenta uno, sí, o dos, ni loco. Y sígueme: cada día a las siete, el dinero detrás de lo que ves.",
+   "words": [
+    {
+     "w": "¿Lo",
+     "start": 21.722,
+     "end": 21.89
+    },
+    {
+     "w": "probarías?",
+     "start": 21.89,
+     "end": 22.436
+    },
+    {
+     "w": "Comenta",
+     "start": 22.436,
+     "end": 22.851
+    },
+    {
+     "w": "uno,",
+     "start": 22.851,
+     "end": 23.086
+    },
+    {
+     "w": "sí,",
+     "start": 23.086,
+     "end": 23.324
+    },
+    {
+     "w": "o",
+     "start": 23.324,
+     "end": 23.429
+    },
+    {
+     "w": "dos,",
+     "start": 23.429,
+     "end": 23.629
+    },
+    {
+     "w": "ni",
+     "start": 23.629,
+     "end": 23.881
+    },
+    {
+     "w": "loco.",
+     "start": 23.881,
+     "end": 24.209
+    },
+    {
+     "w": "Y",
+     "start": 24.209,
+     "end": 24.317
+    },
+    {
+     "w": "sígueme:",
+     "start": 24.317,
+     "end": 24.717
+    },
+    {
+     "w": "cada",
+     "start": 24.717,
+     "end": 24.969
+    },
+    {
+     "w": "día",
+     "start": 24.969,
+     "end": 25.22
+    },
+    {
+     "w": "a",
+     "start": 25.22,
+     "end": 25.357
+    },
+    {
+     "w": "las",
+     "start": 25.357,
+     "end": 25.609
+    },
+    {
+     "w": "siete,",
+     "start": 25.609,
+     "end": 26.03
+    },
+    {
+     "w": "el",
+     "start": 26.03,
+     "end": 26.21
+    },
+    {
+     "w": "dinero",
+     "start": 26.21,
+     "end": 26.555
+    },
+    {
+     "w": "detrás",
+     "start": 26.555,
+     "end": 26.955
+    },
+    {
+     "w": "de",
+     "start": 26.955,
+     "end": 27.131
+    },
+    {
+     "w": "lo",
+     "start": 27.131,
+     "end": 27.313
+    },
+    {
+     "w": "que",
+     "start": 27.313,
+     "end": 27.448
+    },
+    {
+     "w": "ves.",
+     "start": 27.448,
+     "end": 27.668
+    }
+   ]
+  }
+ ]
+}

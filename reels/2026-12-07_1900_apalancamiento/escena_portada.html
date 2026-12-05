@@ -1,0 +1,250 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script>window.PORTADA = true;</script>
+<script src="../../toolkit/mascota/listo2d.js"></script>
+<style>
+@font-face{font-family:JBM;font-weight:400;src:url(../../toolkit/fuentes/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:JBM;font-weight:700;src:url(../../toolkit/fuentes/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:JBM;font-weight:800;src:url(../../toolkit/fuentes/jetbrains-mono-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:JBM;font-weight:800;src:url(../../toolkit/fuentes/jetbrains-mono-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-024F}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#04070d}
+canvas{position:absolute;inset:0}
+</style></head>
+<body><canvas id="cv" width="1080" height="1920"></canvas>
+<script>
+// «POLÉMICA» #2 · Trading con apalancamiento · Look TERMINAL DE BOLSA (plantilla de la serie: FIRE del 4-dic).
+// Fondo casi negro FIJO con rejilla y cinta. Paneles con empuje lateral: aviso obligatorio (10 personas, 7–9 en rojo)
+// → la palanca x10 (1.000 € → operas con 10.000 €) → si sube +10 % (doblas) → si baja −5 % (margen a la mitad y
+// «OPERACIÓN CERRADA») → lo que dice la ley (nunca pierdes más de lo que pones; límites ESMA) → «1 LO PROBARÍA / 2 NI LOCO».
+// Listo 'neon'. Sin cambios de luz: el fondo no cambia nunca; el color va en líneas, barras y textos.
+const TIM = window.TIM, S = TIM.segments, DUR = TIM.total;
+const P = !!window.PORTADA;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, prog = (t, a, d) => clamp((t - a) / d);
+const eout = (k) => 1 - Math.pow(1 - clamp(k), 3), eio = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const eback = (k, s = 1.7) => { k = clamp(k); return k <= 0 ? 0 : 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
+const limpia = (w) => w.toLowerCase().replace(/[¿?¡!.,:;…«»]/g, "");
+const pal = (i, f, n = 0) => { const ws = S[i].words.filter((w) => limpia(w.w) === f); const w = ws[n] || ws[0]; if (!w) console.warn("falta", f); return w ? w.start : S[i].start; };
+const T = {
+  siete0: pal(0, "siete"), diez0: pal(0, "diez"), pierden: pal(0, "pierden"), esto: pal(0, "esto"), apps: pal(0, "apps"), obligadas: pal(0, "obligadas"), avisarte: pal(0, "avisarte"),
+  s1: S[1].start, apalanc: pal(1, "apalancamiento"), pones1: pal(1, "pones"), mil1: pal(1, "mil"), operas: pal(1, "operas"), fueran: pal(1, "fueran"), diez1: pal(1, "diez"), mil1b: pal(1, "mil", 1),
+  s2: S[2].start, sube: pal(2, "sube"), diez2: pal(2, "diez"), ganas: pal(2, "ganas"), mil2: pal(2, "mil"), doblas: pal(2, "doblas"),
+  s3: S[3].start, baja: pal(3, "baja"), cinco: pal(3, "cinco"), pierdes: pal(3, "pierdes"), quinientos: pal(3, "quinientos"), cierran: pal(3, "cierran"), operacion: pal(3, "operación"),
+  s4: S[4].start, ley: pal(4, "ley"), perder: pal(4, "perder"), pones4: pal(4, "pones"),
+  s5: S[5].start, probarias: pal(5, "probarías"), comenta: pal(5, "comenta"), uno: pal(5, "uno"), dos: pal(5, "dos"), loco: pal(5, "loco"), sigueme: pal(5, "sígueme"), siete5: pal(5, "siete"),
+};
+const FIN = S[5].start + S[5].dur;
+const cv = document.getElementById("cv"), X = cv.getContext("2d"), W = 1080, H = 1920;
+const F = (px, p = 800) => `${p} ${px}px JBM`;
+const C = { verde: "#4ade80", verdeO: "#22c55e", rojo: "#ff4d42", rojoC: "#ff8a80", oro: "#ffd166", ambar: "#f59e0b", blanco: "#e6edf5", gris: "#9fb0c3", azul: "#60a5fa", panel: "rgba(8,16,24,0.88)" };
+const fmt = (v, d = 0) => v.toFixed(d).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+// ---- datos (comprobados con Python) ----
+// margen 1.000 € × 10 = posición 10.000 €; +10 % → +1.000 € (+100 % del margen); −5 % → −500 € → margen 500 € = 50 % → cierre obligatorio (ESMA)
+const MARGEN = 1000, PALANCA = 10, POS = MARGEN * PALANCA;
+
+// ---------- fondo fijo ----------
+const fondo = document.createElement("canvas"); fondo.width = W; fondo.height = H;
+(function () { const g = fondo.getContext("2d"); g.fillStyle = "#04070d"; g.fillRect(0, 0, W, H); g.strokeStyle = "rgba(34,197,94,0.07)"; g.lineWidth = 1;
+  for (let x = 0; x <= W; x += 54) { g.beginPath(); g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, H); g.stroke(); } for (let y = 0; y <= H; y += 54) { g.beginPath(); g.moveTo(0, y + 0.5); g.lineTo(W, y + 0.5); g.stroke(); }
+  g.fillStyle = "rgba(0,0,0,0.18)"; for (let y = 0; y < H; y += 4) g.fillRect(0, y, W, 1); })();
+function texto(s, x, y, font, color, align = "center", alpha = 1, glow = 0) { if (alpha <= 0) return; X.save(); X.globalAlpha *= alpha; X.font = font; X.fillStyle = color; X.textAlign = align; X.textBaseline = "middle"; if (glow) { X.shadowColor = color; X.shadowBlur = glow; } X.fillText(s, x, y); X.restore(); }
+function caja(x, y, w, h, borde, fondoC = C.panel, r = 16, lw = 2) { X.beginPath(); X.roundRect(x, y, w, h, r); X.fillStyle = fondoC; X.fill(); X.strokeStyle = borde; X.lineWidth = lw; X.stroke(); }
+function chip(s, x, y, color, k, px = 30, fondoC = "rgba(8,16,24,0.95)") { if (k <= 0) return; X.save(); X.globalAlpha = clamp(k * 1.6); X.font = F(px); const w = X.measureText(s).width + 28, e = 0.7 + 0.3 * eback(k);
+  X.translate(x, y); X.scale(e, e); X.beginPath(); X.roundRect(-w / 2, -px * 0.85, w, px * 1.6, 10); X.fillStyle = fondoC; X.fill(); X.strokeStyle = color; X.lineWidth = 3; X.stroke(); X.fillStyle = color; X.textAlign = "center"; X.textBaseline = "middle"; X.fillText(s, 0, 2); X.restore(); }
+function sello(s, x, y, k, col, px = 40, rot = -0.07) { if (k <= 0) return; X.save(); X.translate(x, y); X.rotate(rot); const e = lerp(1.7, 1, eout(k)); X.scale(e, e); X.globalAlpha = clamp(k * 3); X.font = F(px); const w = X.measureText(s).width + 56;
+  X.strokeStyle = col; X.lineWidth = 5; X.beginPath(); X.roundRect(-w / 2, -px * 1.05, w, px * 2.1, 12); X.fillStyle = "rgba(30,6,6,0.92)"; X.fill(); X.stroke(); texto(s, 0, 2, F(px), col); X.restore(); }
+const golpe = (t, a) => 1 + 0.14 * Math.sin(Math.PI * prog(t, a, 0.3));
+const PANEL = { x: 70, y: 700, w: 940, h: 440 };
+function marco(titulo, col, colTit) { const { x, y, w, h } = PANEL; caja(x - 20, y - 74, w + 40, h + 124, col); texto(titulo, x, y - 40, F(26), colTit, "left"); }
+function persona(x, y, s, col, relleno, a = 1) { if (a <= 0) return; X.save(); X.globalAlpha *= a; X.translate(x, y); X.scale(s, s); X.lineWidth = 4; X.strokeStyle = col; X.fillStyle = relleno;
+  X.beginPath(); X.arc(0, -46, 18, 0, 7); X.fill(); X.stroke(); X.beginPath(); X.roundRect(-26, -22, 52, 66, [24, 24, 6, 6]); X.fill(); X.stroke(); X.restore(); }
+
+// ---------- A · aviso obligatorio (S0) ----------
+function aviso(ox, t) {
+  const { x, y, w, h } = PANEL; X.save(); X.translate(ox, 0); marco("⚠ AVISO OBLIGATORIO DE RIESGO", "rgba(255,77,66,0.5)", C.rojoC);
+  for (let i = 0; i < 10; i++) {
+    const px = x + 70 + (i % 5) * 96, py = y + 70 + Math.floor(i / 5) * 128, ka = P ? 1 : 0.85 + 0.15 * eback(prog(t, i * 0.04, 0.3));
+    const rojo = P ? i < 9 : t > T.pierden - 0.1 + (i < 7 ? i * 0.03 : 0.25 + (i - 7) * 0.12) && i < 9;
+    const raya = i >= 7 && i < 9;
+    X.save(); X.translate(px, py); X.scale(ka * 0.95, ka * 0.95);
+    persona(0, 0, 1, rojo ? C.rojo : C.verde, rojo ? (raya ? "rgba(255,77,66,0.25)" : "rgba(255,77,66,0.55)") : "rgba(74,222,128,0.18)");
+    X.restore();
+  }
+  texto("74–89 %", x + 20, y + 300, F(84), C.rojo, "left", P ? 1 : prog(t, T.pierden - 0.1, 0.35), 18);
+  texto("DE LAS CUENTAS MINORISTAS", x + 20, y + 366, F(26, 700), C.blanco, "left", P ? 1 : prog(t, T.dinero0 - 0.1, 0.35));
+  texto("PIERDE DINERO CON CFD", x + 20, y + 404, F(26, 700), C.blanco, "left", P ? 1 : prog(t, T.dinero0 - 0.1, 0.35));
+  chip("ESMA · SUPERVISOR EUROPEO", x + w - 230, y + h + 14, C.gris, P ? 0 : prog(t, T.obligadas - 0.2, 0.35), 28);
+  X.restore();
+}
+T.dinero0 = pal(0, "dinero");
+// ---------- B · la palanca x10 (S1) ----------
+function palanca(ox, t) {
+  const { x, y, w, h } = PANEL; X.save(); X.translate(ox, 0); marco("LA PALANCA", "rgba(245,158,11,0.5)", C.ambar);
+  const cx = x + w / 2, fy = y + h - 70; const inc = eio(prog(t, T.operas - 0.2, 0.8)) * 0.16; // la palanca se inclina
+  // fulcro
+  X.beginPath(); X.moveTo(cx - 44, fy + 46); X.lineTo(cx + 44, fy + 46); X.lineTo(cx, fy - 6); X.closePath(); X.fillStyle = "rgba(245,158,11,0.18)"; X.fill(); X.strokeStyle = C.ambar; X.lineWidth = 4; X.stroke();
+  // barra
+  X.save(); X.translate(cx, fy - 8); X.rotate(-inc); X.strokeStyle = C.ambar; X.lineWidth = 10; X.shadowColor = C.ambar; X.shadowBlur = 10; X.beginPath(); X.moveTo(-400, 0); X.lineTo(400, 0); X.stroke(); X.shadowBlur = 0;
+  // tu dinero (izquierda, pequeño)
+  const k1 = P ? 1 : eback(prog(t, T.pones1 - 0.1, 0.35)); if (k1 > 0) { X.save(); X.translate(-300, -60); X.scale(k1, k1); caja(-110, -50, 220, 100, C.verde, "rgba(10,40,20,0.85)", 12, 3);
+    texto("TU DINERO", 0, -20, F(22, 700), C.gris); texto("1.000 €", 0, 18, F(40), C.verde); X.restore(); }
+  // con lo que operas (derecha, grande)
+  const k2 = P ? 1 : eback(prog(t, T.operas - 0.1, 0.4)); if (k2 > 0) { const v = P ? POS : lerp(MARGEN, POS, eout(prog(t, T.fueran, T.mil1b - T.fueran + 0.3)));
+    X.save(); X.translate(260, -120); X.scale(k2, k2); caja(-160, -90, 320, 180, C.oro, "rgba(40,30,6,0.85)", 14, 4);
+    texto("OPERAS CON", 0, -46, F(26, 700), C.gris); X.save(); X.translate(0, 18); const e = golpe(t, T.mil1b); X.scale(e, e); texto(fmt(Math.round(v / 100) * 100) + " €", 0, 0, F(56), C.oro, "center", 1, 16); X.restore(); X.restore(); }
+  X.restore();
+  chip("× 10", cx, fy - 120, C.ambar, P ? 1 : prog(t, T.diez1 - 0.15, 0.35), 54);
+  X.restore();
+}
+// ---------- mini gráfica de precio ----------
+function precio(t, x0, y0, w, h, dir, kd, col) { // dir: +0.10 o −0.05
+  const n = 40, base = 100; let pts = [];
+  for (let i = 0; i <= n; i++) { const f = i / n; const ruido = Math.sin(i * 1.7) * 0.6 + Math.sin(i * 0.63) * 0.9; pts.push(base + dir * 100 * eio(f) + ruido * (0.4 + 0.6 * f)); }
+  const vmin = 92, vmax = 113, px = (i) => x0 + i / n * w, py = (v) => y0 + h - (v - vmin) / (vmax - vmin) * h;
+  X.strokeStyle = "rgba(159,176,195,0.25)"; X.lineWidth = 2; X.setLineDash([8, 8]); X.beginPath(); X.moveTo(x0, py(100)); X.lineTo(x0 + w, py(100)); X.stroke(); X.setLineDash([]);
+  texto("100", x0 - 8, py(100), F(20, 700), C.gris, "right");
+  const m = Math.max(1, Math.round(n * kd)); X.save(); X.strokeStyle = col; X.lineWidth = 6; X.lineJoin = "round"; X.shadowColor = col; X.shadowBlur = 10; X.beginPath();
+  for (let i = 0; i <= m; i++) i ? X.lineTo(px(i), py(pts[i])) : X.moveTo(px(i), py(pts[i])); X.stroke(); X.restore();
+  X.fillStyle = "#fff"; X.beginPath(); X.arc(px(m), py(pts[m]), 8, 0, 7); X.fill();
+}
+// ---------- C · si sube +10 % (S2) ----------
+function sube(ox, t) {
+  const { x, y, w, h } = PANEL; X.save(); X.translate(ox, 0); marco("SI SUBE +10 %", "rgba(74,222,128,0.5)", C.verde);
+  precio(t, x + 50, y + 30, 380, 300, 0.10, eio(prog(t, T.sube - 0.2, T.mil2 - T.sube)), C.verde);
+  const fila = (yy, a, b, col, kt, px) => { const k = prog(t, kt, 0.35); if (k <= 0) return; texto(a, x + 480, yy, F(26, 700), C.gris, "left", clamp(k * 2)); X.save(); X.translate(x + w - 10, yy + 38); const e = golpe(t, kt + 0.1); X.scale(e, e); texto(b, 0, 0, F(px), col, "right", clamp(k * 2), 10); X.restore(); };
+  fila(y + 30, "> POSICIÓN", "11.000 €", C.blanco, T.diez2 - 0.1, 44);
+  fila(y + 150, "> GANAS", "+1.000 €", C.verde, T.ganas - 0.1, 54);
+  const kd = prog(t, T.doblas - 0.15, 0.35); if (kd > 0) { texto("> TU DINERO", x + 480, y + 290, F(26, 700), C.gris, "left", clamp(kd * 2));
+    X.save(); X.translate(x + w - 10, y + 336); const e = golpe(t, T.doblas); X.scale(e, e); texto("2.000 €", 0, 0, F(64), C.oro, "right", clamp(kd * 2), 16); X.restore(); }
+  chip("+100 % · LO DOBLAS", x + w / 2, y + h + 6, C.verde, prog(t, T.doblas + 0.1, 0.35), 32);
+  X.restore();
+}
+// ---------- D · si baja −5 % (S3) ----------
+function baja(ox, t) {
+  const { x, y, w, h } = PANEL; X.save(); X.translate(ox, 0); marco("SI BAJA −5 %", "rgba(255,77,66,0.55)", C.rojoC);
+  precio(t, x + 50, y + 30, 380, 300, -0.05, eio(prog(t, T.baja - 0.2, T.pierdes - T.baja)), C.rojo);
+  // barra de margen (como una barra de vida)
+  const bx = x + 480, by = y + 70, bw = w - 500; const kq = eio(prog(t, T.pierdes - 0.1, T.quinientos - T.pierdes + 0.6)); const v = lerp(MARGEN, MARGEN / 2, kq);
+  texto("> TU MARGEN", bx, by - 30, F(26, 700), C.gris, "left");
+  X.beginPath(); X.roundRect(bx, by, bw, 46, 10); X.strokeStyle = "rgba(255,209,102,0.6)"; X.lineWidth = 3; X.stroke();
+  X.beginPath(); X.roundRect(bx + 5, by + 5, Math.max(6, (bw - 10) * v / MARGEN), 36, 7); X.fillStyle = v > 700 ? C.oro : C.rojo; X.fill();
+  X.save(); X.translate(bx + bw, by + 100); const e = golpe(t, T.quinientos + 0.3); X.scale(e, e); texto(fmt(v) + " €", 0, 0, F(56), v > 700 ? C.oro : C.rojo, "right", 1, 12); X.restore();
+  texto("−500 € · LA MITAD", bx, by + 172, F(30), C.rojoC, "left", prog(t, T.quinientos + 0.2, 0.35));
+  texto("cierre obligatorio: margen al 50 %", bx, by + 222, F(22, 700), C.gris, "left", prog(t, T.cierran - 0.2, 0.35));
+  sello("✕ OPERACIÓN CERRADA", x + w / 2, y + h - 30, prog(t, T.cierran - 0.05, 0.3), C.rojo, 40);
+  X.restore();
+}
+// ---------- E · lo que dice la ley (S4) ----------
+function ley(ox, t) {
+  const { x, y, w, h } = PANEL; X.save(); X.translate(ox, 0); marco("LO QUE DICE LA LEY · ESMA", "rgba(96,165,250,0.5)", C.azul);
+  // escudo
+  const ke = P ? 1 : eback(prog(t, T.s4 - 0.1, 0.4)); X.save(); X.translate(x + 150, y + 170); X.scale(ke, ke);
+  X.beginPath(); X.moveTo(0, -110); X.lineTo(95, -70); X.quadraticCurveTo(95, 60, 0, 115); X.quadraticCurveTo(-95, 60, -95, -70); X.closePath();
+  X.fillStyle = "rgba(30,60,110,0.45)"; X.fill(); X.strokeStyle = C.azul; X.lineWidth = 6; X.shadowColor = C.azul; X.shadowBlur = 14; X.stroke(); X.shadowBlur = 0;
+  const kc = prog(t, T.perder - 0.1, 0.3); if (kc > 0) { X.strokeStyle = C.verde; X.lineWidth = 12; X.lineCap = "round"; X.beginPath(); X.moveTo(-40, 0); X.lineTo(-40 + 30 * clamp(kc * 2), 30 * clamp(kc * 2)); if (kc > 0.5) X.lineTo(-10 + 60 * clamp(kc * 2 - 1), 30 - 70 * clamp(kc * 2 - 1)); X.stroke(); }
+  X.restore();
+  texto("NUNCA PIERDES", x + 300, y + 80, F(44), C.blanco, "left", prog(t, T.ley - 0.1, 0.3));
+  texto("MÁS DE LO QUE PONES", x + 300, y + 136, F(44), C.verde, "left", prog(t, T.perder - 0.1, 0.3), 10);
+  const L = [["DIVISAS", "×30"], ["ÍNDICES Y ORO", "×20"], ["ACCIONES", "×5"], ["CRIPTO", "×2"]];
+  L.forEach(([a, b], i) => { const k = prog(t, T.ley + 0.25 + i * 0.15, 0.3); texto("> MÁX. " + a, x + 300, y + 220 + i * 50, F(26, 700), C.gris, "left", k); texto(b, x + w - 20, y + 220 + i * 50, F(32), C.ambar, "right", k); });
+  X.restore();
+}
+
+// ---------- subtítulos de terminal (se escriben letra a letra) ----------
+const CLAVE = ["siete", "diez", "pierden", "dinero", "esto", "obligadas", "apalancamiento", "mil", "sube", "ganas", "doblas", "baja", "cinco", "quinientos", "cierran", "operación", "ley", "perder", "pones", "comenta", "uno", "dos", "loco", "sígueme"];
+const trozos = [];
+S.forEach((s) => { let cur = [], n = 0; s.words.forEach((w, j) => { cur.push(w); n += w.w.length + 1; const fin = /[.?:;…]$/.test(w.w) || (n > 30 && /,$/.test(w.w)) || n > 38 || j === s.words.length - 1; if (fin) { trozos.push(cur); cur = []; n = 0; } }); });
+trozos.forEach((c, i) => { c.a = i === 0 ? -1 : c[0].start - 0.06; c.b = i < trozos.length - 1 ? trozos[i + 1][0].start - 0.06 : DUR + 1; });
+function subtitulos(t) {
+  if (P) return; const i = trozos.findIndex((c) => t >= c.a && t < c.b); if (i < 0) return; const c = trozos[i];
+  X.save(); X.font = F(44, 700); X.textBaseline = "middle"; X.textAlign = "left";
+  const lineas = [[]]; let ancho = X.measureText("> ").width; const maxW = 760;
+  c.forEach((w, j) => { const k = i === 0 && j < 2 ? 1 : clamp((t - w.start + 0.03) / Math.max(0.12, (w.end - w.start) * 0.8)); const n = Math.round(w.w.length * k); if (n <= 0) return;
+    const s = w.w.slice(0, n) + (n === w.w.length ? " " : ""); const ww = X.measureText(s).width; if (ancho + ww > maxW) { lineas.push([]); ancho = 0; } lineas[lineas.length - 1].push([s, CLAVE.includes(limpia(w.w))]); ancho += ww; });
+  let y = 1236; lineas.forEach((L, li) => { let x = 56; if (li === 0) { X.fillStyle = C.verdeO; X.fillText("> ", x, y); x += X.measureText("> ").width; }
+    L.forEach(([s, k]) => { X.fillStyle = k ? C.oro : C.blanco; X.fillText(s, x, y); x += X.measureText(s).width; });
+    if (li === lineas.length - 1) { X.fillStyle = C.verdeO; X.fillRect(x + 2, y - 22, 22, 44); } y += 58; });
+  X.restore();
+}
+
+// ---------- cinta de cotizaciones ----------
+const TAPE = `ESMA: 74–89 % DE LAS CUENTAS MINORISTAS PIERDE DINERO CON CFD · PÉRDIDA MEDIA POR CLIENTE: 1.600–29.000 € · APALANCAMIENTO MÁX.: ×30 DIVISAS · ×20 ÍNDICES Y ORO · ×10 MATERIAS PRIMAS · ×5 ACCIONES · ×2 CRIPTO · CIERRE AL 50 % DEL MARGEN · NUNCA PIERDES MÁS DE LO QUE PONES · EDUCATIVO, NO ES ASESORAMIENTO · `;
+function cinta(t) { X.save(); X.fillStyle = "rgba(10,30,18,0.35)"; X.fillRect(0, 150, W, 52); X.strokeStyle = "#12341f"; X.lineWidth = 2; X.beginPath(); X.moveTo(0, 150); X.lineTo(W, 150); X.moveTo(0, 202); X.lineTo(W, 202); X.stroke();
+  X.beginPath(); X.rect(0, 150, W, 52); X.clip(); X.font = F(26, 700); X.textBaseline = "middle"; X.textAlign = "left"; const tw = X.measureText(TAPE).width; let x = -((t * 95) % tw);
+  while (x < W) { let xx = x; for (const part of TAPE.split(/(74–89 %|1\.600–29\.000 €|50 %)/)) { X.fillStyle = /74–89|1\.600/.test(part) ? C.rojoC : /50 %/.test(part) ? C.oro : "#7fd8a2"; X.fillText(part, xx, 177); xx += X.measureText(part).width; } x += tw; } X.restore(); }
+
+// ---------- encabezados de sección (zona alta) ----------
+const SECC = [[T.s1, "LA PALANCA", C.ambar], [T.s2, "SI SUBE…", C.verde], [T.s3, "SI BAJA…", C.rojo], [T.s4, "LA LEY", C.azul]];
+function seccion(t) {
+  for (let i = 0; i < SECC.length; i++) { const [a, s, col] = SECC[i]; const b = i < SECC.length - 1 ? SECC[i + 1][0] : T.s5; if (t < a - 0.25 || t > b) continue;
+    const kin = eout(prog(t, a - 0.1, 0.45)), kout = eio(prog(t, b - 0.42, 0.3)); X.save(); X.globalAlpha = clamp(kin * 1.5) * (1 - kout); X.translate(W / 2 + (1 - kin) * 300 - kout * 300, 410);
+    texto(s, 0, 0, F(84), "#ffffff", "center", 1, 16); X.fillStyle = col; X.fillRect(-200 * kin, 62, 400 * kin, 6); X.restore(); }
+}
+
+function renderAt(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.drawImage(fondo, 0, 0);
+  if (!P) { texto("▌EUROLISTO_TERMINAL", 40, 124, F(24, 700), "#3f8f63", "left"); texto("TRADING CON PALANCA", W - 40, 124, F(24, 700), "#6b7c90", "right"); cinta(t); }
+  // kicker de la serie
+  if (!P) { X.save(); X.font = F(28); const s = "⚔ POLÉMICA #2 · APALANCAMIENTO"; const w = X.measureText(s).width + 44; X.translate(W / 2, 252 + (1 - eout(prog(t, 0, 0.4))) * -30);
+    X.beginPath(); X.roundRect(-w / 2, -26, w, 52, 8); X.fillStyle = "rgba(60,8,8,0.45)"; X.fill(); X.strokeStyle = C.rojo; X.lineWidth = 2; X.stroke(); texto(s, 0, 2, F(28), C.rojoC); X.restore(); }
+  // --- titular del gancho (S0) ---
+  const kOut = P ? 0 : eio(prog(t, T.s1 - 0.25, 0.45));
+  if (kOut < 1 && !P) { X.save(); X.globalAlpha = 1 - kOut; X.translate(-kOut * 400, 0);
+    const kh = 0.9 + 0.1 * eback(prog(t, 0, 0.4), 2.2);
+    X.save(); X.translate(W / 2, 410); X.scale(kh, kh); X.save(); const e = golpe(t, T.siete0 - 0.05); X.translate(0, -62); X.scale(e, e); texto("MÁS DE 7 DE CADA 10", 0, 0, F(82), C.oro, "center", 1, 20); X.restore();
+    texto("PIERDEN DINERO CON ESTO", 0, 46, F(60), "#ffffff", "center", 1, 14); X.restore();
+    const kp = prog(t, T.apps - 0.2, 0.35); if (kp > 0) { X.save(); X.translate(W / 2, 560); X.scale(0.6 + 0.4 * eback(kp), 0.6 + 0.4 * eback(kp)); texto("Y TE LO TIENEN QUE AVISAR ↓", 0, 0, F(34), C.rojoC, "center", clamp(kp * 2)); X.restore(); }
+    X.restore(); }
+  seccion(t);
+  // --- paneles con empuje lateral ---
+  const sw = (a) => eio(prog(t, a - 0.3, 0.6));
+  const k1 = P ? 0 : sw(T.s1), k2 = P ? 0 : sw(T.s2), k3 = P ? 0 : sw(T.s3), k4 = P ? 0 : sw(T.s4), k5 = P ? 0 : sw(T.s5);
+  const off = (kIn, kOut) => (1 - kIn) * 1120 - kOut * 1120;
+  if (P) { X.save(); X.translate(0, 330); aviso(0, t); X.restore(); } else if (k1 < 1) aviso(-k1 * 1120, t);
+  if (k1 > 0 && k2 < 1) palanca(off(k1, k2), t);
+  if (k2 > 0 && k3 < 1) sube(off(k2, k3), t);
+  if (k3 > 0 && k4 < 1) baja(off(k3, k4), t);
+  if (k4 > 0 && k5 < 1) ley(off(k4, k5), t);
+  // --- S5: «¿Lo probarías?» 1 LO PROBARÍA vs 2 NI LOCO + COMENTA 1 O 2 ---
+  const kTab = P ? 0 : eback(prog(t, T.s5 - 0.1, 0.5));
+  if (kTab > 0) { const vot = (tt) => (t > tt - 0.05 ? 1 + 0.14 * Math.sin(clamp((t - tt + 0.05) / 0.32) * Math.PI) : 1);
+    texto("¿LO PROBARÍAS?", W / 2, 300 + 40, F(64), "#ffffff", "center", clamp(kTab), 14);
+    const tab = (cx, s, col, fondoC, dir, pulso) => { X.save(); X.translate(cx + (1 - clamp(kTab)) * dir * 560, 470); X.scale(pulso, pulso);
+      X.beginPath(); X.roundRect(-235, -64, 470, 128, 14); X.fillStyle = fondoC; X.fill(); X.strokeStyle = col; X.lineWidth = 4; X.stroke(); texto(s, 0, 2, F(46), col); X.restore(); };
+    tab(285, "1 · SÍ", C.verde, "rgba(10,60,30,0.45)", -1, vot(T.uno));
+    tab(795, "2 · NI LOCO", "#ff6b61", "rgba(80,10,10,0.45)", 1, vot(T.dos));
+    const kf = eback(prog(t, T.comenta - 0.15, 0.45)); if (kf > 0) { X.save(); X.translate(W / 2, 690); X.scale(kf, kf);
+      X.beginPath(); X.roundRect(-360, -80, 720, 160, 22); X.fillStyle = "rgba(10,40,20,0.85)"; X.fill(); X.strokeStyle = C.verde; X.lineWidth = 5; X.shadowColor = C.verde; X.shadowBlur = 16; X.stroke(); X.shadowBlur = 0;
+      texto("COMENTA 1 O 2 ↓", 0, 2, F(64), C.oro, "center", 1, 16); X.restore(); }
+  }
+  // --- Listo (neon) ---
+  const o = { estilo: "neon", t, expr: "normal", pose: "reposo", mira: [-0.6, -0.2] }; let lx = 930, ly = 1440, ls = 0.6;
+  if (t < T.s1) { // grande junto al aviso durante el gancho
+    const kq = eio(prog(t, T.s1 - 0.45, 0.4)); lx = lerp(830, 930, kq); ly = lerp(1000, 1440, kq); ls = lerp(0.74, 0.6, kq);
+    if (t < 0.9) { o.anim = "entrada"; o.animT = t + 0.35; }
+    o.expr = t < T.pierden ? "sorpresa" : t < T.obligadas ? "preocupado" : "habla"; o.pose = t < T.pierden ? "brazosAbiertos" : t < T.obligadas ? "brazosCruzados" : "senalaIzq"; o.mira = [-0.7, -0.4];
+    if (t > T.pierden - 0.05 && t < T.pierden + 1.0) { o.anim = "temblor"; o.animT = t - T.pierden + 0.05; } }
+  else if (t < T.s2) { if (t < T.s1 + 0.35) { o.anim = "asoma"; o.animT = t - T.s1 + 0.25; } o.pose = t < T.operas ? "piensa" : "manosCadera"; o.expr = t < T.operas ? "normal" : "feliz";
+    if (t > T.operas) { o.modo = "vacilon"; o.accK = { gafas: eout(prog(t, T.operas, 0.4)), cadena: eout(prog(t, T.operas + 0.2, 0.4)) }; }
+    if (t > T.mil1b - 0.1 && t < T.mil1b + 0.9) { o.anim = "salto"; o.animT = t - T.mil1b + 0.1; } }
+  else if (t < T.s3) { o.pose = t < T.ganas ? "senalaIzq" : "celebra"; o.expr = t < T.ganas ? "normal" : "feliz"; o.modo = "vacilon";
+    if (t > T.ganas - 0.05) { o.anim = "cohete"; o.animT = t - T.ganas + 0.05; } }
+  else if (t < T.s4) { o.pose = t < T.pierdes ? "brazosAbiertos" : "brazosCruzados"; o.expr = t < T.pierdes ? "sorpresa" : "preocupado";
+    if (t > T.pierdes - 0.05 && t < T.cierran) { o.anim = "desinfla"; o.animT = t - T.pierdes + 0.05; }
+    if (t > T.cierran - 0.1) { o.acc = ["gorroRoto", "parche"]; o.accK = { gorroRoto: eout(prog(t, T.cierran - 0.1, 0.4)), parche: eout(prog(t, T.cierran + 0.1, 0.4)) }; o.anim = "temblor"; o.animT = t - T.cierran; } }
+  else if (t < T.s5) { o.pose = t < T.perder ? "piensa" : "brazosAbiertos"; o.expr = t < T.perder ? "idea" : "feliz"; if (t < T.s4 + 0.9) { o.anim = "rebote"; o.animT = t - T.s4; } }
+  else { const k = eio(prog(t, T.s5 - 0.2, 0.7)); lx = lerp(930, 300, k); ly = lerp(1440, 1120, k); ls = lerp(0.6, 0.78, k);
+    if (t < T.comenta) { o.anim = "giro"; o.animT = t - T.s5 + 0.1; o.expr = "feliz"; o.pose = "piensa"; } else if (t < FIN - 1.0) { o.pose = "pulgar"; o.expr = "guino"; } else { o.pose = "senala"; o.expr = "feliz"; } o.mira = [0.6, -0.2]; }
+  o.x = lx; o.y = ly; o.s = ls;
+  if (P) { o.anim = null; o.x = 870; o.y = 1560; o.s = 0.9; o.pose = "brazosAbiertos"; o.expr = "sorpresa"; o.mira = [-0.7, -0.6]; o.acc = ["gorroRoto", "parche"]; o.accK = {}; }
+  Listo2D.dibujar(X, o);
+  // + SEGUIR al final
+  if (!P) { const ks = prog(t, T.sigueme - 0.2, 0.35); if (ks > 0) { const press = prog(t, FIN - 0.45, 0.12) * (1 - prog(t, FIN - 0.2, 0.15)); X.save(); X.translate(760, 1080); const e = eback(ks, 2) * (1 - 0.08 * press); X.scale(e, e);
+    X.beginPath(); X.roundRect(-200, -56, 400, 112, 56); X.fillStyle = "rgba(10,60,30,0.6)"; X.fill(); X.strokeStyle = C.verde; X.lineWidth = 4; X.stroke(); texto("+ SEGUIR", 0, -12, F(44), C.verde); texto("cada día a las 19:00", 0, 28, F(20, 700), C.blanco); X.restore(); } }
+  subtitulos(t);
+  if (!P) { texto("Fuente: ESMA (2018) · ejemplo ×10 sin comisiones ni costes · educativo, no es asesoramiento", 56, 1462, F(17, 700), "rgba(160,180,200,0.6)", "left");
+    texto("@eleurolisto", 56, 1500, F(26, 700), "rgba(255,255,255,0.45)", "left"); }
+}
+window.DURACION = DUR;
+window.renderAt = renderAt;
+Promise.all([document.fonts.load("800 40px JBM"), document.fonts.load("700 40px JBM")]).then(() => document.fonts.ready).then(() => { renderAt(0); window.listo = true; });
+</script></body></html>

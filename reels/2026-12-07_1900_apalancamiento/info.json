@@ -1,0 +1,46 @@
+{
+ "fecha": "2026-12-07",
+ "hora": "19:00",
+ "titulo": "«Polémica» #2: trading con apalancamiento — más de 7 de cada 10 pierden dinero con esto",
+ "serie": "Polémica #2",
+ "pilar": "Inversión (polémica: trading con apalancamiento / CFD) — sustituye al reel de la paga extra y el oro, que Sergio rechazó el 5-dic («me suena muy repetido»)",
+ "look": "Terminal de bolsa + Listo 'neon' (plantilla de la serie, la del FIRE del 4-dic) con paneles NUEVOS: aviso obligatorio con 10 personas (7–9 se ponen rojas), palanca ×10 que se inclina (1.000 € → 10.000 €), «si sube +10 %» con gráfica y +1.000 €, «si baja −5 %» con barra de margen que se vacía a la mitad y sello «OPERACIÓN CERRADA», escudo de «lo que dice la ley» con los límites de la ESMA, pestañas «1 · SÍ / 2 · NI LOCO»",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla reels/2026-12-04_1900_fire_regla_4): gancho «MÁS DE 7 DE CADA 10 / PIERDEN DINERO CON ESTO» con la etiqueta «⚔ POLÉMICA #2 · APALANCAMIENTO» desde el fotograma 0 → paneles con empuje lateral y encabezados LA PALANCA / SI SUBE… / SI BAJA… / LA LEY → «¿LO PROBARÍAS?» con «1 · SÍ» y «2 · NI LOCO», caja «COMENTA 1 O 2» y Listo pulsando «+ SEGUIR · cada día a las 19:00». Subtítulos de terminal que se escriben letra a letra y cinta con los datos de la ESMA.",
+ "gancho": "Más de 7 de cada 10 pierden dinero con esto",
+ "ganchos_candidatos": [
+  "Más de 7 de cada 10 pierden dinero con esto (ELEGIDO: cifra + miedo + curiosidad, sin pantallas de móvil en el fotograma 0; tema nunca tocado en la cuenta)",
+  "Tu app de trading está obligada a avisarte de esto (no todas las apps venden CFD: menos exacto)",
+  "×10: doblas tu dinero… o te lo cierran (sin cifra que sorprenda)",
+  "Con 1.000 € operas como si fueran 10.000 € (promesa, suena a anuncio)",
+  "¿Trading desde el móvil: inversión o casino? («casino» puede activar el filtro de juegos de azar de TikTok)"
+ ],
+ "guion": [
+  "Más de siete de cada diez pierden dinero con esto... y las apps que lo venden están obligadas a avisarte.",
+  "Es el apalancamiento: pones mil euros y operas como si fueran diez mil.",
+  "Si el precio sube un diez por ciento, ganas mil: doblas tu dinero.",
+  "Pero si baja solo un cinco por ciento, ya pierdes quinientos... y te cierran la operación.",
+  "Eso sí: por ley, no puedes perder más de lo que pones.",
+  "¿Lo probarías? Comenta uno, sí, o dos, ni loco. Y sígueme: cada día a las siete, el dinero detrás de lo que ves."
+ ],
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa), length_scale 0,86; 28,8 s. ElevenLabs con 1.226 caracteres hasta el 18-dic (sin el margen de 1.000) y Creative Claw con 2 créditos",
+ "etiqueta_ia": true,
+ "datos": "ESMA, nota de prensa del 27-mar-2018 (ESMA71-98-128): «74-89% of retail accounts typically lose money» con CFD y pérdidas medias por cliente de 1.600 a 29.000 €; apalancamiento máximo para minoristas ×30 divisas principales, ×20 otras divisas, oro e índices principales, ×10 materias primas e índices no principales, ×5 acciones, ×2 criptomonedas; cierre de la posición cuando el margen cae al 50 % del mínimo exigido; protección frente a saldo negativo («no pueden perder más de lo que pusieron»); aviso de riesgo estandarizado con el porcentaje de cuentas que pierden de cada proveedor. Ejemplo (Python): 1.000 € × 10 = 10.000 €; +10 % → +1.000 € (margen 2.000 €, +100 %); −5 % → −500 € → margen 500 € = 50 % → cierre. «Más de 7 de cada 10» ≤ 74 %. Sin comisiones, swaps ni impuestos.",
+ "fuentes": [
+  "https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors"
+ ],
+ "listo": "Listo 'neon': cae del cielo (entrada) sorprendido con los brazos abiertos junto al aviso; tiembla preocupado cuando las personas se ponen rojas y señala el aviso; asoma en la esquina, piensa y, al operar con 10.000 €, se pone en jarras en modo vacilón (gafas y cadena que caen) y salta; despega (cohete) con «ganas mil»; se sorprende con la bajada, se desinfla al perder 500 y, con «te cierran la operación», le caen el gorro roto y el parche y tiembla; rebota aliviado con «por ley»; giro, firma (guiño + mano redonda en alto) y señala + SEGUIR. Portada: sorprendido con gorro roto y parche junto al aviso.",
+ "musica": "upbeat 100 bpm (seed 77), baja; 44 efectos sincronizados de la biblioteca",
+ "mezcla": "sonido.py: audio.mezclar (música + efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,7 medido)",
+ "brillo": "54x96 gris: 11–22 en todo el vídeo, salto máximo entre fotogramas 1,9 (< 8)",
+ "duracion": 28.8,
+ "cta": "1o2",
+ "caption": "Trading con apalancamiento: más de 7 de cada 10 pierden dinero 📉 Según el supervisor europeo (ESMA), entre el 74 % y el 89 % de las cuentas minoristas pierde dinero con CFD, y las plataformas que los venden están obligadas a avisarte con su porcentaje. Con ×10, pones 1.000 € y operas con 10.000 €: si el precio sube un 10 %, ganas 1.000 € (doblas tu dinero); si baja solo un 5 %, pierdes 500 € y te cierran la operación (cierre obligatorio al 50 % del margen). Eso sí: por ley, no puedes perder más de lo que pones.\n¿Lo probarías? Comenta 1 (sí) o 2 (ni loco) 👇 Mándaselo a quien ve vídeos de «hazte rico con el trading». Y sígueme: cada día a las 19:00, el dinero detrás de lo que ves.\nEjemplo ilustrativo sin comisiones, costes de financiación ni impuestos. Fuente: ESMA (2018). Contenido educativo, no es asesoramiento financiero.\n#trading #apalancamiento #cfd #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#trading",
+  "#apalancamiento",
+  "#cfd",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "estado": "PENDIENTE de aprobación (enviado el 5-dic por la noche, tras el rechazo del de la paga extra y el oro)"
+}
