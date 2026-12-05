@@ -1,0 +1,519 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="../../toolkit/mascota/listo2d.js"></script>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b0f1c}
+canvas{position:absolute;inset:0}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// «¿X O LA BOLSA?» #3 · R3 ILUSTRACIÓN PLANA EN PLANO DE CORTE (plantilla de la serie, la de «la tele» y «el viaje»).
+// Comparación NUEVA (Sergio, 30-nov: «no siempre el S&P 500»): EL ORO. A la izquierda TU SALÓN con el sobre de la paga extra
+// de diciembre de 2016 (1.000 €), el calendario que pasa de 2016 a hoy y la hucha en la estantería; a la derecha la «CÁMARA
+// DEL ORO» y bajo tierra el silo de cristal, que hoy guarda lingotes: 1.000 € → unos 3.000 €. Todo depende solo de t y de
+// timings.json (voz local k_santa). Sin cambios de luz: decorado y lámparas fijos; el dinamismo va con la cámara y los objetos.
+const C = document.getElementById('c'), X = C.getContext('2d');
+const TIM = window.TIM, S = TIM.segments;
+const DUR = (window.DURACION = TIM.total);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, d) => clamp((t - a) / d);
+const eio = (k) => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eout = (k) => 1 - Math.pow(1 - k, 3);
+const eback = (k, s = 1.7) => { k = clamp(k); return 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
+const st = (i) => S[i].start;
+const limpia = (w) => w.toLowerCase().replace(/[¿?¡!.,:;…]/g, '');
+const pal = (i, f, n = 0) => { const ws = S[i].words.filter((w) => limpia(w.w) === f); const w = ws[n] || ws[0]; if (!w) console.warn('falta', f); return w ? w.start : S[i].start; };
+const fmt = (v) => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+// ---------- tiempos clave (de la voz) ----------
+const T = {
+  s0: st(0), paga0: pal(0, 'paga'), dieciseis0: pal(0, 'dieciséis'), tres0: pal(0, 'tres'), mil0: pal(0, 'mil', 1), hoy0: pal(0, 'hoy'),
+  s1: st(1), mil1: pal(1, 'mil'), diciembre: pal(1, 'diciembre'), fueron: pal(1, 'fueron'), ni: pal(1, 'ni'), acuerdas: pal(1, 'acuerdas'),
+  s2: st(2), hucha: pal(2, 'hucha'), siguen: pal(2, 'siguen'), mil2: pal(2, 'mil'), pero2: pal(2, 'pero'), cuesta: pal(2, 'cuesta'),
+  s3: st(3), oro3: pal(3, 'oro'), serian: pal(3, 'serían'), tres3: pal(3, 'tres'), mil3: pal(3, 'mil'), triple: pal(3, 'triple'),
+  s4: st(4), ojo: pal(4, 'ojo'), intereses: pal(4, 'intereses'), hunde: pal(4, 'hunde'), comprabas: pal(4, 'comprabas'), ochenta: pal(4, 'ochenta'),
+  despues: pal(4, 'después'), mitad: pal(4, 'mitad'),
+  s5: st(5), esta: pal(5, 'esta'), hucha5: pal(5, 'hucha'), oro5: pal(5, 'oro'), comenta: pal(5, 'comenta'), uno: pal(5, 'uno'), dos: pal(5, 'dos'),
+  sigueme: pal(5, 'sígueme'), siete: pal(5, 'siete'), dinero: pal(5, 'dinero'),
+};
+const FIN = S[5].start + S[5].dur;
+
+// ---------- paleta ----------
+const P = {
+  cielo1: '#0f1a33', cielo2: '#1b2d55', oro: '#F59E0B', oro2: '#B45309', oroL: '#FCD34D', verde: '#22C55E', rojo: '#EF4444',
+  azul: '#3B82F6', blanco: '#F8FAFC', tinta: '#141a26', marron: '#3b2a20', rosa: '#f472b6',
+};
+
+// ---------- texturas (una vez) ----------
+function textura(base, manchas, n, seed) {
+  const o = document.createElement('canvas'); o.width = o.height = 256; const c = o.getContext('2d');
+  c.fillStyle = base; c.fillRect(0, 0, 256, 256);
+  let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) {
+    const x = r() * 256, y = r() * 256, rad = 6 + r() * 26;
+    c.fillStyle = manchas[i % manchas.length];
+    c.beginPath();
+    for (let k = 0; k < 9; k++) { const a = k / 9 * 6.283, rr = rad * (0.6 + r() * 0.5); c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    c.closePath(); c.fill();
+    for (const [dx, dy] of [[256, 0], [-256, 0], [0, 256], [0, -256]]) { c.save(); c.translate(dx, dy); c.fill(); c.restore(); }
+  }
+  return X.createPattern(o, 'repeat');
+}
+const TX = {
+  casa: textura('#d6b08a', ['rgba(130,90,50,.05)', 'rgba(255,240,220,.06)'], 40, 5),
+  piedra: textura('#a99c86', ['rgba(60,50,40,.07)', 'rgba(255,250,240,.06)'], 40, 11),
+  tierra: textura('#2c2019', ['rgba(15,10,6,.18)', 'rgba(70,50,36,.14)', 'rgba(50,34,24,.16)'], 70, 3),
+  sotano: textura('#8f8a80', ['rgba(40,40,40,.06)', 'rgba(255,255,255,.05)'], 40, 9),
+  madera: textura('#8a5a3a', ['rgba(60,35,20,.12)', 'rgba(255,220,180,.06)'], 30, 17),
+};
+
+// ---------- geometría del mundo ----------
+const SUELO = 1000;
+const CASA = { x0: 60, x1: 640, y0: 520 };
+const TORRE = { x0: 730, x1: 1300, y0: 250 };
+const VAULT = { x0: 330, x1: 1320, y0: 1070, y1: 1640 };
+const SILO = { x0: 830, x1: 1170, y0: 1150, y1: 1590 };
+const SOBRE = { x: 470, y: 880, w: 176, h: 112 };
+const HUCHA = { x: 200, y: 706 };
+const LISTO_W = [215, 990];
+const CHUTE = [[590, 1000], [590, 1110], [1000, 1110], [1000, 1180]];
+const CELDAS = []; for (let r = 0; r < 6; r++) for (let c = 0; c < 5; c++) CELDAS.push([800 + c * 92, 470 + r * 78, (r * 5 + c * 13) % 30]);
+
+// ---------- cámara ----------
+const K = [
+  [0.0, 470, 800, 1.05], [T.s1 - 0.1, 470, 805, 1.07], [T.s1 + 0.7, 420, 832, 1.24], [T.s2 - 0.15, 418, 834, 1.26],
+  [T.s2 + 0.6, 250, 770, 1.3], [T.s3 - 0.15, 252, 772, 1.31], [T.s3 + 0.6, 860, 1180, 0.82], [T.triple, 990, 1290, 0.95], [T.s4 - 0.1, 992, 1296, 0.96],
+  [T.s4 + 0.7, 800, 950, 0.72], [T.s5 - 0.1, 790, 960, 0.73], [T.s5 + 0.8, 600, 640, 0.9], [DUR + 1, 590, 630, 0.92],
+];
+function camara(t) {
+  let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
+  const [t0, x0, y0, z0] = K[i], [t1, x1, y1, z1] = K[i + 1];
+  const k = eio(prog(t, t0, Math.max(0.001, t1 - t0)));
+  const z = Math.exp(lerp(Math.log(z0), Math.log(z1), k));
+  return { x: lerp(x0, x1, k) + Math.sin(t * 0.7) * 5, y: lerp(y0, y1, k) + Math.cos(t * 0.55) * 4, z: z * (1 + 0.006 * Math.sin(t * 0.9)) };
+}
+const CY = 965;
+let CAM = { x: 470, y: 800, z: 1 };
+const w2s = (x, y) => [540 + (x - CAM.x) * CAM.z, CY + (y - CAM.y) * CAM.z];
+
+// ---------- primitivas ----------
+function rr(x, y, w, h, r, fill, stroke, lw) { X.beginPath(); X.roundRect(x, y, w, h, r); if (fill) { X.fillStyle = fill; X.fill(); } if (stroke) { X.strokeStyle = stroke; X.lineWidth = lw || 4; X.stroke(); } }
+function texto(s, x, y, size, color, peso = 800, align = 'center', fam = 'Poppins') { X.font = `${peso} ${size}px ${fam}`; X.textAlign = align; X.textBaseline = 'middle'; X.fillStyle = color; X.fillText(s, x, y); }
+function textoBorde(s, x, y, size, color, borde, w, peso = 800, fam = 'Poppins') { X.font = `${peso} ${size}px ${fam}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.lineJoin = 'round'; X.strokeStyle = borde; X.lineWidth = w; X.strokeText(s, x, y); X.fillStyle = color; X.fillText(s, x, y); }
+function moneda(x, y, r, ang = 0, alfa = 1) {
+  if (alfa <= 0) return;
+  X.save(); X.globalAlpha *= alfa; X.translate(x, y); X.scale(Math.max(0.25, Math.abs(Math.cos(ang))), 1);
+  X.fillStyle = P.oro2; X.beginPath(); X.arc(0, r * 0.12, r, 0, 7); X.fill();
+  X.fillStyle = P.oro; X.beginPath(); X.arc(0, 0, r, 0, 7); X.fill();
+  X.strokeStyle = P.oroL; X.lineWidth = r * 0.12; X.beginPath(); X.arc(0, 0, r * 0.74, 0, 7); X.stroke();
+  X.fillStyle = P.oro2; X.font = `800 ${r * 1.05}px Poppins`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText('€', 0, r * 0.06);
+  X.restore();
+}
+function lingote(x, y, w, brillo = 0) { // lingote genérico (trapecio), sin sellos de marca
+  const h = w * 0.36;
+  X.save(); X.translate(x, y);
+  X.beginPath(); X.moveTo(-w / 2, h / 2); X.lineTo(w / 2, h / 2); X.lineTo(w * 0.36, -h / 2); X.lineTo(-w * 0.36, -h / 2); X.closePath();
+  X.fillStyle = '#d97706'; X.fill(); X.strokeStyle = '#7c4a03'; X.lineWidth = Math.max(2, w * 0.04); X.stroke();
+  X.beginPath(); X.moveTo(-w * 0.36, -h / 2); X.lineTo(w * 0.36, -h / 2); X.lineTo(w * 0.28, -h * 0.9); X.lineTo(-w * 0.28, -h * 0.9); X.closePath();
+  X.fillStyle = '#fcd34d'; X.fill(); X.stroke();
+  if (brillo > 0) { X.globalAlpha *= brillo; X.fillStyle = 'rgba(255,255,255,.5)'; X.fillRect(-w * 0.3, -h * 0.82, w * 0.12, h * 0.3); }
+  X.restore();
+}
+function lampara(x, y, rad) { // luz cálida FIJA (sin parpadeo)
+  const g = X.createRadialGradient(x, y + 40, 10, x, y + 40, rad);
+  g.addColorStop(0, 'rgba(255,214,150,0.36)'); g.addColorStop(1, 'rgba(255,214,150,0)');
+  X.fillStyle = g; X.beginPath(); X.arc(x, y + 40, rad, 0, 7); X.fill();
+  X.strokeStyle = '#2b2b2b'; X.lineWidth = 4; X.beginPath(); X.moveTo(x, y - 60); X.lineTo(x, y); X.stroke();
+  X.fillStyle = '#e35d3b'; X.beginPath(); X.moveTo(x - 46, y + 22); X.lineTo(x + 46, y + 22); X.lineTo(x + 24, y); X.lineTo(x - 24, y); X.fill();
+  X.fillStyle = '#fff3c4'; X.beginPath(); X.arc(x, y + 26, 11, 0, 7); X.fill();
+}
+function camino(pts, s) {
+  for (let i = 1; i < pts.length; i++) {
+    const L = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    if (s <= L) return [lerp(pts[i - 1][0], pts[i][0], s / L), lerp(pts[i - 1][1], pts[i][1], s / L)];
+    s -= L;
+  }
+  return pts[pts.length - 1];
+}
+const largo = (pts) => pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
+function tubo(pts, w) {
+  X.save(); X.lineCap = 'round'; X.lineJoin = 'round';
+  X.strokeStyle = 'rgba(40,28,20,.9)'; X.lineWidth = w + 10; X.beginPath(); pts.forEach(([x, y], i) => (i ? X.lineTo(x, y) : X.moveTo(x, y))); X.stroke();
+  X.strokeStyle = 'rgba(190,230,240,.35)'; X.lineWidth = w; X.stroke();
+  X.restore();
+}
+
+// ---------- el paso del tiempo (2016 → hoy) ----------
+const viejo = (t) => eio(prog(t, T.fueron - 0.1, T.acuerdas - T.fueron + 0.4));
+const anio = (t) => Math.round(lerp(2016, 2026, eio(prog(t, T.fueron - 0.2, T.acuerdas - T.fueron + 0.2))));
+
+function dibujaSobre(t) {
+  const a = viejo(t), { x, y, w, h } = SOBRE;
+  // mesita
+  rr(x - 110, y + 58, 220, 16, 6, '#7a4b2e'); X.fillStyle = '#5b3a24'; X.fillRect(x - 96, y + 72, 12, 48); X.fillRect(x + 84, y + 72, 12, 48);
+  X.save(); X.translate(x, y); X.rotate(-0.05 + 0.03 * a);
+  rr(-w / 2 + 6, -h / 2 + 8, w, h, 10, 'rgba(0,0,0,.25)');
+  rr(-w / 2, -h / 2, w, h, 10, '#fdf6e3', '#8a6a3a', 5);
+  X.strokeStyle = '#c9b48a'; X.lineWidth = 4; X.beginPath(); X.moveTo(-w / 2 + 6, -h / 2 + 6); X.lineTo(0, 10); X.lineTo(w / 2 - 6, -h / 2 + 6); X.stroke();
+  rr(-70, 16, 140, 32, 6, '#dc2626'); texto('PAGA EXTRA', 0, 33, 22, '#fff', 800, 'center', 'Inter');
+  // billetes asomando
+  rr(-58, -h / 2 - 16, 70, 30, 4, '#86efac', '#166534', 3); rr(-20, -h / 2 - 24, 70, 30, 4, '#bbf7d0', '#166534', 3);
+  // polvo al pasar los años
+  X.save(); X.beginPath(); X.roundRect(-w / 2, -h / 2 - 24, w, h + 24, 10); X.clip(); X.fillStyle = `rgba(150,140,120,${0.45 * a})`; X.fillRect(-w / 2, -h / 2 - 24, w, h + 24); X.restore();
+  X.restore();
+  // etiqueta colgando (1.000 €)
+  const kp = eback(prog(t, T.mil1 - 0.15, 0.45));
+  if (kp > 0) {
+    const sw = Math.sin(t * 2.6) * 0.08;
+    X.save(); X.translate(x + 66, y - h / 2 - 6); X.rotate(-0.3 + sw); X.scale(kp, kp);
+    X.strokeStyle = '#3b2a20'; X.lineWidth = 3; X.beginPath(); X.moveTo(0, 0); X.lineTo(0, 30); X.stroke();
+    X.beginPath(); X.moveTo(-60, 30); X.lineTo(60, 30); X.lineTo(60, 100); X.lineTo(-60, 100); X.lineTo(-72, 65); X.closePath();
+    X.fillStyle = '#16a34a'; X.fill(); X.strokeStyle = '#14532d'; X.lineWidth = 3; X.stroke();
+    X.fillStyle = '#fff'; X.beginPath(); X.arc(-54, 65, 5, 0, 7); X.fill();
+    texto('1.000 €', 6, 66, 30, '#fff');
+    X.restore();
+  }
+}
+function dibujaHucha(t) {
+  const { x, y } = HUCHA;
+  const bote = Math.exp(-Math.max(0, t - T.hucha - 0.55) * 7) * (t > T.hucha + 0.55 ? 1 : 0); // se agita al recibir las monedas
+  X.save(); X.translate(x, y); X.rotate(Math.sin(t * 30) * 0.05 * bote);
+  X.fillStyle = 'rgba(0,0,0,.25)'; X.beginPath(); X.ellipse(4, 52, 70, 10, 0, 0, 7); X.fill();
+  X.fillStyle = '#f9a8d4'; X.strokeStyle = '#9d174d'; X.lineWidth = 5;
+  for (const lx of [-40, -16, 18, 42]) { rr(lx - 9, 26, 18, 26, 6, '#f472b6', '#9d174d', 4); }
+  X.beginPath(); X.ellipse(0, 0, 76, 50, 0, 0, 7); X.fill(); X.stroke();
+  X.beginPath(); X.ellipse(74, 4, 18, 16, 0, 0, 7); X.fillStyle = '#f472b6'; X.fill(); X.stroke();
+  X.fillStyle = '#9d174d'; X.beginPath(); X.arc(70, 2, 3.5, 0, 7); X.arc(79, 2, 3.5, 0, 7); X.fill();
+  X.fillStyle = '#f472b6'; X.beginPath(); X.moveTo(30, -40); X.lineTo(46, -64); X.lineTo(54, -34); X.closePath(); X.fill(); X.stroke();
+  X.fillStyle = '#1f2937'; X.beginPath(); X.arc(44, -10, 6, 0, 7); X.fill();
+  rr(-22, -52, 40, 9, 4, '#831843');
+  X.strokeStyle = '#9d174d'; X.lineWidth = 4; X.beginPath(); X.arc(-82, -6, 10, 0.5, 4.5); X.stroke();
+  X.restore();
+  // repisa
+  rr(x - 120, y + 52, 240, 16, 4, '#7a4b2e');
+  // etiqueta «1.000 €» (en gris: compra menos)
+  const kt = eback(prog(t, T.mil2 - 0.15, 0.4));
+  if (kt > 0) {
+    const gris = prog(t, T.cuesta - 0.1, 0.5);
+    X.save(); X.translate(x - 8, y - 104); X.scale(kt, kt); X.rotate(-0.06);
+    rr(-74, -30, 148, 60, 14, gris > 0.5 ? '#94a3b8' : '#16a34a', '#0f172a', 3); texto('1.000 €', 0, 2, 32, '#fff');
+    X.restore();
+  }
+}
+
+function dibujaMundo(t) {
+  const gc = X.createLinearGradient(0, -400, 0, SUELO); gc.addColorStop(0, P.cielo1); gc.addColorStop(1, P.cielo2);
+  X.fillStyle = gc; X.fillRect(-1600, -1400, 4400, SUELO + 1400);
+  X.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 50; i++) X.fillRect((i * 397) % 3000 - 900, -300 + (i * 211) % 700, 4, 4);
+  for (let i = 0; i < 16; i++) { const w = 120 + (i * 53) % 90, h = 180 + (i * 97) % 260, x = -900 + i * 190; X.fillStyle = '#16233f'; X.fillRect(x, SUELO - h, w, h); }
+  X.fillStyle = TX.tierra; X.fillRect(-1600, SUELO, 4400, 2000);
+  X.fillStyle = '#4a3527'; X.fillRect(-1600, SUELO, 4400, 16);
+
+  // --- TU SALÓN ---
+  X.fillStyle = TX.casa; X.fillRect(CASA.x0, CASA.y0, CASA.x1 - CASA.x0, SUELO - CASA.y0);
+  rr(CASA.x0 - 14, CASA.y0 - 30, CASA.x1 - CASA.x0 + 28, 34, 6, '#7a4b2e');
+  X.fillStyle = '#6b4a33'; X.fillRect(CASA.x0, SUELO - 12, CASA.x1 - CASA.x0, 14);
+  // guirnalda de Navidad (fija, sin luces que parpadeen)
+  X.strokeStyle = '#166534'; X.lineWidth = 10; X.beginPath(); X.moveTo(CASA.x0 + 10, CASA.y0 + 22); X.quadraticCurveTo(350, CASA.y0 + 90, CASA.x1 - 10, CASA.y0 + 22); X.stroke();
+  for (let i = 0; i < 9; i++) { const k = (i + 0.5) / 9, gx = lerp(CASA.x0 + 10, CASA.x1 - 10, k), gy = CASA.y0 + 22 + 4 * k * (1 - k) * 68; X.fillStyle = ['#ef4444', '#F59E0B', '#3B82F6'][i % 3]; X.beginPath(); X.arc(gx, gy + 12, 9, 0, 7); X.fill(); }
+  // calendario con el AÑO (2016 → hoy)
+  const ya = anio(t), flip = (t > T.fueron - 0.2 && t < T.acuerdas) ? Math.abs(Math.sin((t - T.fueron) * 22)) : 1;
+  rr(392, 590, 130, 128, 10, '#fff8ec', '#5b3a24', 5); rr(392, 590, 130, 34, 8, ya === 2026 ? '#16a34a' : '#ef4444'); texto(ya === 2026 ? 'HOY' : 'DIC', 457, 608, 22, '#fff');
+  X.save(); X.translate(457, 668); X.scale(1, Math.max(0.15, flip)); texto(String(ya), 0, 0, 44, '#3b2a20'); X.restore();
+  // sofá (izquierda)
+  rr(80, 880, 230, 70, 18, '#3B82F6'); rr(80, 840, 230, 56, 18, '#2563eb'); rr(70, 860, 34, 96, 12, '#1d4ed8'); rr(288, 860, 34, 96, 12, '#1d4ed8');
+  X.fillStyle = '#1e3a8a'; X.fillRect(96, 950, 12, 40); X.fillRect(282, 950, 12, 40);
+  rr(360, 982, 240, 12, 6, '#b91c1c');
+  lampara(585, 560, 220);
+  dibujaHucha(t);
+  dibujaSobre(t);
+  // cartel del piso
+  rr(130, 430, 400, 58, 14, 'rgba(20,14,10,.85)', '#d9b48c', 4); texto(ya === 2026 ? 'TU PAGA EXTRA · HOY' : 'TU PAGA EXTRA · ' + ya, 330, 460, 30, '#fde68a');
+
+  // --- LA CÁMARA DEL ORO ---
+  X.fillStyle = TX.piedra; X.fillRect(TORRE.x0, TORRE.y0 + 110, TORRE.x1 - TORRE.x0, SUELO - TORRE.y0 - 110);
+  X.fillStyle = '#8a7d68'; X.beginPath(); X.moveTo(TORRE.x0 - 24, TORRE.y0 + 112); X.lineTo((TORRE.x0 + TORRE.x1) / 2, TORRE.y0 - 10); X.lineTo(TORRE.x1 + 24, TORRE.y0 + 112); X.closePath(); X.fill();
+  X.strokeStyle = '#5c5242'; X.lineWidth = 6; X.stroke();
+  rr(TORRE.x0 - 20, TORRE.y0 + 106, TORRE.x1 - TORRE.x0 + 40, 26, 4, '#6f6452');
+  rr(800, 140, 440, 84, 16, '#0f172a', '#FCD34D', 5); texto('CÁMARA DEL ORO', 1020, 182, 36, '#FCD34D');
+  // columnas
+  for (let i = 0; i < 6; i++) { const cx = TORRE.x0 + 40 + i * 100; rr(cx - 18, TORRE.y0 + 140, 36, SUELO - TORRE.y0 - 160, 6, 'rgba(255,250,235,.28)', 'rgba(70,60,45,.4)', 3); }
+  // celdas: se llenan de lingotes en «oro»
+  CELDAS.forEach(([x, y, o], i) => {
+    rr(x, y, 72, 56, 8, '#1e293b', '#5c5242', 3);
+    const k = window.PORTADA ? 1 : eback(prog(t, T.oro3 - 0.25 + o * 0.012, 0.3));
+    if (k > 0) { X.save(); X.translate(x + 36, y + 32); X.scale(k, k); lingote(0, 0, 52); X.restore(); }
+  });
+  rr(985, 920, 70, 80, 6, '#0f172a', '#94a3b8', 4);
+
+  // --- SÓTANO con el silo de cristal (hoy: ORO) ---
+  X.fillStyle = TX.sotano; X.fillRect(VAULT.x0, VAULT.y0, VAULT.x1 - VAULT.x0, VAULT.y1 - VAULT.y0);
+  X.strokeStyle = '#4b4640'; X.lineWidth = 12; X.strokeRect(VAULT.x0, VAULT.y0, VAULT.x1 - VAULT.x0, VAULT.y1 - VAULT.y0);
+  lampara(560, 1110, 240);
+  tubo(CHUTE, 44);
+  dibujaSilo(t);
+}
+
+// nivel del silo: 1.000 € al llegar las monedas → unos 3.000 € en «serían … tres mil»
+const valor = (t) => lerp(1000, 3000, eio(prog(t, T.serian, T.mil3 - T.serian + 0.35)));
+function dibujaSilo(t) {
+  const { x0, x1, y0, y1 } = SILO, w = x1 - x0, h = y1 - y0;
+  const llegado = window.PORTADA ? 1 : prog(t, T.s3 + 0.55, 0.5);
+  const v = window.PORTADA ? 3000 : valor(t), nivel = llegado * (v / 3300);
+  X.save(); X.beginPath(); X.roundRect(x0, y0, w, h, 30); X.clip();
+  X.fillStyle = 'rgba(30,41,59,.55)'; X.fillRect(x0, y0, w, h);
+  const filas = Math.floor(nivel * 13.5);
+  for (let r = 0; r < filas; r++) for (let c = 0; c < 4; c++) lingote(x0 + 52 + c * 80 + (r % 2) * 18, y1 - 22 - r * 31, 70, (r + c) % 3 === 0 ? 1 : 0);
+  X.restore();
+  X.save(); rr(x0, y0, w, h, 30, 'rgba(190,230,240,.16)', '#1f2937', 8);
+  X.fillStyle = 'rgba(255,255,255,.22)'; X.fillRect(x0 + 22, y0 + 30, 14, h - 60); X.restore();
+  // rótulo del silo (cambia según la comparación: hoy, ORO)
+  rr(x0 + 90, y0 + 18, w - 180, 46, 23, '#FCD34D', '#7c4a03', 3); texto('ORO', (x0 + x1) / 2, y0 + 42, 30, '#7c4a03');
+  // placa con el contador
+  rr(x0 + 30, y0 - 74, w - 60, 66, 14, '#0f172a', '#FCD34D', 4);
+  texto(llegado > 0 ? (v >= 2999 ? '≈ ' : '') + fmt(v) + ' €' : '0 €', (x0 + x1) / 2, y0 - 41, 42, '#FCD34D', 800, 'center', 'Inter');
+}
+
+function monedasMundo(t) {
+  // S1: «¿en qué se fueron?» → las monedas salen del sobre y se esfuman (gastadas)
+  for (let i = 0; i < 6; i++) {
+    const k = prog(t, T.fueron - 0.25 + i * 0.07, 0.8);
+    if (k <= 0 || k >= 1) continue;
+    const ang = -2.3 + i * 0.32;
+    moneda(SOBRE.x + Math.cos(ang) * 260 * eout(k), SOBRE.y - 30 + Math.sin(ang) * 220 * eout(k), 22, t * 9 + i, 1 - k);
+  }
+  // S2: los 1.000 € caen en la hucha
+  for (let i = 0; i < 4; i++) {
+    const k = prog(t, T.hucha - 0.2 + i * 0.13, 0.55);
+    if (k <= 0 || k >= 1) continue;
+    const e = k * k; moneda(HUCHA.x - 2, lerp(HUCHA.y - 330, HUCHA.y - 52, e), 22, t * 8 + i, k > 0.92 ? (1 - k) / 0.08 : 1);
+  }
+  // S3: los 1.000 € salen del sobre y caen por el tubo hasta el silo del oro
+  const LC = largo(CHUTE), O = [[SOBRE.x + 40, SOBRE.y - 60], [CHUTE[0][0], CHUTE[0][1]]];
+  for (let i = 0; i < 5; i++) {
+    const k = prog(t, T.s3 - 0.15 + i * 0.12, 1.0);
+    if (k <= 0 || k >= 1) continue;
+    const e = eio(k);
+    if (e < 0.25) { const q = e / 0.25; moneda(lerp(O[0][0], O[1][0], q), lerp(O[0][1], O[1][1], q) - Math.sin(Math.PI * q) * 70, 22, t * 8 + i); }
+    else { const [x, y] = camino(CHUTE, (e - 0.25) / 0.75 * (LC + 40)); moneda(x, y, 20, t * 8 + i); }
+  }
+}
+
+// ---------- capa de pantalla ----------
+const CLAVE = ['paga', 'extra', 'dieciséis', 'tres', 'mil', 'euros', 'hoy', 'diciembre', 'fueron', 'acuerdas', 'hucha', 'cuesta', 'más', 'oro', 'triple', 'ojo', 'intereses', 'hunde', 'ochenta', 'mitad', 'comenta', 'uno', 'dos', 'sígueme', 'siete', 'dinero'];
+const TROZOS = [];
+S.forEach((s) => { let cur = []; s.words.forEach((w) => { const len = cur.map((x) => x.w).join(' ').length + w.w.length; if (cur.length >= 3 || (cur.length && len > 19)) { TROZOS.push(cur); cur = []; } cur.push(w); }); if (cur.length) TROZOS.push(cur); });
+function subtitulos(t) {
+  let tr = null; for (const c of TROZOS) { if (t >= c[0].start - 0.08) tr = c; }
+  if (!tr || t > tr[tr.length - 1].end + 0.6) return;
+  const k = eout(prog(t, tr[0].start - 0.08, 0.16));
+  X.font = '800 66px Poppins'; X.textBaseline = 'middle';
+  const sp = 20, ws = tr.map((w) => X.measureText(w.w).width); const total = ws.reduce((a, b) => a + b, 0) + sp * (tr.length - 1);
+  rr(540 - total / 2 - 34, 1268, total + 68, 108, 26, 'rgba(12,16,30,.86)');
+  let x = 540 - total / 2;
+  tr.forEach((w, i) => {
+    const on = t >= w.start - 0.03, clave = CLAVE.includes(limpia(w.w));
+    if (on && t < w.end + 0.05) { X.fillStyle = clave ? 'rgba(255,197,71,.22)' : 'rgba(255,255,255,.14)'; X.beginPath(); X.roundRect(x - 8, 1286, ws[i] + 16, 72, 12); X.fill(); }
+    X.fillStyle = on ? (clave ? '#FFC547' : '#ffffff') : 'rgba(200,210,230,.45)';
+    X.textAlign = 'left'; X.save(); X.translate(0, (1 - k) * 14); X.fillText(w.w, x, 1324); X.restore();
+    x += ws[i] + sp;
+  });
+}
+function tarjeta(x, y, w, h, k, fondo = 'rgba(15,20,36,.93)', borde = null) {
+  X.save(); X.globalAlpha *= clamp(k * 2); X.translate(x, y + (1 - eback(k)) * 50); const e = 0.86 + 0.14 * eback(k); X.scale(e, e);
+  rr(-w / 2 + 6, -h / 2 + 10, w, h, 30, 'rgba(0,0,0,.35)'); rr(-w / 2, -h / 2, w, h, 30, fondo, borde, 5); return () => X.restore();
+}
+function sello(s, x, y, k, color, size = 72, rot = -7) {
+  if (k <= 0) return; X.save(); X.translate(x, y); X.rotate(rot * Math.PI / 180); const sc = lerp(2.0, 1, eout(k)); X.scale(sc, sc); X.globalAlpha *= clamp(k * 3);
+  X.font = `800 ${size}px Inter`; const w = X.measureText(s).width + 70;
+  rr(-w / 2, -size * 0.75, w, size * 1.5, 22, 'rgba(25,8,8,.86)', color, 10); texto(s, 0, 4, size, color, 800, 'center', 'Inter'); X.restore();
+}
+function pill(s, x, y, k, fondo, color, size = 40) {
+  if (k <= 0.01) return; X.save(); X.globalAlpha *= clamp(k * 2); X.translate(x, y); const e = eback(k, 2); X.scale(0.6 + 0.4 * e, 0.6 + 0.4 * e);
+  X.font = `800 ${size}px Poppins`; const w = X.measureText(s).width + 56; rr(-w / 2, -size * 0.78, w, size * 1.56, size * 0.78, fondo, 'rgba(0,0,0,.35)', 4); texto(s, 0, 3, size, color); X.restore();
+}
+
+// Oro 1980 → 1990, dólares por onza (aproximado; extremos: 850 $ el 21-ene-1980 y algo más de 400 $ a finales de 1989, LBMA)
+const SERIE = [[1980.05, 850], [1980.2, 500], [1980.7, 690], [1980.99, 590], [1981.5, 420], [1981.99, 400], [1982.45, 300], [1982.75, 450],
+  [1983.15, 500], [1983.99, 380], [1984.99, 310], [1985.15, 290], [1985.99, 327], [1986.99, 390], [1987.95, 485], [1988.99, 410], [1989.99, 401]];
+function grafica(t, k) {
+  const r = tarjeta(540, 770, 960, 600, k, 'rgba(125,100,80,.97)', '#3b2a20');
+  texto('ORO · 1980 → 1990', 0, -248, 46, '#FFC547');
+  const gx0 = -360, gx1 = 410, gy0 = 190, gy1 = -180, vmin = 200, vmax = 900;
+  const px = (a) => lerp(gx0, gx1, (a - 1980) / 10), py = (v) => lerp(gy0, gy1, (v - vmin) / (vmax - vmin));
+  X.strokeStyle = 'rgba(255,247,237,.25)'; X.lineWidth = 2;
+  for (const v of [300, 500, 700]) { X.beginPath(); X.moveTo(gx0, py(v)); X.lineTo(gx1, py(v)); X.stroke(); texto(v + ' $', gx0 - 48, py(v), 22, 'rgba(255,247,237,.7)', 700, 'center', 'Inter'); }
+  for (const a of [1980, 1982, 1984, 1986, 1988, 1990]) texto(String(a), px(a), gy0 + 34, 24, 'rgba(255,247,237,.85)', 700, 'center', 'Inter');
+  const dib = eio(prog(t, T.comprabas - 0.1, T.despues - T.comprabas + 0.5));
+  const n = SERIE.length; let last = null;
+  X.save(); X.lineJoin = 'round'; X.lineCap = 'round'; X.strokeStyle = '#FCD34D'; X.lineWidth = 9; X.beginPath();
+  for (let i = 0; i < n; i++) {
+    const f = i / (n - 1); if (f > dib) { if (i > 0) { const q = (dib - (i - 1) / (n - 1)) * (n - 1); const [a0, v0] = SERIE[i - 1], [a1, v1] = SERIE[i]; last = [px(lerp(a0, a1, q)), py(lerp(v0, v1, q))]; X.lineTo(...last); } break; }
+    last = [px(SERIE[i][0]), py(SERIE[i][1])]; i ? X.lineTo(...last) : X.moveTo(...last);
+  }
+  X.stroke(); X.restore();
+  if (last) { X.fillStyle = '#fff'; X.beginPath(); X.arc(last[0], last[1], 11, 0, 7); X.fill(); }
+  const k80 = eback(prog(t, T.ochenta - 0.15, 0.35));
+  if (k80 > 0) { X.save(); X.translate(px(1980.05) + 70, py(850) + 4); X.scale(k80, k80); rr(-66, -28, 132, 56, 28, '#0f172a'); texto('850 $', 0, 2, 32, '#FCD34D', 800, 'center', 'Inter'); X.restore(); }
+  const km = eback(prog(t, T.mitad - 0.15, 0.35));
+  if (km > 0) {
+    X.save(); X.translate(px(1989.99), py(401)); X.strokeStyle = '#EF4444'; X.lineWidth = 6; X.beginPath(); X.arc(0, 0, 34 * km, 0, 7); X.stroke();
+    X.scale(km, km); rr(-150, -118, 184, 64, 32, '#dc2626'); texto('−53 %', -58, -86, 38, '#fff', 800, 'center', 'Inter'); X.restore();
+  }
+  texto('aproximado · dólares por onza · LBMA', 0, 268, 22, 'rgba(255,247,237,.8)', 600, 'center', 'Inter');
+  r();
+}
+
+function kicker(t) {
+  // etiqueta de la serie desde el fotograma 0; a mitad de vídeo gira y pasa al CTA «comenta 1 o 2»
+  const g = prog(t, T.s4 - 0.3, 0.5), sy = Math.abs(Math.cos(g * Math.PI)), seg = g >= 0.5;
+  X.save(); X.translate(540, 293); X.scale(1, Math.max(0.04, sy));
+  if (!seg) { rr(-310, -30, 620, 60, 30, '#ff4d3d'); texto('¿X O LA BOLSA? #3 · HOY: ORO', 0, 1, 30, '#fff', 800); }
+  else { rr(-300, -30, 600, 60, 30, '#FFC547'); texto('COMENTA: 1 HUCHA · 2 ORO', 0, 1, 30, '#141a26', 800); }
+  X.restore();
+}
+function boton(s, x, y, k, fondo, color, pulso = 1) {
+  if (k <= 0.01) return; X.save(); X.globalAlpha *= clamp(k * 2); X.translate(x, y); const e = eback(k, 2) * pulso; X.scale(Math.max(0.001, e), Math.max(0.001, e));
+  rr(-170, -56 + 8, 340, 112, 28, 'rgba(0,0,0,.4)'); rr(-170, -56, 340, 112, 28, fondo, '#0b0f1c', 5); texto(s, 0, 4, 52, color); X.restore();
+}
+function capa(t) {
+  kicker(t);
+  // S0: gancho gigante desde el fotograma 0
+  if (t < T.s1 + 0.25) {
+    const f = 1 - prog(t, T.s1 - 0.05, 0.3);
+    const kb = 1 + 0.16 * Math.exp(-Math.max(0, t - T.mil0) * 6) * (t > T.mil0 ? 1 : 0);
+    X.save(); X.globalAlpha = f;
+    textoBorde('¿LA PAGA EXTRA', 540, 400, 96, '#ffffff', '#0b0f1c', 18);
+    textoBorde('DE 2016…', 540, 500, 96, '#ffffff', '#0b0f1c', 18);
+    X.save(); X.translate(540, 612); X.scale(kb, kb); textoBorde('…O 3.000 € HOY?', 0, 0, 104, '#FFC547', '#0b0f1c', 18); X.restore();
+    X.restore();
+  }
+  // S1: 1.000 € en diciembre de 2016 → ¿en qué se fueron? → ni te acuerdas
+  if (t > T.s1 - 0.1 && t < T.s2 + 0.3) {
+    const f = 1 - prog(t, T.s2 - 0.15, 0.35);
+    X.save(); X.globalAlpha = f;
+    pill('PAGA EXTRA · DIC 2016 · 1.000 €', 540, 405, prog(t, T.mil1 - 0.1, 0.4), '#ffffff', '#141a26', 42);
+    const sal = prog(t, T.ni - 0.15, 0.3);
+    X.save(); X.globalAlpha *= 1 - sal;
+    pill('¿CENAS?', 270, 525, prog(t, T.fueron - 0.35, 0.3), '#3B82F6', '#fff', 38);
+    pill('¿REGALOS?', 540, 525, prog(t, T.fueron - 0.18, 0.3), '#dc2626', '#fff', 38);
+    pill('¿CAPRICHOS?', 820, 525, prog(t, T.fueron, 0.3), '#16a34a', '#fff', 38);
+    X.restore();
+    sello('NI TE ACUERDAS', 540, 535, prog(t, T.ni - 0.1, 0.28), '#FFC547', 62, -6);
+    X.restore();
+  }
+  // S2: en la hucha siguen siendo 1.000 € → pero todo cuesta más
+  if (t > T.s2 - 0.1 && t < T.s3 + 0.3) {
+    const f = 1 - prog(t, T.s3 - 0.15, 0.35);
+    X.save(); X.globalAlpha = f;
+    const kc = prog(t, T.hucha - 0.15, 0.4);
+    if (kc > 0) {
+      const r = tarjeta(540, 470, 760, 200, kc, 'rgba(255,255,255,.97)');
+      texto('EN LA HUCHA, HOY:', 0, -50, 34, '#64748b', 800, 'center', 'Inter');
+      const gris = prog(t, T.cuesta - 0.1, 0.5);
+      texto('1.000 €', 0, 30, 84, gris > 0.5 ? '#64748b' : '#be185d', 800, 'center', 'Inter');
+      r();
+    }
+    sello('PERO TODO CUESTA MÁS', 540, 655, prog(t, T.cuesta - 0.1, 0.28), '#F59E0B', 54, -5);
+    X.restore();
+  }
+  // S3: en oro, unos 3.000 € → el triple
+  if (t > T.s3 - 0.1 && t < T.s4 + 0.3) {
+    const f = 1 - prog(t, T.s4 - 0.15, 0.35);
+    X.save(); X.globalAlpha = f;
+    pill('EN ORO', 540, 400, prog(t, T.oro3 - 0.15, 0.4) * (1 - prog(t, T.serian - 0.1, 0.25)), '#FCD34D', '#7c4a03', 46);
+    const kc = prog(t, T.serian - 0.2, 0.4);
+    if (kc > 0) {
+      const r = tarjeta(540, 480, 820, 250, kc, 'rgba(255,255,255,.97)');
+      texto('LOS 1.000 € EN ORO, HOY:', 0, -78, 34, '#64748b', 800, 'center', 'Inter');
+      const v = valor(t), bump = 1 + 0.2 * Math.exp(-Math.max(0, t - T.mil3 - 0.35) * 6) * (t > T.mil3 + 0.35 ? 1 : 0);
+      X.save(); X.translate(0, 4); X.scale(bump, bump); texto((v >= 2999 ? 'UNOS ' : '') + fmt(v) + ' €', 0, 0, 84, '#b45309', 800, 'center', 'Inter'); X.restore();
+      texto('dic-2016 → dic-2026 · histórico, no garantizado', 0, 86, 22, '#64748b', 600, 'center', 'Inter');
+      r();
+    }
+    sello('×3 · EL TRIPLE', 540, 690, prog(t, T.triple - 0.1, 0.28), '#FCD34D', 64, -5);
+    X.restore();
+  }
+  // S4: ojo: no paga intereses y también se hunde (1980 → 1990: la mitad)
+  if (t > T.s4 - 0.1 && t < T.s5 + 0.3) {
+    const f = 1 - prog(t, T.s5 - 0.15, 0.35);
+    X.save(); X.globalAlpha = f;
+    const kh = prog(t, T.hunde - 0.15, 0.3);
+    pill('⚠ NO PAGA INTERESES', 540, 395, prog(t, T.intereses - 0.2, 0.4) * (1 - kh), '#dc2626', '#fff', 42);
+    pill('⚠ Y TAMBIÉN SE HUNDE', 540, 395, kh, '#dc2626', '#fff', 42);
+    grafica(t, prog(t, T.hunde - 0.25, 0.45));
+    X.restore();
+  }
+  // S5: esta paga extra, ¿hucha u oro? comenta 1 o 2 + sígueme
+  if (t > T.s5 - 0.35) {
+    { const r = tarjeta(540, 640, 900, 600, prog(t, T.s5 - 0.35, 1.4), 'rgba(12,16,30,.9)', 'rgba(255,255,255,.18)'); r(); }
+    X.save(); X.globalAlpha *= eout(prog(t, T.esta - 0.15, 0.35)); texto('ESTA PAGA EXTRA…', 540, 408, 56, '#fff'); X.restore();
+    const p1 = 1 + 0.08 * Math.exp(-Math.max(0, t - T.uno) * 5) * (t > T.uno ? 1 : 0), p2 = 1 + 0.08 * Math.exp(-Math.max(0, t - T.dos) * 5) * (t > T.dos ? 1 : 0);
+    boton('1 · HUCHA', 335, 528, prog(t, T.hucha5 - 0.12, 0.35), '#f472b6', '#fff', p1);
+    boton('2 · ORO', 745, 528, prog(t, T.oro5 - 0.12, 0.35), '#FCD34D', '#7c4a03', p2);
+    const kc = prog(t, T.comenta - 0.15, 0.35), pulso = 1 + 0.04 * Math.sin(Math.max(0, t - T.comenta) * 5);
+    if (kc > 0) { X.save(); X.globalAlpha *= clamp(kc * 2); X.translate(540, 636); X.scale(pulso, pulso); texto('COMENTA 1 O 2 ↓', 0, 0, 46, '#FFC547'); X.restore(); }
+    const ks = prog(t, T.sigueme - 0.15, 0.4);
+    if (ks > 0) {
+      X.save(); X.globalAlpha *= clamp(ks * 2); X.translate(0, (1 - eout(ks)) * 30);
+      X.strokeStyle = 'rgba(255,255,255,.2)'; X.lineWidth = 3; X.beginPath(); X.moveTo(180, 690); X.lineTo(900, 690); X.stroke();
+      texto('SÍGUEME · CADA DÍA A LAS 19:00', 540, 735, 34, '#86efac', 800, 'center', 'Inter');
+      X.restore();
+    }
+    const kb = prog(t, T.dinero - 0.1, 0.4);
+    if (kb > 0) {
+      X.save(); X.globalAlpha *= clamp(kb * 2); X.translate(0, (1 - eout(kb)) * 30);
+      texto('EL DINERO DETRÁS', 540, 800, 56, '#fff'); texto('DE LO QUE VES', 540, 866, 56, '#FFC547');
+      X.restore();
+    }
+  }
+  subtitulos(t);
+  dibujaListo(t);
+  const ks = prog(t, FIN - 1.2, 0.35);
+  if (ks > 0) { const press = prog(t, FIN - 0.5, 0.12) * (1 - prog(t, FIN - 0.25, 0.15)); X.save(); X.translate(700, 1150); const e = eback(ks, 2) * (1 - 0.1 * press); X.scale(e, e); rr(-170, -52, 340, 104, 52, '#ffffff', '#0b0f1c', 4); texto('+ SEGUIR', 0, 4, 46, '#0b0f1c'); X.restore(); }
+  texto('Oro en €: dic-2016 → dic-2026 ≈ ×3 · 1.000 € de ejemplo · histórico, no garantizado · educativo', 540, 1452, 18, 'rgba(226,232,240,.72)', 600, 'center', 'Inter');
+  texto('@eleurolisto', 540, 1490, 30, 'rgba(255,255,255,.6)', 700);
+}
+
+function dibujaListo(t) {
+  // en casa junto al sofá con el lingote → presentador en la esquina → firma al final
+  const [wx, wy] = w2s(LISTO_W[0], LISTO_W[1]);
+  const aEsq = eio(prog(t, T.s3 - 0.05, 0.75)), aFin = eio(prog(t, T.s5 - 0.25, 0.6));
+  let x = lerp(lerp(wx, 140, aEsq), 250, aFin), y = lerp(lerp(wy, 1250, aEsq), 1250, aFin), s = lerp(lerp(0.62 * CAM.z, 0.44, aEsq), 0.72, aFin);
+  const o = { x, y, s, t, estilo: 'ilustrado', expr: 'normal', pose: 'reposo', mira: [0.6, -0.2] };
+  if (t < 1.1) { o.anim = 'asoma'; o.animT = t + 0.22; o.expr = 'sorpresa'; o.pose = 'senala'; o.acc = ['lingote']; }
+  else if (t < T.mil0 - 0.1) { o.pose = 'senala'; o.expr = 'habla'; o.acc = ['lingote']; }
+  else if (t < T.s1) { o.pose = 'celebra'; o.expr = 'sorpresa'; o.acc = ['lingote']; o.anim = 'salto'; o.animT = t - T.mil0 + 0.1; }
+  else if (t < T.fueron - 0.2) { o.pose = 'moneda'; o.expr = 'feliz'; o.mira = [0.8, -0.3]; }
+  else if (t < T.s2) { o.pose = 'piensa'; o.expr = t > T.ni - 0.1 ? 'preocupado' : 'normal'; o.mira = [-0.7, -0.3]; o.anim = 'mirarAtras'; o.animT = t - T.fueron + 0.2; }
+  else if (t < T.cuesta - 0.1) { o.pose = 'senala'; o.expr = 'habla'; o.mira = [-0.2, -0.9]; }
+  else if (t < T.s3) { o.pose = 'brazosCruzados'; o.expr = 'preocupado'; o.mira = [-0.2, -0.7]; }
+  else if (t < T.triple - 0.2) { o.pose = 'piensa'; o.expr = 'idea'; }
+  else if (t < T.s4) { o.pose = 'celebra'; o.expr = 'feliz'; o.acc = ['lingote', 'gafas']; o.accK = { lingote: eout(prog(t, T.triple - 0.2, 0.4)), gafas: eout(prog(t, T.triple, 0.45)) }; o.anim = 'salto'; o.animT = t - T.triple + 0.2; }
+  else if (t < T.hunde - 0.1) { o.pose = 'brazosCruzados'; o.expr = 'preocupado'; }
+  else if (t < T.mitad - 0.1) { o.pose = 'brazosAbiertos'; o.expr = 'preocupado'; o.anim = 'desinfla'; o.animT = t - T.hunde + 0.1; }
+  else if (t < T.s5) { o.pose = 'brazosAbiertos'; o.expr = 'sorpresa'; o.anim = 'temblor'; o.animT = t - T.mitad + 0.1; }
+  else {
+    o.mira = [0.4, -0.3];
+    if (t < T.comenta) { o.pose = 'piensa'; o.expr = 'idea'; }
+    else if (t < T.comenta + 0.7) { o.anim = 'giro'; o.animT = t - T.comenta; o.pose = 'saludo'; o.expr = 'feliz'; }
+    else if (t < FIN - 1.0) { o.pose = 'pulgar'; o.expr = 'guino'; }
+    else { o.pose = 'senala'; o.expr = 'feliz'; }
+  }
+  Listo2D.dibujar(X, o);
+}
+
+window.renderAt = (t) => {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#0b0f1c'; X.fillRect(0, 0, 1080, 1920);
+  CAM = window.PORTADA ? { x: 640, y: 820, z: 0.8 } : camara(t);
+  X.setTransform(CAM.z, 0, 0, CAM.z, 540 - CAM.x * CAM.z, CY - CAM.y * CAM.z);
+  dibujaMundo(window.PORTADA ? T.mil1 + 0.6 : t); if (!window.PORTADA) monedasMundo(t);
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  const v = X.createRadialGradient(540, 900, 520, 540, 900, 1280); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)');
+  X.fillStyle = v; X.fillRect(0, 0, 1080, 1920);
+  if (window.PORTADA) { const [lx, ly] = w2s(540, 1330); Listo2D.dibujar(X, { x: lx, y: ly, s: 0.85, t: 2, expr: 'sorpresa', pose: 'celebra', estilo: 'ilustrado', acc: ['lingote'], mira: [0.8, -0.2] }); return; }
+  capa(t);
+};
+document.fonts.load('800 70px Poppins').then(() => document.fonts.load('800 70px Inter')).then(() => document.fonts.load('600 20px Inter')).then(() => { window.listo = true; });
+</script></body></html>

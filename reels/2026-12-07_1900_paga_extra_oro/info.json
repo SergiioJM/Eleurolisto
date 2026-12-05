@@ -1,0 +1,49 @@
+{
+ "fecha": "2026-12-07",
+ "hora": "19:00",
+ "titulo": "«¿X o la bolsa?» #3: ¿la paga extra de 2016… o 3.000 € hoy? (hoy contra el ORO)",
+ "serie": "¿X o la bolsa? #3",
+ "pilar": "Inversión (temporada: paga extra de diciembre) — serie «¿X o la bolsa?», comparación NUEVA: el oro (Sergio, 30-nov: no siempre el S&P 500)",
+ "look": "R3 · Ilustración plana en plano de corte (plantilla de la serie): decorado NUEVO «TU PAGA EXTRA» (sobre de la paga en una mesita, hucha rosa en la repisa, guirnalda fija, calendario DIC 2016 → HOY), «CÁMARA DEL ORO» con frontón, columnas y celdas que se llenan de lingotes, silo de cristal con rótulo ORO y lingotes",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla reels/2026-12-02_1900_viaje_o_bolsa): gancho gigante «¿LA PAGA EXTRA / DE 2016… / …O 3.000 € HOY?» con la etiqueta «¿X O LA BOLSA? #3 · HOY: ORO» desde el fotograma 0 → píldora PAGA EXTRA · DIC 2016 · 1.000 €, ¿CENAS? ¿REGALOS? ¿CAPRICHOS?, monedas que se esfuman, calendario 2016→2026 y sello «NI TE ACUERDAS» → monedas a la hucha, tarjeta «EN LA HUCHA, HOY: 1.000 €» que se apaga + sello «PERO TODO CUESTA MÁS» → monedas por el tubo al silo del oro (1.000 € → unos 3.000 €), sello «×3 · EL TRIPLE» → «⚠ NO PAGA INTERESES / Y TAMBIÉN SE HUNDE» con gráfica del oro 1980→1990 (850 $ → −53 %) → «ESTA PAGA EXTRA…» con botones «1 · HUCHA» y «2 · ORO», «COMENTA 1 O 2», «SÍGUEME · CADA DÍA A LAS 19:00 · EL DINERO DETRÁS DE LO QUE VES» y Listo pulsando «+ SEGUIR». El kicker gira a mitad de vídeo y pasa a «COMENTA: 1 HUCHA · 2 ORO» (CTA A).",
+ "gancho": "¿La paga extra de 2016… o 3.000 € hoy?",
+ "ganchos_candidatos": [
+  "¿La paga extra de 2016… o 3.000 € hoy? (ELEGIDO: fórmula de dos cifras de la serie, la de la tele con 33,6 % de skip; temporada —la paga extra llega estos días—; objetos físicos en el fotograma 0 —sobre, hucha y Listo con un lingote—, nada de pantallas)",
+  "Tu paga extra de 2016, en oro, hoy: 3.000 € (afirmación, sin pregunta)",
+  "¿Hucha u oro? (sin cifra)",
+  "Tu abuela tenía razón con el oro (sin cifra; promete más de lo que demuestra)",
+  "1.000 € en 2016 → 3.000 € hoy (sin tema reconocible)"
+ ],
+ "guion": [
+  "¿La paga extra de dos mil dieciséis... o tres mil euros hoy?",
+  "Mil euros en diciembre de dos mil dieciséis. ¿En qué se fueron? Ni te acuerdas.",
+  "En la hucha, hoy siguen siendo mil... pero todo cuesta más.",
+  "En oro, hoy serían unos tres mil. ¡El triple!",
+  "Pero ojo: el oro no paga intereses y también se hunde. Si lo comprabas en mil novecientos ochenta, diez años después valía la mitad.",
+  "Esta paga extra, ¿hucha u oro? Comenta uno o dos. Y sígueme: cada día a las siete, el dinero detrás de lo que ves."
+ ],
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa), length_scale 0,86; 28,8 s. ElevenLabs con 1.226 caracteres hasta el 18-dic (sin el margen de 1.000) y Creative Claw con 2 créditos",
+ "etiqueta_ia": true,
+ "datos": "Oro: diciembre de 2016, media de cierres 1.152 $/onza (máx. 1.195, mín. 1.123; cierre del año 1.152), MetalCharts; 4-dic-2026: ~3.645 $ (XTB vía euribor.com.es, −2,36 %) y 3.794,10 $ en el último corte (sociedad-noticias.com, +1,64 %). Euro-dólar ≈1,066 (2-dic-2016, el dato del reel del viaje) y 1,0809 (XTB, 4-dic-2026). En euros: 1.053–1.121 €/onza (2016) → 3.372–3.523 €/onza (hoy) = ×3,01 a ×3,34 en todas las combinaciones → 1.000 € ≈ 3.000–3.340 € → «unos 3.000 €» y «el triple» valen con margen (recalculado con Python). 1980: 850 $ (fixing del 21-ene-1980, BullionVault) → «just above US$400/oz» a finales de 1989 (LBMA, Alchemist 118) = −52,8 %. 1.000 € es un importe de ejemplo.",
+ "fuentes": [
+  "https://metalcharts.org/gold-price-history/2016",
+  "https://www.euribor.com.es/2026/12/04/analisis-de-mercados-4-de-diciembre-de-2026-4-diciembre-2026",
+  "https://sociedad-noticias.com/2026/12/05/dolar-euro-oro-y-plata-asi-cotizan-las-divisas-y-los-metales-preciosos-este-sabado-5-de-diciembre/",
+  "https://www.lbma.org.uk/alchemist/issue-118/echoes-of-the-80s-gold-prices-and-inf"
+ ],
+ "listo": "Listo 'ilustrado' con el accesorio NUEVO «lingote» (7-dic): asoma sorprendido con el lingote junto al sofá y señala, salta en «tres mil», enseña la moneda en «mil euros», piensa y mira atrás (mirarAtras) en «¿en qué se fueron?», preocupado en «ni te acuerdas», señala la hucha, brazos cruzados en «todo cuesta más», presentador en la esquina (piensa con idea), salto con lingote y gafas que caen (accK) en «el triple», brazos cruzados en «ojo», desinfla en «se hunde», temblor en «la mitad», piensa con idea en «¿hucha u oro?», giro y firma (guiño + mano redonda en alto) y señala + SEGUIR. Portada: sorprendido con el lingote, delante del silo del oro.",
+ "musica": "chill 86 bpm (seed 41), baja; 59 efectos sincronizados de la biblioteca",
+ "mezcla": "sonido.py: audio.mezclar (música + efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,6 medido)",
+ "brillo": "54x96 gris: 52–93 en todo el vídeo, salto máximo entre fotogramas 3,2 (< 8)",
+ "duracion": 28.8,
+ "cta": "1o2",
+ "caption": "¿La paga extra de 2016… o 3.000 € hoy? 🪙 Si los 1.000 € de una paga extra de diciembre de 2016 (importe de ejemplo) se hubieran guardado en oro, hoy serían unos 3.000 €: el triple (la onza pasó de unos 1.150 $ en dic-2016 a unos 3.650–3.800 $ esta semana; en euros, ≈ ×3,0–3,3, sin comisiones, custodia ni impuestos). En la hucha siguen siendo 1.000 €… que compran bastante menos.\nPero el oro no paga intereses ni dividendos y también se hunde: de 850 $ en enero de 1980 a poco más de 400 $ a finales de 1989 (−53 %).\nEsta paga extra, ¿hucha (1) u oro (2)? Comenta 1 o 2 👇 Mándaselo a quien ya tiene planes para la paga. Y sígueme: cada día a las 19:00, el dinero detrás de lo que ves.\nEjemplo hipotético; los datos históricos no garantizan rentabilidades futuras. Datos: MetalCharts, XTB, LBMA. Contenido educativo, no es asesoramiento financiero.\n#pagaextra #oro #oLaBolsa #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#pagaextra",
+  "#oro",
+  "#oLaBolsa",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "estado": "PENDIENTE de aprobación (enviado el 5-dic por la noche)"
+}

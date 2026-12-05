@@ -1,0 +1,529 @@
+{
+ "total": 28.804,
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 3.216,
+   "text": "¿La paga extra de dos mil dieciséis... o tres mil euros hoy?",
+   "words": [
+    {
+     "w": "¿La",
+     "start": 0.25,
+     "end": 0.42
+    },
+    {
+     "w": "paga",
+     "start": 0.42,
+     "end": 0.683
+    },
+    {
+     "w": "extra",
+     "start": 0.683,
+     "end": 1.093
+    },
+    {
+     "w": "de",
+     "start": 1.093,
+     "end": 1.267
+    },
+    {
+     "w": "dos",
+     "start": 1.267,
+     "end": 1.467
+    },
+    {
+     "w": "mil",
+     "start": 1.467,
+     "end": 1.756
+    },
+    {
+     "w": "dieciséis...",
+     "start": 1.756,
+     "end": 2.296
+    },
+    {
+     "w": "o",
+     "start": 2.296,
+     "end": 2.412
+    },
+    {
+     "w": "tres",
+     "start": 2.412,
+     "end": 2.676
+    },
+    {
+     "w": "mil",
+     "start": 2.676,
+     "end": 2.968
+    },
+    {
+     "w": "euros",
+     "start": 2.968,
+     "end": 3.292
+    },
+    {
+     "w": "hoy?",
+     "start": 3.292,
+     "end": 3.466
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 3.626,
+   "dur": 4.464,
+   "text": "Mil euros en diciembre de dos mil dieciséis. ¿En qué se fueron? Ni te acuerdas.",
+   "words": [
+    {
+     "w": "Mil",
+     "start": 3.626,
+     "end": 3.919
+    },
+    {
+     "w": "euros",
+     "start": 3.919,
+     "end": 4.264
+    },
+    {
+     "w": "en",
+     "start": 4.264,
+     "end": 4.453
+    },
+    {
+     "w": "diciembre",
+     "start": 4.453,
+     "end": 4.982
+    },
+    {
+     "w": "de",
+     "start": 4.982,
+     "end": 5.159
+    },
+    {
+     "w": "dos",
+     "start": 5.159,
+     "end": 5.38
+    },
+    {
+     "w": "mil",
+     "start": 5.38,
+     "end": 5.678
+    },
+    {
+     "w": "dieciséis.",
+     "start": 5.678,
+     "end": 6.215
+    },
+    {
+     "w": "¿En",
+     "start": 6.215,
+     "end": 6.374
+    },
+    {
+     "w": "qué",
+     "start": 6.374,
+     "end": 6.512
+    },
+    {
+     "w": "se",
+     "start": 6.512,
+     "end": 6.749
+    },
+    {
+     "w": "fueron?",
+     "start": 6.749,
+     "end": 7.13
+    },
+    {
+     "w": "Ni",
+     "start": 7.13,
+     "end": 7.397
+    },
+    {
+     "w": "te",
+     "start": 7.397,
+     "end": 7.533
+    },
+    {
+     "w": "acuerdas.",
+     "start": 7.533,
+     "end": 8.09
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 8.25,
+   "dur": 3.024,
+   "text": "En la hucha, hoy siguen siendo mil... pero todo cuesta más.",
+   "words": [
+    {
+     "w": "En",
+     "start": 8.25,
+     "end": 8.426
+    },
+    {
+     "w": "la",
+     "start": 8.426,
+     "end": 8.604
+    },
+    {
+     "w": "hucha,",
+     "start": 8.604,
+     "end": 8.875
+    },
+    {
+     "w": "hoy",
+     "start": 8.875,
+     "end": 9.046
+    },
+    {
+     "w": "siguen",
+     "start": 9.046,
+     "end": 9.424
+    },
+    {
+     "w": "siendo",
+     "start": 9.424,
+     "end": 9.877
+    },
+    {
+     "w": "mil...",
+     "start": 9.877,
+     "end": 10.167
+    },
+    {
+     "w": "pero",
+     "start": 10.167,
+     "end": 10.426
+    },
+    {
+     "w": "todo",
+     "start": 10.426,
+     "end": 10.661
+    },
+    {
+     "w": "cuesta",
+     "start": 10.661,
+     "end": 10.989
+    },
+    {
+     "w": "más.",
+     "start": 10.989,
+     "end": 11.274
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 11.434,
+   "dur": 2.374,
+   "text": "En oro, hoy serían unos tres mil. ¡El triple!",
+   "words": [
+    {
+     "w": "En",
+     "start": 11.434,
+     "end": 11.609
+    },
+    {
+     "w": "oro,",
+     "start": 11.609,
+     "end": 11.828
+    },
+    {
+     "w": "hoy",
+     "start": 11.828,
+     "end": 11.989
+    },
+    {
+     "w": "serían",
+     "start": 11.989,
+     "end": 12.403
+    },
+    {
+     "w": "unos",
+     "start": 12.403,
+     "end": 12.687
+    },
+    {
+     "w": "tres",
+     "start": 12.687,
+     "end": 12.963
+    },
+    {
+     "w": "mil.",
+     "start": 12.963,
+     "end": 13.274
+    },
+    {
+     "w": "¡El",
+     "start": 13.274,
+     "end": 13.439
+    },
+    {
+     "w": "triple!",
+     "start": 13.439,
+     "end": 13.808
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 13.968,
+   "dur": 7.53,
+   "text": "Pero ojo: el oro no paga intereses y también se hunde. Si lo comprabas en mil novecientos ochenta, diez años después valía la mitad.",
+   "words": [
+    {
+     "w": "Pero",
+     "start": 13.968,
+     "end": 14.226
+    },
+    {
+     "w": "ojo:",
+     "start": 14.226,
+     "end": 14.471
+    },
+    {
+     "w": "el",
+     "start": 14.471,
+     "end": 14.628
+    },
+    {
+     "w": "oro",
+     "start": 14.628,
+     "end": 14.87
+    },
+    {
+     "w": "no",
+     "start": 14.87,
+     "end": 15.108
+    },
+    {
+     "w": "paga",
+     "start": 15.108,
+     "end": 15.357
+    },
+    {
+     "w": "intereses",
+     "start": 15.357,
+     "end": 15.945
+    },
+    {
+     "w": "y",
+     "start": 15.945,
+     "end": 16.039
+    },
+    {
+     "w": "también",
+     "start": 16.039,
+     "end": 16.463
+    },
+    {
+     "w": "se",
+     "start": 16.463,
+     "end": 16.679
+    },
+    {
+     "w": "hunde.",
+     "start": 16.679,
+     "end": 17.021
+    },
+    {
+     "w": "Si",
+     "start": 17.021,
+     "end": 17.267
+    },
+    {
+     "w": "lo",
+     "start": 17.267,
+     "end": 17.441
+    },
+    {
+     "w": "comprabas",
+     "start": 17.441,
+     "end": 17.962
+    },
+    {
+     "w": "en",
+     "start": 17.962,
+     "end": 18.131
+    },
+    {
+     "w": "mil",
+     "start": 18.131,
+     "end": 18.405
+    },
+    {
+     "w": "novecientos",
+     "start": 18.405,
+     "end": 19.172
+    },
+    {
+     "w": "ochenta,",
+     "start": 19.172,
+     "end": 19.621
+    },
+    {
+     "w": "diez",
+     "start": 19.621,
+     "end": 19.87
+    },
+    {
+     "w": "años",
+     "start": 19.87,
+     "end": 20.177
+    },
+    {
+     "w": "después",
+     "start": 20.177,
+     "end": 20.61
+    },
+    {
+     "w": "valía",
+     "start": 20.61,
+     "end": 20.947
+    },
+    {
+     "w": "la",
+     "start": 20.947,
+     "end": 21.135
+    },
+    {
+     "w": "mitad.",
+     "start": 21.135,
+     "end": 21.498
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 21.658,
+   "dur": 6.046,
+   "text": "Esta paga extra, ¿hucha u oro? Comenta uno o dos. Y sígueme: cada día a las siete, el dinero detrás de lo que ves.",
+   "words": [
+    {
+     "w": "Esta",
+     "start": 21.658,
+     "end": 21.949
+    },
+    {
+     "w": "paga",
+     "start": 21.949,
+     "end": 22.207
+    },
+    {
+     "w": "extra,",
+     "start": 22.207,
+     "end": 22.586
+    },
+    {
+     "w": "¿hucha",
+     "start": 22.586,
+     "end": 22.87
+    },
+    {
+     "w": "u",
+     "start": 22.87,
+     "end": 23.004
+    },
+    {
+     "w": "oro?",
+     "start": 23.004,
+     "end": 23.225
+    },
+    {
+     "w": "Comenta",
+     "start": 23.225,
+     "end": 23.694
+    },
+    {
+     "w": "uno",
+     "start": 23.694,
+     "end": 23.947
+    },
+    {
+     "w": "o",
+     "start": 23.947,
+     "end": 24.049
+    },
+    {
+     "w": "dos.",
+     "start": 24.049,
+     "end": 24.247
+    },
+    {
+     "w": "Y",
+     "start": 24.247,
+     "end": 24.359
+    },
+    {
+     "w": "sígueme:",
+     "start": 24.359,
+     "end": 24.801
+    },
+    {
+     "w": "cada",
+     "start": 24.801,
+     "end": 25.028
+    },
+    {
+     "w": "día",
+     "start": 25.028,
+     "end": 25.268
+    },
+    {
+     "w": "a",
+     "start": 25.268,
+     "end": 25.412
+    },
+    {
+     "w": "las",
+     "start": 25.412,
+     "end": 25.692
+    },
+    {
+     "w": "siete,",
+     "start": 25.692,
+     "end": 26.106
+    },
+    {
+     "w": "el",
+     "start": 26.106,
+     "end": 26.253
+    },
+    {
+     "w": "dinero",
+     "start": 26.253,
+     "end": 26.649
+    },
+    {
+     "w": "detrás",
+     "start": 26.649,
+     "end": 27.044
+    },
+    {
+     "w": "de",
+     "start": 27.044,
+     "end": 27.209
+    },
+    {
+     "w": "lo",
+     "start": 27.209,
+     "end": 27.348
+    },
+    {
+     "w": "que",
+     "start": 27.348,
+     "end": 27.47
+    },
+    {
+     "w": "ves.",
+     "start": 27.47,
+     "end": 27.704
+    }
+   ]
+  }
+ ]
+}

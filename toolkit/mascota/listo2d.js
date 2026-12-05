@@ -16,7 +16,7 @@
 //   pegatina = { color: '#fff', grosor: 10 } añade contorno de pegatina a CUALQUIER estilo (ideal sobre vídeo real)
 //   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov) con animT = s desde que empieza
 //   dx, dy, sqx, sqy, rot = transformación manual (squash & stretch)
-//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic)]
+//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic)]
 //   modo   = 'vacilon' | 'rico' | 'millonario' | 'arruinado' (atajos de acc). accK = { gafas: 0..1 } anima la entrada.
 //   Listo2D.pixel(ctx, {…, px}) = versión pixel art (R6). En 3D: toolkit/mascota/listo3d.js (toon, plastilina, lowpoly).
 // Identidad (no cambiar en ningún estilo): silueta de bombilla, € verde, ojos grandes, casquillo de rosca, zapatillas verdes.
@@ -78,7 +78,7 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
@@ -160,6 +160,18 @@
       c.strokeStyle = LINEA() ? LC : 'rgba(255,255,255,.55)'; c.lineWidth = 4; c.lineCap = 'round';
       for (let i = 0; i < 2; i++) { const ph = (t * 0.9 + i * 0.5) % 1; c.save(); c.globalAlpha *= Math.sin(ph * Math.PI) * 0.8; c.beginPath(); const bx = -12 + i * 24, by = -96 - ph * 50;
         c.moveTo(bx, by + 30); c.bezierCurveTo(bx - 14, by + 18, bx + 14, by + 8, bx, by - 6); c.stroke(); c.restore(); }
+      c.restore();
+    }
+    if (ACC.has('lingote')) { // NUEVO 7-dic: lingote de oro genérico (sin sellos de marca), la mano redonda lo sujeta; un reflejo blanco lo recorre (movimiento, no luz)
+      const k = kA('lingote'); c.save(); c.globalAlpha *= k; c.translate(hx + 4, hy - 26); c.rotate(-0.16 + Math.sin(t * 3.6) * 0.05); c.scale(0.5 + 0.5 * k, 0.5 + 0.5 * k);
+      const LC = LINEA() ? (ST.borde || '#4ADE80') : '#7c4a03';
+      c.beginPath(); c.moveTo(-74, 22); c.lineTo(74, 22); c.lineTo(52, -30); c.lineTo(-52, -30); c.closePath(); relleno(c, '#f59e0b'); contorno(c, LC, 4);
+      c.beginPath(); c.moveTo(-52, -30); c.lineTo(52, -30); c.lineTo(40, -50); c.lineTo(-40, -50); c.closePath(); relleno(c, '#fcd34d'); contorno(c, LC, 4);
+      if (!LINEA()) {
+        c.save(); c.beginPath(); c.moveTo(-74, 22); c.lineTo(74, 22); c.lineTo(52, -30); c.lineTo(40, -50); c.lineTo(-40, -50); c.lineTo(-52, -30); c.closePath(); c.clip();
+        const ph = ((t * 0.6) % 1.6) - 0.3; c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); const bx = -90 + ph * 180; c.moveTo(bx, 30); c.lineTo(bx + 22, 30); c.lineTo(bx + 52, -54); c.lineTo(bx + 30, -54); c.closePath(); c.fill(); c.restore();
+        c.fillStyle = '#92400e'; c.font = '800 22px Poppins, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('999,9', 0, -3);
+      }
       c.restore();
     }
     if (ACC.has('mando')) { // NUEVO 19-nov: mando de consola genérico (sin marca), la mano redonda lo sujeta por delante
