@@ -904,6 +904,40 @@
     "comp": 0,
     "guard": 0
    }
+  },
+  {
+   "id": "2026-12-05_1900_hacienda_gasolina",
+   "fecha": "2026-12-05",
+   "hora": "19:00",
+   "tema": "Lo que se queda Hacienda #2: tu lleno de gasolina",
+   "pilar": "Dinero y ley",
+   "look": "R9 cómic",
+   "voz": "local k_santa",
+   "dur": 32.3,
+   "gancho": "¿Cuánto se queda Hacienda de tu lleno de gasolina?",
+   "serie": "Lo que se queda Hacienda",
+   "cta": "1o2",
+   "portada": true,
+   "ig": {
+    "code": "Dgk3qrSsZfH",
+    "mediaId": "18103866203436540",
+    "vistas": 0,
+    "visto": null,
+    "skip": null,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0
+   },
+   "tt": {
+    "id": "7715880905834892577",
+    "post_vidiq": "647324f2-3d1c-4076-837e-47ee11d8db9e",
+    "vistas": 0,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0
+   }
   }
  ],
  "posts": [
