@@ -45,5 +45,10 @@
   "#finanzaspersonales",
   "#eleurolisto"
  ],
- "estado": "PENDIENTE de aprobación (enviado el 5-dic por la noche)"
+ "estado": "PENDIENTE de aprobación (enviado el 5-dic por la noche)",
+ "vidiq": {
+  "con_portada": "fc84ddc1-1cc6-4112-b6de-f4aad4dffe0b",
+  "sin_portada": "c6e6a940-895d-497e-ae41-5dcdff634b25",
+  "commit": "46f8e89db2da1e9fcd9b44ee2e1f6baf40a97417"
+ }
 }
