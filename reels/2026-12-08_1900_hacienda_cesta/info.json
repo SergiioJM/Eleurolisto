@@ -48,5 +48,14 @@
   "#eleurolisto"
  ],
  "portada": "portada/portada.jpg (kicker «LO QUE SE QUEDA HACIENDA #3», «¿Cuánto se queda Hacienda?» con Hacienda en ámbar, «De tu cesta de Navidad», etiquetas «Cesta: 100 €» y «Hacienda: 34,50 €»); video_portada.mp4 la lleva en el fotograma 0",
- "estado": "PENDIENTE de aprobación (enviado el 6-dic por la noche)"
+ "estado": "PENDIENTE de aprobación (enviado el 6-dic por la noche)",
+ "vidiq": {
+  "con_portada": {
+   "uploadId": "097b9f04-6c72-4c36-9798-d6522b68ea4b"
+  },
+  "sin_portada": {
+   "uploadId": "b58a9d5e-366d-425c-8215-4434736fdbfd"
+  },
+  "sha": "8e73d0d70fd2b44af87beb356579bef41d38d93a"
+ }
 }

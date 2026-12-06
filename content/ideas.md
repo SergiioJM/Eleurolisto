@@ -53,3 +53,8 @@ Todo lo que dependa de datos actuales (IPC, tipos de interés, SMI, impuestos, n
 - Límite de pagos en efectivo entre empresas/profesionales y particulares.
 - ¿Hacienda ve tus Bizum?
 - Cómo tributan las ganancias de un fondo vs una acción (traspasos entre fondos sin tributar).
+
+## Añadidas el 6-dic (tarea nocturna)
+- «¿Cuánto se lleva el que te vende el árbol de Navidad?» (prometido en los reels de la caña, la gasolina y el castañero): falta el precio al que el vivero vende al puesto y el IVA del abeto cortado (el 10 % de la AEAT es para «plantas vivas de carácter ornamental»; con raíz sí, cortado no está claro). Datos que sí hay: 39,95–64,95 € el abeto cortado de 1–2 m en viveros de Sant Hilari (denadal.cat, dic-2026); 45–90 € de media para 150–180 cm (datosde.com, jul-2026); el triángulo Sant Hilari–Espinelves–Viladrau cultiva ~90–95 % de los abetos que se venden en España (Nació Digital); un Nordmann tarda 10–12 años en llegar a 1,80 m (Le Grand Continent, 2024). Hacerlo solo si se encuentran el precio mayorista y el IVA (p. ej., una consulta de la DGT).
+- «El árbol de Sol: 366.000 €» (Infobae, 23-nov-2026: estructura 159.000 €, 3.361 adornos sin luz a 53 € = ~179.000 €, 37 m, 245.000 puntos de luz; alumbrado de Madrid 7,12 M€ con IVA). Fuerte para «el dinero detrás de lo que ves», pero hoy solo hay una fuente y las críticas vienen de la oposición municipal: hacerlo solo con el pliego o una segunda fuente y sin opinión política.
+
