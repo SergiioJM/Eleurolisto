@@ -1,0 +1,323 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="../../toolkit/mascota/listo2d.js"></script>
+<script>window.PORTADA = true;</script>
+<style>
+@font-face{font-family:"Archivo Black";src:url("../../toolkit/fuentes/archivo-black-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo Black";src:url("../../toolkit/fuentes/archivo-black-latin-ext-400-normal.woff2") format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f3e9d2}
+canvas{position:absolute;inset:0}
+</style></head>
+<body><canvas id="cv" width="1080" height="1920"></canvas>
+<script>
+// «LO QUE SE QUEDA HACIENDA» #3 · Look R9 CÓMIC (plantilla de la serie): página de cómic sobre papel FIJO, viñetas pastel con
+// contorno negro y trama que entran con empuje lateral, garra de HACIENDA, onomatopeyas, cartela de narrador para los subtítulos
+// y Listo 'comic' rompiendo la viñeta. Tema: tu cesta de Navidad de la empresa (retribución en especie). Ejemplo: cesta de 100 €,
+// retención del 15 % → ingreso a cuenta 15 € (lo paga la empresa, no repercutido); en la renta declaras 115 € → al 30 % = 34,50 €;
+// menos los 15 € ya ingresados → pagas 19,50 € más; total para Hacienda 34,50 € (34,5 %). Todo depende de t y de timings.json.
+const TIM = window.TIM, S = TIM.segments, DUR = TIM.total;
+const P = !!window.PORTADA;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, prog = (t, a, d) => clamp((t - a) / d);
+const eout = (k) => 1 - Math.pow(1 - k, 3), eio = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const eback = (k, s = 1.7) => { k = clamp(k); return k <= 0 ? 0 : 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
+const limpia = (w) => w.toLowerCase().replace(/[¿?¡!.,:;…]/g, "");
+const pal = (i, f, n = 0) => { const ws = S[i].words.filter((w) => limpia(w.w) === f); const w = ws[n] || ws[0]; if (!w) console.warn("falta", f); return w ? w.start : S[i].start; };
+const T = {
+  hacienda0: pal(0, "hacienda"), cesta0: pal(0, "cesta"), navidad: pal(0, "navidad"),
+  s1: S[1].start, no1: pal(1, "no"), regalo: pal(1, "regalo"), sueldo: pal(1, "sueldo"),
+  s2: S[2].start, cien: pal(2, "cien"), empresa: pal(2, "empresa"), paga: pal(2, "paga"), quince: pal(2, "quince"),
+  s3: S[3].start, renta: pal(3, "renta"), tipo: pal(3, "tipo"), treinta3: pal(3, "treinta"), pagas: pal(3, "pagas"), veinte: pal(3, "veinte"), mas3: pal(3, "más"),
+  s4: S[4].start, treinta4: pal(4, "treinta"), medio: pal(4, "medio"), tercio: pal(4, "tercio"), cesta4: pal(4, "cesta"),
+  s5: S[5].start, sabias: pal(5, "sabías"), comenta: pal(5, "comenta"), uno5: pal(5, "uno"), dos5: pal(5, "dos"), sigueme: pal(5, "sígueme"), proximo: pal(5, "próximo"), bote: pal(5, "bote"),
+};
+const FIN = S[5].start + S[5].dur;
+const cv = document.getElementById("cv"), X = cv.getContext("2d"), W = 1080, H = 1920;
+const CB = (px) => `${px}px "Archivo Black"`, PP = (peso, px) => `${peso} ${px}px Poppins`;
+const eur = (v, d = 2) => v.toFixed(d).replace(".", ",");
+const C = { tinta: "#111111", ambar: "#F59E0B", verde: "#22C55E", rojo: "#EF4444", azul: "#3B82F6", papel: "#f3e9d2", granate: "#991b1b" };
+const PX = 50, PY = 318, PW = 980, PH = 900;
+const FONDOS = ["#ffc9c9", "#ffe066", "#a5d8ff", "#b2f2bb", "#d0bfff", "#ffe066"];
+// viñetas: 0 gancho · 1 no es un regalo: es sueldo · 2 la empresa paga 15 · 3 la renta · 4 total 34,50 · 5 CTA
+const INI = [0, T.s1 - 0.12, T.s2 - 0.12, T.s3 - 0.12, T.s4 - 0.12, T.s5 - 0.12];
+const TR = 0.42;
+// cifras (comprobadas con Python): cesta 100 · ingreso a cuenta 15 (15 %) · base 115 · cuota 34,50 (30 %) · pagas 19,50 · total 34,50 (34,5 %)
+const CESTA = 100, IAC = 15, BASE = 115, CUOTA = 34.5, PAGAS = 19.5;
+// ---------- utilidades ----------
+function rr(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+function letra(s, x, y, px, fill, borde = C.tinta, bw = 12, sombra = null, align = "center", font = null) {
+  X.save(); X.font = font || CB(px); X.textAlign = align; X.textBaseline = "middle"; X.lineJoin = "round";
+  if (sombra) { X.fillStyle = sombra; X.strokeStyle = sombra; X.lineWidth = bw; X.strokeText(s, x + px * 0.06, y + px * 0.07); X.fillText(s, x + px * 0.06, y + px * 0.07); }
+  X.strokeStyle = borde; X.lineWidth = bw; X.strokeText(s, x, y); X.fillStyle = fill; X.fillText(s, x, y); X.restore();
+}
+function texto(s, x, y, font, color, align = "center", alpha = 1) { if (alpha <= 0) return; X.save(); X.globalAlpha *= alpha; X.font = font; X.fillStyle = color; X.textAlign = align; X.textBaseline = "middle"; X.fillText(s, x, y); X.restore(); }
+function estallido(cx, cy, r1, r2, n, fill, rot = 0, k = 1) {
+  if (k <= 0) return; X.save(); X.translate(cx, cy); X.rotate(rot); X.scale(k, k); X.beginPath();
+  for (let i = 0; i < n * 2; i++) { const a = (i / (n * 2)) * Math.PI * 2, r = i % 2 ? r2 : r1; X.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+  X.closePath(); X.fillStyle = fill; X.fill(); X.lineWidth = 9; X.strokeStyle = C.tinta; X.lineJoin = "round"; X.stroke(); X.restore();
+}
+function boton(cx, cy, w, h, s, fill, k, on, px = 52) {
+  if (k <= 0) return; const e = eback(k, 2); X.save(); X.translate(cx, cy); X.scale(e, e);
+  rr(-w / 2 + 8, -h / 2 + 10, w, h, h / 2); X.fillStyle = C.tinta; X.fill();
+  rr(-w / 2, -h / 2 + (on ? 6 : 0), w, h, h / 2); X.fillStyle = fill; X.fill(); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+  letra(s, 0, (on ? 6 : 0) + 3, px, "#fff", C.tinta, 9); X.restore();
+}
+const trama = (() => { const c = document.createElement("canvas"); c.width = c.height = 24; const g = c.getContext("2d"); g.fillStyle = "rgba(0,0,0,0.07)"; g.beginPath(); g.arc(6, 6, 3.2, 0, 7); g.fill(); g.beginPath(); g.arc(18, 18, 3.2, 0, 7); g.fill(); return c; })();
+const tramaP = X.createPattern(trama, "repeat");
+const papelC = document.createElement("canvas"); papelC.width = W; papelC.height = H;
+(function pintarPapel() {
+  const g = papelC.getContext("2d"); g.fillStyle = C.papel; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 2600; i++) { const x = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * W, y = (Math.sin(i * 78.233) * 12345.678 % 1 + 1) % 1 * H; g.fillStyle = i % 2 ? "rgba(120,90,40,0.05)" : "rgba(255,255,255,0.18)"; g.fillRect(x, y, 3, 3); }
+  g.fillStyle = "rgba(120,90,40,0.06)"; for (let y = 0; y < H; y += 30) for (let x = (y / 30) % 2 * 15; x < W; x += 30) { g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); }
+})();
+
+function garra(x, y, ab = 0.4, carga = null) { // la garra de HACIENDA (la de la serie)
+  X.save(); X.translate(x, y);
+  X.fillStyle = "#9ca3af"; X.strokeStyle = C.tinta; X.lineWidth = 7; X.fillRect(-26, -900, 52, 900); X.strokeRect(-26, -900, 52, 900);
+  rr(-150, -250, 300, 86, 14); X.fillStyle = "#334155"; X.fill(); X.stroke(); texto("HACIENDA", 0, -206, CB(46), "#fff");
+  if (carga) carga();
+  for (const sg of [-1, 1]) { X.save(); X.rotate(sg * ab); X.beginPath(); X.moveTo(0, 0); X.lineTo(sg * 150, 40); X.lineTo(sg * 150, 110); X.lineTo(sg * 120, 120); X.lineTo(sg * 110, 64); X.lineTo(0, 30); X.closePath(); X.fillStyle = "#cbd5e1"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke(); X.restore(); }
+  X.beginPath(); X.arc(0, 0, 34, 0, 7); X.fillStyle = "#64748b"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+  X.restore();
+}
+function billete(x, y, s, w = 170, h = 74) {
+  rr(x - w / 2 + 6, y - h / 2 + 7, w, h, 8); X.fillStyle = C.tinta; X.fill();
+  rr(x - w / 2, y - h / 2, w, h, 8); X.fillStyle = "#4ade80"; X.fill(); X.lineWidth = 5; X.strokeStyle = C.tinta; X.stroke(); texto(s, x, y + 2, CB(30), "#14532d");
+}
+function etiqueta(x, y, s1, col, k, rot = -0.05, px = 56) {
+  if (k <= 0) return; X.save(); X.translate(x, y); X.rotate(rot); const e = eback(k, 2.2); X.scale(e, e);
+  X.font = CB(px); const w = X.measureText(s1).width + 60, h = px * 1.86;
+  rr(-w / 2 + 8, -h / 2 + 8, w, h, 14); X.fillStyle = C.tinta; X.fill();
+  rr(-w / 2, -h / 2, w, h, 14); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+  texto(s1, 0, 2, CB(px), col); X.restore();
+}
+function sello(x, y, l1, l2, k, rot = -0.14, sc = 1) { // sello de goma que cae
+  if (k <= 0) return; const e = (k < 1 ? lerp(2.2, 1, eout(k)) : 1) * sc; X.save(); X.translate(x, y); X.rotate(rot); X.scale(e, e); X.globalAlpha *= clamp(k * 3);
+  rr(-250, -78, 500, 156, 14); X.lineWidth = 10; X.strokeStyle = C.granate; X.stroke(); rr(-236, -64, 472, 128, 8); X.lineWidth = 4; X.stroke();
+  texto(l1, 0, -24, CB(44), C.granate); texto(l2, 0, 32, CB(44), C.granate); X.restore();
+}
+function moneda(x, y, r, roja, k = 1) {
+  X.save(); X.translate(x, y); X.scale(k, 1); X.beginPath(); X.arc(6, 8, r, 0, 7); X.fillStyle = C.tinta; X.fill();
+  X.beginPath(); X.arc(0, 0, r, 0, 7); X.fillStyle = roja ? C.rojo : "#fbbf24"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+  X.beginPath(); X.arc(0, 0, r * 0.72, 0, 7); X.lineWidth = 4; X.stroke(); texto("€", 0, 4, CB(r * 0.9), roja ? "#fff" : "#92400e"); X.restore();
+}
+
+// ---------- objetos nuevos (genéricos, sin marcas) ----------
+function cesta(x, y, s = 1, rot = 0) { // cesta de mimbre con turrón, botella, lata y lazo
+  X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s); X.lineJoin = "round"; X.strokeStyle = C.tinta;
+  // asa
+  X.lineWidth = 26; X.beginPath(); X.arc(0, -40, 175, Math.PI * 1.08, Math.PI * 1.92); X.stroke();
+  X.strokeStyle = "#b7791f"; X.lineWidth = 14; X.beginPath(); X.arc(0, -40, 175, Math.PI * 1.08, Math.PI * 1.92); X.stroke(); X.strokeStyle = C.tinta;
+  // botella
+  X.save(); X.translate(-70, -95); X.rotate(-0.12); rr(-34, -120, 68, 190, 16); X.fillStyle = "#166534"; X.fill(); X.lineWidth = 7; X.stroke();
+  rr(-16, -175, 32, 70, 8); X.fillStyle = "#166534"; X.fill(); X.stroke(); rr(-18, -188, 36, 22, 5); X.fillStyle = "#facc15"; X.fill(); X.stroke();
+  rr(-28, -40, 56, 60, 6); X.fillStyle = "#fef3c7"; X.fill(); X.lineWidth = 5; X.stroke(); X.restore();
+  // turrón
+  X.save(); X.translate(55, -85); X.rotate(0.18); rr(-60, -95, 120, 170, 10); X.fillStyle = "#fde68a"; X.fill(); X.lineWidth = 7; X.stroke();
+  rr(-60, -95, 120, 40, 10); X.fillStyle = C.rojo; X.fill(); X.stroke(); X.save(); X.translate(0, 10); X.rotate(-Math.PI / 2); texto("TURRÓN", 0, 0, CB(26), "#92400e"); X.restore(); X.restore();
+  // lata
+  X.save(); X.translate(140, -45); rr(-38, -60, 76, 100, 12); X.fillStyle = "#3b82f6"; X.fill(); X.lineWidth = 7; X.stroke(); X.beginPath(); X.ellipse(0, -60, 38, 12, 0, 0, 7); X.fillStyle = "#cbd5e1"; X.fill(); X.stroke(); X.restore();
+  // cesto
+  X.beginPath(); X.moveTo(-200 + 12, -20 + 14); X.lineTo(200 + 12, -20 + 14); X.lineTo(150 + 12, 190 + 14); X.lineTo(-150 + 12, 190 + 14); X.closePath(); X.fillStyle = C.tinta; X.fill();
+  X.beginPath(); X.moveTo(-200, -20); X.lineTo(200, -20); X.lineTo(150, 190); X.lineTo(-150, 190); X.closePath(); X.fillStyle = "#d69e2e"; X.fill();
+  X.save(); X.clip(); X.strokeStyle = "rgba(120,70,10,0.55)"; X.lineWidth = 6;
+  for (let yy = 10; yy < 190; yy += 34) { X.beginPath(); for (let xx = -210; xx < 210; xx += 40) { X.moveTo(xx, yy); X.quadraticCurveTo(xx + 20, yy + 14, xx + 40, yy); } X.stroke(); }
+  for (let xx = -180; xx < 200; xx += 44) { X.beginPath(); X.moveTo(xx, -20); X.lineTo(xx * 0.78, 190); X.stroke(); }
+  X.fillStyle = tramaP; X.fillRect(-210, -30, 420, 230); X.restore();
+  X.beginPath(); X.moveTo(-200, -20); X.lineTo(200, -20); X.lineTo(150, 190); X.lineTo(-150, 190); X.closePath(); X.lineWidth = 9; X.strokeStyle = C.tinta; X.stroke();
+  rr(-215, -38, 430, 40, 16); X.fillStyle = "#b7791f"; X.fill(); X.lineWidth = 8; X.stroke();
+  // lazo
+  X.save(); X.translate(-150, -10); X.fillStyle = C.rojo; X.lineWidth = 6;
+  for (const sg of [-1, 1]) { X.beginPath(); X.moveTo(0, 0); X.quadraticCurveTo(sg * 70, -60, sg * 60, 10); X.quadraticCurveTo(sg * 40, 30, 0, 0); X.fill(); X.stroke(); }
+  X.beginPath(); X.moveTo(-6, 6); X.lineTo(-30, 70); X.lineTo(-10, 62); X.lineTo(4, 80); X.lineTo(10, 8); X.fill(); X.stroke();
+  X.beginPath(); X.arc(0, 0, 16, 0, 7); X.fill(); X.stroke(); X.restore();
+  X.restore();
+}
+function regalo(x, y, s = 1, rot = 0) { // caja de regalo genérica
+  X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s); X.lineJoin = "round"; X.strokeStyle = C.tinta;
+  rr(-130 + 12, -90 + 14, 260, 220, 12); X.fillStyle = C.tinta; X.fill();
+  rr(-130, -90, 260, 220, 12); X.fillStyle = "#60a5fa"; X.fill(); X.lineWidth = 8; X.stroke();
+  X.save(); rr(-130, -90, 260, 220, 12); X.clip(); X.fillStyle = tramaP; X.fillRect(-130, -90, 260, 220); X.restore();
+  rr(-150, -140, 300, 60, 10); X.fillStyle = "#3b82f6"; X.fill(); X.lineWidth = 8; X.stroke();
+  X.fillStyle = C.rojo; X.fillRect(-22, -140, 44, 270); X.strokeRect(-22, -140, 44, 270);
+  for (const sg of [-1, 1]) { X.beginPath(); X.moveTo(0, -140); X.quadraticCurveTo(sg * 90, -230, sg * 70, -150); X.closePath(); X.fill(); X.lineWidth = 7; X.stroke(); }
+  X.restore();
+}
+function empresa(x, y, s = 1) { // edificio de oficinas genérico
+  X.save(); X.translate(x, y); X.scale(s, s); X.lineJoin = "round"; X.strokeStyle = C.tinta;
+  rr(-130 + 12, -330 + 14, 260, 460, 10); X.fillStyle = C.tinta; X.fill();
+  rr(-130, -330, 260, 460, 10); X.fillStyle = "#94a3b8"; X.fill(); X.lineWidth = 9; X.stroke();
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) { rr(-100 + c * 72, -290 + r * 72, 52, 48, 5); X.fillStyle = (r + c) % 3 ? "#e0f2fe" : "#fde68a"; X.fill(); X.lineWidth = 5; X.stroke(); }
+  rr(-40, 70, 80, 60, 5); X.fillStyle = "#475569"; X.fill(); X.lineWidth = 6; X.stroke();
+  rr(-150, -400, 300, 70, 12); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 7; X.stroke(); texto("TU EMPRESA", 0, -364, CB(36), C.tinta);
+  X.restore();
+}
+function hoja(x, y, w, h, rot, titulo, colT, filas, kF) { // hoja de papel con filas (nómina / renta); filas: [texto, cifra, color, k, resalte]
+  X.save(); X.translate(x, y); X.rotate(rot);
+  rr(12, 14, w, h, 8); X.fillStyle = "rgba(0,0,0,0.85)"; X.fill();
+  rr(0, 0, w, h, 8); X.fillStyle = "#fffdf5"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+  rr(0, 0, w, 84, 8); X.fillStyle = colT; X.fill(); X.stroke(); texto(titulo, w / 2, 44, CB(38), "#fff");
+  filas.forEach((f, j) => { const k = f[3]; if (k <= 0) return; const yy = 140 + j * 78; X.save(); X.globalAlpha *= clamp(k * 2); X.translate((1 - eout(k)) * 40, 0);
+    if (f[4]) { rr(14, yy - 34, w - 28, 68, 8); X.fillStyle = f[4]; X.fill(); }
+    texto(f[0], 30, yy, CB(f[5] || 30), f[2], "left"); if (f[1]) texto(f[1], w - 30, yy, CB(f[5] || 30), f[2], "right"); X.restore(); });
+  X.restore();
+}
+
+// ---------- contenido de cada viñeta (coordenadas relativas a la viñeta) ----------
+function vineta(i, t) {
+  if (i === 0) { // ¿CUÁNTO SE QUEDA HACIENDA DE TU CESTA DE NAVIDAD?
+    X.save(); X.strokeStyle = "rgba(0,0,0,0.10)"; X.lineWidth = 6; for (let k = 0; k < 28; k++) { const a = (k / 28) * Math.PI * 2; X.beginPath(); X.moveTo(680 + Math.cos(a) * 240, 640 + Math.sin(a) * 240); X.lineTo(680 + Math.cos(a) * 900, 640 + Math.sin(a) * 900); X.stroke(); } X.restore();
+    if (P) { // PORTADA: viñeta alta con la garra llevándose la cesta (el título lo pone portada.mjs)
+      X.save(); X.strokeStyle = "rgba(0,0,0,0.10)"; X.lineWidth = 6; for (let k = 0; k < 32; k++) { const a = (k / 32) * Math.PI * 2; X.beginPath(); X.moveTo(600 + Math.cos(a) * 260, 950 + Math.sin(a) * 260); X.lineTo(600 + Math.cos(a) * 1100, 950 + Math.sin(a) * 1100); X.stroke(); } X.restore();
+      cesta(640, 1130, 1.18, 0.05); garra(640, 850, 0.22); return;
+    }
+    const bob = Math.sin(t * 3) * 14, kd = eout(prog(t, 0, 0.6)), cerrar = lerp(0.55, 0.16, prog(t, T.cesta0, 0.3)), sube = eio(prog(t, T.navidad + 0.15, 0.5));
+    const cy = 715 - sube * 90;
+    cesta(680, cy, 0.8, 0.04 + Math.sin(t * 4) * 0.02 * sube);
+    garra(680, lerp(-300, 565, kd) + bob - sube * 90, cerrar);
+    const kb = 0.92 + 0.08 * eback(prog(t, 0, 0.35), 2.5);
+    X.save(); X.translate(PW / 2, 105); X.scale(kb, kb); letra("¿CUÁNTO SE QUEDA", 0, 0, 86, "#fff", C.tinta, 15, C.rojo); X.restore();
+    X.save(); X.translate(PW / 2 - 150, 235); X.rotate(-0.04); X.scale(kb, kb); letra("HACIENDA", 0, 0, 118, C.ambar, C.tinta, 16, C.tinta); X.restore();
+    const pul = 1 + 0.03 * Math.sin(t * 9);
+    estallido(275, 590, 255, 195, 14, "#fff", 0.1, (0.85 + 0.15 * eback(prog(t, 0, 0.4), 2)) * pul);
+    texto("DE TU CESTA", 275, 535, CB(40), C.tinta);
+    letra("DE NAVIDAD?", 275, 615, 56, C.rojo, C.tinta, 12);
+  }
+  if (i === 1) { // PARA HACIENDA NO ES UN REGALO: ES SUELDO (la línea de la nómina)
+    letra("PARA HACIENDA", PW / 2, 92, 74, "#fff", C.tinta, 14, C.rojo);
+    const kr = eback(prog(t, T.s1 - 0.1, 0.4), 2);
+    if (kr > 0) { X.save(); X.translate(200, 420); X.scale(kr, kr); regalo(0, 0, 0.8, -0.06);
+      const kx = eout(prog(t, T.regalo - 0.05, 0.3)); if (kx > 0) { X.strokeStyle = C.rojo; X.lineWidth = 26; X.lineCap = "round"; X.beginPath(); X.moveTo(-150, -200); X.lineTo(-150 + 300 * kx, -200 + 360 * kx); X.stroke();
+        if (kx > 0.5) { const k2 = (kx - 0.5) * 2; X.beginPath(); X.moveTo(150, -200); X.lineTo(150 - 300 * k2, -200 + 360 * k2); X.stroke(); } }
+      X.restore();
+      texto("NO ES UN REGALO", 190, 690, CB(34), C.tinta, "center", eout(prog(t, T.no1 - 0.1, 0.3))); }
+    const kn = eout(prog(t, T.regalo, 0.45));
+    if (kn > 0) { X.save(); X.globalAlpha = clamp(kn * 2); X.translate((1 - kn) * 200, 0);
+      hoja(380, 190, 450, 560, 0.03, "TU NÓMINA · DIC", "#1d4ed8", [["Salario base", "", "#475569", 1], ["Paga extra", "", "#475569", 1],
+        ["Cesta de", "", C.tinta, prog(t, T.sueldo - 0.2, 0.3), "#fde68a", 32], ["Navidad", "100,00", C.tinta, prog(t, T.sueldo - 0.2, 0.3), "#fde68a", 32],
+        ["(en especie)", "", "#92400e", prog(t, T.sueldo, 0.3), null, 26]], kn);
+      X.restore(); }
+    sello(590, 828, "ES", "SUELDO", prog(t, T.sueldo - 0.05, 0.22), -0.12, 0.85);
+  }
+  if (i === 2) { // CESTA DE 100 €: TU EMPRESA YA LE PAGA 15 € (ingreso a cuenta)
+    const ke = eback(prog(t, T.s2 - 0.05, 0.4), 2);
+    if (ke > 0) { X.save(); X.translate(220, 520); X.scale(ke, ke); empresa(0, 0, 0.95); X.restore(); }
+    cesta(720, 660, 0.55, 0.03);
+    etiqueta(720, 455, "CESTA: 100 €", "#1d4ed8", prog(t, T.cien - 0.12, 0.35), -0.05, 50);
+    // el billete de 15 € vuela de la empresa a la garra
+    const kv = eio(prog(t, T.paga - 0.1, 0.7));
+    const gx = 760, gy = lerp(-320, 150, eout(prog(t, T.empresa - 0.1, 0.5)));
+    garra(gx, gy + Math.sin(t * 3) * 8 - eio(prog(t, T.quince + 0.5, 0.6)) * 600, lerp(0.55, 0.14, prog(t, T.quince - 0.05, 0.25)), kv >= 1 ? () => billete(0, 70, "15 €", 170, 74) : null);
+    if (kv > 0 && kv < 1) { const bx = lerp(260, gx, kv), by = lerp(330, gy + 70, kv) - Math.sin(kv * Math.PI) * 200; X.save(); X.translate(bx, by); X.rotate(Math.sin(kv * 9) * 0.3); billete(0, 0, "15 €", 170, 74); X.restore(); }
+    const kz = eback(prog(t, T.quince - 0.12, 0.35), 2.6);
+    if (kz > 0) { X.save(); X.translate(505, 300); X.rotate(-0.07); X.scale(kz * 0.85, kz * 0.85); estallido(0, 0, 150, 115, 13, "#fff"); letra("15 €", 0, -6, 86, C.rojo, C.tinta, 13); X.restore(); }
+    texto("INGRESO A CUENTA", 450, 795, CB(36), C.tinta, "center", eout(prog(t, T.quince, 0.35)));
+    texto("(con tu retención del 15 %)", 450, 845, PP(700, 28), "#1e3a8a", "center", eout(prog(t, T.quince + 0.15, 0.35)));
+  }
+  if (i === 3) { // EN LA RENTA: 115 € AL 30 % = 34,50 − 15 = PAGAS 19,50 €
+    const kh = eout(prog(t, T.s3 - 0.1, 0.5));
+    const filas = [["Cesta", "100,00", "#475569", prog(t, T.renta - 0.15, 0.3)], ["+ Ingreso a cuenta", "15,00", "#475569", prog(t, T.renta + 0.1, 0.3)],
+      ["Declaras", "115,00", C.tinta, prog(t, T.renta + 0.3, 0.3), "#e0f2fe"], ["× tu tipo 30 %", "34,50", C.granate, prog(t, T.treinta3 - 0.1, 0.3)],
+      ["− Ya pagado", "15,00", "#15803d", prog(t, T.pagas - 0.2, 0.3)], ["PAGAS", "19,50", C.rojo, prog(t, T.veinte - 0.15, 0.3), "#fecaca", 40]];
+    if (kh > 0) { X.save(); X.globalAlpha = clamp(kh * 2); X.translate(0, (1 - kh) * 120); hoja(60, 70, 560, 640, -0.03, "TU RENTA", "#334155", filas, kh); X.restore(); }
+    const kt = eback(prog(t, T.tipo - 0.1, 0.35), 2.4);
+    if (kt > 0 && t < T.pagas) { X.save(); X.translate(790, 200); X.rotate(0.06); X.scale(kt, kt); estallido(0, 0, 140, 105, 13, "#d0bfff"); letra("30 %", 0, 4, 70, "#fff", C.tinta, 12, C.granate); X.restore(); }
+    const kz = eback(prog(t, T.veinte - 0.12, 0.35), 2.6);
+    if (kz > 0) { X.save(); X.translate(790, 590); X.rotate(-0.06); X.scale(kz, kz); estallido(0, 0, 185, 140, 14, "#fff"); texto("CASI", 0, -62, CB(34), C.tinta); letra("20 €", 0, 4, 84, C.rojo, C.tinta, 13); texto("MÁS", 0, 70, CB(34), C.tinta); X.restore(); }
+    const kg = eout(prog(t, T.pagas - 0.3, 0.5));
+    if (kg > 0) garra(790, lerp(-330, 250, kg) + Math.sin(t * 3) * 8 - eio(prog(t, T.mas3 + 0.1, 0.5)) * 600, lerp(0.55, 0.14, prog(t, T.veinte - 0.1, 0.25)), t > T.veinte ? () => billete(0, 70, "19,50 €", 170, 74) : null);
+  }
+  if (i === 4) { // 34,50 €: MÁS DE UN TERCIO DE TU CESTA
+    const kz = eback(prog(t, T.treinta4 - 0.08, 0.35), 2.6);
+    if (kz > 0) { X.save(); X.translate(PW / 2, 230); X.rotate(-0.05); X.scale(kz, kz); estallido(0, 0, 250, 190, 15, "#fff"); letra("34,50 €", 0, -14, 104, C.rojo, C.tinta, 15); texto("PARA HACIENDA", 0, 78, CB(34), C.tinta); X.restore(); }
+    // la cesta en tres tercios: el primero se vuelve rojo
+    const kc = eout(prog(t, T.s4 + 0.3, 0.5)), kr = eout(prog(t, T.tercio - 0.1, 0.35));
+    if (kc > 0) { X.save(); X.globalAlpha = clamp(kc * 2);
+      const bx = 150, by = 560, bw = 680, bh = 130;
+      for (let j = 0; j < 3; j++) { const x0 = bx + j * bw / 3; rr(x0 + 8, by + 10, bw / 3 - 10, bh, 12); X.fillStyle = C.tinta; X.fill();
+        rr(x0, by, bw / 3 - 10, bh, 12); X.fillStyle = j === 0 ? `rgb(${Math.round(lerp(214, 239, kr))},${Math.round(lerp(158, 68, kr))},${Math.round(lerp(46, 68, kr))})` : "#d69e2e"; X.fill(); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+        X.save(); rr(x0, by, bw / 3 - 10, bh, 12); X.clip(); X.fillStyle = tramaP; X.fillRect(x0, by, bw / 3, bh); X.restore(); }
+      texto("TU CESTA DE 100 €", bx + bw / 2, by - 40, CB(36), C.tinta);
+      if (kr > 0) { texto("34,5 %", bx + bw / 6, by + bh / 2 + 4, CB(44), "#fff", "center", kr); texto("MÁS DE UN TERCIO", bx + bw / 2, by + bh + 70, CB(46), C.rojo, "center", kr); }
+      X.restore(); }
+    texto("15 € los paga tu empresa", 420, 800, PP(700, 30), "#4c1d95", "center", eout(prog(t, T.cesta4 - 0.3, 0.4))); texto("y 19,50 €, tú en la renta", 420, 845, PP(700, 30), "#4c1d95", "center", eout(prog(t, T.cesta4 - 0.1, 0.4)));
+  }
+  if (i === 5) { // ¿LO SABÍAS? COMENTA 1 O 2 + SÍGUEME
+    const kq = eback(prog(t, T.s5 - 0.05, 0.4), 2);
+    X.save(); X.translate(PW / 2, 110); X.scale(Math.max(0.001, kq), Math.max(0.001, kq)); letra("¿LO SABÍAS?", 0, 0, 92, "#fff", C.tinta, 15, C.rojo); X.restore();
+    texto("COMENTA 1 O 2", PW / 2, 245, CB(46), C.tinta, "center", eout(prog(t, T.comenta - 0.15, 0.3)));
+    const p1 = prog(t, T.uno5 - 0.05, 0.12) * (1 - prog(t, T.uno5 + 0.25, 0.12)), p2 = prog(t, T.dos5 - 0.05, 0.12) * (1 - prog(t, T.dos5 + 0.25, 0.12));
+    boton(270, 380, 400, 110, "1 · LO SABÍA", C.verde, prog(t, T.comenta - 0.05, 0.35), p1 > 0.5, 46);
+    boton(710, 380, 400, 110, "2 · NI IDEA", C.azul, prog(t, T.comenta + 0.05, 0.35), p2 > 0.5, 46);
+    const ks = eout(prog(t, T.sigueme - 0.15, 0.4));
+    if (ks > 0) { X.save(); X.globalAlpha = ks; X.translate(0, (1 - ks) * 40); rr(50, 540, 690, 260, 18); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+      texto("SÍGUEME · EL PRÓXIMO:", 395, 586, CB(32), C.rojo);
+      const km = eout(prog(t, T.proximo + 0.05, 0.35)); texto("¿CUÁNTO SE QUEDA HACIENDA", 395, 660, CB(36), C.tinta, "center", km); texto("DEL BOTE DE LA TELE?", 395, 735, CB(46), "#7c3aed", "center", km); X.restore(); }
+  }
+}
+function subtitulos(t) {
+  if (P) return; let si = S.findIndex((s, k) => t >= s.start - 0.05 && (k === S.length - 1 || t < S[k + 1].start - 0.05)); if (si < 0) return;
+  const ws = S[si].words; let wi = ws.findIndex((w, k) => t >= w.start - 0.03 && (k === ws.length - 1 || t < ws[k + 1].start - 0.03)); if (wi < 0) wi = 0;
+  const trozos = []; let cur = [];
+  ws.forEach((w, k) => { const len = cur.map((x) => ws[x].w).join(" ").length; if (cur.length && len + w.w.length > 22) { trozos.push(cur); cur = []; } cur.push(k); }); if (cur.length) trozos.push(cur);
+  const tr = trozos.find((g) => g.includes(wi)) || trozos[0];
+  X.font = CB(50); const partes = tr.map((k) => ws[k].w.toUpperCase()); const sp = 28;
+  const anchos = partes.map((p) => X.measureText(p).width), total = anchos.reduce((a, b) => a + b, 0) + sp * (partes.length - 1);
+  const y = 1318, bw = Math.max(520, total + 80);
+  X.save(); X.translate(W / 2, y); X.rotate(-0.012);
+  rr(-bw / 2 + 8, -58, bw, 116, 6); X.fillStyle = C.tinta; X.fill();
+  rr(-bw / 2, -66, bw, 116, 6); X.fillStyle = "#fff8dc"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+  let x = -total / 2; partes.forEach((p, j) => { const k = tr[j]; const act = k === wi; const pas = k < wi;
+    X.textAlign = "left"; X.textBaseline = "middle"; X.font = CB(50); X.fillStyle = act ? C.rojo : pas ? C.tinta : "rgba(17,17,17,0.35)";
+    const e = act ? 1 + 0.07 * (1 - prog(t, ws[k].start, 0.15)) : 1; X.save(); X.translate(x + anchos[j] / 2, -6); X.scale(e, e); X.fillText(p, -anchos[j] / 2, 0); X.restore(); x += anchos[j] + sp; });
+  X.restore();
+}
+
+function renderAt(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.drawImage(papelC, 0, 0);
+  if (!P) { X.save(); X.translate(W / 2, 236); X.rotate(-0.025); rr(-360, -38, 720, 76, 6); X.fillStyle = "#334155"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+    texto("LO QUE SE QUEDA HACIENDA · #3", 0, 3, CB(36), "#fff"); X.restore(); }
+  let cur = 0; for (let k = 0; k < INI.length; k++) if (t >= INI[k]) cur = k;
+  const kt = P || cur === 0 ? 1 : eio(prog(t, INI[cur], TR));
+  const ph = P ? 1380 : PH;
+  const dib = (k, off, rot) => { if (k < 0) return; X.save(); X.translate(PX + PW / 2 + off, PY + ph / 2); X.rotate(rot); X.translate(-PW / 2, -ph / 2);
+    rr(14, 16, PW, ph, 18); X.fillStyle = C.tinta; X.fill();
+    rr(0, 0, PW, ph, 18); X.fillStyle = FONDOS[k]; X.fill(); X.save(); X.clip(); X.fillStyle = tramaP; X.fillRect(0, 0, PW, ph); vineta(k, t); X.restore();
+    rr(0, 0, PW, ph, 18); X.lineWidth = 11; X.strokeStyle = C.tinta; X.stroke(); X.restore(); };
+  if (cur > 0 && kt < 1) dib(cur - 1, -kt * (W + 60), -0.05 * kt);
+  dib(cur, (1 - kt) * (W + 60), 0.05 * (1 - kt));
+
+  // --- LISTO (modelado 'comic', gorro de lana navideño al principio y al final), rompe la viñeta por abajo ---
+  const o = { x: 860, y: 1252, s: 0.74, t, estilo: "comic", expr: "sorpresa", pose: "saludo", mira: [-0.6, -0.3] };
+  if (cur === 0) { o.x = 965; o.s = 0.68; o.anim = t < 0.9 ? "asoma" : "rebote"; o.animT = t < 0.9 ? t + 0.2 : t; o.pose = "brazosAbiertos"; o.expr = "sorpresa"; o.acc = ["gorroLana"]; }
+  else if (cur === 1) { o.x = 960; o.s = 0.6;
+    if (t < T.regalo - 0.1) { o.pose = "piensa"; o.expr = "normal"; }
+    else if (t < T.sueldo - 0.1) { o.pose = "brazosCruzados"; o.expr = "preocupado"; }
+    else { o.pose = "manosCadera"; o.expr = "sorpresa"; o.anim = "sellazo"; o.animT = t - T.sueldo + 0.1; } }
+  else if (cur === 2) { o.x = 930; o.s = 0.66;
+    if (t < T.empresa - 0.1) { o.pose = "moneda"; o.expr = "feliz"; }
+    else if (t < T.quince - 0.1) { o.pose = "senalaIzq"; o.expr = "normal"; }
+    else { o.pose = "brazosAbiertos"; o.expr = "sorpresa"; o.anim = "salto"; o.animT = t - T.quince + 0.1; } }
+  else if (cur === 3) { o.x = 950; o.s = 0.6;
+    if (t < T.treinta3 - 0.1) { o.pose = "piensa"; o.expr = "idea"; }
+    else if (t < T.veinte - 0.1) { o.pose = "senalaIzq"; o.expr = "normal"; }
+    else { o.pose = "brazosCruzados"; o.expr = "preocupado"; o.anim = "temblor"; o.animT = t - T.veinte; } }
+  else if (cur === 4) { o.x = 930; o.s = 0.64;
+    if (t < T.tercio - 0.1) { o.pose = "senalaIzq"; o.expr = "sorpresa"; o.anim = "salto"; o.animT = t - T.treinta4 + 0.1; }
+    else { o.pose = "brazosAbiertos"; o.expr = "preocupado"; o.anim = "desinfla"; o.animT = t - T.tercio + 0.1; } }
+  else { o.x = 840; o.s = 0.8; o.acc = ["gorroLana"];
+    if (t < T.s5 + 0.9) { o.anim = "giro"; o.animT = t - T.s5 + 0.1; o.pose = "saludo"; o.expr = "feliz"; }
+    else if (t < FIN - 1.0) { o.pose = "pulgar"; o.expr = "guino"; }
+    else { o.pose = "senalaIzq"; o.expr = "feliz"; } }
+  if (P) { o.anim = null; o.x = 290; o.y = 1330; o.s = 1.0; o.pose = "brazosAbiertos"; o.expr = "sorpresa"; o.mira = [0.6, -0.3]; o.acc = ["gorroLana"]; }
+  Listo2D.dibujar(X, o);
+  if (!P) { const ks = prog(t, FIN - 1.15, 0.35); if (ks > 0) { const press = prog(t, FIN - 0.45, 0.12) * (1 - prog(t, FIN - 0.2, 0.15));
+    X.save(); X.translate(430, 1196); const e = eback(ks, 2) * (1 - 0.08 * press); X.scale(e, e); rr(-200, -52, 400, 104, 52); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+    texto("+ SEGUIR", 0, 2, CB(46), C.tinta); X.restore(); } }
+  subtitulos(t);
+  if (!P) { texto("Ejemplo: cesta 100 € · retención 15 % · tipo marginal 30 % · ingreso a cuenta no repercutido · aprox. · educativo", W / 2, 1438, PP(600, 19), "rgba(60,45,20,0.7)");
+    texto("@eleurolisto", W / 2, 1484, CB(30), "rgba(17,17,17,0.6)"); }
+}
+window.DURACION = DUR;
+window.renderAt = renderAt;
+Promise.all([document.fonts.load('40px "Archivo Black"'), document.fonts.load("700 40px Poppins"), document.fonts.load("600 20px Poppins")]).then(() => document.fonts.ready).then(() => { renderAt(0); window.listo = true; });
+</script></body></html>

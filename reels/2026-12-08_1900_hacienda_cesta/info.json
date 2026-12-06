@@ -1,0 +1,52 @@
+{
+ "fecha": "2026-12-08",
+ "hora": "19:00",
+ "titulo": "«Lo que se queda Hacienda» #3: tu cesta de Navidad",
+ "serie": "Lo que se queda Hacienda #3",
+ "pilar": "Dinero y ley / impuestos (temporada: cestas de Navidad de empresa)",
+ "look": "R9 · Cómic (plantilla de la serie, 4.ª vez): página de papel fija, 6 viñetas pastel con empuje lateral, garra de HACIENDA, onomatopeyas, sellos y cartela de narrador. Objetos NUEVOS: cesta de mimbre genérica (turrón, botella, lata y lazo), caja de regalo tachada, nómina de diciembre con la línea «Cesta de Navidad (en especie) 100,00» y sello «ES SUELDO», edificio «TU EMPRESA» que lanza un billete de 15 € a la garra, hoja «TU RENTA» que suma y resta, cesta en tres tercios con el primero en rojo (34,5 %).",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla reels/2026-12-05_1900_hacienda_gasolina) · 20,6 s (CORTO, experimento de duración de la semana) · CTA A «comenta 1 o 2» con botones 1 · LO SABÍA / 2 · NI IDEA · cierre «sígueme: el próximo, el bote de la tele» + Listo pulsando + SEGUIR.",
+ "cambio_de_plan": "El plan ponía el martes «¿Cuánto se lleva el que te vende el árbol de Navidad?», pero no hay datos publicados fiables del precio al por mayor ni del margen (solo precios de venta de 39,95–64,95 € en viveros de Sant Hilari y 45–90 € de media para 150–180 cm) y el IVA de un abeto cortado (10 % o 21 %) no está claro en la AEAT: inventar los costes rompería la regla de datos verificados. Se adelanta la cesta (miércoles en el plan) y el árbol queda en ideas, pendiente de datos.",
+ "gancho": "¿Cuánto se queda Hacienda de tu cesta de Navidad? (fotograma 0: etiqueta de la serie #3, título gigante, estallido «DE TU CESTA DE NAVIDAD?», cesta de mimbre y Listo con gorro de lana sorprendido; la garra baja en 0,6 s)",
+ "ganchos_candidatos": [
+  "¿Cuánto se queda Hacienda de tu cesta de Navidad? (ELEGIDO: fórmula de la serie, objeto físico de temporada en el fotograma 0, búsqueda de temporada)",
+  "Tu cesta de Navidad paga IRPF (afirmación, sin cifra ni pregunta)",
+  "Cesta de 100 €: 34,50 € para Hacienda (destripa el final)",
+  "Tu empresa te regala una cesta… y Hacienda se lleva un tercio (largo para el fotograma 0)",
+  "No es un regalo: es sueldo (sin la palabra de la serie ni objeto)"
+ ],
+ "guion": [
+  "¿Cuánto se queda Hacienda de tu cesta de Navidad?",
+  "Para Hacienda no es un regalo: es sueldo.",
+  "Cesta de cien euros: tu empresa ya le paga quince.",
+  "Y en la renta, con un tipo del treinta por ciento, pagas casi veinte más.",
+  "Treinta y cuatro y medio: más de un tercio de tu cesta.",
+  "¿Lo sabías? Comenta uno o dos. Y sígueme: el próximo, el bote de la tele."
+ ],
+ "voz": "local v1 (Hombre 1, Piper davefx), length_scale 0.9 → 20,6 s. ElevenLabs con 1.226 caracteres hasta el 18-dic (no deja 1.000 de margen), Creative Claw 2 créditos",
+ "etiqueta_ia": true,
+ "datos": "La cesta de Navidad que da la empresa es rendimiento del trabajo en especie (art. 42 LIRPF), sin exención, valorada por su valor normal de mercado (art. 43.1 LIRPF). La empresa hace un ingreso a cuenta = valor × el tipo de retención del trabajador (art. 102.1 RIRPF; el incremento del 20 % es solo para capital mobiliario, no para trabajo: Guía Fiscal y Vademécum Legal). En la renta, si no se repercute, se declara valor + ingreso a cuenta y se resta el ingreso a cuenta como ya pagado; si se repercute (se descuenta en nómina), se declara solo el valor. Ejemplo (Python): 100 × 15 % = 15; 115 × 30 % = 34,50; 34,50 − 15 = 19,50 a pagar en la renta; total 34,50 (34,5 %). Repercutido: 15 en nómina + (100 × 30 % − 15) = 15 en la renta = 30. Supuestos: retención 15 %, tipo marginal 30 % (escala general de 20.200 a 35.200 € de base; varía por comunidad).",
+ "fuentes": [
+  "https://guiafiscal.es/laboral/cesta-de-navidad-nomina/ (actualizada 18-nov-2026)",
+  "https://www.vademecumlegal.es/irpf/marginales/los-ingresos-cuenta-irpf-10892 (rev. 16-abr-2026)",
+  "https://maldita.es/malditateexplica/20231227/impuestos-cesta-navidad-hacienda/",
+  "https://www.consejogestores.org/noticias/tratamiento-fiscal-de-las-cestas-de-navidad/ (25-dic-2025)"
+ ],
+ "listo": "Listo 'comic' con gorro de lana (accesorio del 6-dic) en el gancho y el cierre: asoma sorprendido con los brazos abiertos junto a la cesta y rebota; piensa con «para Hacienda», brazos cruzados preocupado con «regalo» y sellazo en jarras con «sueldo»; enseña la moneda con la cesta, señala la empresa y salta sorprendido con los 15 €; piensa con idea en la renta, señala el 30 % y tiembla preocupado con «casi veinte más»; salta señalando los 34,50 € y se desinfla con «un tercio»; giro, firma (guiño + mano redonda en alto) y señala + SEGUIR. Portada: sorprendido con los brazos abiertos y el gorro, frente a la garra que se lleva la cesta.",
+ "musica": "upbeat 100 bpm (seed 67), baja; 44 efectos de cómic sincronizados (pasar página, garra, golpes del tachón y del sello, billete que vuela, tonos de la hoja de la renta, botones, chime final)",
+ "mezcla": "sonido.py: audio.mezclar (música + efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,3 medido)",
+ "brillo": "54x96 gris: 195,8–213,5 en todo el vídeo, salto máximo entre fotogramas 5,7 (< 8)",
+ "duracion": 20.6,
+ "duracion_exp": "corto",
+ "cta": "1o2",
+ "caption": "¿Cuánto se queda Hacienda de tu cesta de Navidad? 🧺🧾 Para Hacienda no es un regalo: es sueldo en especie y tributa en el IRPF.\nEjemplo con una cesta de 100 € y una retención del 15 %: tu empresa ya ingresa 15 € a Hacienda (el «ingreso a cuenta»). En la renta declaras 115 € y, con un tipo marginal del 30 %, salen 34,50 €; como 15 € ya están pagados, pagas 19,50 € más. Total para Hacienda: 34,50 €, más de un tercio de la cesta.\nOjo: si tu empresa te descuenta esos 15 € en la nómina, declaras 100 € y el total son 30 €.\n¿Lo sabías? Comenta 1 (lo sabía) o 2 (ni idea). Mándaselo a quien está esperando su cesta 🎁 Y sígueme: el próximo, ¿cuánto se queda Hacienda del bote de un concurso de la tele?\nCálculo aproximado: tu retención y tu tipo marginal dependen de tu sueldo y de tu comunidad (arts. 42 y 43 de la Ley del IRPF y 102 del Reglamento). Contenido educativo, no es asesoramiento fiscal.\n#cestadenavidad #hacienda #loquesequedahacienda #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#cestadenavidad",
+  "#hacienda",
+  "#loquesequedahacienda",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "portada": "portada/portada.jpg (kicker «LO QUE SE QUEDA HACIENDA #3», «¿Cuánto se queda Hacienda?» con Hacienda en ámbar, «De tu cesta de Navidad», etiquetas «Cesta: 100 €» y «Hacienda: 34,50 €»); video_portada.mp4 la lleva en el fotograma 0",
+ "estado": "PENDIENTE de aprobación (enviado el 6-dic por la noche)"
+}
