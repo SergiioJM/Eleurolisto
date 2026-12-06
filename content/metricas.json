@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-11-30 21:30 (Madrid; IG con vidiq_instagram_my_post_analytics, 5 créditos; TikTok de la revisión del 29-nov)",
+ "actualizado": "2026-11-30 21:30 (Madrid; IG con vidiq_instagram_my_post_analytics, 5 créditos; TikTok de la revisión del 29-nov) · 6-dic 11:30: sin datos nuevos (vidIQ 0 créditos hasta el 15-dic); los reels del 30-nov (TikTok) y del 1 al 5-dic pasan de 0 a null (sin medir)",
  "cuenta": {
   "ig_seguidores": 2,
   "ig_5dias": {
@@ -775,12 +775,14 @@
    "tt": {
     "id": "7714025539358575905",
     "post_vidiq": "5bc0f9ca-170f-4882-a152-66e664dac581",
-    "vistas": 0,
-    "likes": 0,
-    "coment": 0,
-    "comp": 0,
-    "guard": 0
-   }
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos del 1 al 15-dic (revisión semanal del 6-dic)"
+   },
+   "serie": "¿X o la bolsa?"
   },
   {
    "id": "2026-12-01_1900_regalos_a_plazos",
@@ -795,11 +797,25 @@
    "cta": "palabra",
    "ig": {
     "code": "DgakfKDSpZd",
-    "mediaId": "18229721524340088"
+    "mediaId": "18229721524340088",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos del 1 al 15-dic (revisión semanal del 6-dic)"
    },
    "tt": {
     "id": "7714396549811326247",
-    "post_vidiq": "52246539-fbef-4c75-b148-734c0a13712e"
+    "post_vidiq": "52246539-fbef-4c75-b148-734c0a13712e",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos del 1 al 15-dic (revisión semanal del 6-dic)"
    },
    "portada": true
   },
@@ -813,28 +829,30 @@
    "voz": "local v1",
    "dur": 29.2,
    "gancho": "¿Cuánto se queda Hacienda de lo que vendes en Wallapop?",
-   "serie": "Hacienda",
+   "serie": "Lo que se queda Hacienda",
    "cta": "palabra",
    "portada": true,
    "ig": {
     "code": "DgdJSy5heWn",
     "mediaId": "18134050561876599",
-    "vistas": 0,
+    "vistas": null,
     "visto": null,
     "skip": null,
-    "likes": 0,
-    "coment": 0,
-    "comp": 0,
-    "guard": 0
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos del 1 al 15-dic (revisión semanal del 6-dic)"
    },
    "tt": {
     "id": "7714767648852118817",
     "post_vidiq": "95a4458f-ccbd-4034-8833-fe10de8fb9f0",
-    "vistas": 0,
-    "likes": 0,
-    "coment": 0,
-    "comp": 0,
-    "guard": 0
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos del 1 al 15-dic (revisión semanal del 6-dic)"
    }
   },
   {
@@ -847,28 +865,30 @@
    "voz": "local k_santa",
    "dur": 29.1,
    "gancho": "¿Cuánto se lleva el bar de tu caña?",
-   "serie": "Cuánto se lleva",
+   "serie": "¿Cuánto se lleva…?",
    "cta": "1o2",
    "portada": true,
    "ig": {
     "code": "DgfuGkWhH-y",
     "mediaId": "18142207582634116",
-    "vistas": 0,
+    "vistas": null,
     "visto": null,
     "skip": null,
-    "likes": 0,
-    "coment": 0,
-    "comp": 0,
-    "guard": 0
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos del 1 al 15-dic (revisión semanal del 6-dic)"
    },
    "tt": {
     "id": "7715138773675265319",
     "post_vidiq": "1483c42d-c285-4c71-9225-499259cd733e",
-    "vistas": 0,
-    "likes": 0,
-    "coment": 0,
-    "comp": 0,
-    "guard": 0
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos del 1 al 15-dic (revisión semanal del 6-dic)"
    }
   },
   {
@@ -887,22 +907,24 @@
    "ig": {
     "code": "DgiS1zCzXgW",
     "mediaId": "18114218171211183",
-    "vistas": 0,
+    "vistas": null,
     "visto": null,
     "skip": null,
-    "likes": 0,
-    "coment": 0,
-    "comp": 0,
-    "guard": 0
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos del 1 al 15-dic (revisión semanal del 6-dic)"
    },
    "tt": {
     "id": "7715509750401748263",
     "post_vidiq": "0e510330-0223-4d65-bed4-0bd9c66e75b5",
-    "vistas": 0,
-    "likes": 0,
-    "coment": 0,
-    "comp": 0,
-    "guard": 0
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos del 1 al 15-dic (revisión semanal del 6-dic)"
    }
   },
   {
@@ -921,22 +943,24 @@
    "ig": {
     "code": "Dgk3qrSsZfH",
     "mediaId": "18103866203436540",
-    "vistas": 0,
+    "vistas": null,
     "visto": null,
     "skip": null,
-    "likes": 0,
-    "coment": 0,
-    "comp": 0,
-    "guard": 0
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos del 1 al 15-dic (revisión semanal del 6-dic)"
    },
    "tt": {
     "id": "7715880905834892577",
     "post_vidiq": "647324f2-3d1c-4076-837e-47ee11d8db9e",
-    "vistas": 0,
-    "likes": 0,
-    "coment": 0,
-    "comp": 0,
-    "guard": 0
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos del 1 al 15-dic (revisión semanal del 6-dic)"
    }
   }
  ],

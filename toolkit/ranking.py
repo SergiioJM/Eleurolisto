@@ -11,8 +11,15 @@ Los comentarios, compartidos y guardados pesan más porque son lo que más empuj
 import json, math, os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(R, "content", "metricas.json")))
-V = D["videos"]
+TODOS = D["videos"]
 def g(x, k): return (x or {}).get(k) or 0
+# Un vídeo sin ninguna medición (vistas null en IG y en TikTok) NO es un 0: queda fuera del ranking y de las medias
+def medido(v): return (v.get("ig") or {}).get("vistas") is not None or (v.get("tt") or {}).get("vistas") is not None
+V = [v for v in TODOS if medido(v)]
+SIN = [v for v in TODOS if not medido(v)]
+def h(x, k):
+    val = (x or {}).get(k)
+    return "—" if val is None else val
 for v in V:
     ig, tt = v.get("ig", {}), v.get("tt", {})
     v["vistas"] = g(ig, "vistas") + g(tt, "vistas")
@@ -35,7 +42,7 @@ L += [f"**Cuenta:** IG {c.get('ig_seguidores','?')} seguidores" + (f" · TikTok 
       (f" · IG 14 días: alcance {c['ig_5dias']['alcance']}, vistas {c['ig_5dias']['vistas']}, visitas al perfil {c['ig_5dias']['visitas_perfil']}, interacciones {c['ig_5dias']['interacciones']}" if c.get("ig_5dias") else ""), ""]
 L += ["| # | Fecha | Tema | Look | Voz | Gancho (0–3 s) | Vistas IG+TT | GANCHO | RETENC. | ALCANCE | INTERAC. | **TOTAL** |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for i, v in enumerate(orden, 1):
-    L.append(f"| {i} | {v['fecha'][5:]} {v['hora']} | {v['tema']} | {v['look']} | {v['voz']} | {v['gancho']} | {g(v.get('ig'),'vistas')}+{g(v.get('tt'),'vistas')} | {f(v['s_gancho'])} | {f(v['s_ret'])} | {f(v['s_alc'])} | {f(v['s_int'])} | **{f(v['total'])}** |")
+    L.append(f"| {i} | {v['fecha'][5:]} {v['hora']} | {v['tema']} | {v['look']} | {v['voz']} | {v['gancho']} | {h(v.get('ig'),'vistas')}+{h(v.get('tt'),'vistas')} | {f(v['s_gancho'])} | {f(v['s_ret'])} | {f(v['s_alc'])} | {f(v['s_int'])} | **{f(v['total'])}** |")
 def media(clave, filtro):
     xs = [v[clave] for v in V if filtro(v)]; return (sum(xs) / len(xs), len(xs)) if xs else (None, 0)
 L += ["", "## Comparativas automáticas (media de la puntuación TOTAL)", ""]
@@ -52,14 +59,22 @@ for t, gs in grupos.items():
         m, n = media("total", fil)
         if n: partes.append(f"{nombre}: {m:.0f} (n={n})")
     L.append(f"- **{t}:** " + " · ".join(partes))
-series = sorted({v.get("serie") for v in V if v.get("serie")})
+series = sorted({v.get("serie") for v in TODOS if v.get("serie")})
 if series:
     L += ["", "**Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**", ""]
     for se in series:
         xs = [v for v in V if v.get("serie") == se]
+        n_sin = sum(1 for v in SIN if v.get("serie") == se)
+        if not xs:
+            L.append(f"- {se}: sin datos (0 medidos, {n_sin} sin medir)"); continue
         vis = sum(v["vistas"] for v in xs)
-        L.append(f"- {se}: TOTAL medio {sum(v['total'] for v in xs)/len(xs):.0f} (n={len(xs)}) · vistas IG+TT {vis} · comentarios {sum(v['coment_tot'] for v in xs)} · compartidos {sum(v['comp_tot'] for v in xs)}")
-L += ["", f"- Comentarios totales: {sum(v['coment_tot'] for v in V)} · compartidos: {sum(v['comp_tot'] for v in V)} · guardados: {sum(v['guard_tot'] for v in V)} en {len(V)} vídeos.", ""]
+        L.append(f"- {se}: TOTAL medio {sum(v['total'] for v in xs)/len(xs):.0f} (n={len(xs)} medidos, {n_sin} sin medir) · vistas IG+TT {vis} · comentarios {sum(v['coment_tot'] for v in xs)} · compartidos {sum(v['comp_tot'] for v in xs)}")
+L += ["", f"- Comentarios totales: {sum(v['coment_tot'] for v in V)} · compartidos: {sum(v['comp_tot'] for v in V)} · guardados: {sum(v['guard_tot'] for v in V)} en {len(V)} vídeos medidos.", ""]
+if SIN:
+    L += ["## Sin medir (fuera del ranking y de las medias; no son ceros)", ""]
+    for v in SIN:
+        L.append(f"- {v['fecha'][5:]} {v['hora']} · {v['tema']} · {v.get('serie') or 'sin serie'} · {v['look']} · {v['voz']} · CTA {v.get('cta') or '—'}")
+    L.append("")
 if D.get("posts"):
     L += ["## Posts de imágenes (carruseles)", "", "| Post | Tipo | Vistas IG | Alcance IG | Vistas TikTok |", "|---|---|---|---|---|"]
     for p in D["posts"]:
