@@ -42,7 +42,7 @@ Actualizado: 2026-11-30 21:30 (Madrid; IG con vidiq_instagram_my_post_analytics,
 **Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
 
 - Lo que se queda Hacienda: TOTAL medio 63 (n=1 medidos, 2 sin medir) · vistas IG+TT 1837 · comentarios 0 · compartidos 0
-- Polémica: TOTAL medio 55 (n=4 medidos, 1 sin medir) · vistas IG+TT 4411 · comentarios 0 · compartidos 1
+- Polémica: TOTAL medio 55 (n=4 medidos, 2 sin medir) · vistas IG+TT 4411 · comentarios 0 · compartidos 1
 - ¿Cuánto se lleva…?: sin datos (0 medidos, 2 sin medir)
 - ¿X o la bolsa?: TOTAL medio 57 (n=4 medidos, 0 sin medir) · vistas IG+TT 2692 · comentarios 0 · compartidos 1
 
@@ -56,6 +56,7 @@ Actualizado: 2026-11-30 21:30 (Madrid; IG con vidiq_instagram_my_post_analytics,
 - 12-04 19:00 · Polémica #1: FIRE y la regla del 4 % · Polémica · Terminal de bolsa · local v1 · CTA palabra
 - 12-05 19:00 · Lo que se queda Hacienda #2: tu lleno de gasolina · Lo que se queda Hacienda · R9 cómic · local k_santa · CTA 1o2
 - 12-06 19:00 · ¿Cuánto se lleva…? #2: el castañero · ¿Cuánto se lleva…? · R11 plano técnico · local v1 · CTA palabra
+- 12-07 19:00 · Polémica #2: trading con apalancamiento · Polémica · Terminal de bolsa · local k_santa · CTA 1o2
 
 ## Posts de imágenes (carruseles)
 

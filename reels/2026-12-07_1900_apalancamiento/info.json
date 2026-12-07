@@ -42,10 +42,21 @@
   "#finanzaspersonales",
   "#eleurolisto"
  ],
- "estado": "APROBADO con portada por Sergio el 5-dic (~22:50); aviso de publicación trig_01KiprpCwb3b4nKa7S8poQxc (7-dic 18:57)",
+ "estado": "PUBLICADO el 7-dic ~18:58 con portada (aprobado por Sergio el 5-dic). IG https://www.instagram.com/reel/DgqBVl3u2Dj/ · TikTok https://www.tiktok.com/@eleurolisto/video/7716623086568623399",
  "vidiq": {
   "con_portada": "320973f8-f090-48bf-b723-6e8731b3a36d",
   "sin_portada": "50b24299-f0a8-4bc0-b7a4-a562cbd054fa",
   "commit": "9eeaa6521b1a9488a00f5d79994da51e4e798cae"
+ },
+ "publicado": {
+  "ig": {
+   "permalink": "https://www.instagram.com/reel/DgqBVl3u2Dj/",
+   "mediaId": "18084697352756682",
+   "containerId": "18018639053777966"
+  },
+  "tt": {
+   "url": "https://www.tiktok.com/@eleurolisto/video/7716623086568623399",
+   "post_vidiq": "bde49811-7a01-4090-bebd-4efc1583c778"
+  }
  }
 }
