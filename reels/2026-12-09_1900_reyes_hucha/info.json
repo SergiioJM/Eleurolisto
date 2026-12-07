@@ -44,5 +44,14 @@
  "mezcla": "sonido.py: audio.mezclar (música upbeat 88 bpm baja + 56 efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,7 medido)",
  "brillo": "54x96 gris: 53–94 en todo el vídeo, salto máximo entre fotogramas 3,6 (< 8)",
  "portada": "portada/portada.jpg (kicker «¿X O LA BOLSA? #3», «100 € cada Reyes» con 100 € en ámbar, «¿Cuánto tiene a los 18?», etiquetas «Hucha: 1.800 €» e «Índice: ≈ 3.600 €», Listo con corona y regalo en sorpresa); video_portada.mp4 la lleva en el fotograma 0",
- "estado": "ENVIADO para aprobar (7-dic noche)"
+ "estado": "ENVIADO para aprobar (7-dic noche)",
+ "vidiq": {
+  "con_portada": {
+   "uploadId": "48fbc3eb-91c0-4d4b-bfc6-8ff10f87415f"
+  },
+  "sin_portada": {
+   "uploadId": "3d1305b4-6902-4a29-a133-677d7b73046d"
+  },
+  "sha": "7e6040682e79a9e45487a4470378e24bf0b77307"
+ }
 }
