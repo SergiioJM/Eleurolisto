@@ -1,0 +1,524 @@
+{
+ "total": 30.483,
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 3.72,
+   "text": "Cien euros cada Reyes, desde que nace. ¿Cuánto tiene a los dieciocho?",
+   "words": [
+    {
+     "w": "Cien",
+     "start": 0.25,
+     "end": 0.578
+    },
+    {
+     "w": "euros",
+     "start": 0.578,
+     "end": 0.907
+    },
+    {
+     "w": "cada",
+     "start": 0.907,
+     "end": 1.152
+    },
+    {
+     "w": "Reyes,",
+     "start": 1.152,
+     "end": 1.536
+    },
+    {
+     "w": "desde",
+     "start": 1.536,
+     "end": 1.803
+    },
+    {
+     "w": "que",
+     "start": 1.803,
+     "end": 1.94
+    },
+    {
+     "w": "nace.",
+     "start": 1.94,
+     "end": 2.324
+    },
+    {
+     "w": "¿Cuánto",
+     "start": 2.324,
+     "end": 2.709
+    },
+    {
+     "w": "tiene",
+     "start": 2.709,
+     "end": 3.039
+    },
+    {
+     "w": "a",
+     "start": 3.039,
+     "end": 3.194
+    },
+    {
+     "w": "los",
+     "start": 3.194,
+     "end": 3.447
+    },
+    {
+     "w": "dieciocho?",
+     "start": 3.447,
+     "end": 3.97
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 4.13,
+   "dur": 3.093,
+   "text": "En la hucha, mil ochocientos. Y cada año compran menos.",
+   "words": [
+    {
+     "w": "En",
+     "start": 4.13,
+     "end": 4.315
+    },
+    {
+     "w": "la",
+     "start": 4.315,
+     "end": 4.512
+    },
+    {
+     "w": "hucha,",
+     "start": 4.512,
+     "end": 4.812
+    },
+    {
+     "w": "mil",
+     "start": 4.812,
+     "end": 5.112
+    },
+    {
+     "w": "ochocientos.",
+     "start": 5.112,
+     "end": 5.814
+    },
+    {
+     "w": "Y",
+     "start": 5.814,
+     "end": 5.925
+    },
+    {
+     "w": "cada",
+     "start": 5.925,
+     "end": 6.186
+    },
+    {
+     "w": "año",
+     "start": 6.186,
+     "end": 6.435
+    },
+    {
+     "w": "compran",
+     "start": 6.435,
+     "end": 6.838
+    },
+    {
+     "w": "menos.",
+     "start": 6.838,
+     "end": 7.223
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 7.383,
+   "dur": 4.216,
+   "text": "En Letras del Tesoro, al tres por ciento de hoy, unos dos mil cuatrocientos.",
+   "words": [
+    {
+     "w": "En",
+     "start": 7.383,
+     "end": 7.546
+    },
+    {
+     "w": "Letras",
+     "start": 7.546,
+     "end": 8.01
+    },
+    {
+     "w": "del",
+     "start": 8.01,
+     "end": 8.251
+    },
+    {
+     "w": "Tesoro,",
+     "start": 8.251,
+     "end": 8.641
+    },
+    {
+     "w": "al",
+     "start": 8.641,
+     "end": 8.815
+    },
+    {
+     "w": "tres",
+     "start": 8.815,
+     "end": 9.068
+    },
+    {
+     "w": "por",
+     "start": 9.068,
+     "end": 9.259
+    },
+    {
+     "w": "ciento",
+     "start": 9.259,
+     "end": 9.745
+    },
+    {
+     "w": "de",
+     "start": 9.745,
+     "end": 9.911
+    },
+    {
+     "w": "hoy,",
+     "start": 9.911,
+     "end": 10.064
+    },
+    {
+     "w": "unos",
+     "start": 10.064,
+     "end": 10.369
+    },
+    {
+     "w": "dos",
+     "start": 10.369,
+     "end": 10.57
+    },
+    {
+     "w": "mil",
+     "start": 10.57,
+     "end": 10.844
+    },
+    {
+     "w": "cuatrocientos.",
+     "start": 10.844,
+     "end": 11.6
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 11.76,
+   "dur": 6.738,
+   "text": "En un índice mundial, suponiendo un siete por ciento al año, menos que su media histórica: unos tres mil seiscientos. ¡El doble!",
+   "words": [
+    {
+     "w": "En",
+     "start": 11.76,
+     "end": 11.912
+    },
+    {
+     "w": "un",
+     "start": 11.912,
+     "end": 12.068
+    },
+    {
+     "w": "índice",
+     "start": 12.068,
+     "end": 12.459
+    },
+    {
+     "w": "mundial,",
+     "start": 12.459,
+     "end": 12.838
+    },
+    {
+     "w": "suponiendo",
+     "start": 12.838,
+     "end": 13.386
+    },
+    {
+     "w": "un",
+     "start": 13.386,
+     "end": 13.539
+    },
+    {
+     "w": "siete",
+     "start": 13.539,
+     "end": 13.954
+    },
+    {
+     "w": "por",
+     "start": 13.954,
+     "end": 14.133
+    },
+    {
+     "w": "ciento",
+     "start": 14.133,
+     "end": 14.6
+    },
+    {
+     "w": "al",
+     "start": 14.6,
+     "end": 14.77
+    },
+    {
+     "w": "año,",
+     "start": 14.77,
+     "end": 15.002
+    },
+    {
+     "w": "menos",
+     "start": 15.002,
+     "end": 15.359
+    },
+    {
+     "w": "que",
+     "start": 15.359,
+     "end": 15.481
+    },
+    {
+     "w": "su",
+     "start": 15.481,
+     "end": 15.682
+    },
+    {
+     "w": "media",
+     "start": 15.682,
+     "end": 16.072
+    },
+    {
+     "w": "histórica:",
+     "start": 16.072,
+     "end": 16.566
+    },
+    {
+     "w": "unos",
+     "start": 16.566,
+     "end": 16.861
+    },
+    {
+     "w": "tres",
+     "start": 16.861,
+     "end": 17.151
+    },
+    {
+     "w": "mil",
+     "start": 17.151,
+     "end": 17.429
+    },
+    {
+     "w": "seiscientos.",
+     "start": 17.429,
+     "end": 18.056
+    },
+    {
+     "w": "¡El",
+     "start": 18.056,
+     "end": 18.207
+    },
+    {
+     "w": "doble!",
+     "start": 18.207,
+     "end": 18.497
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 18.657,
+   "dur": 4.242,
+   "text": "Pero no está garantizado: en dos mil veintidós cayó un dieciocho por ciento.",
+   "words": [
+    {
+     "w": "Pero",
+     "start": 18.657,
+     "end": 18.876
+    },
+    {
+     "w": "no",
+     "start": 18.876,
+     "end": 19.105
+    },
+    {
+     "w": "está",
+     "start": 19.105,
+     "end": 19.449
+    },
+    {
+     "w": "garantizado:",
+     "start": 19.449,
+     "end": 20.012
+    },
+    {
+     "w": "en",
+     "start": 20.012,
+     "end": 20.178
+    },
+    {
+     "w": "dos",
+     "start": 20.178,
+     "end": 20.398
+    },
+    {
+     "w": "mil",
+     "start": 20.398,
+     "end": 20.687
+    },
+    {
+     "w": "veintidós",
+     "start": 20.687,
+     "end": 21.204
+    },
+    {
+     "w": "cayó",
+     "start": 21.204,
+     "end": 21.506
+    },
+    {
+     "w": "un",
+     "start": 21.506,
+     "end": 21.664
+    },
+    {
+     "w": "dieciocho",
+     "start": 21.664,
+     "end": 22.247
+    },
+    {
+     "w": "por",
+     "start": 22.247,
+     "end": 22.423
+    },
+    {
+     "w": "ciento.",
+     "start": 22.423,
+     "end": 22.899
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 23.059,
+   "dur": 6.324,
+   "text": "¿Y tú? Comenta uno, el regalo, o dos, invertirlo. Y sígueme: cada día a las siete, el dinero detrás de lo que ves.",
+   "words": [
+    {
+     "w": "¿Y",
+     "start": 23.059,
+     "end": 23.169
+    },
+    {
+     "w": "tú?",
+     "start": 23.169,
+     "end": 23.314
+    },
+    {
+     "w": "Comenta",
+     "start": 23.314,
+     "end": 23.808
+    },
+    {
+     "w": "uno,",
+     "start": 23.808,
+     "end": 24.062
+    },
+    {
+     "w": "el",
+     "start": 24.062,
+     "end": 24.255
+    },
+    {
+     "w": "regalo,",
+     "start": 24.255,
+     "end": 24.633
+    },
+    {
+     "w": "o",
+     "start": 24.633,
+     "end": 24.757
+    },
+    {
+     "w": "dos,",
+     "start": 24.757,
+     "end": 24.971
+    },
+    {
+     "w": "invertirlo.",
+     "start": 24.971,
+     "end": 25.588
+    },
+    {
+     "w": "Y",
+     "start": 25.588,
+     "end": 25.701
+    },
+    {
+     "w": "sígueme:",
+     "start": 25.701,
+     "end": 26.157
+    },
+    {
+     "w": "cada",
+     "start": 26.157,
+     "end": 26.415
+    },
+    {
+     "w": "día",
+     "start": 26.415,
+     "end": 26.714
+    },
+    {
+     "w": "a",
+     "start": 26.714,
+     "end": 26.86
+    },
+    {
+     "w": "las",
+     "start": 26.86,
+     "end": 27.155
+    },
+    {
+     "w": "siete,",
+     "start": 27.155,
+     "end": 27.619
+    },
+    {
+     "w": "el",
+     "start": 27.619,
+     "end": 27.788
+    },
+    {
+     "w": "dinero",
+     "start": 27.788,
+     "end": 28.167
+    },
+    {
+     "w": "detrás",
+     "start": 28.167,
+     "end": 28.601
+    },
+    {
+     "w": "de",
+     "start": 28.601,
+     "end": 28.79
+    },
+    {
+     "w": "lo",
+     "start": 28.79,
+     "end": 28.977
+    },
+    {
+     "w": "que",
+     "start": 28.977,
+     "end": 29.115
+    },
+    {
+     "w": "ves.",
+     "start": 29.115,
+     "end": 29.383
+    }
+   ]
+  }
+ ]
+}

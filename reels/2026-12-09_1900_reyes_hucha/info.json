@@ -1,0 +1,48 @@
+{
+ "fecha": "2026-12-09",
+ "hora": "19:00",
+ "titulo": "«¿X o la bolsa?» #3: 100 € cada Reyes desde que nace… ¿cuánto a los 18? (hucha vs Letras vs índice mundial)",
+ "serie": "¿X o la bolsa? #3",
+ "pilar": "Inversión (temporada: Reyes) — serie «¿X o la bolsa?» con GANCHO NUEVO hacia delante (Sergio retiró «¿X de 2016… o N € hoy?»); comparación: Letras del Tesoro e índice mundial (MSCI World), nada de S&P 500",
+ "look": "R3 · Ilustración plana en plano de corte (plantilla de la serie): decorado NUEVO «SUS REYES» (cuarto infantil con cama, medidor de altura cuya flecha sube con la edad, calendario «6 ENE» que pasa de 0 a 18 años, regalo con lazo y etiqueta 100 €, hucha con contador), edificio «TESORO PÚBLICO» con 25 celdas que se llenan de Letras y placa ≈ 2.400 €, silo «ÍNDICE MUNDIAL» que se llena de monedas hasta ≈ 3.600 €; gráfica de barras año a año 2019–2025 con 2022 en rojo (−17,7 %)",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla reels/2026-12-07_1900_paga_extra_oro): gancho «100 € CADA REYES… / ¿CUÁNTO A LOS 18?» con etiqueta «¿X O LA BOLSA? #3 · REYES» desde el fotograma 0 → 18 monedas caen en la hucha mientras el calendario pasa de 0 a 18 años, tarjeta «EN LA HUCHA, A LOS 18: 1.800 €» que se apaga + sello «Y CADA AÑO COMPRAN MENOS» → barrido al Tesoro, celdas que se llenan de Letras, odómetro 1.800 → «UNOS 2.400 €» (al 3,07 % de hoy) → monedas del regalo por el tubo al silo, odómetro 1.800 → «UNOS 3.600 €» (7 % supuesto; su media: 8,9 %) y sello «×2 · EL DOBLE» → «⚠ NO ESTÁ GARANTIZADO» con barras 2019–2025 y 2022 cayendo en rojo (−17,7 %) → «¿Y TÚ, ESTOS REYES?» con botones «1 · EL REGALO» / «2 · INVERTIRLO», «COMENTA 1 O 2», «SÍGUEME · CADA DÍA A LAS 19:00 · EL DINERO DETRÁS DE LO QUE VES» y Listo pulsando «+ SEGUIR». El kicker gira y pasa a «COMENTA: 1 REGALO · 2 INVERTIR» (CTA A).",
+ "gancho": "100 € cada Reyes… ¿cuánto a los 18?",
+ "ganchos_candidatos": [
+  "100 € cada Reyes… ¿cuánto a los 18? (ELEGIDO: pregunta + cifra, ≤ 7 palabras, temporada de Reyes, objetos físicos en el fotograma 0 —regalo, hucha, calendario y Listo con corona y regalo—, estructura nueva hacia delante)",
+  "El regalo que a los 18 vale el doble (sin cifra concreta; suena a promesa)",
+  "1.800 € o 3.600 €: el mismo regalo (dos cifras, demasiado parecido al gancho retirado)",
+  "No le regales otro juguete (sermón y gancho que juzga)",
+  "¿Hucha o índice? 18 Reyes después (sin cifra)"
+ ],
+ "guion": [
+  "Cien euros cada Reyes, desde que nace. ¿Cuánto tiene a los dieciocho?",
+  "En la hucha, mil ochocientos. Y cada año compran menos.",
+  "En Letras del Tesoro, al tres por ciento de hoy, unos dos mil cuatrocientos.",
+  "En un índice mundial, suponiendo un siete por ciento al año, menos que su media histórica: unos tres mil seiscientos. ¡El doble!",
+  "Pero no está garantizado: en dos mil veintidós cayó un dieciocho por ciento.",
+  "¿Y tú? Comenta uno, el regalo, o dos, invertirlo. Y sígueme: cada día a las siete, el dinero detrás de lo que ves."
+ ],
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa), length_scale 0,86; 30,5 s. Toca k_santa (el 8-dic fue v1). ElevenLabs con 1.226 caracteres hasta el 18-dic (sin el margen de 1.000) y Creative Claw con 2 créditos",
+ "etiqueta_ia": true,
+ "listo": "estilo 'ilustrado'; NUEVO accesorio 'regalo' (caja de regalo genérica con lazo que se mece, en la mano redonda) + corona de Reyes. Asoma de lado en el fotograma 0 con corona y regalo (sorpresa, señala) → salta con «dieciocho» → enseña la moneda junto a la hucha → brazos cruzados y preocupado con «compran menos» → piensa y señala el Tesoro → gafas que caen y anim 'cohete' con «el doble» → 'desinfla' con «cayó» y 'temblor' con «dieciocho por ciento» → piensa con idea, 'giro' con «comenta» y firma (guiño + mano redonda en alto) con la corona; pulsa «+ SEGUIR»",
+ "datos": "Hucha: 18 × 100 € = 1.800 €. Letras del Tesoro a 12 meses: subasta del martes 1-dic-2026, tipo medio 3,071 % (marginal 3,096 %), Tesoro Público vía raisin.com/es-es (actualizado 2-dic-2026). Índice mundial: MSCI World, rentabilidad media anualizada desde 1987 del 8,87 % (USD, bruta, datos de MSCI vía fondosindexados.net, a 30-nov-2026) → se usa un 7 % supuesto (por debajo). Cálculo (Python): 100 € cada 6 de enero de 0 a 17 años, valor a los 18 (nace en diciembre: cada aportación crece 18 − k − 1/12 años): 3,071 % → 2.423 € («unos 2.400»); 7 % → 3.617 € («unos 3.600», ×2,01 la hucha: «el doble»); con la media del 8,87 % serían 4.408 €. Años 2019–2025 del MSCI World en USD bruto (MSCI vía fondosindexados.net): +28,40 / +16,50 / +22,35 / −17,73 / +24,42 / +19,19 / +21,60 %. Las series anuales en EUR encontradas (bankkers, justETF) no coinciden entre sí, por eso se usan las de MSCI en dólares y se dice en pantalla. Sin comisiones ni impuestos.",
+ "fuentes": [
+  "https://www.raisin.com/es-es/noticias/letras-tesoro-6-12-meses-rentabilidad-diciembre/",
+  "https://www.fondosindexados.net/rentabilidad-historica-msci-world/"
+ ],
+ "caption": "¿La hucha o la bolsa? 100 € cada Reyes desde que nace… ¿cuánto tiene a los 18? 🎁\n🐷 En la hucha: 1.800 € (y cada año compran menos).\n🏛️ En Letras del Tesoro, si el 3,07 % de hoy se mantuviera 18 años: unos 2.400 €.\n🌍 En un fondo indexado a un índice mundial, suponiendo un 7 % al año (por debajo de su media desde 1987: 8,9 % anual en dólares): unos 3.600 €, el doble.\nPero no está garantizado: en 2022 ese índice cayó un 17,7 % y hay que aguantar los años malos.\n¿Tú qué harías con sus 100 € de Reyes: 1, el regalo, o 2, invertirlo? Comenta 1 o 2 👇 Mándaselo a quien está pensando qué regalar este 6 de enero. Y sígueme: cada día a las 19:00, el dinero detrás de lo que ves.\nCálculo aproximado e hipotético: 100 € cada 6 de enero (de 0 a 17 años), valor a los 18, sin comisiones ni impuestos. Datos: Tesoro Público (subasta de Letras a 12 meses del 1-dic-2026, tipo medio 3,071 %) y MSCI (MSCI World). Las rentabilidades pasadas no garantizan las futuras. Contenido educativo, no es asesoramiento financiero.\n#reyesmagos #fondosindexados #oLaBolsa #finanzaspersonales #eleurolisto",
+ "caption_tiktok": "¿La hucha o la bolsa? 100 € cada Reyes desde que nace… ¿cuánto tiene a los 18? 🎁\n🐷 En la hucha: 1.800 € (y cada año compran menos).\n🏛️ En Letras del Tesoro, si el 3,07 % de hoy se mantuviera 18 años: unos 2.400 €.\n🌍 En un fondo indexado a un índice mundial, suponiendo un 7 % al año (por debajo de su media desde 1987: 8,9 % anual en dólares): unos 3.600 €, el doble.\nPero no está garantizado: en 2022 ese índice cayó un 17,7 % y hay que aguantar los años malos.\n¿Tú qué harías con sus 100 € de Reyes: 1, el regalo, o 2, invertirlo? Comenta 1 o 2 👇 Mándaselo a quien está pensando qué regalar este 6 de enero. Y sígueme: cada día a las 19:00, el dinero detrás de lo que ves.\nCálculo aproximado e hipotético: 100 € cada 6 de enero (de 0 a 17 años), valor a los 18, sin comisiones ni impuestos. Datos: Tesoro Público (subasta de Letras a 12 meses del 1-dic-2026, tipo medio 3,071 %) y MSCI (MSCI World). Las rentabilidades pasadas no garantizan las futuras. Contenido educativo, no es asesoramiento financiero.\n#reyesmagos #fondosindexados #oLaBolsa #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#reyesmagos",
+  "#fondosindexados",
+  "#oLaBolsa",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "duracion_exp": "normal",
+ "duracion": 30.5,
+ "mezcla": "sonido.py: audio.mezclar (música upbeat 88 bpm baja + 56 efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,7 medido)",
+ "brillo": "54x96 gris: 53–94 en todo el vídeo, salto máximo entre fotogramas 3,6 (< 8)",
+ "portada": "portada/portada.jpg (kicker «¿X O LA BOLSA? #3», «100 € cada Reyes» con 100 € en ámbar, «¿Cuánto tiene a los 18?», etiquetas «Hucha: 1.800 €» e «Índice: ≈ 3.600 €», Listo con corona y regalo en sorpresa); video_portada.mp4 la lleva en el fotograma 0",
+ "estado": "ENVIADO para aprobar (7-dic noche)"
+}

@@ -16,7 +16,7 @@
 //   pegatina = { color: '#fff', grosor: 10 } añade contorno de pegatina a CUALQUIER estilo (ideal sobre vídeo real)
 //   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov) con animT = s desde que empieza
 //   dx, dy, sqx, sqy, rot = transformación manual (squash & stretch)
-//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic)]
+//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic)]
 //   modo   = 'vacilon' | 'rico' | 'millonario' | 'arruinado' (atajos de acc). accK = { gafas: 0..1 } anima la entrada.
 //   Listo2D.pixel(ctx, {…, px}) = versión pixel art (R6). En 3D: toolkit/mascota/listo3d.js (toon, plastilina, lowpoly).
 // Identidad (no cambiar en ningún estilo): silueta de bombilla, € verde, ojos grandes, casquillo de rosca, zapatillas verdes.
@@ -78,7 +78,7 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
@@ -172,6 +172,17 @@
         const ph = ((t * 0.6) % 1.6) - 0.3; c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); const bx = -90 + ph * 180; c.moveTo(bx, 30); c.lineTo(bx + 22, 30); c.lineTo(bx + 52, -54); c.lineTo(bx + 30, -54); c.closePath(); c.fill(); c.restore();
         c.fillStyle = '#92400e'; c.font = '800 22px Poppins, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('999,9', 0, -3);
       }
+      c.restore();
+    }
+    if (ACC.has('regalo')) { // NUEVO 9-dic: caja de regalo genérica (sin marca) con lazo; la mano redonda la sujeta; el lazo se mece (movimiento, no luz)
+      const k = kA('regalo'); c.save(); c.globalAlpha *= k; c.translate(hx + 4, hy - 30); c.rotate(-0.1 + Math.sin(t * 3.2) * 0.05); c.scale(0.5 + 0.5 * k, 0.5 + 0.5 * k);
+      const LC = LINEA() ? (ST.borde || '#4ADE80') : '#7f1d1d';
+      c.beginPath(); c.roundRect(-56, -40, 112, 84, 8); relleno(c, '#dc2626'); contorno(c, LC, 4);
+      c.beginPath(); c.roundRect(-64, -58, 128, 26, 6); relleno(c, '#ef4444'); contorno(c, LC, 4);
+      c.beginPath(); c.rect(-11, -58, 22, 102); relleno(c, '#fcd34d'); contorno(c, LINEA() ? LC : '#b45309', 3);
+      const m = Math.sin(t * 3.2) * 0.12;
+      for (const sg of [-1, 1]) { c.save(); c.translate(0, -60); c.rotate(sg * (0.5 + m)); c.beginPath(); c.ellipse(sg * 22, -6, 24, 13, 0, 0, 7); relleno(c, '#fcd34d'); contorno(c, LINEA() ? LC : '#b45309', 3); c.restore(); }
+      c.beginPath(); c.arc(0, -62, 10, 0, 7); relleno(c, '#f59e0b'); contorno(c, LINEA() ? LC : '#b45309', 3);
       c.restore();
     }
     if (ACC.has('mando')) { // NUEVO 19-nov: mando de consola genérico (sin marca), la mano redonda lo sujeta por delante
