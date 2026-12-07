@@ -1,0 +1,62 @@
+{
+ "fecha": "7 dic 2026",
+ "fuente": "Seguridad Social, CaixaBank Research, Reuters y DolarHoy",
+ "etiqueta": "NOTICIA FLASH · EMPLEO",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titular": "España bate su récord de empleo… y EE.&nbsp;UU. <em>pierde</em> 6.000 puestos",
+   "bajada": "Noviembre deja dos datos opuestos a cada lado del Atlántico y el miércoles decide la Reserva Federal. Qué ha pasado y qué significa para tu bolsillo."
+  },
+  {
+   "tipo": "vs",
+   "etiqueta": "NOVIEMBRE, EN 2 DATOS",
+   "titulo": "Dos mercados de trabajo, dos direcciones",
+   "izq": {
+    "lab": "ESPAÑA",
+    "icono": "🇪🇸",
+    "nombre": "Afiliados a la Seguridad Social",
+    "cifra": "22,6&nbsp;mill.",
+    "texto": "+788.000 en un año (+3,6&nbsp;%): récord para un mes de noviembre",
+    "color": "verde"
+   },
+   "der": {
+    "lab": "EE.&nbsp;UU.",
+    "icono": "🇺🇸",
+    "nombre": "Empleos creados en noviembre",
+    "cifra": "−6.000",
+    "texto": "se esperaban unos 90.000 nuevos; el paro, en el 4,0&nbsp;%",
+    "color": "rojo"
+   },
+   "nota": "Noviembre suele restar afiliados en España: este año solo bajaron 11.036, el mejor dato desde 2020-2021. Sin el efecto de la época del año, <em>+48.000</em>."
+  },
+  {
+   "tipo": "puntos",
+   "etiqueta": "3 CLAVES DEL RÉCORD",
+   "titulo": "Lo que hay detrás del dato de España",
+   "puntos": [
+    "<em>Menos contratos temporales</em>: entre los menores de 30, el 20,2&nbsp;% (hace cinco años, el 51,7&nbsp;%)",
+    "<em>2,51 cotizantes</em> por cada pensionista, la cifra más alta desde 2011: sus cotizaciones ayudan a pagar las pensiones",
+    "<em>Tirón de los trabajadores extranjeros</em>: 545.000 se han dado de alta con la regularización extraordinaria"
+   ]
+  },
+  {
+   "tipo": "mito",
+   "etiqueta": "MITO VS REALIDAD",
+   "mito": "Si EE.&nbsp;UU. pierde empleo, la Fed bajará los tipos",
+   "realidad": "Lo que se espera este <em>miércoles 9</em> es justo lo contrario: una <em>subida de 0,25 puntos</em>, y el mercado ya apuesta por otra en enero.",
+   "nota": "La Fed sube los tipos para frenar la inflación. Pese al mal dato de empleo, la subida sigue siendo lo previsto."
+  },
+  {
+   "tipo": "cierre",
+   "etiqueta": "QUÉ SIGNIFICA PARA TI",
+   "titulo": "3 cosas que te tocan",
+   "puntos": [
+    "¿Fondos de EE.&nbsp;UU.? La Fed decide el <em>miércoles 9</em> y suele mover bolsa y dólar: nada de decisiones en caliente",
+    "¿Hipoteca variable? Manda el BCE: decide el <em>17 de diciembre</em> (se espera subida al 2,75&nbsp;%)",
+    "¿Buscas trabajo? Las ofertas ya <em>tienen que decir el sueldo</em>"
+   ],
+   "cta": "El jueves, lo que decida la Fed: guárdalo 📌"
+  }
+ ]
+}
