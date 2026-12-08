@@ -1034,6 +1034,43 @@
     "guard": null,
     "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
    }
+  },
+  {
+   "id": "2026-12-08_1900_hacienda_cesta",
+   "fecha": "2026-12-08",
+   "hora": "19:00",
+   "tema": "Lo que se queda Hacienda #3: tu cesta de Navidad",
+   "pilar": "Dinero y ley / impuestos",
+   "look": "R9 cómic",
+   "voz": "local v1",
+   "dur": 20.6,
+   "duracion_exp": "corto",
+   "gancho": "¿Cuánto se queda Hacienda de tu cesta de Navidad?",
+   "serie": "Lo que se queda Hacienda",
+   "cta": "1o2",
+   "portada": true,
+   "ig": {
+    "code": "DgsmCxFvqua",
+    "mediaId": "17989550553102992",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
+   },
+   "tt": {
+    "id": "7716994044781514017",
+    "post_vidiq": "65bbc1eb-ee56-4efe-ac72-c4efccf474d3",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
+   }
   }
  ],
  "posts": [
