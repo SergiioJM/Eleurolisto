@@ -1,0 +1,582 @@
+{
+ "total": 29.298,
+ "voz": "local v1 (Hombre 1, Piper davefx)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 2.917,
+   "text": "Bitcoin ha caído más de un sesenta por ciento desde su máximo.",
+   "words": [
+    {
+     "w": "Bitcoin",
+     "start": 0.25,
+     "end": 0.521
+    },
+    {
+     "w": "ha",
+     "start": 0.521,
+     "end": 0.665
+    },
+    {
+     "w": "caído",
+     "start": 0.665,
+     "end": 0.908
+    },
+    {
+     "w": "más",
+     "start": 0.908,
+     "end": 1.153
+    },
+    {
+     "w": "de",
+     "start": 1.153,
+     "end": 1.298
+    },
+    {
+     "w": "un",
+     "start": 1.298,
+     "end": 1.44
+    },
+    {
+     "w": "sesenta",
+     "start": 1.44,
+     "end": 1.865
+    },
+    {
+     "w": "por",
+     "start": 1.865,
+     "end": 2.028
+    },
+    {
+     "w": "ciento",
+     "start": 2.028,
+     "end": 2.405
+    },
+    {
+     "w": "desde",
+     "start": 2.405,
+     "end": 2.641
+    },
+    {
+     "w": "su",
+     "start": 2.641,
+     "end": 2.788
+    },
+    {
+     "w": "máximo.",
+     "start": 2.788,
+     "end": 3.167
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 3.327,
+   "dur": 1.147,
+   "text": "¿Burbuja u oro digital?",
+   "words": [
+    {
+     "w": "¿Burbuja",
+     "start": 3.327,
+     "end": 3.747
+    },
+    {
+     "w": "u",
+     "start": 3.747,
+     "end": 3.86
+    },
+    {
+     "w": "oro",
+     "start": 3.86,
+     "end": 4.049
+    },
+    {
+     "w": "digital?",
+     "start": 4.049,
+     "end": 4.474
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 4.634,
+   "dur": 7.756,
+   "text": "Los de la burbuja: no da beneficios ni intereses, y ya se hundió un ochenta y cuatro por ciento en dos mil dieciocho y un setenta y siete en dos mil veintidós.",
+   "words": [
+    {
+     "w": "Los",
+     "start": 4.634,
+     "end": 4.843
+    },
+    {
+     "w": "de",
+     "start": 4.843,
+     "end": 4.975
+    },
+    {
+     "w": "la",
+     "start": 4.975,
+     "end": 5.125
+    },
+    {
+     "w": "burbuja:",
+     "start": 5.125,
+     "end": 5.545
+    },
+    {
+     "w": "no",
+     "start": 5.545,
+     "end": 5.743
+    },
+    {
+     "w": "da",
+     "start": 5.743,
+     "end": 5.898
+    },
+    {
+     "w": "beneficios",
+     "start": 5.898,
+     "end": 6.417
+    },
+    {
+     "w": "ni",
+     "start": 6.417,
+     "end": 6.644
+    },
+    {
+     "w": "intereses,",
+     "start": 6.644,
+     "end": 7.138
+    },
+    {
+     "w": "y",
+     "start": 7.138,
+     "end": 7.242
+    },
+    {
+     "w": "ya",
+     "start": 7.242,
+     "end": 7.393
+    },
+    {
+     "w": "se",
+     "start": 7.393,
+     "end": 7.573
+    },
+    {
+     "w": "hundió",
+     "start": 7.573,
+     "end": 7.863
+    },
+    {
+     "w": "un",
+     "start": 7.863,
+     "end": 8.009
+    },
+    {
+     "w": "ochenta",
+     "start": 8.009,
+     "end": 8.377
+    },
+    {
+     "w": "y",
+     "start": 8.377,
+     "end": 8.467
+    },
+    {
+     "w": "cuatro",
+     "start": 8.467,
+     "end": 8.746
+    },
+    {
+     "w": "por",
+     "start": 8.746,
+     "end": 8.898
+    },
+    {
+     "w": "ciento",
+     "start": 8.898,
+     "end": 9.28
+    },
+    {
+     "w": "en",
+     "start": 9.28,
+     "end": 9.431
+    },
+    {
+     "w": "dos",
+     "start": 9.431,
+     "end": 9.62
+    },
+    {
+     "w": "mil",
+     "start": 9.62,
+     "end": 9.839
+    },
+    {
+     "w": "dieciocho",
+     "start": 9.839,
+     "end": 10.317
+    },
+    {
+     "w": "y",
+     "start": 10.317,
+     "end": 10.406
+    },
+    {
+     "w": "un",
+     "start": 10.406,
+     "end": 10.563
+    },
+    {
+     "w": "setenta",
+     "start": 10.563,
+     "end": 10.969
+    },
+    {
+     "w": "y",
+     "start": 10.969,
+     "end": 11.065
+    },
+    {
+     "w": "siete",
+     "start": 11.065,
+     "end": 11.426
+    },
+    {
+     "w": "en",
+     "start": 11.426,
+     "end": 11.559
+    },
+    {
+     "w": "dos",
+     "start": 11.559,
+     "end": 11.72
+    },
+    {
+     "w": "mil",
+     "start": 11.72,
+     "end": 11.956
+    },
+    {
+     "w": "veintidós.",
+     "start": 11.956,
+     "end": 12.39
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 12.55,
+   "dur": 5.872,
+   "text": "Los del oro digital: nunca habrá más de veintiún millones, y desde dos mil veinticuatro lo compran fondos de Wall Street.",
+   "words": [
+    {
+     "w": "Los",
+     "start": 12.55,
+     "end": 12.762
+    },
+    {
+     "w": "del",
+     "start": 12.762,
+     "end": 12.961
+    },
+    {
+     "w": "oro",
+     "start": 12.961,
+     "end": 13.142
+    },
+    {
+     "w": "digital:",
+     "start": 13.142,
+     "end": 13.602
+    },
+    {
+     "w": "nunca",
+     "start": 13.602,
+     "end": 13.948
+    },
+    {
+     "w": "habrá",
+     "start": 13.948,
+     "end": 14.248
+    },
+    {
+     "w": "más",
+     "start": 14.248,
+     "end": 14.514
+    },
+    {
+     "w": "de",
+     "start": 14.514,
+     "end": 14.665
+    },
+    {
+     "w": "veintiún",
+     "start": 14.665,
+     "end": 15.113
+    },
+    {
+     "w": "millones,",
+     "start": 15.113,
+     "end": 15.5
+    },
+    {
+     "w": "y",
+     "start": 15.5,
+     "end": 15.599
+    },
+    {
+     "w": "desde",
+     "start": 15.599,
+     "end": 15.857
+    },
+    {
+     "w": "dos",
+     "start": 15.857,
+     "end": 16.034
+    },
+    {
+     "w": "mil",
+     "start": 16.034,
+     "end": 16.277
+    },
+    {
+     "w": "veinticuatro",
+     "start": 16.277,
+     "end": 16.888
+    },
+    {
+     "w": "lo",
+     "start": 16.888,
+     "end": 17.038
+    },
+    {
+     "w": "compran",
+     "start": 17.038,
+     "end": 17.41
+    },
+    {
+     "w": "fondos",
+     "start": 17.41,
+     "end": 17.749
+    },
+    {
+     "w": "de",
+     "start": 17.749,
+     "end": 17.89
+    },
+    {
+     "w": "Wall",
+     "start": 17.89,
+     "end": 18.089
+    },
+    {
+     "w": "Street.",
+     "start": 18.089,
+     "end": 18.422
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 18.582,
+   "dur": 3.273,
+   "text": "El matiz: hasta el oro perdió más de la mitad en los ochenta.",
+   "words": [
+    {
+     "w": "El",
+     "start": 18.582,
+     "end": 18.734
+    },
+    {
+     "w": "matiz:",
+     "start": 18.734,
+     "end": 19.074
+    },
+    {
+     "w": "hasta",
+     "start": 19.074,
+     "end": 19.378
+    },
+    {
+     "w": "el",
+     "start": 19.378,
+     "end": 19.511
+    },
+    {
+     "w": "oro",
+     "start": 19.511,
+     "end": 19.726
+    },
+    {
+     "w": "perdió",
+     "start": 19.726,
+     "end": 20.07
+    },
+    {
+     "w": "más",
+     "start": 20.07,
+     "end": 20.354
+    },
+    {
+     "w": "de",
+     "start": 20.354,
+     "end": 20.524
+    },
+    {
+     "w": "la",
+     "start": 20.524,
+     "end": 20.679
+    },
+    {
+     "w": "mitad",
+     "start": 20.679,
+     "end": 21.042
+    },
+    {
+     "w": "en",
+     "start": 21.042,
+     "end": 21.206
+    },
+    {
+     "w": "los",
+     "start": 21.206,
+     "end": 21.431
+    },
+    {
+     "w": "ochenta.",
+     "start": 21.431,
+     "end": 21.854
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 22.014,
+   "dur": 2.118,
+   "text": "Y pase lo que pase, bitcoin puede volver a caer.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 22.014,
+     "end": 22.12
+    },
+    {
+     "w": "pase",
+     "start": 22.12,
+     "end": 22.381
+    },
+    {
+     "w": "lo",
+     "start": 22.381,
+     "end": 22.539
+    },
+    {
+     "w": "que",
+     "start": 22.539,
+     "end": 22.662
+    },
+    {
+     "w": "pase,",
+     "start": 22.662,
+     "end": 22.909
+    },
+    {
+     "w": "bitcoin",
+     "start": 22.909,
+     "end": 23.244
+    },
+    {
+     "w": "puede",
+     "start": 23.244,
+     "end": 23.476
+    },
+    {
+     "w": "volver",
+     "start": 23.476,
+     "end": 23.802
+    },
+    {
+     "w": "a",
+     "start": 23.802,
+     "end": 23.917
+    },
+    {
+     "w": "caer.",
+     "start": 23.917,
+     "end": 24.133
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 24.293,
+   "dur": 3.706,
+   "text": "¿Tú qué dices? Comenta uno, burbuja, o dos, oro digital. Y sígueme.",
+   "words": [
+    {
+     "w": "¿Tú",
+     "start": 24.293,
+     "end": 24.43
+    },
+    {
+     "w": "qué",
+     "start": 24.43,
+     "end": 24.563
+    },
+    {
+     "w": "dices?",
+     "start": 24.563,
+     "end": 25.024
+    },
+    {
+     "w": "Comenta",
+     "start": 25.024,
+     "end": 25.518
+    },
+    {
+     "w": "uno,",
+     "start": 25.518,
+     "end": 25.771
+    },
+    {
+     "w": "burbuja,",
+     "start": 25.771,
+     "end": 26.308
+    },
+    {
+     "w": "o",
+     "start": 26.308,
+     "end": 26.419
+    },
+    {
+     "w": "dos,",
+     "start": 26.419,
+     "end": 26.636
+    },
+    {
+     "w": "oro",
+     "start": 26.636,
+     "end": 26.896
+    },
+    {
+     "w": "digital.",
+     "start": 26.896,
+     "end": 27.414
+    },
+    {
+     "w": "Y",
+     "start": 27.414,
+     "end": 27.525
+    },
+    {
+     "w": "sígueme.",
+     "start": 27.525,
+     "end": 27.998
+    }
+   ]
+  }
+ ]
+}

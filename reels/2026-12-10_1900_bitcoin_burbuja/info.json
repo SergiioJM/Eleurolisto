@@ -1,0 +1,54 @@
+{
+ "fecha": "2026-12-10",
+ "hora": "19:00",
+ "titulo": "«Polémica» #3: ¿Bitcoin, burbuja u oro digital? (−62 % desde su máximo)",
+ "serie": "Polémica #3",
+ "pilar": "Inversión (cripto) · actualidad: −21 % en una semana",
+ "look": "Terminal de bolsa + Listo 'neon' (plantilla del reel de bitcoin del 21-nov, nunca publicado, con la etiqueta de la serie «⚔ POLÉMICA #3 · BITCOIN»): fondo casi negro FIJO con rejilla, cinta de cotizaciones, gancho «−62 %» gigante, gráfica de bitcoin 2013–2026 (log.) con el último tramo en rojo hasta el 8-dic, zooms a 2018 (−84 %) y 2022 (−77 %), contador 0 → 21.000.000 ₿, marca ETF ene-2024, empuje lateral al oro 1975–1991 (−53 %), barras de caídas 2018/2022/2026 (−62 %) con «RIESGO MUY ALTO», votación 1 · BURBUJA / 2 · ORO DIG. y botón + SEGUIR.",
+ "formato": "HTML/canvas 2D + DOM con motor.mjs · 29,3 s · NORMAL (se intercambia con el viernes, que pasa a corto) · CTA A «comenta 1 o 2»",
+ "cambio_de_plan": "Sustituye al de la cena de empresa, RECHAZADO por Sergio el 8-dic ~21:45 («No» → «Otro tema»). Se adelanta la «Polémica» #3 del viernes (bitcoin), así que el viernes 11 pasa a otra serie.",
+ "gancho": "BITCOIN DESDE SU MÁXIMO −62 % (126.080 $ → 47.300 $) con la etiqueta «⚔ POLÉMICA #3 · BITCOIN» y la gráfica en rojo en el fotograma 0; la voz: «Bitcoin ha caído más de un sesenta por ciento desde su máximo. ¿Burbuja u oro digital?»",
+ "ganchos_candidatos": [
+  "Bitcoin −62 % desde su máximo: ¿burbuja u oro digital? (ELEGIDO: cifra de actualidad + la pregunta que divide; el tema ya lo aprobó Sergio el 19-nov)",
+  "Bitcoin: −21 % en una semana (más fuerte hoy, pero caduca antes del jueves)",
+  "¿Bitcoin vale la mitad… o menos? (sin cifra exacta)",
+  "Bitcoin se hunde: ¿se acabó? (sensacionalista, roza la línea de la CNMV)",
+  "Lo que nadie te cuenta del desplome de bitcoin (sin cifra ni pregunta)"
+ ],
+ "guion": [
+  "Bitcoin ha caído más de un sesenta por ciento desde su máximo.",
+  "¿Burbuja u oro digital?",
+  "Los de la burbuja: no da beneficios ni intereses, y ya se hundió un ochenta y cuatro por ciento en dos mil dieciocho y un setenta y siete en dos mil veintidós.",
+  "Los del oro digital: nunca habrá más de veintiún millones, y desde dos mil veinticuatro lo compran fondos de Wall Street.",
+  "El matiz: hasta el oro perdió más de la mitad en los ochenta.",
+  "Y pase lo que pase, bitcoin puede volver a caer.",
+  "¿Tú qué dices? Comenta uno, burbuja, o dos, oro digital. Y sígueme."
+ ],
+ "voz": "local v1 (Hombre 1, Piper davefx), length_scale 0.86, gap 0.16 → 29,3 s. ElevenLabs con 1.226 caracteres hasta el 18-dic y Creative Claw con 2 créditos.",
+ "etiqueta_ia": true,
+ "datos": "Máximo 126.080 $ el 6-oct-2025 (CoinGecko, vía CryptoTicker; Fortune da 126.198 $ y DiarioBitcoin 126.149 $). 8-dic-2026: 47.120 $ (CoinGecko, 04:48), 47.279 $ (DiarioBitcoin, 06:02) y 47.442 $ (Fortune, 14:30) → ≈ 47.300 $; caída 1 − 47.300/126.080 = 62,5 % («más de un sesenta por ciento», «−62 %»); −21,75 % en 7 días (DiarioBitcoin; CryptoTicker «alrededor de un 21 %») y −37 % en un mes (Fortune, 75.693 $ el 8-nov). Caídas de ciclo: 19.700 → 3.200 $ = −83,8 % (2018) y 69.000 → 15.500 $ = −77,5 % (2022) (Whale Scan vía Merca2). Oro 850 $ (ene-1980) → ~401 $ (fin 1989) = −52,8 % (LBMA). Oferta máxima 21 millones; ETF de bitcoin al contado en EE. UU. desde ene-2024. Gráfica simplificada (puntos clave reales). Recalculado con Python.",
+ "fuentes": [
+  "https://cryptoticker.io/es/mercado-cripto-8-de-diciembre-de-2026/",
+  "https://www.diariobitcoin.com/analisis/bitcoin-btc-el-8-de-diciembre-de-2026-precio-bajo-presion-y-senales-de-sobreventa/",
+  "https://fortune.com/article/price-of-bitcoin-12-08-2026/",
+  "https://news.bit2me.com/resumen-mercado-2026-12-08/"
+ ],
+ "listo": "Listo 'neon' de presentador: entrada (cae del cielo) en el gancho → señala sorprendido el −62 % → piensa con la pregunta → brazos cruzados y tiembla con el −84 % → se desinfla con 2022 → salta con los 21 millones → sorpresa con el oro → gorro roto y temblor con «puede volver a caer» → al centro: saludo, salto con «comenta», firma (guiño y mano en alto) y señala el + SEGUIR que se pulsa.",
+ "musica": "chill 88 bpm, seed 29 (mezclar de audio.py)",
+ "mezcla": "sonido.py: música y efectos de terminal (Mixkit vía video-shotcraft) + voice.wav, amix y loudnorm −14 LUFS (medido −14,2)",
+ "brillo": "54x96 gris: 12,7–17,3, salto máximo 1,59",
+ "duracion": 29.3,
+ "duracion_exp": "normal",
+ "cta": "A · «¿Tú qué dices? Comenta 1 o 2» (1 · BURBUJA / 2 · ORO DIG.)",
+ "caption": "Polémica #3 · Bitcoin: ¿burbuja u oro digital? ⚔️ Vale un 62 % menos que en su máximo (126.080 $ el 6-oct-2025; ≈ 47.300 $ el 8-dic, según CoinGecko) y ha caído un 21 % en una semana.\nLos de la burbuja: no da beneficios ni intereses y ya se hundió un 84 % en 2018 y un 77 % en 2022.\nLos del oro digital: nunca habrá más de 21 millones y desde 2024 lo compran fondos cotizados (ETF) de Wall Street.\nEl matiz: hasta el oro perdió más de la mitad tras su máximo de 1980.\n¿Tú qué dices? Comenta 1 (burbuja) o 2 (oro digital) 👇 Mándaselo a tu amigo que siempre habla de bitcoin. Y sígueme.\nContenido educativo, no es asesoramiento financiero. Las criptomonedas son de riesgo muy alto: puedes perder todo lo invertido.\n#bitcoin #criptomonedas #invertir #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#bitcoin",
+  "#criptomonedas",
+  "#invertir",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "portada": "portada/portada.jpg (plantilla de la serie: kicker «POLÉMICA #3 · BITCOIN», «¿Burbuja u ORO DIGITAL?», gráfica con el máximo y el tramo rojo, Listo neón sorprendido, etiqueta «−62 %»)",
+ "estado": "enviado para aprobar",
+ "vidiq": {}
+}
