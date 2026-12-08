@@ -1,0 +1,55 @@
+{
+ "fecha": "2026-12-10",
+ "hora": "19:00",
+ "titulo": "«¿Cuánto se lleva…?» #3: el restaurante de tu cena de empresa",
+ "serie": "¿Cuánto se lleva…? #3",
+ "pilar": "Economía del día a día (el dinero detrás de lo cotidiano) + temporada (cenas de empresa)",
+ "look": "R11 · Plano técnico (plantilla de la serie, 3.ª vez): hoja azul FIJA con cuadrícula; objeto NUEVO: copa de cava en sección (cava con burbujas que suben y espuma; cada coste es una capa rayada con su cota y su ficha: comida y bebida, Hacienda, camareros y cocina, el local), contador «LE QUEDA AL DUEÑO» 40,00 → 2,90 €, franja verde diminuta con flecha «SOLO ESTO», tique «LO QUE SE LLEVA 2,90 €», sellos «CON SUERTE» y «POR CABEZA», empuje lateral al CTA «¿CARO O JUSTO?» con botones 1 · CARO / 2 · JUSTO y ficha del #4 con una bola de discoteca de plano que gira.",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla del castañero) · 20,7 s · CORTO (experimento de duración) · 3 cifras dichas (40 · 11 · casi 3) · CTA A «comenta 1 o 2» · cierre «sígueme: el próximo, la discoteca en Nochevieja» + Listo brindando y pulsando + SEGUIR.",
+ "cambio_de_plan": "El jueves era el árbol de Navidad solo con datos sólidos: la búsqueda del 8-dic tampoco dio el precio del productor en España (solo México y EE. UU.), así que se adelanta la cena de empresa del sábado 12 (lo permitía el plan). El sábado pasa a ser la discoteca en Nochevieja (prometida en el cierre).",
+ "gancho": "¿Cuánto se lleva el restaurante de tu cena de empresa? (fotograma 0: etiqueta de la serie #3 + título gigante + copa de cava en sección + ficha «PAGAS · MENÚ DE EMPRESA 40,00 €» + Listo con copa)",
+ "ganchos_candidatos": [
+  "¿Cuánto se lleva el restaurante de tu cena de empresa? + «PAGAS 40,00 €» (ELEGIDO: fórmula de la serie, objeto de temporada en el fotograma 0, cifra, sin pantallas)",
+  "Tu menú de 40 €: solo 11 son comida (destripa el giro)",
+  "Cena de empresa: ¿40 € es un robo? (polariza, pero promete más de lo que da)",
+  "40 € por cabeza… ¿y para el dueño? (sin la palabra de la serie)",
+  "Lo que no ves de tu cena de empresa (sin cifra ni pregunta)"
+ ],
+ "guion": [
+  "¿Cuánto se lleva el restaurante de tu cena de empresa?",
+  "Menú de cuarenta euros.",
+  "Lo que te comes y te bebes le cuesta unos once.",
+  "El resto se lo llevan Hacienda, camareros, cocina, el local y la luz.",
+  "¿Y al dueño?",
+  "Con suerte, casi tres euros por cabeza.",
+  "¿Caro o justo? Comenta uno o dos. Y sígueme: el próximo, la discoteca en Nochevieja."
+ ],
+ "voz": "local v1 (Hombre 1, Piper davefx), length_scale 0.94, gap 0.2 → 20,6 s. ElevenLabs con 1.226 caracteres hasta el 18-dic (no deja 1.000 de margen) y Creative Claw con 2 créditos.",
+ "etiqueta_ia": true,
+ "datos": "Menú de 40 € con IVA (gasto por persona de la cena de empresa: el 73 % de quienes pagan su cubierto gasta entre 25 y 50 €, encuesta de TheFork, dic-2025). IVA de restauración 10 % → base 40/1,10 = 36,36 € → IVA 3,64 €. Sobre la base: comida y bebida 30 % = 10,91 € (food cost 28–35 %, Miselup jun-2026 y Pleko 2026); personal 33 % = 12,00 € (INE, Estadística Estructural de Empresas 2024: unos 33 € de personal por cada 100 € facturados, vía PowerUp oct-2026); local, suministros, otros gastos, amortización e impuesto de sociedades 29 % = 10,55 € (alquiler 6–10 %, suministros 2–5 %, otros 8–10 %, amortización y financieros 4–5 %, IS 2–3 %: Miselup). Queda 40 − 3,64 − 10,91 − 12,00 − 10,55 = 2,90 € (2,91 sin redondear; 8 % de la base, 7,3 % de lo que pagas) → «con suerte, casi 3 €»: el margen neto habitual es del 3–8 % (Miselup) o 3–9 % (Pleko) = 1,09–3,27 €; el INE da un excedente bruto de unos 9,5 € por cada 100 € antes de amortizaciones e impuestos (3,45 €). Recalculado con Python.",
+ "fuentes": [
+  "https://www.vinetur.com/2025121094102/el-67-de-los-trabajadores-acudira-a-la-cena-de-empresa-y-el-55-pagara-su-cubierto.html",
+  "https://www.democrata.es/economia/el-65-de-las-cenas-de-empresa-de-navidad-se-cerro-antes-del-verano-y-la-demanda-sube-un-15/",
+  "https://miselup.pro/blog/costes-de-un-restaurante-estructura-y-porcentajes/",
+  "https://www.powerup.menu/blog/cuanto-gana-un-restaurante",
+  "https://pleko.app/rentabilidad-restaurante"
+ ],
+ "listo": "Listo 'plano_tecnico' con accesorio NUEVO «copa» (copa de cava genérica con burbujas que suben) y animación NUEVA «brindis» (alza la copa, chin-chin y vuelve): fotograma 0 sorprendido con la copa (rebote) → brindis con «restaurante» → señala el menú y salta con «cuarenta» → piensa y salta sorprendido con «once» → brazos cruzados y tiembla con «Hacienda» → señala con «camareros» → en jarras preocupado con «el local» → mira atrás con «¿y al dueño?» → piensa → se desinfla con «tres» → salto al CTA → giro con «el próximo» → brindis final con guiño (firma con la copa en alto) → pulsa + SEGUIR.",
+ "musica": "chill 100 bpm, seed 73, baja (mezclar de audio.py)",
+ "mezcla": "sonido.py: música y efectos (Mixkit vía video-shotcraft, incluido glass-hit-cine en el brindis) + voice.wav con amix y loudnorm −14 LUFS (medido −14,5)",
+ "brillo": "54x96 gris: 59,1–91,7, salto máximo 4,19 entre fotogramas (fotograma 422, entra el plano B)",
+ "duracion": 20.7,
+ "duracion_exp": "corto",
+ "cta": "A · «¿Caro o justo? Comenta 1 o 2» (botones 1 · CARO / 2 · JUSTO)",
+ "caption": "¿Cuánto se lleva el restaurante de tu cena de empresa? 🥂 Cálculo aproximado de un menú de 40 €: 3,64 € de IVA (10 %) para Hacienda, unos 11 € de comida y bebida, 12 € de camareros y cocina y unos 10,50 € de local, luz, gas y lo demás. Al dueño le quedan, con suerte, casi 3 € por cabeza.\n¿Te parece caro o justo? Comenta 1 (caro) o 2 (justo) y mándaselo a quien organiza la cena de tu empresa 🍽️ Y sígueme: el próximo, ¿cuánto se lleva la discoteca en Nochevieja?\nSupuestos: costes medios del sector sobre lo facturado sin IVA (comida y bebida 30 %, personal 33 % según el INE, local, suministros y resto 29 %); el margen neto de un restaurante suele estar entre el 3 % y el 9 %. Cada restaurante es distinto. Contenido educativo.\n#cuantoselleva #cenadeempresa #hosteleria #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#cuantoselleva",
+  "#cenadeempresa",
+  "#hosteleria",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "portada": "portada/portada.jpg (plantilla de la serie: kicker «¿CUÁNTO SE LLEVA…? #3», «¿Cuánto se lleva el RESTAURANTE?», copa en sección, ficha 40,00 €, Listo sorprendido con la copa, etiqueta «Cena de empresa»)",
+ "estado": "enviado para aprobar",
+ "vidiq": {}
+}

@@ -1,0 +1,377 @@
+{
+ "total": 20.629,
+ "voz": "local v1 (Hombre 1, Piper davefx)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 2.37,
+   "text": "¿Cuánto se lleva el restaurante de tu cena de empresa?",
+   "words": [
+    {
+     "w": "¿Cuánto",
+     "start": 0.25,
+     "end": 0.553
+    },
+    {
+     "w": "se",
+     "start": 0.553,
+     "end": 0.711
+    },
+    {
+     "w": "lleva",
+     "start": 0.711,
+     "end": 0.923
+    },
+    {
+     "w": "el",
+     "start": 0.923,
+     "end": 1.053
+    },
+    {
+     "w": "restaurante",
+     "start": 1.053,
+     "end": 1.597
+    },
+    {
+     "w": "de",
+     "start": 1.597,
+     "end": 1.745
+    },
+    {
+     "w": "tu",
+     "start": 1.745,
+     "end": 1.867
+    },
+    {
+     "w": "cena",
+     "start": 1.867,
+     "end": 2.104
+    },
+    {
+     "w": "de",
+     "start": 2.104,
+     "end": 2.238
+    },
+    {
+     "w": "empresa?",
+     "start": 2.238,
+     "end": 2.62
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 2.82,
+   "dur": 1.345,
+   "text": "Menú de cuarenta euros.",
+   "words": [
+    {
+     "w": "Menú",
+     "start": 2.82,
+     "end": 3.174
+    },
+    {
+     "w": "de",
+     "start": 3.174,
+     "end": 3.338
+    },
+    {
+     "w": "cuarenta",
+     "start": 3.338,
+     "end": 3.818
+    },
+    {
+     "w": "euros.",
+     "start": 3.818,
+     "end": 4.165
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 4.365,
+   "dur": 2.239,
+   "text": "Lo que te comes y te bebes le cuesta unos once.",
+   "words": [
+    {
+     "w": "Lo",
+     "start": 4.365,
+     "end": 4.542
+    },
+    {
+     "w": "que",
+     "start": 4.542,
+     "end": 4.659
+    },
+    {
+     "w": "te",
+     "start": 4.659,
+     "end": 4.769
+    },
+    {
+     "w": "comes",
+     "start": 4.769,
+     "end": 5.077
+    },
+    {
+     "w": "y",
+     "start": 5.077,
+     "end": 5.176
+    },
+    {
+     "w": "te",
+     "start": 5.176,
+     "end": 5.302
+    },
+    {
+     "w": "bebes",
+     "start": 5.302,
+     "end": 5.553
+    },
+    {
+     "w": "le",
+     "start": 5.553,
+     "end": 5.727
+    },
+    {
+     "w": "cuesta",
+     "start": 5.727,
+     "end": 6.014
+    },
+    {
+     "w": "unos",
+     "start": 6.014,
+     "end": 6.296
+    },
+    {
+     "w": "once.",
+     "start": 6.296,
+     "end": 6.604
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 6.804,
+   "dur": 3.676,
+   "text": "El resto se lo llevan Hacienda, camareros, cocina, el local y la luz.",
+   "words": [
+    {
+     "w": "El",
+     "start": 6.804,
+     "end": 6.982
+    },
+    {
+     "w": "resto",
+     "start": 6.982,
+     "end": 7.294
+    },
+    {
+     "w": "se",
+     "start": 7.294,
+     "end": 7.499
+    },
+    {
+     "w": "lo",
+     "start": 7.499,
+     "end": 7.677
+    },
+    {
+     "w": "llevan",
+     "start": 7.677,
+     "end": 8.017
+    },
+    {
+     "w": "Hacienda,",
+     "start": 8.017,
+     "end": 8.482
+    },
+    {
+     "w": "camareros,",
+     "start": 8.482,
+     "end": 8.976
+    },
+    {
+     "w": "cocina,",
+     "start": 8.976,
+     "end": 9.387
+    },
+    {
+     "w": "el",
+     "start": 9.387,
+     "end": 9.542
+    },
+    {
+     "w": "local",
+     "start": 9.542,
+     "end": 9.901
+    },
+    {
+     "w": "y",
+     "start": 9.901,
+     "end": 9.988
+    },
+    {
+     "w": "la",
+     "start": 9.988,
+     "end": 10.178
+    },
+    {
+     "w": "luz.",
+     "start": 10.178,
+     "end": 10.48
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 10.68,
+   "dur": 0.593,
+   "text": "¿Y al dueño?",
+   "words": [
+    {
+     "w": "¿Y",
+     "start": 10.68,
+     "end": 10.783
+    },
+    {
+     "w": "al",
+     "start": 10.783,
+     "end": 10.953
+    },
+    {
+     "w": "dueño?",
+     "start": 10.953,
+     "end": 11.273
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 11.473,
+   "dur": 2.28,
+   "text": "Con suerte, casi tres euros por cabeza.",
+   "words": [
+    {
+     "w": "Con",
+     "start": 11.473,
+     "end": 11.719
+    },
+    {
+     "w": "suerte,",
+     "start": 11.719,
+     "end": 12.219
+    },
+    {
+     "w": "casi",
+     "start": 12.219,
+     "end": 12.526
+    },
+    {
+     "w": "tres",
+     "start": 12.526,
+     "end": 12.821
+    },
+    {
+     "w": "euros",
+     "start": 12.821,
+     "end": 13.166
+    },
+    {
+     "w": "por",
+     "start": 13.166,
+     "end": 13.345
+    },
+    {
+     "w": "cabeza.",
+     "start": 13.345,
+     "end": 13.753
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 13.953,
+   "dur": 5.376,
+   "text": "¿Caro o justo? Comenta uno o dos. Y sígueme: el próximo, la discoteca en Nochevieja.",
+   "words": [
+    {
+     "w": "¿Caro",
+     "start": 13.953,
+     "end": 14.257
+    },
+    {
+     "w": "o",
+     "start": 14.257,
+     "end": 14.404
+    },
+    {
+     "w": "justo?",
+     "start": 14.404,
+     "end": 14.813
+    },
+    {
+     "w": "Comenta",
+     "start": 14.813,
+     "end": 15.359
+    },
+    {
+     "w": "uno",
+     "start": 15.359,
+     "end": 15.634
+    },
+    {
+     "w": "o",
+     "start": 15.634,
+     "end": 15.775
+    },
+    {
+     "w": "dos.",
+     "start": 15.775,
+     "end": 16.012
+    },
+    {
+     "w": "Y",
+     "start": 16.012,
+     "end": 16.165
+    },
+    {
+     "w": "sígueme:",
+     "start": 16.165,
+     "end": 16.676
+    },
+    {
+     "w": "el",
+     "start": 16.676,
+     "end": 16.872
+    },
+    {
+     "w": "próximo,",
+     "start": 16.872,
+     "end": 17.422
+    },
+    {
+     "w": "la",
+     "start": 17.422,
+     "end": 17.655
+    },
+    {
+     "w": "discoteca",
+     "start": 17.655,
+     "end": 18.328
+    },
+    {
+     "w": "en",
+     "start": 18.328,
+     "end": 18.523
+    },
+    {
+     "w": "Nochevieja.",
+     "start": 18.523,
+     "end": 19.329
+    }
+   ]
+  }
+ ]
+}

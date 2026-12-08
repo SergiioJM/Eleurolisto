@@ -14,9 +14,9 @@
 //            'tropical' (R8 neón tropical / mundo abierto al atardecer: contorno grueso de cómic, reflejo rosa)
 //   estilo += 'comic' (contorno grueso + trama), 'papel' (recortable con sombra), 'plano_tecnico' (líneas de plano), 'vaporwave'
 //   pegatina = { color: '#fff', grosor: 10 } añade contorno de pegatina a CUALQUIER estilo (ideal sobre vídeo real)
-//   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov) con animT = s desde que empieza
+//   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov)|'brindis' (10-dic) con animT = s desde que empieza
 //   dx, dy, sqx, sqy, rot = transformación manual (squash & stretch)
-//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic)]
+//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic)]
 //   modo   = 'vacilon' | 'rico' | 'millonario' | 'arruinado' (atajos de acc). accK = { gafas: 0..1 } anima la entrada.
 //   Listo2D.pixel(ctx, {…, px}) = versión pixel art (R6). En 3D: toolkit/mascota/listo3d.js (toon, plastilina, lowpoly).
 // Identidad (no cambiar en ningún estilo): silueta de bombilla, € verde, ojos grandes, casquillo de rosca, zapatillas verdes.
@@ -78,7 +78,7 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
@@ -183,6 +183,20 @@
       const m = Math.sin(t * 3.2) * 0.12;
       for (const sg of [-1, 1]) { c.save(); c.translate(0, -60); c.rotate(sg * (0.5 + m)); c.beginPath(); c.ellipse(sg * 22, -6, 24, 13, 0, 0, 7); relleno(c, '#fcd34d'); contorno(c, LINEA() ? LC : '#b45309', 3); c.restore(); }
       c.beginPath(); c.arc(0, -62, 10, 0, 7); relleno(c, '#f59e0b'); contorno(c, LINEA() ? LC : '#b45309', 3);
+      c.restore();
+    }
+    if (ACC.has('copa')) { // NUEVO 10-dic: copa de cava genérica (sin marca); la mano redonda la sujeta por el tallo; las burbujas suben (movimiento, no luz)
+      const k = kA('copa'); c.save(); c.globalAlpha *= k; c.translate(hx + 2, hy - 6); c.rotate(-0.06 + Math.sin(t * 3.1) * 0.04); c.scale(0.5 + 0.5 * k, 0.5 + 0.5 * k);
+      const LC = LINEA() ? (ST.borde || '#4ADE80') : '#475569';
+      const caliz = () => { c.beginPath(); c.moveTo(-30, -140); c.lineTo(30, -140); c.lineTo(22, -46); c.quadraticCurveTo(0, -26, -22, -46); c.closePath(); };
+      caliz(); relleno(c, 'rgba(224,242,254,0.35)'); contorno(c, LC, 4);
+      c.save(); caliz(); c.clip(); c.beginPath(); c.rect(-40, -118, 80, 100); relleno(c, '#fcd34d');
+      if (!LINEA()) { c.fillStyle = '#fff7d6'; c.fillRect(-40, -124, 80, 8); }
+      c.fillStyle = LINEA() ? LC : 'rgba(255,255,255,.85)';
+      for (let i = 0; i < 6; i++) { const ph = (t * 0.8 + i / 6) % 1, bx = -14 + (i % 3) * 14 + Math.sin(t * 4 + i) * 2, by = -44 - ph * 70; c.beginPath(); c.arc(bx, by, 2.6 + (i % 2), 0, 7); c.fill(); }
+      c.restore();
+      c.beginPath(); c.moveTo(-3, -32); c.lineTo(3, -32); c.lineTo(3, 34); c.lineTo(-3, 34); c.closePath(); relleno(c, 'rgba(224,242,254,0.6)'); contorno(c, LC, 3);
+      c.beginPath(); c.ellipse(0, 38, 26, 7, 0, 0, 7); relleno(c, 'rgba(224,242,254,0.6)'); contorno(c, LC, 3);
       c.restore();
     }
     if (ACC.has('mando')) { // NUEVO 19-nov: mando de consola genérico (sin marca), la mano redonda lo sujeta por delante
@@ -478,6 +492,12 @@
       else if (u < 0.9) { const k = (u - 0.56) / 0.34; sq(0.34 * Math.exp(-4 * k) * Math.cos(k * 9)); T.dy = 0; pose = 'manosCadera'; }
       else pose = 'manosCadera';
       expr = u < 0.56 ? 'sorpresa' : 'guino'; }
+    else if (nombre === 'brindis') { // NUEVO 10-dic: alza la copa hacia delante, «chin-chin» (vaivén que se apaga) y vuelve (cenas de empresa, celebraciones)
+      if (u < 0.2) { const k = u / 0.2; sq(0.12 * Math.sin(k * Math.PI / 2)); pose = 'reposo'; }
+      else if (u < 0.5) { const k = ease((u - 0.2) / 0.3); T.rot = 0.14 * k; T.dx = 26 * k; T.dy = -70 * Math.sin(k * Math.PI / 2); sq(-0.1 * k); pose = 'pulgar'; }
+      else if (u < 1.1) { const k = (u - 0.5) / 0.6; T.rot = 0.14 * (1 - ease(k)) + Math.sin(k * 26) * 0.05 * Math.exp(-3 * k); T.dx = 26 * (1 - ease(k)); T.dy = -70 * (1 - ease(k)); pose = 'pulgar'; }
+      else pose = 'pulgar';
+      expr = u < 0.5 ? 'feliz' : 'guino'; }
     else if (nombre === 'asoma') { const k = ease(u / 0.5); T.dx = (1 - k) * -420; T.rot = (1 - k) * -0.5; pose = 'saludo'; expr = 'guino'; }
     return { trans: T, pose, expr };
   }
@@ -495,5 +515,5 @@
     c.save(); c.imageSmoothingEnabled = false; c.drawImage(off, x - W * px / 2 + ox, y - (H - Math.ceil(60 * s / px)) * px + oy, W * px, H * px); c.restore();
   }
 
-  window.Listo2D = { dibujar, pixel, anim, POSES, ESTILOS: Object.keys(ESTILOS).concat(['pixel']), MODOS, ACCESORIOS, ANIMACIONES: ['entrada', 'salto', 'giro', 'baile', 'temblor', 'cohete', 'desinfla', 'rebote', 'asoma', 'mirarAtras', 'sellazo'] };
+  window.Listo2D = { dibujar, pixel, anim, POSES, ESTILOS: Object.keys(ESTILOS).concat(['pixel']), MODOS, ACCESORIOS, ANIMACIONES: ['entrada', 'salto', 'giro', 'baile', 'temblor', 'cohete', 'desinfla', 'rebote', 'asoma', 'mirarAtras', 'sellazo', 'brindis'] };
 })();
