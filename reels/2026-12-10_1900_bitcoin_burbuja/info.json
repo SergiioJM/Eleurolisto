@@ -49,6 +49,14 @@
   "#eleurolisto"
  ],
  "portada": "portada/portada.jpg (plantilla de la serie: kicker «POLÉMICA #3 · BITCOIN», «¿Burbuja u ORO DIGITAL?», gráfica con el máximo y el tramo rojo, Listo neón sorprendido, etiqueta «−62 %»)",
- "estado": "enviado para aprobar",
- "vidiq": {}
+ "estado": "APROBADO CON portada por Sergio el 8-dic ~22:28 («✅ Con portada», en «Reels nocturnos del mar 8-dic»); aviso de publicación trig_01FZsbF3VM4NJ2XoLGgLAFfY (10-dic 18:57)",
+ "vidiq": {
+  "sha": "6ecc389f9d4a02a0328abc164792ee97f493ffac",
+  "con_portada": {
+   "uploadId": "2b30cb38-a99c-471d-ba3f-985bb87c8339"
+  },
+  "sin_portada": {
+   "uploadId": "38f93722-7ad4-4cbb-8847-59d40ecb3b22"
+  }
+ }
 }
