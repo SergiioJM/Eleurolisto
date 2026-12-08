@@ -50,6 +50,14 @@
   "#eleurolisto"
  ],
  "portada": "portada/portada.jpg (plantilla de la serie: kicker «¿CUÁNTO SE LLEVA…? #3», «¿Cuánto se lleva el RESTAURANTE?», copa en sección, ficha 40,00 €, Listo sorprendido con la copa, etiqueta «Cena de empresa»)",
- "estado": "enviado para aprobar",
- "vidiq": {}
+ "estado": "enviado para aprobar el 8-dic ~21:35 (Reels nocturnos del mar 8-dic; correo 1a25750b417940e5)",
+ "vidiq": {
+  "sha": "398bdbb2692b1d756792238053fadf116e354191",
+  "con_portada": {
+   "uploadId": "0db7c4ba-9666-467a-bdd0-1954c001d8a9"
+  },
+  "sin_portada": {
+   "uploadId": "90d9c0d1-6f55-444e-8cb8-ec0731393cab"
+  }
+ }
 }
