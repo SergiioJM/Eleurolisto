@@ -48,5 +48,14 @@
   "#eleurolisto"
  ],
  "portada": "portada/portada.jpg (plantilla de la serie: kicker «¿CUÁNTO SE LLEVA…? #3», «¿Cuánto se lleva el CINE?», entrada en sección, ficha 7,00 €, Listo sorprendido con las palomitas, etiqueta «Tu entrada de 7 €»)",
- "estado": "ENVIADO para aprobar el 9-dic ~21:30"
+ "estado": "ENVIADO para aprobar el 9-dic ~21:30",
+ "vidiq": {
+  "sha": "3174188a1a19811ec430b68d3731a206d92e2257",
+  "con_portada": {
+   "uploadId": "6ad76481-8a38-4717-b424-43ae6c30bdd6"
+  },
+  "sin_portada": {
+   "uploadId": "e08dd4c9-4c08-4e03-ae75-6bab7e90aa8d"
+  }
+ }
 }
