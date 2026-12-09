@@ -44,7 +44,7 @@
  "mezcla": "sonido.py: audio.mezclar (música upbeat 88 bpm baja + 56 efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,7 medido)",
  "brillo": "54x96 gris: 53–94 en todo el vídeo, salto máximo entre fotogramas 3,6 (< 8)",
  "portada": "portada/portada.jpg (kicker «¿X O LA BOLSA? #3», «100 € cada Reyes» con 100 € en ámbar, «¿Cuánto tiene a los 18?», etiquetas «Hucha: 1.800 €» e «Índice: ≈ 3.600 €», Listo con corona y regalo en sorpresa); video_portada.mp4 la lleva en el fotograma 0",
- "estado": "APROBADO con portada el 7-dic ~22:35 («✅»); aviso de publicación trig_01Rwdr4tU3uShXd4pkMQnfxH (9-dic 18:57, Europe/Madrid)",
+ "estado": "PUBLICADO 9-dic ~18:59 con portada (aprobado el 7-dic ~22:35, «✅»). IG https://www.instagram.com/reel/DgvK4OzTOpj/ · TikTok https://www.tiktok.com/@eleurolisto/video/7717365193113701671",
  "vidiq": {
   "con_portada": {
    "uploadId": "48fbc3eb-91c0-4d4b-bfc6-8ff10f87415f"
@@ -53,5 +53,17 @@
    "uploadId": "3d1305b4-6902-4a29-a133-677d7b73046d"
   },
   "sha": "7e6040682e79a9e45487a4470378e24bf0b77307"
+ },
+ "publicado": {
+  "ig": {
+   "permalink": "https://www.instagram.com/reel/DgvK4OzTOpj/",
+   "mediaId": "18122451934800826",
+   "containerId": "18019175615777966"
+  },
+  "tiktok": {
+   "url": "https://www.tiktok.com/@eleurolisto/video/7717365193113701671",
+   "postId_vidiq": "34b28465-45f0-4e81-af00-db2247b7beb6",
+   "publicationId": "5e74e023-721a-4025-997d-ac4c5b4d74e7"
+  }
  }
 }

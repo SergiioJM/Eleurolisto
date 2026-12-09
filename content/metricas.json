@@ -1071,6 +1071,43 @@
     "guard": null,
     "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
    }
+  },
+  {
+   "id": "2026-12-09_1900_reyes_hucha",
+   "fecha": "2026-12-09",
+   "hora": "19:00",
+   "tema": "¿X o la bolsa? #3: 100 € cada Reyes… ¿cuánto a los 18?",
+   "pilar": "Inversión",
+   "look": "R3 plano de corte",
+   "voz": "local k_santa",
+   "dur": 30.5,
+   "duracion_exp": "normal",
+   "gancho": "100 € cada Reyes… ¿cuánto a los 18?",
+   "serie": "¿X o la bolsa?",
+   "cta": "1o2",
+   "portada": true,
+   "ig": {
+    "code": "DgvK4OzTOpj",
+    "mediaId": "18122451934800826",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
+   },
+   "tt": {
+    "id": "7717365193113701671",
+    "post_vidiq": "34b28465-45f0-4e81-af00-db2247b7beb6",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
+   }
   }
  ],
  "posts": [
