@@ -16,7 +16,7 @@
 //   pegatina = { color: '#fff', grosor: 10 } añade contorno de pegatina a CUALQUIER estilo (ideal sobre vídeo real)
 //   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov)|'brindis' (10-dic) con animT = s desde que empieza
 //   dx, dy, sqx, sqy, rot = transformación manual (squash & stretch)
-//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic)]
+//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic)]
 //   modo   = 'vacilon' | 'rico' | 'millonario' | 'arruinado' (atajos de acc). accK = { gafas: 0..1 } anima la entrada.
 //   Listo2D.pixel(ctx, {…, px}) = versión pixel art (R6). En 3D: toolkit/mascota/listo3d.js (toon, plastilina, lowpoly).
 // Identidad (no cambiar en ningún estilo): silueta de bombilla, € verde, ojos grandes, casquillo de rosca, zapatillas verdes.
@@ -78,7 +78,7 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
@@ -197,6 +197,19 @@
       c.restore();
       c.beginPath(); c.moveTo(-3, -32); c.lineTo(3, -32); c.lineTo(3, 34); c.lineTo(-3, 34); c.closePath(); relleno(c, 'rgba(224,242,254,0.6)'); contorno(c, LC, 3);
       c.beginPath(); c.ellipse(0, 38, 26, 7, 0, 0, 7); relleno(c, 'rgba(224,242,254,0.6)'); contorno(c, LC, 3);
+      c.restore();
+    }
+    if (ACC.has('palomitas')) { // NUEVO 11-dic: cubo de palomitas genérico (rayas, sin marca); la mano redonda lo sujeta; las palomitas botan (movimiento, no luz)
+      const k = kA('palomitas'); c.save(); c.globalAlpha *= k; c.translate(hx + 4, hy - 22); c.rotate(-0.08 + Math.sin(t * 3.0) * 0.05); c.scale(0.5 + 0.5 * k, 0.5 + 0.5 * k);
+      const LC = LINEA() ? (ST.borde || '#4ADE80') : '#7f1d1d';
+      const cubo = () => { c.beginPath(); c.moveTo(-50, -66); c.lineTo(50, -66); c.lineTo(36, 40); c.lineTo(-36, 40); c.closePath(); };
+      // palomitas que asoman por arriba (botan un poco, por turnos)
+      for (let i = 0; i < 7; i++) { const bx = -42 + i * 14, bob = Math.max(0, Math.sin(t * 5 + i * 1.7)) * 6, by = -70 - (i % 2 ? 14 : 4) - bob;
+        c.beginPath(); c.arc(bx, by, 13, 0, 7); relleno(c, '#fef3c7'); contorno(c, LINEA() ? LC : '#d97706', 3); }
+      cubo(); relleno(c, '#fff'); contorno(c, LC, 4);
+      c.save(); cubo(); c.clip(); for (let i = -3; i <= 3; i++) { if (i % 2) continue; c.beginPath(); c.moveTo(i * 15 - 8, -70); c.lineTo(i * 15 + 8, -70); c.lineTo(i * 11 + 6, 44); c.lineTo(i * 11 - 6, 44); c.closePath(); relleno(c, '#dc2626'); } c.restore();
+      cubo(); contorno(c, LC, 4);
+      c.beginPath(); c.moveTo(-53, -66); c.lineTo(53, -66); contorno(c, LC, 5);
       c.restore();
     }
     if (ACC.has('mando')) { // NUEVO 19-nov: mando de consola genérico (sin marca), la mano redonda lo sujeta por delante

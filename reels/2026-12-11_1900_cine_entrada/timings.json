@@ -1,0 +1,429 @@
+{
+ "total": 22.786,
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 3.096,
+   "text": "Tu entrada de cine, siete euros. ¿Cuánto se lleva el cine?",
+   "words": [
+    {
+     "w": "Tu",
+     "start": 0.25,
+     "end": 0.381
+    },
+    {
+     "w": "entrada",
+     "start": 0.381,
+     "end": 0.843
+    },
+    {
+     "w": "de",
+     "start": 0.843,
+     "end": 1.02
+    },
+    {
+     "w": "cine,",
+     "start": 1.02,
+     "end": 1.322
+    },
+    {
+     "w": "siete",
+     "start": 1.322,
+     "end": 1.738
+    },
+    {
+     "w": "euros.",
+     "start": 1.738,
+     "end": 2.051
+    },
+    {
+     "w": "¿Cuánto",
+     "start": 2.051,
+     "end": 2.418
+    },
+    {
+     "w": "se",
+     "start": 2.418,
+     "end": 2.634
+    },
+    {
+     "w": "lleva",
+     "start": 2.634,
+     "end": 2.92
+    },
+    {
+     "w": "el",
+     "start": 2.92,
+     "end": 3.064
+    },
+    {
+     "w": "cine?",
+     "start": 3.064,
+     "end": 3.346
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 3.506,
+   "dur": 4.259,
+   "text": "Quita el IVA, los derechos de autor… y la distribuidora de la peli, casi la mitad.",
+   "words": [
+    {
+     "w": "Quita",
+     "start": 3.506,
+     "end": 3.798
+    },
+    {
+     "w": "el",
+     "start": 3.798,
+     "end": 3.968
+    },
+    {
+     "w": "IVA,",
+     "start": 3.968,
+     "end": 4.196
+    },
+    {
+     "w": "los",
+     "start": 4.196,
+     "end": 4.451
+    },
+    {
+     "w": "derechos",
+     "start": 4.451,
+     "end": 4.941
+    },
+    {
+     "w": "de",
+     "start": 4.941,
+     "end": 5.11
+    },
+    {
+     "w": "autor…",
+     "start": 5.11,
+     "end": 5.441
+    },
+    {
+     "w": "y",
+     "start": 5.441,
+     "end": 5.545
+    },
+    {
+     "w": "la",
+     "start": 5.545,
+     "end": 5.735
+    },
+    {
+     "w": "distribuidora",
+     "start": 5.735,
+     "end": 6.386
+    },
+    {
+     "w": "de",
+     "start": 6.386,
+     "end": 6.553
+    },
+    {
+     "w": "la",
+     "start": 6.553,
+     "end": 6.731
+    },
+    {
+     "w": "peli,",
+     "start": 6.731,
+     "end": 6.981
+    },
+    {
+     "w": "casi",
+     "start": 6.981,
+     "end": 7.241
+    },
+    {
+     "w": "la",
+     "start": 7.241,
+     "end": 7.41
+    },
+    {
+     "w": "mitad.",
+     "start": 7.41,
+     "end": 7.764
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 7.924,
+   "dur": 2.771,
+   "text": "A la sala le llegan tres euros con treinta y siete.",
+   "words": [
+    {
+     "w": "A",
+     "start": 7.924,
+     "end": 8.047
+    },
+    {
+     "w": "la",
+     "start": 8.047,
+     "end": 8.228
+    },
+    {
+     "w": "sala",
+     "start": 8.228,
+     "end": 8.524
+    },
+    {
+     "w": "le",
+     "start": 8.524,
+     "end": 8.717
+    },
+    {
+     "w": "llegan",
+     "start": 8.717,
+     "end": 9.024
+    },
+    {
+     "w": "tres",
+     "start": 9.024,
+     "end": 9.284
+    },
+    {
+     "w": "euros",
+     "start": 9.284,
+     "end": 9.57
+    },
+    {
+     "w": "con",
+     "start": 9.57,
+     "end": 9.79
+    },
+    {
+     "w": "treinta",
+     "start": 9.79,
+     "end": 10.19
+    },
+    {
+     "w": "y",
+     "start": 10.19,
+     "end": 10.293
+    },
+    {
+     "w": "siete.",
+     "start": 10.293,
+     "end": 10.696
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 10.856,
+   "dur": 2.072,
+   "text": "Y con eso paga local, sueldos y luz.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 10.856,
+     "end": 10.952
+    },
+    {
+     "w": "con",
+     "start": 10.952,
+     "end": 11.148
+    },
+    {
+     "w": "eso",
+     "start": 11.148,
+     "end": 11.416
+    },
+    {
+     "w": "paga",
+     "start": 11.416,
+     "end": 11.696
+    },
+    {
+     "w": "local,",
+     "start": 11.696,
+     "end": 12.073
+    },
+    {
+     "w": "sueldos",
+     "start": 12.073,
+     "end": 12.532
+    },
+    {
+     "w": "y",
+     "start": 12.532,
+     "end": 12.621
+    },
+    {
+     "w": "luz.",
+     "start": 12.621,
+     "end": 12.928
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 13.088,
+   "dur": 3.746,
+   "text": "Por eso vive de las palomitas: diez veces más caras que en una tienda.",
+   "words": [
+    {
+     "w": "Por",
+     "start": 13.088,
+     "end": 13.259
+    },
+    {
+     "w": "eso",
+     "start": 13.259,
+     "end": 13.491
+    },
+    {
+     "w": "vive",
+     "start": 13.491,
+     "end": 13.726
+    },
+    {
+     "w": "de",
+     "start": 13.726,
+     "end": 13.904
+    },
+    {
+     "w": "las",
+     "start": 13.904,
+     "end": 14.177
+    },
+    {
+     "w": "palomitas:",
+     "start": 14.177,
+     "end": 14.72
+    },
+    {
+     "w": "diez",
+     "start": 14.72,
+     "end": 15.0
+    },
+    {
+     "w": "veces",
+     "start": 15.0,
+     "end": 15.306
+    },
+    {
+     "w": "más",
+     "start": 15.306,
+     "end": 15.6
+    },
+    {
+     "w": "caras",
+     "start": 15.6,
+     "end": 15.912
+    },
+    {
+     "w": "que",
+     "start": 15.912,
+     "end": 16.046
+    },
+    {
+     "w": "en",
+     "start": 16.046,
+     "end": 16.214
+    },
+    {
+     "w": "una",
+     "start": 16.214,
+     "end": 16.483
+    },
+    {
+     "w": "tienda.",
+     "start": 16.483,
+     "end": 16.834
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 16.994,
+   "dur": 4.693,
+   "text": "¿Caro o justo? Comenta uno o dos. Y sígueme: el próximo, la discoteca en Nochevieja.",
+   "words": [
+    {
+     "w": "¿Caro",
+     "start": 16.994,
+     "end": 17.249
+    },
+    {
+     "w": "o",
+     "start": 17.249,
+     "end": 17.362
+    },
+    {
+     "w": "justo?",
+     "start": 17.362,
+     "end": 17.71
+    },
+    {
+     "w": "Comenta",
+     "start": 17.71,
+     "end": 18.218
+    },
+    {
+     "w": "uno",
+     "start": 18.218,
+     "end": 18.472
+    },
+    {
+     "w": "o",
+     "start": 18.472,
+     "end": 18.595
+    },
+    {
+     "w": "dos.",
+     "start": 18.595,
+     "end": 18.841
+    },
+    {
+     "w": "Y",
+     "start": 18.841,
+     "end": 18.953
+    },
+    {
+     "w": "sígueme:",
+     "start": 18.953,
+     "end": 19.41
+    },
+    {
+     "w": "el",
+     "start": 19.41,
+     "end": 19.567
+    },
+    {
+     "w": "próximo,",
+     "start": 19.567,
+     "end": 20.072
+    },
+    {
+     "w": "la",
+     "start": 20.072,
+     "end": 20.253
+    },
+    {
+     "w": "discoteca",
+     "start": 20.253,
+     "end": 20.837
+    },
+    {
+     "w": "en",
+     "start": 20.837,
+     "end": 21.008
+    },
+    {
+     "w": "Nochevieja.",
+     "start": 21.008,
+     "end": 21.686
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "fecha": "2026-12-11",
+ "hora": "19:00",
+ "titulo": "«¿Cuánto se lleva…?» #3: el cine y tu entrada (y las palomitas)",
+ "serie": "¿Cuánto se lleva…? #3",
+ "pilar": "Economía del día a día (el dinero detrás de lo cotidiano) + temporada (estrenos de Navidad)",
+ "look": "R11 · Plano técnico (plantilla de la serie, 4.ª vez): hoja azul FIJA con cuadrícula; objeto NUEVO: entrada de cine en sección con talón perforado (IVA, derechos de autor y distribuidora como capas rayadas con cota y ficha), tira de película que corre, contador «LE LLEGA A LA SALA» 7,00 → 3,37 €, tique «LE LLEGA A LA SALA 3,37 €», sellos «MENOS DE LA MITAD» y «− LOCAL / − SUELDOS / − LUZ»; empuje lateral al plano NUEVO del cubo de palomitas en sección con barras CINE/TIENDA rayadas y «×10»; empuje al CTA «¿CARO O JUSTO?» 1 · CARO / 2 · JUSTO y ficha del #4 con la bola de discoteca.",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla de la cena de empresa) · 22,8 s · CORTO (experimento de duración) · 3 cifras dichas (siete · tres con treinta y siete · diez veces) · CTA A «comenta 1 o 2» · cierre «sígueme: el próximo, la discoteca en Nochevieja» + Listo con guiño y + SEGUIR.",
+ "cambio_de_plan": "El viernes era «¿Cuánto se lleva…?» #3 con un tema que no fuera hostelería (Sergio rechazó la cena de empresa: «otro tema»). Se elige el cine: estrenos de Navidad y datos públicos (UNIC, que.es, OCU). Como el viernes ya es «¿Cuánto se lleva…?», el sábado 12 no puede repetir serie: la discoteca pasa a ser el #4 de la semana siguiente (prometida en el cierre).",
+ "gancho": "¿Cuánto se lleva el cine de tu entrada? (fotograma 0: etiqueta de la serie #3 + «¿CUÁNTO SE LLEVA / EL CINE / DE TU ENTRADA?» + entrada en sección + ficha «PAGAS · 1 ENTRADA 7,00 €» + Listo sorprendido con palomitas)",
+ "ganchos_candidatos": [
+  "¿Cuánto se lleva el cine de tu entrada? + «PAGAS 7,00 €» (ELEGIDO: fórmula de la serie, objeto en el fotograma 0, cifra, sin pantallas)",
+  "El cine no gana con tu entrada (afirmación fuerte, pero destripa el giro)",
+  "Tus palomitas: 10 veces más caras. ¿Por qué? (dolor, pero se sale de la serie)",
+  "De tus 7 € de cine, la sala ve menos de la mitad (cifra, pero sin pregunta)",
+  "¿Por qué no te dejan entrar con tus palomitas? (polémica de la OCU, pero no es el cálculo de la serie)"
+ ],
+ "guion": [
+  "Tu entrada de cine, siete euros. ¿Cuánto se lleva el cine?",
+  "Quita el IVA, los derechos de autor… y la distribuidora de la peli, casi la mitad.",
+  "A la sala le llegan tres euros con treinta y siete.",
+  "Y con eso paga local, sueldos y luz.",
+  "Por eso vive de las palomitas: diez veces más caras que en una tienda.",
+  "¿Caro o justo? Comenta uno o dos. Y sígueme: el próximo, la discoteca en Nochevieja."
+ ],
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa), length_scale 0.82, gap 0.16 → 22,8 s. ElevenLabs con 1.226 caracteres hasta el 18-dic (no deja 1.000 de margen) y Creative Claw con 2 créditos.",
+ "etiqueta_ia": true,
+ "datos": "Entrada de 7 € con IVA (media 2025: 453 M€ / 65 M espectadores = 6,97 €, UNIC vía AVPasión jun-2026). IVA del cine 10 % (tipo reducido desde 2018, que.es) → base 7/1,10 = 6,36 € → IVA 0,64 €. Distribuidora ≈ 45 % de la base (que.es: «el porcentaje medio que reclama el distribuidor ronda el 45 %», más en títulos de éxito y menos con las semanas) = 2,86 €. Derechos de autor ≈ 2 % de la taquilla sin IVA (tarifa general SGAE/DAMA, que.es) = 0,13 €. A la sala: 7 − 0,64 − 2,86 − 0,13 = 3,37 € (48 % de lo que pagas: «menos de la mitad»), antes de alquiler, personal, luz y proyectores. Palomitas: 100 g, 3,29 € de media en la sala frente a 0,32 € en tienda (OCU, 47 muestras, vía que.es) = ×10,3 → «diez veces». En una gran cadena de España, 1 de cada 3 € sale de palomitas y bebidas (que.es). Recalculado con Python.",
+ "fuentes": [
+  "https://www.que.es/2026/10/19/quien-paga-fiesta-del-cine/",
+  "https://www.avpasion.com/cada-vez-menos-cine-taquilla-aguanta-plan-premium/",
+  "https://www.merca2.es/2026/01/20/salas-de-cine-palomitas-ingresos-2344517/",
+  "https://www.vozpopuli.com/altavoz/cultura/entradas-cine-espana.html"
+ ],
+ "listo": "Listo 'plano_tecnico' con accesorio NUEVO «palomitas» (cubo de rayas genérico, sin marca; las palomitas botan por turnos): fotograma 0 sorprendido con brazos abiertos y palomitas (rebote) → salto con «siete» → señala preocupado y tiembla con el IVA → piensa con la distribuidora → salto sorprendido con «la mitad» → señala el tique → brazos cruzados preocupado con «tres treinta y siete» → sellazo con «menos de la mitad» → en jarras y tiembla con «luz» → piensa → le cae el cubo de palomitas (rebote) → salto sorprendido con «diez veces» → guiño señalando la barra → salto al CTA → giro con «el próximo» → firma con guiño y mano redonda en alto → pulsa + SEGUIR.",
+ "musica": "chill 96 bpm, seed 111, baja (mezclar de audio.py)",
+ "mezcla": "sonido.py: música y efectos (Mixkit vía video-shotcraft) + voice.wav con amix y loudnorm −14 LUFS (medido −14,7)",
+ "brillo": "54x96 gris: 58,9–93,9, salto máximo 4,49 entre fotogramas (fotograma 395, empuje al plano de las palomitas)",
+ "duracion": 22.8,
+ "duracion_exp": "corto",
+ "cta": "A · «¿Caro o justo? Comenta 1 o 2» (botones 1 · CARO / 2 · JUSTO)",
+ "caption": "¿Cuánto se lleva el cine de tu entrada? 🍿 Cálculo aproximado de una entrada de 7 € (la media de 2025): 0,64 € de IVA (10 %) para Hacienda, unos 0,13 € de derechos de autor y unos 2,86 € para la distribuidora de la peli. A la sala le llegan 3,37 €, menos de la mitad, y aún tiene que pagar local, sueldos y luz. Por eso vive del bar: 100 g de palomitas cuestan de media 3,29 € en la sala frente a unos 0,32 € en tienda (OCU).\n¿Te parece caro o justo? Comenta 1 (caro) o 2 (justo) y mándaselo a quien siempre paga las palomitas 🎬 Y sígueme: el próximo, ¿cuánto se lleva la discoteca en Nochevieja?\nSupuestos: entrada media 2025 ≈ 7 € (453 M€ de taquilla y 65 M de espectadores, UNIC); IVA 10 %; distribuidora ≈ 45 % y derechos de autor ≈ 2 % de la taquilla sin IVA (que.es, oct-2026). Cada cine y cada película es distinto. Contenido educativo.\n#cuantoselleva #cine #palomitas #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#cuantoselleva",
+  "#cine",
+  "#palomitas",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "portada": "portada/portada.jpg (plantilla de la serie: kicker «¿CUÁNTO SE LLEVA…? #3», «¿Cuánto se lleva el CINE?», entrada en sección, ficha 7,00 €, Listo sorprendido con las palomitas, etiqueta «Tu entrada de 7 €»)",
+ "estado": "ENVIADO para aprobar el 9-dic ~21:30"
+}
