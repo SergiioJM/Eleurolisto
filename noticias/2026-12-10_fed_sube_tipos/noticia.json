@@ -1,0 +1,70 @@
+{
+ "fecha": "10 dic 2026",
+ "fuente": "Reserva Federal vía EFE e Infobae, StockAnalysis y Latin Times · euríbor: euribor.com.es y Merca2",
+ "etiqueta": "NOTICIA FLASH · TIPOS",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titular": "EE.&nbsp;UU. vuelve a subir los tipos… ¿y <em>tu hipoteca</em>?",
+   "bajada": "La Reserva Federal sube 0,25 puntos, la 2.ª subida del año, y prevé dos más en 2027. Qué ha pasado y qué cambia (y qué no) para tu bolsillo en España."
+  },
+  {
+   "tipo": "cifra",
+   "etiqueta": "LA DECISIÓN DEL MIÉRCOLES",
+   "cifra": "4–4,25&nbsp;%",
+   "cifraTam": 190,
+   "texto": "es el nuevo tipo de interés en EE.&nbsp;UU. (antes, 3,75–4&nbsp;%)",
+   "nota": "Votación <em>unánime</em> (12 a 0). El motivo: la inflación de EE.&nbsp;UU. sigue en el <em>3,8&nbsp;%</em> (índice PCE de octubre), casi el doble del objetivo del 2&nbsp;%."
+  },
+  {
+   "tipo": "puntos",
+   "etiqueta": "3 CLAVES",
+   "titulo": "Lo que hay detrás de la subida",
+   "puntos": [
+    "<em>2.ª subida del año</em>: la primera fue en septiembre; en octubre los dejó quietos",
+    "<em>Dos subidas más</em> previstas para 2027: la Fed no da por ganada la lucha contra la inflación",
+    "<em>Pese al mal dato de empleo</em>: en noviembre EE.&nbsp;UU. perdió 6.000 puestos, pero los precios pesan más"
+   ]
+  },
+  {
+   "tipo": "mito",
+   "etiqueta": "MITO VS REALIDAD",
+   "mito": "Si la Fed sube los tipos, me sube la hipoteca",
+   "realidad": "Tu hipoteca variable va con el <em>euríbor</em>, y en la zona euro los tipos los decide el <em>BCE</em>, no la Fed. De hecho, esta semana el euríbor ha <em>bajado</em>: 3,315&nbsp;% el lunes 7 (el viernes, 3,359&nbsp;%).",
+   "nota": "La Fed influye de forma indirecta (bolsas, dólar, tipos en todo el mundo), pero lo que manda en tu cuota es el euríbor."
+  },
+  {
+   "tipo": "vs",
+   "etiqueta": "LOS DOS BANCOS CENTRALES",
+   "titulo": "Tipos de interés, hoy",
+   "izq": {
+    "lab": "EE.&nbsp;UU.",
+    "icono": "🇺🇸",
+    "nombre": "Reserva Federal",
+    "cifra": "4–4,25&nbsp;%",
+    "texto": "subió el miércoles 9; próxima reunión, 27 de enero",
+    "color": "rojo"
+   },
+   "der": {
+    "lab": "ZONA EURO",
+    "icono": "🇪🇺",
+    "nombre": "BCE",
+    "cifra": "2,50&nbsp;%",
+    "texto": "decide el <em>jueves 17</em> de diciembre",
+    "color": "azul"
+   },
+   "nota": "La diferencia entre los dos influye en el cambio euro-dólar: importa si tienes fondos de EE.&nbsp;UU. o vas a pagar en dólares."
+  },
+  {
+   "tipo": "cierre",
+   "etiqueta": "QUÉ SIGNIFICA PARA TI",
+   "titulo": "3 cosas que te tocan",
+   "puntos": [
+    "¿Hipoteca variable? Mira el <em>euríbor</em>, no la Fed: más de un punto por encima de hace un año (2,267&nbsp;% en dic-2025)",
+    "¿Fondos o acciones de EE.&nbsp;UU.? En euros también cuenta el <em>dólar</em>: nada de decisiones en caliente",
+    "Apunta el <em>17 de diciembre</em>: decide el BCE, y eso sí toca tu cuota"
+   ],
+   "cta": "Mándaselo a quien cree que la Fed le sube la hipoteca 🏠"
+  }
+ ]
+}
