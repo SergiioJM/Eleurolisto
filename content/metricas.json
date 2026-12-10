@@ -1108,6 +1108,43 @@
     "guard": null,
     "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
    }
+  },
+  {
+   "id": "2026-12-10_1900_bitcoin_burbuja",
+   "fecha": "2026-12-10",
+   "hora": "19:00",
+   "tema": "Polémica #3: ¿Bitcoin, burbuja u oro digital? (−62 % desde su máximo)",
+   "pilar": "Inversión (cripto)",
+   "look": "Terminal + Listo neón",
+   "voz": "local v1",
+   "dur": 29.3,
+   "duracion_exp": "normal",
+   "gancho": "Bitcoin desde su máximo −62 % (126.080 $ → 47.300 $): ¿burbuja u oro digital?",
+   "serie": "Polémica",
+   "cta": "1o2",
+   "portada": true,
+   "ig": {
+    "code": "DgxvrfJux_1",
+    "mediaId": "18142130152645336",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
+   },
+   "tt": {
+    "id": "7717736235661298983",
+    "post_vidiq": "52b6ebae-0d7b-4cd3-b294-b63647781264",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
+   }
   }
  ],
  "posts": [
