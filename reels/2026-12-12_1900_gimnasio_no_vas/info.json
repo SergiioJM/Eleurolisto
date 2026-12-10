@@ -1,0 +1,48 @@
+{
+ "fecha": "2026-12-12",
+ "hora": "19:00",
+ "titulo": "«¿X o la bolsa?» #4: ¿Pagas el gimnasio… y no vas? (35 €/mes → 17,50 € por entreno → 10 años: 4.200 € o ≈ 6.000 € en un índice mundial)",
+ "serie": "¿X o la bolsa? #4",
+ "pilar": "Inversión (coste de oportunidad, fondos indexados) con dolor cotidiano (pagar y no usar) + temporada (propósitos de enero); comparación: índice mundial (MSCI World), nada de S&P 500 ni el gancho «de 2016… o N € hoy»",
+ "look": "R3 · Ilustración plana en plano de corte (plantilla de la serie, reels/2026-12-09_1900_reyes_hucha): decorado NUEVO «TU GIMNASIO» (torno con pantalla «CADA ENTRENO» 35,00 → 17,50 €, calendario «ESTE MES» con solo 2 ✓, cinta de correr parada con telaraña, araña que se mece y cartel «POLVO», mancuernas, caja «TU CUOTA 35 €/MES» con contador PAGADO 0 → 4.200 €) y el silo «ÍNDICE MUNDIAL» de la serie (4.200 → ≈ 6.000 €); gráfica año a año 2019–2025 con 2022 en rojo",
+ "gancho": "¿Pagas el gimnasio… y no vas?",
+ "ganchos_candidatos": [
+  "¿Pagas el gimnasio… y no vas? (ELEGIDO: segunda persona + conflicto que se reconoce al instante, 5 palabras gigantes, Listo temblando con una mancuerna en el fotograma 0; el final «¿vas o pagas por no ir?» lo cierra en bucle)",
+  "35 € al mes… ¿cuánto en 10 años? (misma estructura hacia delante que el #3 de Reyes: riesgo de «me suena repetido»)",
+  "Cada entreno te cuesta 17,50 € (cifra sin contexto en el primer segundo)",
+  "4.200 € por no ir al gimnasio (cifra a 10 años en el gancho: exagera para quien sí va)",
+  "¿Gimnasio o bolsa? (fórmula de la serie sin dolor ni cifra)"
+ ],
+ "guion": [
+  "¿Pagas el gimnasio… y no vas?",
+  "Treinta y cinco euros al mes. Si vas dos veces, cada entreno te sale a diecisiete con cincuenta.",
+  "En diez años, cuatro mil doscientos euros. En un índice mundial, suponiendo un siete por ciento: unos seis mil.",
+  "Pero no está garantizado: hay años de caídas.",
+  "¿Tú vas… o pagas por no ir? Comenta uno o dos. Y sígueme."
+ ],
+ "voz": "local v1 (Hombre 1, Piper davefx), length_scale 0,95; 21,1 s. Toca v1 (el 11-dic fue k_santa). ElevenLabs con 1.226 caracteres hasta el 18-dic (sin el margen de 1.000) y Creative Claw con 2 créditos",
+ "etiqueta_ia": true,
+ "listo": "estilo 'ilustrado'; accesorio NUEVO 'mancuerna' (barra y discos genéricos con «10», se mece por movimiento). Fotograma 0: levanta la mancuerna con los dos brazos y 'temblor' (sorpresa) → 'desinfla' preocupado con «y no vas» → enseña la moneda con «treinta y cinco» → señala el calendario con «dos veces» → 'salto' con «diecisiete» → brazos cruzados con «cincuenta» → a la esquina: piensa → 'temblor' con «cuatro mil doscientos» → idea con «índice» → gafas que caen y 'cohete' con «seis mil» → brazos cruzados y 'desinfla' con «caídas» → mancuerna en alto sin esfuerzo y guiño con «¿tú vas?» → 'giro' con «comenta» → firma (guiño + mano redonda en alto) y pulsa + SEGUIR",
+ "datos": "Abono de ejemplo 35 €/mes: low cost 25–35 € cada 4 semanas (Basic-Fit, VivaGym 29,90 €, Fitness Park 27/37 €; Consumoteca, precios de julio-2026, publicado el 17-ago-2026), gama media 45–70 €/mes (cuantomecuesta.com, abril-2026); Deloitte «El sector fitness en España» (situación 2025): 3.235 M€ de mercado y 8,35 M de usuarios → 387 €/año ≈ 32 €/mes por usuario. 2 veces al mes → 35/2 = 17,50 € por entreno; entrada media de cine 2025 ≈ 7 € (UNIC; ya usado el 11-dic) → 2 entradas = 14 € < 17,50 €. 10 años: 35 × 120 = 4.200 €. Índice mundial: MSCI World, media anualizada desde 1987 del 8,87 % (USD, bruta; MSCI vía fondosindexados.net, a 30-nov-2026) → 7 % supuesto: 35 €/mes 120 meses = 5.987 € (7 % efectivo anual, aportación a fin de mes), 6.021 € (a principio de mes), 6.058 € (7 % nominal /12) → «unos 6.000 €». 2022: −17,73 % (MSCI World, USD).",
+ "fuentes": [
+  "https://www.consumoteca.com/deporte/cuanto-cuesta-el-gimnasio-comparativa-de-precios-y-condiciones/",
+  "https://cuantomecuesta.com/es/gimnasio/",
+  "https://www.deloitte.com/es/es/services/consulting/perspectives/informe-sector-fitness-en-espana.html",
+  "https://www.fondosindexados.net/rentabilidad-historica-msci-world/"
+ ],
+ "caption": "¿El gimnasio o la bolsa? 🏋️ Pagas 35 € al mes… y no vas.\n🗓️ Si vas 2 veces al mes, cada entreno te sale a 17,50 € (más que dos entradas de cine).\n💸 En 10 años: 4.200 € de cuota.\n🌍 Esos 35 € al mes en un fondo indexado a un índice mundial, suponiendo un 7 % al año (por debajo de su media desde 1987: 8,9 % anual en dólares): unos 6.000 €.\nPero no está garantizado: en 2022 ese índice cayó un 17,7 % y hay que aguantar los años malos. Y si vas, no es dinero tirado: la idea es pagar solo por lo que usas.\n¿Tú vas o pagas por no ir? Comenta 1 (voy) o 2 (pago y no voy) 👇 y mándaselo a quien se apunta cada enero 😅\nCálculo aproximado con un abono de ejemplo de 35 €/mes (las cadenas low cost cobran unos 25–35 € cada 4 semanas; el sector factura 3.235 M€ con 8,35 M de usuarios, unos 32 € al mes por usuario, Deloitte 2025), sin impuestos ni comisiones. Contenido educativo, no es asesoramiento financiero.\n#gimnasio #fondosindexados #oLaBolsa #finanzaspersonales #eleurolisto",
+ "caption_tiktok": "¿El gimnasio o la bolsa? 🏋️ Pagas 35 € al mes… y no vas.\n🗓️ Si vas 2 veces al mes, cada entreno te sale a 17,50 € (más que dos entradas de cine).\n💸 En 10 años: 4.200 € de cuota.\n🌍 Esos 35 € al mes en un fondo indexado a un índice mundial, suponiendo un 7 % al año (por debajo de su media desde 1987: 8,9 % anual en dólares): unos 6.000 €.\nPero no está garantizado: en 2022 ese índice cayó un 17,7 % y hay que aguantar los años malos. Y si vas, no es dinero tirado: la idea es pagar solo por lo que usas.\n¿Tú vas o pagas por no ir? Comenta 1 (voy) o 2 (pago y no voy) 👇 y mándaselo a quien se apunta cada enero 😅\nCálculo aproximado con un abono de ejemplo de 35 €/mes (las cadenas low cost cobran unos 25–35 € cada 4 semanas; el sector factura 3.235 M€ con 8,35 M de usuarios, unos 32 € al mes por usuario, Deloitte 2025), sin impuestos ni comisiones. Contenido educativo, no es asesoramiento financiero.\n#gimnasio #fondosindexados #oLaBolsa #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#gimnasio",
+  "#fondosindexados",
+  "#oLaBolsa",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "duracion_exp": "corto",
+ "duracion": 21.1,
+ "mezcla": "sonido.py: audio.mezclar (música upbeat 112 bpm baja + 46 efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,3 medido)",
+ "brillo": "54x96 gris: 52,7–109,2 en todo el vídeo, salto máximo entre fotogramas 4,75 (< 8)",
+ "portada": "portada/portada.jpg (kicker «¿X O LA BOLSA? #4», «El gimnasio que NO PISAS» con «no pisas» en ámbar, «¿Cuánto te cuesta en 10 años?», etiquetas «17,50 € / entreno» e «Índice: ≈ 6.000 €», Listo sorprendido levantando la mancuerna); video_portada.mp4 la lleva en el fotograma 0",
+ "estado": "PENDIENTE de aprobación (enviado el 10-dic por la noche)"
+}

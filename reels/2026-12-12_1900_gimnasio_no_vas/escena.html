@@ -1,0 +1,482 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="../../toolkit/mascota/listo2d.js"></script>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b0f1c}
+canvas{position:absolute;inset:0}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// «¿X O LA BOLSA?» #4 · R3 ILUSTRACIÓN PLANA EN PLANO DE CORTE (plantilla de la serie: reels/2026-12-09_1900_reyes_hucha).
+// ¿Pagas el gimnasio… y no vas? Abono de ejemplo 35 €/mes → yendo 2 veces al mes, 17,50 € cada entreno → en 10 años 4.200 €
+// → en un índice mundial (7 % anual supuesto) unos 6.000 € → no está garantizado (2022: −17,7 %). CORTO (≈ 21 s).
+// Decorado NUEVO: «TU GIMNASIO» en sección (torno con pantalla de precio, calendario con 2 ✓, cinta de correr con telaraña
+// y araña que se mece, mancuernas, caja de la CUOTA con contador) y, bajo tierra, el silo «ÍNDICE MUNDIAL» de la serie.
+// Todo depende solo de t y de timings.json (voz local v1). Sin cambios de luz: decorado y lámparas fijos.
+const C = document.getElementById('c'), X = C.getContext('2d');
+const TIM = window.TIM, S = TIM.segments;
+const DUR = (window.DURACION = TIM.total);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, d) => clamp((t - a) / d);
+const eio = (k) => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eout = (k) => 1 - Math.pow(1 - k, 3);
+const eback = (k, s = 1.7) => { k = clamp(k); return 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
+const st = (i) => S[i].start;
+const limpia = (w) => w.toLowerCase().replace(/[¿?¡!.,:;…]/g, '');
+const pal = (i, f, n = 0) => { const ws = S[i].words.filter((w) => limpia(w.w) === f); const w = ws[n] || ws[0]; if (!w) console.warn('falta', f); return w ? w.start : S[i].start; };
+const fmt = (v) => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const fmt2 = (v) => v.toFixed(2).replace('.', ',');
+
+// ---------- tiempos clave (de la voz) ----------
+const T = {
+  s0: st(0), pagas0: pal(0, 'pagas'), gimnasio0: pal(0, 'gimnasio'), no0: pal(0, 'no'), vas0: pal(0, 'vas'),
+  s1: st(1), treinta: pal(1, 'treinta'), mes: pal(1, 'mes'), si1: pal(1, 'si'), dos1: pal(1, 'dos'), veces: pal(1, 'veces'), cada: pal(1, 'cada'), entreno: pal(1, 'entreno'),
+  diecisiete: pal(1, 'diecisiete'), cincuenta: pal(1, 'cincuenta'),
+  s2: st(2), diez: pal(2, 'diez'), cuatro: pal(2, 'cuatro'), doscientos: pal(2, 'doscientos'), euros2: pal(2, 'euros'), indice: pal(2, 'índice'),
+  suponiendo: pal(2, 'suponiendo'), siete: pal(2, 'siete'), unos: pal(2, 'unos'), seis: pal(2, 'seis'),
+  s3: st(3), garantizado: pal(3, 'garantizado'), hay: pal(3, 'hay'), caidas: pal(3, 'caídas'),
+  s4: st(4), tu: pal(4, 'tú'), pagas4: pal(4, 'pagas'), ir: pal(4, 'ir'), comenta: pal(4, 'comenta'), uno: pal(4, 'uno'), dos4: pal(4, 'dos'), sigueme: pal(4, 'sígueme'),
+};
+const FIN = S[4].start + S[4].dur;
+
+// ---------- paleta ----------
+const P = { cielo1: '#0f1a33', cielo2: '#1b2d55', oro: '#F59E0B', oro2: '#B45309', oroL: '#FCD34D', verde: '#22C55E', rojo: '#EF4444', azul: '#3B82F6', blanco: '#F8FAFC' };
+
+// ---------- texturas (una vez) ----------
+function textura(base, manchas, n, seed) {
+  const o = document.createElement('canvas'); o.width = o.height = 256; const c = o.getContext('2d');
+  c.fillStyle = base; c.fillRect(0, 0, 256, 256);
+  let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) {
+    const x = r() * 256, y = r() * 256, rad = 6 + r() * 26;
+    c.fillStyle = manchas[i % manchas.length];
+    c.beginPath();
+    for (let k = 0; k < 9; k++) { const a = k / 9 * 6.283, rr = rad * (0.6 + r() * 0.5); c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    c.closePath(); c.fill();
+    for (const [dx, dy] of [[256, 0], [-256, 0], [0, 256], [0, -256]]) { c.save(); c.translate(dx, dy); c.fill(); c.restore(); }
+  }
+  return X.createPattern(o, 'repeat');
+}
+const TX = {
+  pared: textura('#9fb7c9', ['rgba(30,60,90,.05)', 'rgba(255,255,255,.07)'], 40, 5),
+  tierra: textura('#2c2019', ['rgba(15,10,6,.18)', 'rgba(70,50,36,.14)', 'rgba(50,34,24,.16)'], 70, 3),
+  sotano: textura('#8f8a80', ['rgba(40,40,40,.06)', 'rgba(255,255,255,.05)'], 40, 9),
+  goma: textura('#3a3f4a', ['rgba(0,0,0,.12)', 'rgba(255,255,255,.04)'], 50, 7),
+};
+
+// ---------- geometría del mundo ----------
+const SUELO = 1000;
+const GYM = { x0: 40, x1: 1060, y0: 470 };
+const VAULT = { x0: 330, x1: 1320, y0: 1070, y1: 1640 };
+const SILO = { x0: 830, x1: 1170, y0: 1150, y1: 1590 };
+const CAL = { x: 330, y: 660 };
+const TORNO = { x: 165, y: 1000 };
+const CUOTA = { x: 880, y: 610 };
+const LISTO_W = [600, 948];
+const CHUTE = [[960, 640], [1100, 640], [1100, 1110], [1000, 1110], [1000, 1180]];
+
+// ---------- cámara ----------
+const K = [
+  [0.0, 560, 700, 1.0], [T.s1 - 0.15, 555, 704, 1.03], [T.s1 + 0.55, 300, 770, 1.24], [T.s2 - 0.2, 302, 772, 1.25],
+  [T.s2 + 0.55, 820, 700, 1.1], [T.indice - 0.3, 822, 705, 1.1], [T.indice + 0.6, 900, 1180, 0.82], [T.seis, 990, 1290, 0.95], [T.s3 - 0.1, 992, 1296, 0.96],
+  [T.s3 + 0.6, 700, 950, 0.72], [T.s4 - 0.1, 690, 960, 0.73], [T.s4 + 0.8, 560, 700, 0.9], [DUR + 1, 552, 692, 0.92],
+];
+function camara(t) {
+  let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
+  const [t0, x0, y0, z0] = K[i], [t1, x1, y1, z1] = K[i + 1];
+  const k = eio(prog(t, t0, Math.max(0.001, t1 - t0)));
+  const z = Math.exp(lerp(Math.log(z0), Math.log(z1), k));
+  return { x: lerp(x0, x1, k) + Math.sin(t * 0.7) * 5, y: lerp(y0, y1, k) + Math.cos(t * 0.55) * 4, z: z * (1 + 0.006 * Math.sin(t * 0.9)) };
+}
+const CY = 965;
+let CAM = { x: 520, y: 760, z: 1 };
+const w2s = (x, y) => [540 + (x - CAM.x) * CAM.z, CY + (y - CAM.y) * CAM.z];
+
+// ---------- primitivas ----------
+function rr(x, y, w, h, r, fill, stroke, lw) { X.beginPath(); X.roundRect(x, y, w, h, r); if (fill) { X.fillStyle = fill; X.fill(); } if (stroke) { X.strokeStyle = stroke; X.lineWidth = lw || 4; X.stroke(); } }
+function texto(s, x, y, size, color, peso = 800, align = 'center', fam = 'Poppins') { X.font = `${peso} ${size}px ${fam}`; X.textAlign = align; X.textBaseline = 'middle'; X.fillStyle = color; X.fillText(s, x, y); }
+function cabe(s, size, maxW, peso = 800, fam = 'Poppins') { X.font = `${peso} ${size}px ${fam}`; const w = X.measureText(s).width; return w > maxW ? size * maxW / w : size; }
+function textoBorde(s, x, y, size, color, borde, w, peso = 800, fam = 'Poppins') { size = cabe(s, size, 980, peso, fam); X.font = `${peso} ${size}px ${fam}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.lineJoin = 'round'; X.strokeStyle = borde; X.lineWidth = w; X.strokeText(s, x, y); X.fillStyle = color; X.fillText(s, x, y); }
+function moneda(x, y, r, ang = 0, alfa = 1) {
+  if (alfa <= 0) return;
+  X.save(); X.globalAlpha *= alfa; X.translate(x, y); X.scale(Math.max(0.25, Math.abs(Math.cos(ang))), 1);
+  X.fillStyle = P.oro2; X.beginPath(); X.arc(0, r * 0.12, r, 0, 7); X.fill();
+  X.fillStyle = P.oro; X.beginPath(); X.arc(0, 0, r, 0, 7); X.fill();
+  X.strokeStyle = P.oroL; X.lineWidth = r * 0.12; X.beginPath(); X.arc(0, 0, r * 0.74, 0, 7); X.stroke();
+  X.fillStyle = P.oro2; X.font = `800 ${r * 1.05}px Poppins`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText('€', 0, r * 0.06);
+  X.restore();
+}
+function lampara(x, y, rad) { // luz cálida FIJA (sin parpadeo)
+  const g = X.createRadialGradient(x, y + 40, 10, x, y + 40, rad);
+  g.addColorStop(0, 'rgba(255,224,170,0.32)'); g.addColorStop(1, 'rgba(255,224,170,0)');
+  X.fillStyle = g; X.beginPath(); X.arc(x, y + 40, rad, 0, 7); X.fill();
+  X.strokeStyle = '#2b2b2b'; X.lineWidth = 4; X.beginPath(); X.moveTo(x, y - 60); X.lineTo(x, y); X.stroke();
+  X.fillStyle = '#334155'; X.beginPath(); X.moveTo(x - 46, y + 22); X.lineTo(x + 46, y + 22); X.lineTo(x + 24, y); X.lineTo(x - 24, y); X.fill();
+  X.fillStyle = '#fff3c4'; X.beginPath(); X.arc(x, y + 26, 11, 0, 7); X.fill();
+}
+function camino(pts, s) {
+  for (let i = 1; i < pts.length; i++) {
+    const L = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    if (s <= L) return [lerp(pts[i - 1][0], pts[i][0], s / L), lerp(pts[i - 1][1], pts[i][1], s / L)];
+    s -= L;
+  }
+  return pts[pts.length - 1];
+}
+const largo = (pts) => pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
+function tubo(pts, w) {
+  X.save(); X.lineCap = 'round'; X.lineJoin = 'round';
+  X.strokeStyle = 'rgba(40,28,20,.9)'; X.lineWidth = w + 10; X.beginPath(); pts.forEach(([x, y], i) => (i ? X.lineTo(x, y) : X.moveTo(x, y))); X.stroke();
+  X.strokeStyle = 'rgba(190,230,240,.35)'; X.lineWidth = w; X.stroke();
+  X.restore();
+}
+
+// ---------- valores animados ----------
+const precioEntreno = (t) => lerp(35, 17.5, eio(prog(t, T.entreno - 0.1, 0.75)));        // 35,00 → 17,50
+const pagado = (t) => lerp(0, 4200, eio(prog(t, T.diez - 0.1, T.euros2 - T.diez + 0.2)));               // 0 → 4.200
+const indiceV = (t) => lerp(4200, 6000, eio(prog(t, T.siete, T.seis - T.siete + 0.4)));                  // 4.200 → ≈ 6.000
+
+// ---------- piezas del gimnasio ----------
+function dibujaTorno(t) {
+  const { x, y } = TORNO;
+  // poste con pantalla de precio
+  rr(x - 12, y - 250, 24, 250, 6, '#475569', '#1e293b', 3);
+  rr(x - 92, y - 330, 184, 112, 16, '#0f172a', '#94a3b8', 5);
+  texto('CADA ENTRENO', x, y - 300, 20, '#94a3b8', 800, 'center', 'Inter');
+  const v = window.PORTADA ? 17.5 : precioEntreno(t);
+  const on = window.PORTADA || t > T.mes - 0.1;
+  const bump = 1 + 0.16 * Math.exp(-Math.max(0, t - T.diecisiete) * 6) * (t > T.diecisiete ? 1 : 0);
+  X.save(); X.translate(x, y - 258); X.scale(bump, bump); texto(on ? fmt2(v) + ' €' : '-- €', 0, 0, 40, v < 20 ? '#fca5a5' : '#86efac', 800, 'center', 'Inter'); X.restore();
+  // torno (brazos que giran despacio cuando «vas»)
+  rr(x + 18, y - 150, 70, 150, 10, '#64748b', '#1e293b', 4);
+  const g = (t > T.dos1 && t < T.veces + 0.6) ? (t - T.dos1) * 3 : 0;
+  for (let i = 0; i < 3; i++) { const a = g + i * 2.094; X.strokeStyle = '#cbd5e1'; X.lineWidth = 10; X.lineCap = 'round'; X.beginPath(); X.moveTo(x + 18, y - 100); X.lineTo(x + 18 - 80 * Math.abs(Math.cos(a)), y - 100 + 22 * Math.sin(a)); X.stroke(); }
+  X.fillStyle = '#22C55E'; X.beginPath(); X.arc(x + 53, y - 128, 8, 0, 7); X.fill();
+}
+function dibujaCalendario(t) {
+  const { x, y } = CAL;
+  rr(x - 105, y - 110, 210, 225, 12, '#fff8ec', '#334155', 5);
+  rr(x - 105, y - 110, 210, 40, 10, '#ef4444'); texto('ESTE MES', x, y - 89, 22, '#fff');
+  const ticks = { 3: T.dos1 - 0.05, 17: T.veces - 0.05 };
+  for (let d = 1; d <= 30; d++) {
+    const c = (d - 1) % 6, r = Math.floor((d - 1) / 6);
+    const cx = x - 80 + c * 32, cy = y - 46 + r * 34;
+    const k = ticks[d] != null ? (window.PORTADA ? 1 : eback(prog(t, ticks[d], 0.3))) : 0;
+    if (k > 0) { X.save(); X.translate(cx, cy); X.scale(k, k); rr(-14, -14, 28, 28, 7, '#22C55E'); X.strokeStyle = '#fff'; X.lineWidth = 4; X.lineCap = 'round'; X.beginPath(); X.moveTo(-7, 0); X.lineTo(-2, 6); X.lineTo(8, -6); X.stroke(); X.restore(); }
+    else texto(String(d), cx, cy, 16, '#64748b', 700, 'center', 'Inter');
+  }
+}
+function dibujaCinta(t) {
+  // cinta de correr (parada, con telaraña): base, banda y consola a la izquierda
+  X.fillStyle = 'rgba(0,0,0,.25)'; X.beginPath(); X.ellipse(610, 996, 190, 10, 0, 0, 7); X.fill();
+  rr(440, 950, 340, 40, 18, '#1f2937', '#0b1220', 4);
+  rr(452, 940, 316, 18, 9, '#111827');
+  X.strokeStyle = 'rgba(255,255,255,.08)'; X.lineWidth = 3; for (let i = 0; i < 9; i++) { X.beginPath(); X.moveTo(470 + i * 34, 944); X.lineTo(470 + i * 34, 954); X.stroke(); }
+  X.strokeStyle = '#475569'; X.lineWidth = 14; X.lineCap = 'round'; X.beginPath(); X.moveTo(462, 948); X.lineTo(482, 790); X.stroke();
+  rr(442, 760, 110, 50, 10, '#334155', '#0f172a', 4); rr(454, 770, 60, 28, 6, '#0b1220'); texto('0,0', 484, 785, 18, '#64748b', 700, 'center', 'Inter');
+  X.strokeStyle = '#64748b'; X.lineWidth = 9; X.beginPath(); X.moveTo(500, 812); X.lineTo(600, 826); X.stroke();
+  // telaraña entre la consola y la barra
+  X.save(); X.strokeStyle = 'rgba(255,255,255,.55)'; X.lineWidth = 1.6;
+  const ox = 552, oy = 790; for (let i = 0; i < 6; i++) { const a = 0.2 + i * 0.26; X.beginPath(); X.moveTo(ox, oy); X.lineTo(ox + Math.cos(a) * 70, oy + Math.sin(a) * 70); X.stroke(); }
+  for (let rI = 1; rI <= 3; rI++) { X.beginPath(); for (let i = 0; i < 6; i++) { const a = 0.2 + i * 0.26, R = rI * 22; i ? X.lineTo(ox + Math.cos(a) * R, oy + Math.sin(a) * R) : X.moveTo(ox + Math.cos(a) * R, oy + Math.sin(a) * R); } X.stroke(); }
+  // araña que se mece del hilo
+  const sw = Math.sin(t * 1.8) * 0.25, hl = 60 + Math.sin(t * 1.1) * 8;
+  X.translate(640, 830); X.rotate(sw); X.beginPath(); X.moveTo(0, 0); X.lineTo(0, hl); X.stroke();
+  X.fillStyle = '#0f172a'; X.beginPath(); X.arc(0, hl + 8, 9, 0, 7); X.fill();
+  X.strokeStyle = '#0f172a'; X.lineWidth = 2.5; for (const sg of [-1, 1]) for (let i = 0; i < 3; i++) { X.beginPath(); X.moveTo(0, hl + 8); X.lineTo(sg * 16, hl + 2 + i * 7); X.stroke(); }
+  X.restore();
+  // etiqueta «POLVO» de broma en la consola
+  rr(560, 742, 92, 30, 15, 'rgba(15,23,42,.8)'); texto('POLVO', 606, 757, 16, '#cbd5e1', 800, 'center', 'Inter');
+}
+function dibujaRack(t) {
+  rr(800, 880, 220, 14, 6, '#475569'); rr(800, 950, 220, 14, 6, '#475569');
+  X.fillStyle = '#334155'; X.fillRect(808, 880, 12, 120); X.fillRect(1000, 880, 12, 120);
+  const pesas = [[840, 870, 1.0], [900, 868, 1.15], [962, 866, 1.3], [850, 940, 1.2], [930, 938, 1.45]];
+  pesas.forEach(([x, y, s]) => {
+    X.save(); X.translate(x, y); X.scale(s * 0.55, s * 0.55);
+    rr(-40, -5, 80, 10, 5, '#cbd5e1'); for (const sg of [-1, 1]) { rr(sg * 30 - 9, -24, 18, 48, 6, '#374151', '#111827', 3); }
+    X.restore();
+  });
+}
+function dibujaCuota(t) {
+  const { x, y } = CUOTA;
+  rr(x - 120, y - 90, 240, 190, 18, '#1e293b', '#94a3b8', 5);
+  rr(x - 60, y - 74, 120, 14, 7, '#0b1220'); // ranura
+  texto('TU CUOTA', x, y - 34, 26, '#FFC547');
+  texto('35 € / MES', x, y + 2, 28, '#fff', 800, 'center', 'Inter');
+  const kt = window.PORTADA ? 0 : eback(prog(t, T.diez - 0.2, 0.35));
+  rr(x - 100, y + 28, 200, 56, 12, '#0b1220', '#334155', 3);
+  if (kt > 0) { texto('PAGADO ' + fmt(pagado(t)) + ' €', x, y + 57, cabe('PAGADO 4.200 €', 26, 186, 800, 'Inter'), '#fca5a5', 800, 'center', 'Inter'); }
+  else texto('PAGADO: AL DÍA', x, y + 57, 20, '#64748b', 800, 'center', 'Inter');
+}
+
+function dibujaMundo(t) {
+  const gc = X.createLinearGradient(0, -400, 0, SUELO); gc.addColorStop(0, P.cielo1); gc.addColorStop(1, P.cielo2);
+  X.fillStyle = gc; X.fillRect(-1600, -1400, 4400, SUELO + 1400);
+  X.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 50; i++) X.fillRect((i * 397) % 3000 - 900, -300 + (i * 211) % 700, 4, 4);
+  for (let i = 0; i < 16; i++) { const w = 120 + (i * 53) % 90, h = 180 + (i * 97) % 260, x = -900 + i * 190; X.fillStyle = '#16233f'; X.fillRect(x, SUELO - h, w, h); }
+  X.fillStyle = TX.tierra; X.fillRect(-1600, SUELO, 4400, 2000);
+  X.fillStyle = '#4a3527'; X.fillRect(-1600, SUELO, 4400, 16);
+
+  // --- TU GIMNASIO (en sección) ---
+  X.fillStyle = TX.pared; X.fillRect(GYM.x0, GYM.y0, GYM.x1 - GYM.x0, SUELO - GYM.y0);
+  X.fillStyle = 'rgba(15,23,42,.18)'; X.fillRect(GYM.x0, 820, GYM.x1 - GYM.x0, 10); // franja de la pared
+  rr(GYM.x0 - 14, GYM.y0 - 30, GYM.x1 - GYM.x0 + 28, 34, 6, '#334155');
+  X.fillStyle = TX.goma; X.fillRect(GYM.x0, SUELO - 14, GYM.x1 - GYM.x0, 16);
+  // espejo de pared (sin brillos que cambien)
+  rr(640, 560, 150, 190, 8, 'rgba(203,230,245,.55)', '#475569', 5);
+  X.strokeStyle = 'rgba(255,255,255,.45)'; X.lineWidth = 6; X.beginPath(); X.moveTo(668, 720); X.lineTo(740, 590); X.stroke();
+  lampara(330, 500, 230); lampara(780, 500, 230);
+  dibujaCalendario(t);
+  dibujaCuota(t);
+  dibujaRack(t);
+  dibujaCinta(t);
+  dibujaTorno(t);
+  // cartel del gimnasio
+  rr(330, 380, 420, 64, 16, '#0f172a', '#FFC547', 5); texto('TU GIMNASIO', 540, 413, 36, '#FFC547');
+
+  // --- SÓTANO con el silo de cristal (ÍNDICE MUNDIAL) ---
+  X.fillStyle = TX.sotano; X.fillRect(VAULT.x0, VAULT.y0, VAULT.x1 - VAULT.x0, VAULT.y1 - VAULT.y0);
+  X.strokeStyle = '#4b4640'; X.lineWidth = 12; X.strokeRect(VAULT.x0, VAULT.y0, VAULT.x1 - VAULT.x0, VAULT.y1 - VAULT.y0);
+  lampara(560, 1110, 240);
+  tubo(CHUTE, 44);
+  dibujaSilo(t);
+}
+
+function dibujaSilo(t) {
+  const { x0, x1, y0, y1 } = SILO, w = x1 - x0, h = y1 - y0;
+  const llegado = window.PORTADA ? 1 : prog(t, T.indice + 0.55, 0.5);
+  const v = window.PORTADA ? 6000 : indiceV(t), nivel = llegado * (v / 6500);
+  X.save(); X.beginPath(); X.roundRect(x0, y0, w, h, 30); X.clip();
+  X.fillStyle = 'rgba(30,41,59,.55)'; X.fillRect(x0, y0, w, h);
+  const filas = Math.floor(nivel * 12);
+  for (let r = 0; r < filas; r++) for (let c = 0; c < 5; c++) moneda(x0 + 46 + c * 62 + (r % 2) * 14, y1 - 26 - r * 30, 26, 0);
+  X.restore();
+  X.save(); rr(x0, y0, w, h, 30, 'rgba(190,230,240,.16)', '#1f2937', 8);
+  X.fillStyle = 'rgba(255,255,255,.22)'; X.fillRect(x0 + 22, y0 + 30, 14, h - 60); X.restore();
+  rr(x0 + 26, y0 + 18, w - 52, 46, 23, '#22C55E', '#14532d', 3); texto('ÍNDICE MUNDIAL', (x0 + x1) / 2, y0 + 42, 28, '#052e16');
+  rr(x0 + 30, y0 - 74, w - 60, 66, 14, '#0f172a', '#86efac', 4);
+  texto(llegado > 0 ? (v >= 5999 ? '≈ ' : '') + fmt(v) + ' €' : '0 €', (x0 + x1) / 2, y0 - 41, 42, '#86efac', 800, 'center', 'Inter');
+}
+
+function monedasMundo(t) {
+  // S2a: «en diez años»: llueven las cuotas en la caja y se van (el contador PAGADO sube)
+  const t0 = T.diez - 0.2, d = T.euros2 - T.diez + 0.2;
+  for (let i = 0; i < 12; i++) {
+    const k = prog(t, t0 + d * i / 12 - 0.2, 0.45);
+    if (k <= 0 || k >= 1) continue;
+    const e = k * k; moneda(CUOTA.x, lerp(CUOTA.y - 330, CUOTA.y - 70, e), 20, t * 8 + i, k > 0.9 ? (1 - k) / 0.1 : 1);
+  }
+  // S2b: «en un índice mundial»: las cuotas salen de la caja y caen por el tubo hasta el silo
+  const LC = largo(CHUTE);
+  for (let i = 0; i < 7; i++) {
+    const k = prog(t, T.indice - 0.15 + i * 0.12, 1.0);
+    if (k <= 0 || k >= 1) continue;
+    const [x, y] = camino(CHUTE, eio(k) * (LC + 40)); moneda(x, y, 20, t * 8 + i);
+  }
+}
+
+// ---------- capa de pantalla ----------
+const CLAVE = ['pagas', 'gimnasio', 'no', 'vas', 'treinta', 'cinco', 'euros', 'mes', 'dos', 'veces', 'entreno', 'diecisiete', 'cincuenta', 'diez', 'años', 'cuatro', 'mil', 'doscientos',
+  'índice', 'mundial', 'siete', 'seis', 'garantizado', 'caídas', 'ir', 'comenta', 'uno', 'sígueme'];
+const TROZOS = [];
+S.forEach((s) => { let cur = []; s.words.forEach((w) => { const len = cur.map((x) => x.w).join(' ').length + w.w.length; if (cur.length >= 3 || (cur.length && len > 19)) { TROZOS.push(cur); cur = []; } cur.push(w); }); if (cur.length) TROZOS.push(cur); });
+function subtitulos(t) {
+  let tr = null; for (const c of TROZOS) { if (t >= c[0].start - 0.08) tr = c; }
+  if (!tr || t > tr[tr.length - 1].end + 0.6) return;
+  const k = eout(prog(t, tr[0].start - 0.08, 0.16));
+  X.font = '800 66px Poppins'; X.textBaseline = 'middle';
+  const sp = 20, ws = tr.map((w) => X.measureText(w.w).width); const total = ws.reduce((a, b) => a + b, 0) + sp * (tr.length - 1);
+  rr(540 - total / 2 - 34, 1268, total + 68, 108, 26, 'rgba(12,16,30,.86)');
+  let x = 540 - total / 2;
+  tr.forEach((w, i) => {
+    const on = t >= w.start - 0.03, clave = CLAVE.includes(limpia(w.w));
+    if (on && t < w.end + 0.05) { X.fillStyle = clave ? 'rgba(255,197,71,.22)' : 'rgba(255,255,255,.14)'; X.beginPath(); X.roundRect(x - 8, 1286, ws[i] + 16, 72, 12); X.fill(); }
+    X.fillStyle = on ? (clave ? '#FFC547' : '#ffffff') : 'rgba(200,210,230,.45)';
+    X.textAlign = 'left'; X.save(); X.translate(0, (1 - k) * 14); X.fillText(w.w, x, 1324); X.restore();
+    x += ws[i] + sp;
+  });
+}
+function tarjeta(x, y, w, h, k, fondo = 'rgba(15,20,36,.93)', borde = null) {
+  X.save(); X.globalAlpha *= clamp(k * 2); X.translate(x, y + (1 - eback(k)) * 50); const e = 0.86 + 0.14 * eback(k); X.scale(e, e);
+  rr(-w / 2 + 6, -h / 2 + 10, w, h, 30, 'rgba(0,0,0,.35)'); rr(-w / 2, -h / 2, w, h, 30, fondo, borde, 5); return () => X.restore();
+}
+function sello(s, x, y, k, color, size = 72, rot = -7) {
+  if (k <= 0) return; X.save(); X.translate(x, y); X.rotate(rot * Math.PI / 180); const sc = lerp(2.0, 1, eout(k)); X.scale(sc, sc); X.globalAlpha *= clamp(k * 3);
+  size = cabe(s, size, 880, 800, 'Inter'); X.font = `800 ${size}px Inter`; const w = X.measureText(s).width + 70;
+  rr(-w / 2, -size * 0.75, w, size * 1.5, 22, 'rgba(25,8,8,.86)', color, 10); texto(s, 0, 4, size, color, 800, 'center', 'Inter'); X.restore();
+}
+function pill(s, x, y, k, fondo, color, size = 40) {
+  if (k <= 0.01) return; X.save(); X.globalAlpha *= clamp(k * 2); X.translate(x, y); const e = eback(k, 2); X.scale(0.6 + 0.4 * e, 0.6 + 0.4 * e);
+  X.font = `800 ${size}px Poppins`; const w = X.measureText(s).width + 56; rr(-w / 2, -size * 0.78, w, size * 1.56, size * 0.78, fondo, 'rgba(0,0,0,.35)', 4); texto(s, 0, 3, size, color); X.restore();
+}
+
+// MSCI World, % anual en dólares (bruto), fuente MSCI vía fondosindexados.net (consultado el 7-dic-2026)
+const ANUAL = [[2019, 28.40], [2020, 16.50], [2021, 22.35], [2022, -17.73], [2023, 24.42], [2024, 19.19], [2025, 21.60]];
+function grafica(t, k) {
+  const r = tarjeta(540, 770, 960, 560, k, 'rgba(125,100,80,.97)', '#3b2a20');
+  texto('ÍNDICE MUNDIAL · AÑO A AÑO', 0, -228, 44, '#FFC547');
+  const gx0 = -380, gx1 = 400, y0 = 50, esc = 5.0;
+  X.strokeStyle = 'rgba(255,247,237,.55)'; X.lineWidth = 3; X.beginPath(); X.moveTo(gx0, y0); X.lineTo(gx1, y0); X.stroke();
+  const bw = 78, paso = (gx1 - gx0) / ANUAL.length;
+  ANUAL.forEach(([a, v], i) => {
+    const cx = gx0 + paso * (i + 0.5);
+    const kb = a === 2022 ? eout(prog(t, T.hay - 0.1, 0.4)) : eout(prog(t, T.s3 + 0.05 + i * 0.1, 0.35));
+    const h = v * esc * kb;
+    rr(cx - bw / 2, v > 0 ? y0 - h : y0, bw, Math.max(1, Math.abs(h)), 8, v > 0 ? '#22C55E' : '#EF4444', 'rgba(20,14,10,.5)', 3);
+    texto(String(a), cx, y0 + (v > 0 ? 30 : -30), 22, 'rgba(255,247,237,.9)', 700, 'center', 'Inter');
+  });
+  const km = eback(prog(t, T.caidas - 0.15, 0.35));
+  if (km > 0) {
+    const cx = gx0 + paso * 3.5, cy = y0 + 17.73 * esc;
+    X.save(); X.translate(cx, cy); X.strokeStyle = '#fff'; X.lineWidth = 6; X.beginPath(); X.arc(0, 0, 40 * km, 0, 7); X.stroke();
+    X.scale(km, km); rr(56, -32, 190, 64, 32, '#dc2626'); texto('−17,7 %', 151, 2, 36, '#fff', 800, 'center', 'Inter'); X.restore();
+  }
+  texto('MSCI World · % anual en dólares (bruto) · fuente: MSCI', 0, 248, 22, 'rgba(255,247,237,.85)', 600, 'center', 'Inter');
+  r();
+}
+
+function kicker(t) {
+  // etiqueta de la serie desde el fotograma 0; gira y pasa al CTA «comenta 1 o 2»
+  const g = prog(t, T.s3 - 0.3, 0.5), sy = Math.abs(Math.cos(g * Math.PI)), seg = g >= 0.5;
+  X.save(); X.translate(540, 293); X.scale(1, Math.max(0.04, sy));
+  if (!seg) { rr(-310, -30, 620, 60, 30, '#ff4d3d'); texto('¿X O LA BOLSA? #4 · GIMNASIO', 0, 1, 30, '#fff', 800); }
+  else { rr(-350, -30, 700, 60, 30, '#FFC547'); texto('COMENTA: 1 VOY · 2 PAGO Y NO VOY', 0, 1, cabe('COMENTA: 1 VOY · 2 PAGO Y NO VOY', 30, 660), '#141a26', 800); }
+  X.restore();
+}
+function boton(s, x, y, k, fondo, color, pulso = 1) {
+  if (k <= 0.01) return; X.save(); X.globalAlpha *= clamp(k * 2); X.translate(x, y); const e = eback(k, 2) * pulso; X.scale(Math.max(0.001, e), Math.max(0.001, e));
+  rr(-195, -56 + 8, 390, 112, 28, 'rgba(0,0,0,.4)'); rr(-195, -56, 390, 112, 28, fondo, '#0b0f1c', 5); texto(s, 0, 4, cabe(s, 46, 350), color); X.restore();
+}
+function capa(t) {
+  kicker(t);
+  // S0: gancho gigante desde el fotograma 0
+  if (t < T.s1 + 0.25) {
+    const f = 1 - prog(t, T.s1 - 0.05, 0.3);
+    const kb = 1 + 0.16 * Math.exp(-Math.max(0, t - T.no0) * 6) * (t > T.no0 ? 1 : 0);
+    X.save(); X.globalAlpha = f;
+    textoBorde('¿PAGAS EL GIMNASIO…', 540, 400, 100, '#ffffff', '#0b0f1c', 18);
+    X.save(); X.translate(540, 522); X.scale(kb, kb); textoBorde('…Y NO VAS?', 0, 0, 120, '#FFC547', '#0b0f1c', 20); X.restore();
+    X.restore();
+  }
+  // S1: 35 € al mes → si vas 2 veces, cada entreno 17,50 € → más que 2 entradas de cine
+  if (t > T.s1 - 0.1 && t < T.s2 + 0.3) {
+    const f = 1 - prog(t, T.s2 - 0.15, 0.35);
+    X.save(); X.globalAlpha = f;
+    pill('35 € AL MES', 540, 400, prog(t, T.treinta - 0.15, 0.4) * (1 - prog(t, T.cada - 0.15, 0.25)), '#ffffff', '#141a26', 52);
+    pill('SI VAS 2 VECES AL MES…', 540, 490, prog(t, T.si1 - 0.1, 0.35) * (1 - prog(t, T.cada - 0.15, 0.25)), '#22C55E', '#052e16', 40);
+    const kc = prog(t, T.cada - 0.2, 0.4);
+    if (kc > 0) {
+      const r = tarjeta(540, 470, 800, 220, kc, 'rgba(255,255,255,.97)');
+      texto('CADA ENTRENO TE SALE A:', 0, -62, 34, '#64748b', 800, 'center', 'Inter');
+      const v = precioEntreno(t), bump = 1 + 0.2 * Math.exp(-Math.max(0, t - T.diecisiete) * 6) * (t > T.diecisiete ? 1 : 0);
+      X.save(); X.translate(0, 22); X.scale(bump, bump); texto(fmt2(v) + ' €', 0, 0, 92, v < 20 ? '#dc2626' : '#0f172a', 800, 'center', 'Inter'); X.restore();
+      texto('yendo 2 veces al mes', 0, 84, 24, '#64748b', 600, 'center', 'Inter');
+      r();
+    }
+    sello('MÁS QUE 2 ENTRADAS DE CINE', 540, 655, prog(t, T.cincuenta - 0.05, 0.28), '#F59E0B', 50, -5);
+    X.restore();
+  }
+  // S2: en 10 años, 4.200 € → en un índice mundial (7 % supuesto), unos 6.000 €
+  if (t > T.s2 - 0.1 && t < T.s3 + 0.3) {
+    const f = 1 - prog(t, T.s3 - 0.15, 0.35);
+    X.save(); X.globalAlpha = f;
+    const fa = 1 - prog(t, T.indice - 0.2, 0.3);
+    const ka = prog(t, T.s2 - 0.05, 0.4);
+    if (ka > 0 && fa > 0) {
+      X.save(); X.globalAlpha *= fa;
+      const r = tarjeta(540, 480, 800, 230, ka, 'rgba(255,255,255,.97)');
+      texto('EN 10 AÑOS, PAGAS:', 0, -62, 34, '#64748b', 800, 'center', 'Inter');
+      const v = pagado(t), bump = 1 + 0.18 * Math.exp(-Math.max(0, t - T.euros2) * 6) * (t > T.euros2 ? 1 : 0);
+      X.save(); X.translate(0, 24); X.scale(bump, bump); texto(fmt(v) + ' €', 0, 0, 92, '#dc2626', 800, 'center', 'Inter'); X.restore();
+      texto('y casi sin pisarlo', 0, 88, 24, '#64748b', 600, 'center', 'Inter');
+      r(); X.restore();
+    }
+    pill('ÍNDICE MUNDIAL', 540, 400, prog(t, T.indice - 0.15, 0.4) * (1 - prog(t, T.siete - 0.1, 0.25)), '#22C55E', '#052e16', 46);
+    const kc = prog(t, T.siete - 0.2, 0.4);
+    if (kc > 0) {
+      const r = tarjeta(540, 480, 860, 250, kc, 'rgba(255,255,255,.97)');
+      texto('SUPONIENDO UN 7 % AL AÑO:', 0, -78, 34, '#64748b', 800, 'center', 'Inter');
+      const v = indiceV(t), bump = 1 + 0.2 * Math.exp(-Math.max(0, t - T.seis - 0.35) * 6) * (t > T.seis + 0.35 ? 1 : 0);
+      X.save(); X.translate(0, 4); X.scale(bump, bump); texto((v >= 5999 ? 'UNOS ' : '') + fmt(v) + ' €', 0, 0, 88, '#15803d', 800, 'center', 'Inter'); X.restore();
+      texto('poniendo los mismos 4.200 € · media desde 1987: 8,9 % ($, MSCI) · hipotético', 0, 86, 21, '#64748b', 600, 'center', 'Inter');
+      r();
+    }
+    X.restore();
+  }
+  // S3: pero no está garantizado: hay años de caídas (2022: −17,7 %)
+  if (t > T.s3 - 0.1 && t < T.s4 + 0.3) {
+    const f = 1 - prog(t, T.s4 - 0.15, 0.35);
+    X.save(); X.globalAlpha = f;
+    pill('⚠ NO ESTÁ GARANTIZADO', 540, 395, prog(t, T.s3 - 0.05, 0.4), '#dc2626', '#fff', 42);
+    grafica(t, prog(t, T.s3 - 0.05, 0.45));
+    X.restore();
+  }
+  // S4: ¿tú vas… o pagas por no ir? comenta 1 o 2 + sígueme
+  if (t > T.s4 - 0.35) {
+    { const r = tarjeta(540, 640, 900, 600, prog(t, T.s4 - 0.35, 1.4), 'rgba(12,16,30,.9)', 'rgba(255,255,255,.18)'); r(); }
+    X.save(); X.globalAlpha *= eout(prog(t, T.tu - 0.15, 0.35)); texto('¿Y TÚ? ¿VAS…', 540, 400, 54, '#fff'); X.restore();
+    X.save(); X.globalAlpha *= eout(prog(t, T.pagas4 - 0.15, 0.35)); texto('O PAGAS POR NO IR?', 540, 462, 54, '#FFC547'); X.restore();
+    const p1 = 1 + 0.08 * Math.exp(-Math.max(0, t - T.uno) * 5) * (t > T.uno ? 1 : 0), p2 = 1 + 0.08 * Math.exp(-Math.max(0, t - T.dos4) * 5) * (t > T.dos4 ? 1 : 0);
+    boton('1 · VOY', 330, 580, prog(t, T.uno - 0.12, 0.35), '#22C55E', '#052e16', p1);
+    boton('2 · PAGO Y NO VOY', 750, 580, prog(t, T.dos4 - 0.12, 0.35), '#dc2626', '#fff', p2);
+    const kc = prog(t, T.comenta - 0.15, 0.35), pulso = 1 + 0.04 * Math.sin(Math.max(0, t - T.comenta) * 5);
+    if (kc > 0) { X.save(); X.globalAlpha *= clamp(kc * 2); X.translate(540, 688); X.scale(pulso, pulso); texto('COMENTA 1 O 2 ↓', 0, 0, 46, '#FFC547'); X.restore(); }
+    const ks = prog(t, T.sigueme - 0.15, 0.4);
+    if (ks > 0) {
+      X.save(); X.globalAlpha *= clamp(ks * 2); X.translate(0, (1 - eout(ks)) * 30);
+      X.strokeStyle = 'rgba(255,255,255,.2)'; X.lineWidth = 3; X.beginPath(); X.moveTo(180, 740); X.lineTo(900, 740); X.stroke();
+      texto('SÍGUEME · CADA DÍA A LAS 19:00', 540, 782, 34, '#86efac', 800, 'center', 'Inter');
+      texto('EL DINERO DETRÁS', 540, 846, 50, '#fff'); texto('DE LO QUE VES', 540, 904, 50, '#FFC547');
+      X.restore();
+    }
+  }
+  subtitulos(t);
+  dibujaListo(t);
+  const ks = prog(t, FIN - 1.2, 0.35);
+  if (ks > 0) { const press = prog(t, FIN - 0.5, 0.12) * (1 - prog(t, FIN - 0.25, 0.15)); X.save(); X.translate(700, 1150); const e = eback(ks, 2) * (1 - 0.1 * press); X.scale(e, e); rr(-170, -52, 340, 104, 52, '#ffffff', '#0b0f1c', 4); texto('+ SEGUIR', 0, 4, 46, '#0b0f1c'); X.restore(); }
+  texto('Cálculo aproximado: abono de ejemplo de 35 €/mes durante 10 años · 7 % anual supuesto · sin impuestos ni comisiones · educativo', 540, 1452, 17, 'rgba(226,232,240,.72)', 600, 'center', 'Inter');
+  texto('@eleurolisto', 540, 1490, 30, 'rgba(255,255,255,.6)', 700);
+}
+
+function dibujaListo(t) {
+  // en la cinta con la mancuerna → presentador en la esquina → firma al final
+  const [wx, wy] = w2s(LISTO_W[0], LISTO_W[1]);
+  const aEsq = eio(prog(t, T.s2 - 0.05, 0.75)), aFin = eio(prog(t, T.s4 - 0.25, 0.6));
+  let x = lerp(lerp(wx, 140, aEsq), 250, aFin), y = lerp(lerp(wy, 1250, aEsq), 1250, aFin), s = lerp(lerp(0.72 * CAM.z, 0.44, aEsq), 0.72, aFin);
+  const o = { x, y, s, t, estilo: 'ilustrado', expr: 'normal', pose: 'reposo', mira: [-0.5, -0.2] };
+  if (t < T.no0 - 0.05) { o.pose = 'celebra'; o.expr = 'sorpresa'; o.acc = ['mancuerna']; o.anim = 'temblor'; o.animT = t + 0.1; }
+  else if (t < T.s1) { o.pose = 'brazosAbiertos'; o.expr = 'preocupado'; o.anim = 'desinfla'; o.animT = t - T.no0 + 0.05; }
+  else if (t < T.dos1 - 0.1) { o.pose = 'moneda'; o.expr = 'habla'; o.mira = [-0.8, -0.3]; }
+  else if (t < T.diecisiete - 0.1) { o.pose = 'senalaIzq'; o.expr = 'habla'; o.mira = [-0.9, -0.5]; }
+  else if (t < T.cincuenta) { o.pose = 'brazosAbiertos'; o.expr = 'sorpresa'; o.anim = 'salto'; o.animT = t - T.diecisiete + 0.1; }
+  else if (t < T.s2) { o.pose = 'brazosCruzados'; o.expr = 'preocupado'; }
+  else if (t < T.doscientos - 0.1) { o.pose = 'piensa'; o.expr = 'normal'; o.mira = [0.5, -0.6]; }
+  else if (t < T.indice - 0.1) { o.pose = 'brazosAbiertos'; o.expr = 'preocupado'; o.anim = 'temblor'; o.animT = t - T.doscientos + 0.1; }
+  else if (t < T.seis - 0.25) { o.pose = 'piensa'; o.expr = 'idea'; o.mira = [0.6, -0.4]; }
+  else if (t < T.s3) { o.pose = 'celebra'; o.expr = 'feliz'; o.acc = ['gafas']; o.accK = { gafas: eout(prog(t, T.seis - 0.2, 0.45)) }; o.anim = 'cohete'; o.animT = t - T.seis + 0.25; }
+  else if (t < T.caidas - 0.1) { o.pose = 'brazosCruzados'; o.expr = 'preocupado'; }
+  else if (t < T.s4) { o.pose = 'brazosAbiertos'; o.expr = 'preocupado'; o.anim = 'desinfla'; o.animT = t - T.caidas + 0.1; }
+  else {
+    o.mira = [0.4, -0.3];
+    if (t < T.comenta) { o.pose = 'celebra'; o.expr = 'guino'; o.acc = ['mancuerna']; o.anim = 'rebote'; o.animT = t - T.s4; }
+    else if (t < T.comenta + 0.7) { o.anim = 'giro'; o.animT = t - T.comenta; o.pose = 'saludo'; o.expr = 'feliz'; }
+    else if (t < FIN - 1.0) { o.pose = 'pulgar'; o.expr = 'guino'; }
+    else { o.pose = 'senala'; o.expr = 'feliz'; }
+  }
+  Listo2D.dibujar(X, o);
+}
+
+window.renderAt = (t) => {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#0b0f1c'; X.fillRect(0, 0, 1080, 1920);
+  CAM = window.PORTADA ? { x: 640, y: 820, z: 0.8 } : camara(t);
+  X.setTransform(CAM.z, 0, 0, CAM.z, 540 - CAM.x * CAM.z, CY - CAM.y * CAM.z);
+  dibujaMundo(window.PORTADA ? T.cincuenta + 0.6 : t); if (!window.PORTADA) monedasMundo(t);
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  const v = X.createRadialGradient(540, 900, 520, 540, 900, 1280); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)');
+  X.fillStyle = v; X.fillRect(0, 0, 1080, 1920);
+  if (window.PORTADA) { const [lx, ly] = w2s(470, 1330); Listo2D.dibujar(X, { x: lx, y: ly, s: 0.85, t: 2, expr: 'sorpresa', pose: 'celebra', estilo: 'ilustrado', acc: ['mancuerna'], mira: [0.8, -0.2] }); return; }
+  capa(t);
+};
+document.fonts.load('800 70px Poppins').then(() => document.fonts.load('800 70px Inter')).then(() => document.fonts.load('600 20px Inter')).then(() => { window.listo = true; });
+</script></body></html>

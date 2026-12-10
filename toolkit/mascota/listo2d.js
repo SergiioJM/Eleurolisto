@@ -16,7 +16,7 @@
 //   pegatina = { color: '#fff', grosor: 10 } añade contorno de pegatina a CUALQUIER estilo (ideal sobre vídeo real)
 //   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov)|'brindis' (10-dic) con animT = s desde que empieza
 //   dx, dy, sqx, sqy, rot = transformación manual (squash & stretch)
-//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic)]
+//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic)]
 //   modo   = 'vacilon' | 'rico' | 'millonario' | 'arruinado' (atajos de acc). accK = { gafas: 0..1 } anima la entrada.
 //   Listo2D.pixel(ctx, {…, px}) = versión pixel art (R6). En 3D: toolkit/mascota/listo3d.js (toon, plastilina, lowpoly).
 // Identidad (no cambiar en ningún estilo): silueta de bombilla, € verde, ojos grandes, casquillo de rosca, zapatillas verdes.
@@ -78,7 +78,7 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas', 'mancuerna'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
@@ -210,6 +210,18 @@
       c.save(); cubo(); c.clip(); for (let i = -3; i <= 3; i++) { if (i % 2) continue; c.beginPath(); c.moveTo(i * 15 - 8, -70); c.lineTo(i * 15 + 8, -70); c.lineTo(i * 11 + 6, 44); c.lineTo(i * 11 - 6, 44); c.closePath(); relleno(c, '#dc2626'); } c.restore();
       cubo(); contorno(c, LC, 4);
       c.beginPath(); c.moveTo(-53, -66); c.lineTo(53, -66); contorno(c, LC, 5);
+      c.restore();
+    }
+    if (ACC.has('mancuerna')) { // NUEVO 12-dic: mancuerna genérica (barra + discos, sin marca); la mano redonda la agarra por el centro; pesa: se mece despacio (movimiento, no luz)
+      const k = kA('mancuerna'); c.save(); c.globalAlpha *= k; c.translate(hx + 2, hy - 4); c.rotate(-0.1 + Math.sin(t * 2.2) * 0.06); c.scale(0.5 + 0.5 * k, 0.5 + 0.5 * k);
+      const LC = LINEA() ? (ST.borde || '#4ADE80') : '#111827';
+      c.beginPath(); c.roundRect(-70, -7, 140, 14, 7); relleno(c, '#cbd5e1'); contorno(c, LC, 3.5);
+      for (const sg of [-1, 1]) {
+        c.beginPath(); c.roundRect(sg * 52 - 13, -40, 26, 80, 9); relleno(c, '#374151'); contorno(c, LC, 4);
+        c.beginPath(); c.roundRect(sg * 76 - 10, -30, 20, 60, 8); relleno(c, '#4b5563'); contorno(c, LC, 4);
+        if (!LINEA()) { c.fillStyle = 'rgba(255,255,255,.22)'; c.fillRect(sg * 52 - 8, -34, 6, 66); }
+      }
+      if (!LINEA()) { c.fillStyle = '#F59E0B'; c.font = '800 20px Poppins, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('10', -52, 0); c.fillText('10', 52, 0); }
       c.restore();
     }
     if (ACC.has('mando')) { // NUEVO 19-nov: mando de consola genérico (sin marca), la mano redonda lo sujeta por delante

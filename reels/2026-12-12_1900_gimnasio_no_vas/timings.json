@@ -1,0 +1,366 @@
+{
+ "total": 21.034,
+ "voz": "local v1 (Hombre 1, Piper davefx)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 1.495,
+   "text": "¿Pagas el gimnasio… y no vas?",
+   "words": [
+    {
+     "w": "¿Pagas",
+     "start": 0.25,
+     "end": 0.561
+    },
+    {
+     "w": "el",
+     "start": 0.561,
+     "end": 0.711
+    },
+    {
+     "w": "gimnasio…",
+     "start": 0.711,
+     "end": 1.195
+    },
+    {
+     "w": "y",
+     "start": 1.195,
+     "end": 1.299
+    },
+    {
+     "w": "no",
+     "start": 1.299,
+     "end": 1.521
+    },
+    {
+     "w": "vas?",
+     "start": 1.521,
+     "end": 1.745
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 1.905,
+   "dur": 5.113,
+   "text": "Treinta y cinco euros al mes. Si vas dos veces, cada entreno te sale a diecisiete con cincuenta.",
+   "words": [
+    {
+     "w": "Treinta",
+     "start": 1.905,
+     "end": 2.345
+    },
+    {
+     "w": "y",
+     "start": 2.345,
+     "end": 2.455
+    },
+    {
+     "w": "cinco",
+     "start": 2.455,
+     "end": 2.846
+    },
+    {
+     "w": "euros",
+     "start": 2.846,
+     "end": 3.148
+    },
+    {
+     "w": "al",
+     "start": 3.148,
+     "end": 3.328
+    },
+    {
+     "w": "mes.",
+     "start": 3.328,
+     "end": 3.607
+    },
+    {
+     "w": "Si",
+     "start": 3.607,
+     "end": 3.808
+    },
+    {
+     "w": "vas",
+     "start": 3.808,
+     "end": 4.01
+    },
+    {
+     "w": "dos",
+     "start": 4.01,
+     "end": 4.197
+    },
+    {
+     "w": "veces,",
+     "start": 4.197,
+     "end": 4.485
+    },
+    {
+     "w": "cada",
+     "start": 4.485,
+     "end": 4.719
+    },
+    {
+     "w": "entreno",
+     "start": 4.719,
+     "end": 5.151
+    },
+    {
+     "w": "te",
+     "start": 5.151,
+     "end": 5.261
+    },
+    {
+     "w": "sale",
+     "start": 5.261,
+     "end": 5.547
+    },
+    {
+     "w": "a",
+     "start": 5.547,
+     "end": 5.664
+    },
+    {
+     "w": "diecisiete",
+     "start": 5.664,
+     "end": 6.237
+    },
+    {
+     "w": "con",
+     "start": 6.237,
+     "end": 6.433
+    },
+    {
+     "w": "cincuenta.",
+     "start": 6.433,
+     "end": 7.018
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 7.178,
+   "dur": 6.207,
+   "text": "En diez años, cuatro mil doscientos euros. En un índice mundial, suponiendo un siete por ciento: unos seis mil.",
+   "words": [
+    {
+     "w": "En",
+     "start": 7.178,
+     "end": 7.327
+    },
+    {
+     "w": "diez",
+     "start": 7.327,
+     "end": 7.591
+    },
+    {
+     "w": "años,",
+     "start": 7.591,
+     "end": 7.885
+    },
+    {
+     "w": "cuatro",
+     "start": 7.885,
+     "end": 8.237
+    },
+    {
+     "w": "mil",
+     "start": 8.237,
+     "end": 8.529
+    },
+    {
+     "w": "doscientos",
+     "start": 8.529,
+     "end": 9.122
+    },
+    {
+     "w": "euros.",
+     "start": 9.122,
+     "end": 9.438
+    },
+    {
+     "w": "En",
+     "start": 9.438,
+     "end": 9.617
+    },
+    {
+     "w": "un",
+     "start": 9.617,
+     "end": 9.777
+    },
+    {
+     "w": "índice",
+     "start": 9.777,
+     "end": 10.2
+    },
+    {
+     "w": "mundial,",
+     "start": 10.2,
+     "end": 10.613
+    },
+    {
+     "w": "suponiendo",
+     "start": 10.613,
+     "end": 11.213
+    },
+    {
+     "w": "un",
+     "start": 11.213,
+     "end": 11.399
+    },
+    {
+     "w": "siete",
+     "start": 11.399,
+     "end": 11.814
+    },
+    {
+     "w": "por",
+     "start": 11.814,
+     "end": 11.999
+    },
+    {
+     "w": "ciento:",
+     "start": 11.999,
+     "end": 12.444
+    },
+    {
+     "w": "unos",
+     "start": 12.444,
+     "end": 12.744
+    },
+    {
+     "w": "seis",
+     "start": 12.744,
+     "end": 13.086
+    },
+    {
+     "w": "mil.",
+     "start": 13.086,
+     "end": 13.384
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 13.544,
+   "dur": 2.663,
+   "text": "Pero no está garantizado: hay años de caídas.",
+   "words": [
+    {
+     "w": "Pero",
+     "start": 13.544,
+     "end": 13.804
+    },
+    {
+     "w": "no",
+     "start": 13.804,
+     "end": 14.068
+    },
+    {
+     "w": "está",
+     "start": 14.068,
+     "end": 14.455
+    },
+    {
+     "w": "garantizado:",
+     "start": 14.455,
+     "end": 15.106
+    },
+    {
+     "w": "hay",
+     "start": 15.106,
+     "end": 15.289
+    },
+    {
+     "w": "años",
+     "start": 15.289,
+     "end": 15.615
+    },
+    {
+     "w": "de",
+     "start": 15.615,
+     "end": 15.792
+    },
+    {
+     "w": "caídas.",
+     "start": 15.792,
+     "end": 16.208
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 16.368,
+   "dur": 3.367,
+   "text": "¿Tú vas… o pagas por no ir? Comenta uno o dos. Y sígueme.",
+   "words": [
+    {
+     "w": "¿Tú",
+     "start": 16.368,
+     "end": 16.539
+    },
+    {
+     "w": "vas…",
+     "start": 16.539,
+     "end": 16.775
+    },
+    {
+     "w": "o",
+     "start": 16.775,
+     "end": 16.907
+    },
+    {
+     "w": "pagas",
+     "start": 16.907,
+     "end": 17.262
+    },
+    {
+     "w": "por",
+     "start": 17.262,
+     "end": 17.494
+    },
+    {
+     "w": "no",
+     "start": 17.494,
+     "end": 17.733
+    },
+    {
+     "w": "ir?",
+     "start": 17.733,
+     "end": 17.931
+    },
+    {
+     "w": "Comenta",
+     "start": 17.931,
+     "end": 18.422
+    },
+    {
+     "w": "uno",
+     "start": 18.422,
+     "end": 18.717
+    },
+    {
+     "w": "o",
+     "start": 18.717,
+     "end": 18.838
+    },
+    {
+     "w": "dos.",
+     "start": 18.838,
+     "end": 19.077
+    },
+    {
+     "w": "Y",
+     "start": 19.077,
+     "end": 19.198
+    },
+    {
+     "w": "sígueme.",
+     "start": 19.198,
+     "end": 19.734
+    }
+   ]
+  }
+ ]
+}
