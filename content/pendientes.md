@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | Reel vie 11-dic 19:00 · «¿Cuánto se lleva…?» #3: el cine y tu entrada (3,37 € a la sala; palomitas ×10) · `reels/2026-12-11_1900_cine_entrada/` · uploadId con portada 6ad76481-8a38-4717-b424-43ae6c30bdd6 · sin portada e08dd4c9-4c08-4e03-ae75-6bab7e90aa8d | Reels nocturnos del 9-dic | 9-dic ~21:30 | 11-dic 19:00 (si llega tarde, antes de las 22:00) | 1 (10-dic 08:5x, pasada de noticias) |
 
-En el aire: el carrusel de la Fed del 10-dic (aprobado ✅) salió en TikTok pero Instagram bloqueó la acción («We restrict certain activity…»); vidIQ postId 8383b0e5-98b8-483f-a3d7-72acbd1e3888. Se ha preguntado a Sergio en «Noticias del 10-dic mañana» si se reintenta (no reintentar sin su respuesta ni si ya aparece en el perfil). Ojo con el reel de hoy 19:00: si el bloqueo sigue, puede fallar en IG.
+Nota 10-dic: el carrusel de la Fed salió en IG y TikTok (en IG vidIQ dio un falso «blocked/rejected»; Sergio lo vio en el perfil). Si el reel de las 19:00 da el mismo error en IG, comprobar con Sergio antes de reintentar.
 
 Caducado: el carrusel de empleo y la Fed del 7-dic (límite 9-dic 19:00, sin respuesta; no se publica).
 
