@@ -1,0 +1,53 @@
+{
+ "fecha": "2026-12-13",
+ "hora": "19:00",
+ "titulo": "«Lo que se queda Hacienda» #4: el bote de la tele",
+ "serie": "Lo que se queda Hacienda #4",
+ "pilar": "Dinero y ley / impuestos (cultura pop: botes millonarios de los concursos de la tele)",
+ "look": "R9 · Cómic (plantilla de la serie, 5.ª vez): página de papel fija, 6 viñetas pastel con empuje lateral, garra de HACIENDA, onomatopeyas, sellos y cartela de narrador. Objetos NUEVOS: televisor retro genérico con el marcador «BOTE 1.000.000 € EN JUEGO» y confeti que cae (movimiento), cheque gigante genérico que se rasga (la garra se lleva el 19 %), escalera de tipos marginales 18·28·36·43·45 % con la llave «CASI TODO EL BOTE», hoja «TU RENTA · JUNIO» y barra del bote 43 % / 57 %.",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla reels/2026-12-08_1900_hacienda_cesta) · 30,4 s (NORMAL, experimento de duración de la semana) · CTA A «¿justo o demasiado? comenta 1 o 2» con botones 1 · JUSTO / 2 · DEMASIADO · cierre «sígueme: el próximo, los intereses de tu cuenta» + Listo pulsando + SEGUIR.",
+ "gancho": "¿Cuánto se queda Hacienda del bote de la tele? (fotograma 0: etiqueta de la serie #4, título gigante, estallido «DEL BOTE DE LA TELE?», tele con «BOTE 1.000.000 €», confeti y Listo asomando sorprendido; la garra baja en 0,6 s). Voz: «Ganas un bote de un millón en la tele. ¿Cuánto se queda Hacienda?»",
+ "ganchos_candidatos": [
+  "¿Cuánto se queda Hacienda del bote de la tele? (ELEGIDO: fórmula de la serie, objeto físico + cifra en el fotograma 0; promesa del cierre del #3)",
+  "Te ingresan 810.000 €… y en junio Hacienda te pide 244.000 más (emoción del n.º 3 del ranking, pero largo para el fotograma 0)",
+  "Ganas 1 millón en la tele: casi la mitad no es tuya (destripa el final)",
+  "El bote de 1 millón que se queda en 565.000 (cifra sin pregunta)",
+  "¿Ganarías un millón en la tele? Hacienda también (juego de palabras, menos claro)"
+ ],
+ "guion": [
+  "Ganas un bote de un millón en la tele. ¿Cuánto se queda Hacienda?",
+  "Al cobrarlo, ya te quitan el diecinueve por ciento: te ingresan ochocientos diez mil.",
+  "Pero en la renta, el bote tributa como tu sueldo: casi todo, a más del cuarenta por ciento.",
+  "Y en junio, Hacienda te pide doscientos cuarenta y cuatro mil más.",
+  "En total, cuatrocientos treinta y cuatro mil: casi la mitad. Y eso en Madrid, donde menos se paga.",
+  "¿Justo o demasiado? Comenta uno o dos. Y sígueme: el próximo, los intereses de tu cuenta."
+ ],
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa), length_scale 0.9 → 30,4 s. ElevenLabs con 1.226 caracteres hasta el 18-dic (no deja 1.000 de margen), Creative Claw 2 créditos",
+ "etiqueta_ia": true,
+ "datos": "Los premios en metálico de concursos de televisión son ganancia patrimonial que se integra en la base imponible GENERAL del IRPF (no les aplica el gravamen especial del 20 % de las loterías de SELAE/ONCE/Cruz Roja); el pagador retiene el 19 % (art. 101.7 LIRPF) y en la renta se paga la diferencia. Cálculo (Python) para un bote de 1.000.000 € sin más ingresos, escalas 2026: estatal (9,5/12/15/18,5/22,5/24,5 %) con mínimo personal 5.550 € → 233.923,50 €; Comunidad de Madrid (8,5/10,7/12,8/17,4/20,5 %) con mínimo 5.956,65 € → 200.394,10 €; total 434.317,60 € (43,43 %); retención 190.000 € → a pagar en la renta 244.317,60 €; neto 565.682,40 €. Comprobación: base de 100.000 € en Madrid → 33.317,60 € (coincide con el ejemplo de guiafiscal). Tipos marginales en pantalla (estatal + Madrid): 18 % (hasta 12.450), 27,8 % (20.200–35.200), 35,9 % (35.426–57.320), 43 % (60.000–300.000), 45 % (desde 300.000). Tipo máximo más alto: Comunidad Valenciana 53,85 %. Contexto: del bote récord de 2.716.000 € (feb-2026) Hacienda se llevaría ~1,2–1,3 millones (Maldita, Bankinter); con la escala de Madrid serían 1.206.518 €.",
+ "fuentes": [
+  "https://maldita.es/malditobulo/20260209/hacienda-se-quedara-con-1200000-euros-de-los-2700000-euros-del-ultimo-bote-ganado-en-pasapalabra/ (9-feb-2026: base general, retención del 19 %, art. 101.7 LIRPF)",
+  "https://www.bankinter.com/blog/finanzas-personales/bote-pasapalabra-premio-hacienda (6-feb-2026: base general; Madrid 45 %, la más baja)",
+  "https://www.fiscal-impuestos.com/node/33233 (el gravamen del 20 % es solo para loterías de SELAE; retención del 19 %)",
+  "https://guiafiscal.es/irpf/tramos-irpf-2026/ (act. 2-dic-2026: escala estatal 2026, tipos máximos por comunidad)",
+  "https://guiafiscal.es/irpf/madrid/ (act. 12-nov-2026: escala autonómica de Madrid y mínimo personal 5.956,65 €)"
+ ],
+ "listo": "Listo 'comic': asoma sorprendido con los brazos abiertos junto a la tele en el fotograma 0, rebota y tiembla con los brazos cruzados cuando la garra agarra la tele («Hacienda»); enseña la moneda con el cheque, salta señalando con el −19 %, modo millonario (corona y gafas que caen con accK) y baile con «ochocientos diez mil»; piensa con idea en la renta, brazos cruzados preocupado con «sueldo» y salto señalando el 40 %; en jarras preocupado en junio, señala con «pide» y modo arruinado (gorro roto que cae) temblando con «más»; salta con los 434.318, se desinfla con «casi la mitad», mira atrás con «Madrid»; giro, firma (guiño + mano redonda en alto) y señala + SEGUIR. Portada: sorprendido con los brazos abiertos junto a la tele del bote y la garra.",
+ "musica": "upbeat 104 bpm (seed 113), baja; 50 efectos de cómic sincronizados (pasar página, garra, rasgado del cheque, brillo de los 810.000, tonos de los escalones, sello, golpes de las cifras, botones, chime final)",
+ "mezcla": "sonido.py: audio.mezclar (música + efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,7 medido)",
+ "brillo": "54x96 gris: 193,0–211,4 en todo el vídeo, salto máximo entre fotogramas 7,0 (< 8)",
+ "duracion": 30.4,
+ "duracion_exp": "normal",
+ "cta": "1o2",
+ "caption": "¿Cuánto se queda Hacienda del bote de un concurso de la tele? 📺🧾 Ejemplo: un bote de 1.000.000 €. Al cobrarlo te retienen el 19 % (190.000 €) y te ingresan 810.000 €.\nPero en la renta el bote suma a la base general del IRPF, como tu sueldo, y casi todo tributa a más del 40 %. En junio, Hacienda te pide 244.318 € más. Total: 434.318 € (43 %), casi la mitad… y eso en Madrid, la comunidad que menos cobra (en otras, el tipo máximo llega al 53,85 %).\n¿Justo o demasiado? Comenta 1 (justo) o 2 (demasiado). Mándaselo a quien se sabe todas las respuestas de los concursos 😉 Y sígueme: el próximo, ¿cuánto se queda Hacienda de los intereses de tu cuenta?\nCálculo aproximado: bote de 1.000.000 € sin más ingresos, escalas del IRPF 2026 estatal y de la Comunidad de Madrid; retención del art. 101.7 de la Ley del IRPF. Contenido educativo, no es asesoramiento fiscal.\n#hacienda #irpf #loquesequedahacienda #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#hacienda",
+  "#irpf",
+  "#loquesequedahacienda",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "tiktok": "Texto sin «premio», «lotería», «sorteo» ni «décimo» (se dice «bote»), y sin nombres de programas.",
+ "portada": "portada/portada.jpg (kicker «LO QUE SE QUEDA HACIENDA #4», «¿Cuánto se queda Hacienda?» con Hacienda en ámbar, «Del bote de la tele», etiquetas «Bote: 1.000.000 €» y «Hacienda: 434.318 €»); video_portada.mp4 la lleva en el fotograma 0",
+ "estado": "ENVIADO para aprobar el 11-dic (noche)"
+}
