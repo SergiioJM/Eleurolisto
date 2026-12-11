@@ -2,7 +2,7 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
-| Reel dom 13-dic 19:00 · «Lo que se queda Hacienda» #4: el bote de la tele (con portada 0446aefa-7cf6-493b-a493-09e070a67c82 · sin portada a5835d97-1f8e-4c41-99bc-d5d3b54c9932) | Reels nocturnos del vie 11-dic | 11-dic ~21:35 | 13-dic 19:00 (tarde: hasta las 22:00) | 0 |
+| Reel dom 13-dic 19:00 · «Lo que se queda Hacienda» #4: el bote de la tele (con portada 0446aefa-7cf6-493b-a493-09e070a67c82 · sin portada a5835d97-1f8e-4c41-99bc-d5d3b54c9932) | Reels nocturnos del vie 11-dic (correo 1a266c756d36199b) | 11-dic ~21:35 | 13-dic 19:00 (tarde: hasta las 22:00) | 0 |
 
 Nota 10-dic: el carrusel de la Fed salió en IG y TikTok (en IG vidIQ dio un falso «blocked/rejected»; Sergio lo vio en el perfil). Si el reel de las 19:00 da el mismo error en IG, comprobar con Sergio antes de reintentar.
 
