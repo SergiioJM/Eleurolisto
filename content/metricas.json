@@ -1145,6 +1145,43 @@
     "guard": null,
     "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
    }
+  },
+  {
+   "id": "2026-12-11_1900_cine_entrada",
+   "fecha": "2026-12-11",
+   "hora": "19:00",
+   "tema": "¿Cuánto se lleva…? #3: el cine y tu entrada (7 € → 3,37 € a la sala; palomitas ×10)",
+   "pilar": "Economía del día a día (estrenos de Navidad)",
+   "look": "R11 plano técnico",
+   "voz": "local k_santa",
+   "dur": 22.8,
+   "duracion_exp": "corto",
+   "gancho": "¿Cuánto se lleva el cine de tu entrada? Pagas 7,00 €",
+   "serie": "¿Cuánto se lleva…?",
+   "cta": "1o2",
+   "portada": true,
+   "ig": {
+    "code": "Dg0UZQRsen7",
+    "mediaId": "18656300128028415",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
+   },
+   "tt": {
+    "id": "7718107295615438119",
+    "post_vidiq": "36ae035a-20dc-420c-8410-fdb843665017",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
+   }
   }
  ],
  "posts": [

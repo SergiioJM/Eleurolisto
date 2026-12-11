@@ -48,7 +48,7 @@
   "#eleurolisto"
  ],
  "portada": "portada/portada.jpg (plantilla de la serie: kicker «¿CUÁNTO SE LLEVA…? #3», «¿Cuánto se lleva el CINE?», entrada en sección, ficha 7,00 €, Listo sorprendido con las palomitas, etiqueta «Tu entrada de 7 €»)",
- "estado": "APROBADO por Sergio el 11-dic ~17:03 («✅ Con portada»). Aviso de publicación trig_01WqWKAgHnhkbYjVVtcqPsWb (11-dic 18:57, Europe/Madrid), en la sesión de los reels nocturnos del 10-dic",
+ "estado": "PUBLICADO 11-dic ~18:58 con portada (aprobado el 11-dic ~17:03, «✅ Con portada»). IG https://www.instagram.com/reel/Dg0UZQRsen7/ · TikTok https://www.tiktok.com/@eleurolisto/video/7718107295615438119",
  "vidiq": {
   "sha": "3174188a1a19811ec430b68d3731a206d92e2257",
   "con_portada": {
@@ -56,6 +56,18 @@
   },
   "sin_portada": {
    "uploadId": "e08dd4c9-4c08-4e03-ae75-6bab7e90aa8d"
+  }
+ },
+ "publicado": {
+  "ig": {
+   "permalink": "https://www.instagram.com/reel/Dg0UZQRsen7/",
+   "mediaId": "18656300128028415",
+   "containerId": "18019765643777966"
+  },
+  "tiktok": {
+   "url": "https://www.tiktok.com/@eleurolisto/video/7718107295615438119",
+   "postId_vidiq": "36ae035a-20dc-420c-8410-fdb843665017",
+   "publicationId": "f61e28ea-740b-43a7-9afb-89b816d44a72"
   }
  }
 }
