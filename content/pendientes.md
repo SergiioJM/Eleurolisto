@@ -2,6 +2,7 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
+| Reel lun 14-dic 19:00 · «Polémica» #4: ¿amortizar hipoteca o invertir? (con portada b2e4250b… / sin portada df6c1316…) | Reels nocturnos del sáb 12-dic | 12-dic ~22:30 | 14-dic 18:50 (si llega más tarde, hasta las 22:00; si no, el siguiente hueco libre) | — |
 
 Nota 10-dic: el carrusel de la Fed salió en IG y TikTok (en IG vidIQ dio un falso «blocked/rejected»; Sergio lo vio en el perfil). Si el reel de las 19:00 da el mismo error en IG, comprobar con Sergio antes de reintentar.
 

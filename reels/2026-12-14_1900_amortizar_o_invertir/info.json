@@ -47,5 +47,14 @@
   "#eleurolisto"
  ],
  "portada": "portada/portada.jpg (plantilla de la serie: kicker «POLÉMICA #4 · HIPOTECA», «¿Amortizar o INVERTIR?», carrera de 10 años de fondo, etiqueta «10.000 €», Listo neón sorprendido con la llave)",
- "estado": "ENVIADO para aprobar"
+ "estado": "ENVIADO para aprobar el 12-dic (nocturna del sáb 12-dic)",
+ "vidiq": {
+  "sha": "7f04ee74710cf84bd4b6dd60e9401d9caa7587c0",
+  "con_portada": {
+   "uploadId": "b2e4250b-9d45-40fc-be9c-967140f27e57"
+  },
+  "sin_portada": {
+   "uploadId": "df6c1316-bfa8-4fe9-a0a0-361e2e17467a"
+  }
+ }
 }
