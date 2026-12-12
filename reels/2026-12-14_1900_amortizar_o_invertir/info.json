@@ -1,0 +1,51 @@
+{
+ "fecha": "2026-12-14",
+ "hora": "19:00",
+ "titulo": "«Polémica» #4: ¿Amortizar hipoteca o invertir? (euríbor 3,314 %, BCE el 17-dic)",
+ "serie": "Polémica #4",
+ "pilar": "Inversión (coste de oportunidad) + vivienda/hipoteca · actualidad: euríbor de noviembre y BCE del 17-dic",
+ "look": "Terminal de bolsa + Listo 'neon' (plantilla de la serie, del reel de bitcoin del 10-dic) con la etiqueta «⚔ POLÉMICA #4 · HIPOTECA»: fondo casi negro FIJO con rejilla, cinta de cotizaciones, gancho «10.000 €» gigante + «¿HIPOTECA O BOLSA?», gráfica del euríbor 2021–2026 (máx. 2023 4,16 %, nov-2026 3,314 % en rojo) con la línea de «tu variable ≈ 4,06 %» y sellos ✓ SEGURO / ✓ 0 € A HACIENDA → empuje lateral a barras del índice mundial (media 8,9 %, supuesto 7 %, 2022 −17,7 %) → empuje lateral a la carrera de 10.000 € a 10 años (amortizar 14.894 € frente a invertir 19.672 € − 1.911 € de impuestos = 17.760 €, con un «año malo −17,7 %») → flecha +2.867 € y «⚠ …POR AGUANTAR EL RIESGO» → votación 1 · AMORTIZO / 2 · INVIERTO y + SEGUIR.",
+ "formato": "HTML/canvas 2D + DOM con motor.mjs · 30,9 s · NORMAL · CTA A «comenta 1 o 2»",
+ "gancho": "«TIENES AHORRADOS 10.000 € · ¿HIPOTECA O BOLSA?» con la etiqueta «⚔ POLÉMICA #4 · HIPOTECA» en el fotograma 0; la voz: «Tienes diez mil euros ahorrados. ¿Amortizas hipoteca… o los inviertes?»",
+ "ganchos_candidatos": [
+  "10.000 € ahorrados: ¿hipoteca o bolsa? (ELEGIDO: cifra + la pregunta que divide; el debate más buscado de vivienda + inversión)",
+  "El BCE sube tipos el jueves: ¿amortizas o inviertes? (actualidad, pero la subida aún es una previsión)",
+  "Amortizar es ganar un 4 % seguro (afirmación con un solo lado: menos polémica)",
+  "Euríbor 3,31 %: ¿amortizar o invertir? (cifra técnica, menos cotidiana)",
+  "Casi 3.000 € de diferencia por elegir mal (roza el gancho que miente: depende del mercado)"
+ ],
+ "guion": [
+  "Tienes diez mil euros ahorrados.",
+  "¿Amortizas hipoteca… o los inviertes?",
+  "Los de amortizar: con el euríbor al tres coma tres, es como ganar un cuatro por ciento seguro… y sin Hacienda.",
+  "Los de invertir: un índice mundial ha dado más de un siete por ciento al año de media… aunque en dos mil veintidós cayó casi un dieciocho.",
+  "A diez años: amortizar, unos catorce mil novecientos; invertir, si va como la media, diecisiete mil ochocientos tras impuestos.",
+  "Casi tres mil más… por aguantar el riesgo.",
+  "¿Tú qué harías? Comenta uno, amortizo, o dos, invierto. Y sígueme."
+ ],
+ "voz": "local v1 (Hombre 1, Piper davefx), length_scale 0.86, gap 0.16 → 30,9 s. ElevenLabs con 1.226 caracteres hasta el 18-dic (sin los 1.000 de margen) y Creative Claw con 2 créditos.",
+ "etiqueta_ia": true,
+ "datos": "Euríbor 12 m nov-2026: 3,314 %, +1,097 puntos en un año (nota del Banco de España del 1-dic-2026). BCE 17-dic-2026: subida prevista de la facilidad de depósito del 2,50 % al 2,75 % («ampliamente descontada», CaixaBank Research 9-dic; Raisin 1-dic). Variable de ejemplo: 3,314 + 0,75 = 4,064 %. Amortizar 10.000 € equivale a ganar ese tipo: 10.000 × 1,04064^10 = 14.894 € (si el tipo se mantuviera). Invertir: 7 % anual supuesto (MSCI World desde 1987 ≈ 8,9 % anual en $; 2022 −17,7 %): 19.672 € brutos; IRPF del ahorro 2026 sobre 9.672 € de ganancia: 6.000 × 19 % + 3.672 × 21 % = 1.911 € → 17.760 €. Diferencia 2.867 € («casi tres mil»). Camino de la gráfica HIPOTÉTICO: un año como 2022 (−17,7 %) en el año 4 y los otros 9 al ~10,2 % para acabar en 19.672 €. Comisión por amortizar en variable (Ley 5/2019): máx. 0,25 % los 3 primeros años o 0,15 % los 5 primeros. Euríbor de la gráfica: medias mensuales reales (ene-21 −0,505 · jun-22 0,852 · dic-22 3,018 · oct-23 4,160 · dic-24 2,436 · jun-25 2,081 · nov-25 2,217 · oct-26 3,239 · nov-26 3,314) con el tramo nov-25 → oct-26 recto (simplificada). Recalculado con Python.",
+ "fuentes": [
+  "https://www.bde.es/wbe/en/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html",
+  "https://www.caixabankresearch.com/es/publicaciones/notas-breves-actualidad-economica-y-financiera/observatorio-bancos-centrales/bce-86",
+  "https://www.raisin.com/es-es/noticias/prevision-tipos-interes-diciembre-2026/"
+ ],
+ "listo": "Listo 'neon' de presentador con accesorio NUEVO «llave» (llave de casa genérica con llavero de casita, se mece): entrada (cae del cielo) en el gancho → señala sorprendido los 10.000 € → piensa con la pregunta → le cae la llave y la levanta (pose pulgar) con «amortizar», salto con «cuatro», idea con «seguro», guiño con «Hacienda» → cohete con «siete», tiembla con «cayó» y se desinfla con «dieciocho» → piensa, señala con «catorce», salto con «diecisiete», brazos cruzados con «impuestos» → en jarras con gafas que caen (vacilón) con «tres mil» y tiembla con «riesgo» → al centro: saludo, salto con «comenta», firma (guiño y mano en alto) y señala el + SEGUIR que se pulsa.",
+ "musica": "chill 92 bpm, seed 41 (mezclar de audio.py)",
+ "mezcla": "sonido.py: música y efectos de terminal (Mixkit vía video-shotcraft) + voice.wav, amix y loudnorm −14 LUFS (medido −14,5)",
+ "brillo": "54x96 gris: 12,1–19,9, salto máximo 1,51",
+ "duracion": 30.9,
+ "duracion_exp": "normal",
+ "cta": "A · «¿Tú qué harías? Comenta 1 o 2» (1 · AMORTIZO / 2 · INVIERTO)",
+ "caption": "Polémica #4 · ¿Amortizar hipoteca o invertir? ⚔️ El euríbor cerró noviembre en el 3,314 % (Banco de España) y el BCE tiene prevista una subida el jueves 17: una variable de ejemplo (euríbor + 0,75) ya va por el 4,06 %.\nLos de amortizar: es como ganar ese 4 % seguro, y el interés que te ahorras no paga a Hacienda.\nLos de invertir: un índice mundial (MSCI World) ha dado de media ≈ 8,9 % al año desde 1987 en dólares… pero en 2022 cayó un 17,7 %.\n10.000 € a 10 años (hipotético): amortizar ≈ 14.900 €; invertir al 7 % ≈ 17.800 € tras impuestos. Casi 3.000 € más por aguantar el riesgo.\nAntes de nada: colchón de emergencia, y ojo a la comisión por amortizar (en una variable, como mucho un 0,25 % los primeros años).\n¿Tú qué harías? Comenta 1 (amortizo) o 2 (invierto) 👇 Mándaselo a quien tenga hipoteca. Y sígueme.\nContenido educativo, no es asesoramiento financiero. Rentabilidades pasadas no garantizan las futuras.\n#amortizarhipoteca #euribor #invertir #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#amortizarhipoteca",
+  "#euribor",
+  "#invertir",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "portada": "portada/portada.jpg (plantilla de la serie: kicker «POLÉMICA #4 · HIPOTECA», «¿Amortizar o INVERTIR?», carrera de 10 años de fondo, etiqueta «10.000 €», Listo neón sorprendido con la llave)",
+ "estado": "ENVIADO para aprobar"
+}

@@ -1,0 +1,542 @@
+{
+ "total": 30.882,
+ "voz": "local v1 (Hombre 1, Piper davefx)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 1.684,
+   "text": "Tienes diez mil euros ahorrados.",
+   "words": [
+    {
+     "w": "Tienes",
+     "start": 0.25,
+     "end": 0.599
+    },
+    {
+     "w": "diez",
+     "start": 0.599,
+     "end": 0.87
+    },
+    {
+     "w": "mil",
+     "start": 0.87,
+     "end": 1.143
+    },
+    {
+     "w": "euros",
+     "start": 1.143,
+     "end": 1.465
+    },
+    {
+     "w": "ahorrados.",
+     "start": 1.465,
+     "end": 1.934
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 2.094,
+   "dur": 1.839,
+   "text": "¿Amortizas hipoteca… o los inviertes?",
+   "words": [
+    {
+     "w": "¿Amortizas",
+     "start": 2.094,
+     "end": 2.652
+    },
+    {
+     "w": "hipoteca…",
+     "start": 2.652,
+     "end": 3.038
+    },
+    {
+     "w": "o",
+     "start": 3.038,
+     "end": 3.15
+    },
+    {
+     "w": "los",
+     "start": 3.15,
+     "end": 3.396
+    },
+    {
+     "w": "inviertes?",
+     "start": 3.396,
+     "end": 3.934
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 4.094,
+   "dur": 5.81,
+   "text": "Los de amortizar: con el euríbor al tres coma tres, es como ganar un cuatro por ciento seguro… y sin Hacienda.",
+   "words": [
+    {
+     "w": "Los",
+     "start": 4.094,
+     "end": 4.345
+    },
+    {
+     "w": "de",
+     "start": 4.345,
+     "end": 4.497
+    },
+    {
+     "w": "amortizar:",
+     "start": 4.497,
+     "end": 5.034
+    },
+    {
+     "w": "con",
+     "start": 5.034,
+     "end": 5.272
+    },
+    {
+     "w": "el",
+     "start": 5.272,
+     "end": 5.432
+    },
+    {
+     "w": "euríbor",
+     "start": 5.432,
+     "end": 5.811
+    },
+    {
+     "w": "al",
+     "start": 5.811,
+     "end": 5.976
+    },
+    {
+     "w": "tres",
+     "start": 5.976,
+     "end": 6.24
+    },
+    {
+     "w": "coma",
+     "start": 6.24,
+     "end": 6.506
+    },
+    {
+     "w": "tres,",
+     "start": 6.506,
+     "end": 6.765
+    },
+    {
+     "w": "es",
+     "start": 6.765,
+     "end": 6.942
+    },
+    {
+     "w": "como",
+     "start": 6.942,
+     "end": 7.182
+    },
+    {
+     "w": "ganar",
+     "start": 7.182,
+     "end": 7.471
+    },
+    {
+     "w": "un",
+     "start": 7.471,
+     "end": 7.635
+    },
+    {
+     "w": "cuatro",
+     "start": 7.635,
+     "end": 7.997
+    },
+    {
+     "w": "por",
+     "start": 7.997,
+     "end": 8.162
+    },
+    {
+     "w": "ciento",
+     "start": 8.162,
+     "end": 8.59
+    },
+    {
+     "w": "seguro…",
+     "start": 8.59,
+     "end": 9.024
+    },
+    {
+     "w": "y",
+     "start": 9.024,
+     "end": 9.123
+    },
+    {
+     "w": "sin",
+     "start": 9.123,
+     "end": 9.418
+    },
+    {
+     "w": "Hacienda.",
+     "start": 9.418,
+     "end": 9.903
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 10.063,
+   "dur": 6.383,
+   "text": "Los de invertir: un índice mundial ha dado más de un siete por ciento al año de media… aunque en dos mil veintidós cayó casi un dieciocho.",
+   "words": [
+    {
+     "w": "Los",
+     "start": 10.063,
+     "end": 10.269
+    },
+    {
+     "w": "de",
+     "start": 10.269,
+     "end": 10.399
+    },
+    {
+     "w": "invertir:",
+     "start": 10.399,
+     "end": 10.768
+    },
+    {
+     "w": "un",
+     "start": 10.768,
+     "end": 10.912
+    },
+    {
+     "w": "índice",
+     "start": 10.912,
+     "end": 11.242
+    },
+    {
+     "w": "mundial",
+     "start": 11.242,
+     "end": 11.572
+    },
+    {
+     "w": "ha",
+     "start": 11.572,
+     "end": 11.674
+    },
+    {
+     "w": "dado",
+     "start": 11.674,
+     "end": 11.884
+    },
+    {
+     "w": "más",
+     "start": 11.884,
+     "end": 12.106
+    },
+    {
+     "w": "de",
+     "start": 12.106,
+     "end": 12.24
+    },
+    {
+     "w": "un",
+     "start": 12.24,
+     "end": 12.389
+    },
+    {
+     "w": "siete",
+     "start": 12.389,
+     "end": 12.731
+    },
+    {
+     "w": "por",
+     "start": 12.731,
+     "end": 12.88
+    },
+    {
+     "w": "ciento",
+     "start": 12.88,
+     "end": 13.257
+    },
+    {
+     "w": "al",
+     "start": 13.257,
+     "end": 13.426
+    },
+    {
+     "w": "año",
+     "start": 13.426,
+     "end": 13.609
+    },
+    {
+     "w": "de",
+     "start": 13.609,
+     "end": 13.75
+    },
+    {
+     "w": "media…",
+     "start": 13.75,
+     "end": 14.062
+    },
+    {
+     "w": "aunque",
+     "start": 14.062,
+     "end": 14.333
+    },
+    {
+     "w": "en",
+     "start": 14.333,
+     "end": 14.478
+    },
+    {
+     "w": "dos",
+     "start": 14.478,
+     "end": 14.653
+    },
+    {
+     "w": "mil",
+     "start": 14.653,
+     "end": 14.885
+    },
+    {
+     "w": "veintidós",
+     "start": 14.885,
+     "end": 15.328
+    },
+    {
+     "w": "cayó",
+     "start": 15.328,
+     "end": 15.597
+    },
+    {
+     "w": "casi",
+     "start": 15.597,
+     "end": 15.82
+    },
+    {
+     "w": "un",
+     "start": 15.82,
+     "end": 15.986
+    },
+    {
+     "w": "dieciocho.",
+     "start": 15.986,
+     "end": 16.446
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 16.606,
+   "dur": 6.952,
+   "text": "A diez años: amortizar, unos catorce mil novecientos; invertir, si va como la media, diecisiete mil ochocientos tras impuestos.",
+   "words": [
+    {
+     "w": "A",
+     "start": 16.606,
+     "end": 16.728
+    },
+    {
+     "w": "diez",
+     "start": 16.728,
+     "end": 16.971
+    },
+    {
+     "w": "años:",
+     "start": 16.971,
+     "end": 17.209
+    },
+    {
+     "w": "amortizar,",
+     "start": 17.209,
+     "end": 17.76
+    },
+    {
+     "w": "unos",
+     "start": 17.76,
+     "end": 18.065
+    },
+    {
+     "w": "catorce",
+     "start": 18.065,
+     "end": 18.517
+    },
+    {
+     "w": "mil",
+     "start": 18.517,
+     "end": 18.791
+    },
+    {
+     "w": "novecientos;",
+     "start": 18.791,
+     "end": 19.526
+    },
+    {
+     "w": "invertir,",
+     "start": 19.526,
+     "end": 20.019
+    },
+    {
+     "w": "si",
+     "start": 20.019,
+     "end": 20.246
+    },
+    {
+     "w": "va",
+     "start": 20.246,
+     "end": 20.397
+    },
+    {
+     "w": "como",
+     "start": 20.397,
+     "end": 20.672
+    },
+    {
+     "w": "la",
+     "start": 20.672,
+     "end": 20.838
+    },
+    {
+     "w": "media,",
+     "start": 20.838,
+     "end": 21.227
+    },
+    {
+     "w": "diecisiete",
+     "start": 21.227,
+     "end": 21.781
+    },
+    {
+     "w": "mil",
+     "start": 21.781,
+     "end": 22.056
+    },
+    {
+     "w": "ochocientos",
+     "start": 22.056,
+     "end": 22.734
+    },
+    {
+     "w": "tras",
+     "start": 22.734,
+     "end": 23.007
+    },
+    {
+     "w": "impuestos.",
+     "start": 23.007,
+     "end": 23.559
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 23.719,
+   "dur": 2.196,
+   "text": "Casi tres mil más… por aguantar el riesgo.",
+   "words": [
+    {
+     "w": "Casi",
+     "start": 23.719,
+     "end": 23.993
+    },
+    {
+     "w": "tres",
+     "start": 23.993,
+     "end": 24.251
+    },
+    {
+     "w": "mil",
+     "start": 24.251,
+     "end": 24.514
+    },
+    {
+     "w": "más…",
+     "start": 24.514,
+     "end": 24.773
+    },
+    {
+     "w": "por",
+     "start": 24.773,
+     "end": 24.95
+    },
+    {
+     "w": "aguantar",
+     "start": 24.95,
+     "end": 25.403
+    },
+    {
+     "w": "el",
+     "start": 25.403,
+     "end": 25.563
+    },
+    {
+     "w": "riesgo.",
+     "start": 25.563,
+     "end": 25.915
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 26.075,
+   "dur": 3.507,
+   "text": "¿Tú qué harías? Comenta uno, amortizo, o dos, invierto. Y sígueme.",
+   "words": [
+    {
+     "w": "¿Tú",
+     "start": 26.075,
+     "end": 26.235
+    },
+    {
+     "w": "qué",
+     "start": 26.235,
+     "end": 26.369
+    },
+    {
+     "w": "harías?",
+     "start": 26.369,
+     "end": 26.732
+    },
+    {
+     "w": "Comenta",
+     "start": 26.732,
+     "end": 27.228
+    },
+    {
+     "w": "uno,",
+     "start": 27.228,
+     "end": 27.491
+    },
+    {
+     "w": "amortizo,",
+     "start": 27.491,
+     "end": 28.102
+    },
+    {
+     "w": "o",
+     "start": 28.102,
+     "end": 28.226
+    },
+    {
+     "w": "dos,",
+     "start": 28.226,
+     "end": 28.456
+    },
+    {
+     "w": "invierto.",
+     "start": 28.456,
+     "end": 28.992
+    },
+    {
+     "w": "Y",
+     "start": 28.992,
+     "end": 29.116
+    },
+    {
+     "w": "sígueme.",
+     "start": 29.116,
+     "end": 29.582
+    }
+   ]
+  }
+ ]
+}
