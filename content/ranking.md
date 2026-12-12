@@ -44,7 +44,7 @@ Actualizado: 2026-11-30 21:30 (Madrid; IG con vidiq_instagram_my_post_analytics,
 - Lo que se queda Hacienda: TOTAL medio 63 (n=1 medidos, 3 sin medir) · vistas IG+TT 1837 · comentarios 0 · compartidos 0
 - Polémica: TOTAL medio 55 (n=4 medidos, 3 sin medir) · vistas IG+TT 4411 · comentarios 0 · compartidos 1
 - ¿Cuánto se lleva…?: sin datos (0 medidos, 3 sin medir)
-- ¿X o la bolsa?: TOTAL medio 57 (n=4 medidos, 1 sin medir) · vistas IG+TT 2692 · comentarios 0 · compartidos 1
+- ¿X o la bolsa?: TOTAL medio 57 (n=4 medidos, 2 sin medir) · vistas IG+TT 2692 · comentarios 0 · compartidos 1
 
 - Comentarios totales: 2 · compartidos: 4 · guardados: 14 en 24 vídeos medidos.
 
@@ -61,6 +61,7 @@ Actualizado: 2026-11-30 21:30 (Madrid; IG con vidiq_instagram_my_post_analytics,
 - 12-09 19:00 · ¿X o la bolsa? #3: 100 € cada Reyes… ¿cuánto a los 18? · ¿X o la bolsa? · R3 plano de corte · local k_santa · CTA 1o2
 - 12-10 19:00 · Polémica #3: ¿Bitcoin, burbuja u oro digital? (−62 % desde su máximo) · Polémica · Terminal + Listo neón · local v1 · CTA 1o2
 - 12-11 19:00 · ¿Cuánto se lleva…? #3: el cine y tu entrada (7 € → 3,37 € a la sala; palomitas ×10) · ¿Cuánto se lleva…? · R11 plano técnico · local k_santa · CTA 1o2
+- 12-12 19:00 · ¿X o la bolsa? #4: ¿pagas el gimnasio… y no vas? (35 €/mes → 17,50 € por entreno → 10 años 4.200 € o ≈ 6.000 € en un índice mundial) · ¿X o la bolsa? · R3 ilustración en corte · local v1 · CTA 1o2
 
 ## Posts de imágenes (carruseles)
 
