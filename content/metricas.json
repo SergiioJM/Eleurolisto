@@ -1220,6 +1220,43 @@
     "guard": null,
     "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
    }
+  },
+  {
+   "id": "2026-12-13_1900_hacienda_bote_tele",
+   "fecha": "2026-12-13",
+   "hora": "19:00",
+   "tema": "Lo que se queda Hacienda #4: el bote de la tele (1.000.000 € → retención 19 % → 810.000 → 244.318 más en la renta → 434.318, 43 %, en Madrid)",
+   "pilar": "Dinero y ley / impuestos",
+   "look": "R9 cómic",
+   "voz": "local k_santa",
+   "dur": 30.4,
+   "duracion_exp": "normal",
+   "gancho": "¿Cuánto se queda Hacienda del bote de la tele?",
+   "serie": "Lo que se queda Hacienda",
+   "cta": "1o2",
+   "portada": true,
+   "ig": {
+    "code": "Dg5eB3jSniW",
+    "mediaId": "18201611905393345",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
+   },
+   "tt": {
+    "id": null,
+    "post_vidiq": "aa7d5497-4908-4b49-be85-369dbd2a48ea",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir; vidIQ lo dio por entregado sin enlace (13-dic ~19:00): mirar si está en el perfil público"
+   }
   }
  ],
  "posts": [
