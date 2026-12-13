@@ -1,0 +1,444 @@
+{
+ "total": 26.527,
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 5.914,
+   "text": "Un millón de escuchas de tu canción favorita: al artista le llegan unos cuatrocientos cincuenta euros.",
+   "words": [
+    {
+     "w": "Un",
+     "start": 0.25,
+     "end": 0.417
+    },
+    {
+     "w": "millón",
+     "start": 0.417,
+     "end": 0.786
+    },
+    {
+     "w": "de",
+     "start": 0.786,
+     "end": 0.962
+    },
+    {
+     "w": "escuchas",
+     "start": 0.962,
+     "end": 1.521
+    },
+    {
+     "w": "de",
+     "start": 1.521,
+     "end": 1.704
+    },
+    {
+     "w": "tu",
+     "start": 1.704,
+     "end": 1.855
+    },
+    {
+     "w": "canción",
+     "start": 1.855,
+     "end": 2.34
+    },
+    {
+     "w": "favorita:",
+     "start": 2.34,
+     "end": 2.894
+    },
+    {
+     "w": "al",
+     "start": 2.894,
+     "end": 3.07
+    },
+    {
+     "w": "artista",
+     "start": 3.07,
+     "end": 3.535
+    },
+    {
+     "w": "le",
+     "start": 3.535,
+     "end": 3.751
+    },
+    {
+     "w": "llegan",
+     "start": 3.751,
+     "end": 4.146
+    },
+    {
+     "w": "unos",
+     "start": 4.146,
+     "end": 4.469
+    },
+    {
+     "w": "cuatrocientos",
+     "start": 4.469,
+     "end": 5.221
+    },
+    {
+     "w": "cincuenta",
+     "start": 5.221,
+     "end": 5.85
+    },
+    {
+     "w": "euros.",
+     "start": 5.85,
+     "end": 6.164
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 6.324,
+   "dur": 3.243,
+   "text": "La plataforma paga unos tres mil euros por los derechos.",
+   "words": [
+    {
+     "w": "La",
+     "start": 6.324,
+     "end": 6.505
+    },
+    {
+     "w": "plataforma",
+     "start": 6.505,
+     "end": 7.083
+    },
+    {
+     "w": "paga",
+     "start": 7.083,
+     "end": 7.345
+    },
+    {
+     "w": "unos",
+     "start": 7.345,
+     "end": 7.678
+    },
+    {
+     "w": "tres",
+     "start": 7.678,
+     "end": 7.977
+    },
+    {
+     "w": "mil",
+     "start": 7.977,
+     "end": 8.283
+    },
+    {
+     "w": "euros",
+     "start": 8.283,
+     "end": 8.643
+    },
+    {
+     "w": "por",
+     "start": 8.643,
+     "end": 8.838
+    },
+    {
+     "w": "los",
+     "start": 8.838,
+     "end": 9.106
+    },
+    {
+     "w": "derechos.",
+     "start": 9.106,
+     "end": 9.566
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 9.727,
+   "dur": 2.341,
+   "text": "Un cuarto, para los autores y la editorial.",
+   "words": [
+    {
+     "w": "Un",
+     "start": 9.727,
+     "end": 9.925
+    },
+    {
+     "w": "cuarto,",
+     "start": 9.925,
+     "end": 10.277
+    },
+    {
+     "w": "para",
+     "start": 10.277,
+     "end": 10.554
+    },
+    {
+     "w": "los",
+     "start": 10.554,
+     "end": 10.832
+    },
+    {
+     "w": "autores",
+     "start": 10.832,
+     "end": 11.286
+    },
+    {
+     "w": "y",
+     "start": 11.286,
+     "end": 11.397
+    },
+    {
+     "w": "la",
+     "start": 11.397,
+     "end": 11.571
+    },
+    {
+     "w": "editorial.",
+     "start": 11.571,
+     "end": 12.068
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 12.228,
+   "dur": 3.921,
+   "text": "El resto, a la discográfica… que le pasa al artista un veinte por ciento.",
+   "words": [
+    {
+     "w": "El",
+     "start": 12.228,
+     "end": 12.416
+    },
+    {
+     "w": "resto,",
+     "start": 12.416,
+     "end": 12.744
+    },
+    {
+     "w": "a",
+     "start": 12.744,
+     "end": 12.864
+    },
+    {
+     "w": "la",
+     "start": 12.864,
+     "end": 13.025
+    },
+    {
+     "w": "discográfica…",
+     "start": 13.025,
+     "end": 13.703
+    },
+    {
+     "w": "que",
+     "start": 13.703,
+     "end": 13.837
+    },
+    {
+     "w": "le",
+     "start": 13.837,
+     "end": 14.039
+    },
+    {
+     "w": "pasa",
+     "start": 14.039,
+     "end": 14.3
+    },
+    {
+     "w": "al",
+     "start": 14.3,
+     "end": 14.456
+    },
+    {
+     "w": "artista",
+     "start": 14.456,
+     "end": 14.925
+    },
+    {
+     "w": "un",
+     "start": 14.925,
+     "end": 15.087
+    },
+    {
+     "w": "veinte",
+     "start": 15.087,
+     "end": 15.49
+    },
+    {
+     "w": "por",
+     "start": 15.49,
+     "end": 15.686
+    },
+    {
+     "w": "ciento.",
+     "start": 15.686,
+     "end": 16.149
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 16.309,
+   "dur": 3.717,
+   "text": "Para pagarle un café, tendrías que escucharla más de tres mil veces.",
+   "words": [
+    {
+     "w": "Para",
+     "start": 16.309,
+     "end": 16.578
+    },
+    {
+     "w": "pagarle",
+     "start": 16.578,
+     "end": 16.952
+    },
+    {
+     "w": "un",
+     "start": 16.952,
+     "end": 17.13
+    },
+    {
+     "w": "café,",
+     "start": 17.13,
+     "end": 17.451
+    },
+    {
+     "w": "tendrías",
+     "start": 17.451,
+     "end": 17.949
+    },
+    {
+     "w": "que",
+     "start": 17.949,
+     "end": 18.079
+    },
+    {
+     "w": "escucharla",
+     "start": 18.079,
+     "end": 18.623
+    },
+    {
+     "w": "más",
+     "start": 18.623,
+     "end": 18.899
+    },
+    {
+     "w": "de",
+     "start": 18.899,
+     "end": 19.083
+    },
+    {
+     "w": "tres",
+     "start": 19.083,
+     "end": 19.384
+    },
+    {
+     "w": "mil",
+     "start": 19.384,
+     "end": 19.692
+    },
+    {
+     "w": "veces.",
+     "start": 19.692,
+     "end": 20.026
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 20.186,
+   "dur": 5.242,
+   "text": "¿Te parece poco o justo? Comenta uno o dos. Y sígueme: el próximo, la gasolinera de tu lleno.",
+   "words": [
+    {
+     "w": "¿Te",
+     "start": 20.186,
+     "end": 20.334
+    },
+    {
+     "w": "parece",
+     "start": 20.334,
+     "end": 20.744
+    },
+    {
+     "w": "poco",
+     "start": 20.744,
+     "end": 21.077
+    },
+    {
+     "w": "o",
+     "start": 21.077,
+     "end": 21.202
+    },
+    {
+     "w": "justo?",
+     "start": 21.202,
+     "end": 21.6
+    },
+    {
+     "w": "Comenta",
+     "start": 21.6,
+     "end": 22.081
+    },
+    {
+     "w": "uno",
+     "start": 22.081,
+     "end": 22.346
+    },
+    {
+     "w": "o",
+     "start": 22.346,
+     "end": 22.472
+    },
+    {
+     "w": "dos.",
+     "start": 22.472,
+     "end": 22.697
+    },
+    {
+     "w": "Y",
+     "start": 22.697,
+     "end": 22.827
+    },
+    {
+     "w": "sígueme:",
+     "start": 22.827,
+     "end": 23.262
+    },
+    {
+     "w": "el",
+     "start": 23.262,
+     "end": 23.449
+    },
+    {
+     "w": "próximo,",
+     "start": 23.449,
+     "end": 23.909
+    },
+    {
+     "w": "la",
+     "start": 23.909,
+     "end": 24.114
+    },
+    {
+     "w": "gasolinera",
+     "start": 24.114,
+     "end": 24.804
+    },
+    {
+     "w": "de",
+     "start": 24.804,
+     "end": 24.994
+    },
+    {
+     "w": "tu",
+     "start": 24.994,
+     "end": 25.144
+    },
+    {
+     "w": "lleno.",
+     "start": 25.144,
+     "end": 25.427
+    }
+   ]
+  }
+ ]
+}

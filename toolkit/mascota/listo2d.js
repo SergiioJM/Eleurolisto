@@ -16,7 +16,7 @@
 //   pegatina = { color: '#fff', grosor: 10 } añade contorno de pegatina a CUALQUIER estilo (ideal sobre vídeo real)
 //   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov)|'brindis' (10-dic) con animT = s desde que empieza
 //   dx, dy, sqx, sqy, rot = transformación manual (squash & stretch)
-//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic)]
+//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic)]
 //   modo   = 'vacilon' | 'rico' | 'millonario' | 'arruinado' (atajos de acc). accK = { gafas: 0..1 } anima la entrada.
 //   Listo2D.pixel(ctx, {…, px}) = versión pixel art (R6). En 3D: toolkit/mascota/listo3d.js (toon, plastilina, lowpoly).
 // Identidad (no cambiar en ningún estilo): silueta de bombilla, € verde, ojos grandes, casquillo de rosca, zapatillas verdes.
@@ -78,12 +78,27 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas', 'mancuerna', 'llave'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas', 'mancuerna', 'llave', 'auriculares'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
   function contorno(c, col = '#1a1410', w = 3) { if (LINEA()) return; c.strokeStyle = ST.temblor ? '#1F2937' : col; c.lineWidth = w; c.stroke(); }
   function accCabeza(c, t) { // se dibuja después de la cara
+    if (ACC.has('auriculares')) { // NUEVO 15-dic: auriculares de diadema genéricos (sin marca); caen desde arriba con accK; dos notas suben de las copas (movimiento, no luz)
+      const k = kA('auriculares'); c.save(); c.globalAlpha *= k; c.translate(0, -(1 - k) * 80); c.rotate(Math.sin(t * 2.6) * 0.015);
+      const LC = LINEA() ? (ST.borde || '#4ADE80') : '#0f172a';
+      c.lineCap = 'round'; c.beginPath(); c.moveTo(-100, -122); c.bezierCurveTo(-110, -318, 110, -318, 100, -122);
+      if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 5; c.stroke(); c.beginPath(); c.moveTo(-86, -126); c.bezierCurveTo(-94, -298, 94, -298, 86, -126); c.stroke(); }
+      else { c.strokeStyle = LC; c.lineWidth = 20; c.stroke(); c.strokeStyle = '#334155'; c.lineWidth = 12; c.stroke(); c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 3; c.stroke(); }
+      for (const sx of [-1, 1]) {
+        c.beginPath(); c.roundRect(sx * 104 - 26, -170, 52, 92, 22); relleno(c, '#22C55E'); contorno(c, LC, 4);
+        c.beginPath(); c.roundRect(sx * 104 - (sx > 0 ? 26 : -12) - 0, -160, 14, 72, 7); relleno(c, '#15803d'); contorno(c, LC, 3);
+      }
+      c.lineWidth = LINEA() ? 3 : 4; c.strokeStyle = LINEA() ? ST.borde : '#e0f2fe'; c.fillStyle = LINEA() ? ST.borde : '#e0f2fe';
+      for (let i = 0; i < 2; i++) { const ph = (t * 0.7 + i * 0.5) % 1, sx = i ? 1 : -1, nx = sx * (138 + ph * 40), ny = -150 - ph * 90;
+        c.save(); c.globalAlpha *= Math.sin(ph * Math.PI); c.translate(nx, ny); c.rotate(sx * 0.15);
+        c.beginPath(); c.ellipse(-6, 10, 9, 7, -0.4, 0, 7); c.fill(); c.beginPath(); c.moveTo(2, 8); c.lineTo(2, -18); c.lineTo(14, -12); c.stroke(); c.restore(); }
+      c.restore(); }
     if (ACC.has('gorroLana')) { // NUEVO 6-dic: gorro de lana con pompón (frío, invierno, puestos de la calle); cae desde arriba con accK
       const k = kA('gorroLana'); c.save(); c.globalAlpha *= k; c.translate(0, -(1 - k) * 70); c.rotate(-0.05 + Math.sin(t * 2.4) * 0.02);
       c.beginPath(); c.moveTo(-76, -160); c.bezierCurveTo(-82, -270, 82, -270, 76, -160); c.closePath(); relleno(c, '#dc2626'); contorno(c, '#450a0a');

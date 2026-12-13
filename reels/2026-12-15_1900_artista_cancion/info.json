@@ -1,0 +1,53 @@
+{
+ "fecha": "2026-12-15",
+ "hora": "19:00",
+ "titulo": "«¿Cuánto se lleva…?» #4: el artista de tu canción",
+ "serie": "¿Cuánto se lleva…? #4",
+ "pilar": "Economía del día a día (el dinero detrás de lo que escuchas) + cultura pop (resúmenes musicales del año)",
+ "look": "R11 · Plano técnico (plantilla de la serie, 5.ª vez): hoja azul FIJA con cuadrícula; objeto NUEVO: funda de single en sección con el disco de vinilo que asoma y gira (surcos y marca radial, movimiento), capas rayadas AUTORES Y EDITORIAL (lila, −750 €), DISCOGRÁFICA (azul, −1.800 €) y franja verde EL ARTISTA (450 €) con cotas y fichas; contador PAGA LA PLATAFORMA 3.000 € → LE LLEGA AL ARTISTA 450 €, sello «SOLO EL 15 %»; empuje lateral al plano NUEVO del tique «TU CANCIÓN · 1 MILLÓN» (LE LLEGA AL ARTISTA 450 €, sello «0,00045 € / ESCUCHA») + taza de café en sección que se llena mientras el contador sube a 3.334 escuchas; empuje al CTA «¿POCO O JUSTO?» 1 · POCO / 2 · JUSTO y ficha del #5 con un surtidor de plano.",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla del cine) · 26,5 s · NORMAL · 3 cifras dichas (cuatrocientos cincuenta · tres mil · veinte por ciento) + «más de tres mil veces» · CTA A «comenta 1 o 2» · cierre «sígueme: el próximo, la gasolinera de tu lleno» + Listo con guiño, auriculares y + SEGUIR.",
+ "gancho": "1 MILLÓN DE ESCUCHAS = 450 € PARA EL ARTISTA (experimento semanal, brazo A «respuesta por delante»; fotograma 0: etiqueta de la serie #4 + cifra gigante + funda con el disco + ficha «1.000.000» + Listo sorprendido con auriculares)",
+ "gancho_exp": "respuesta",
+ "ganchos_candidatos": [
+  "1 MILLÓN DE ESCUCHAS = 450 € PARA EL ARTISTA (ELEGIDO: brazo A del experimento, cifra que duele, objeto en el fotograma 0, sin pantallas ni marcas)",
+  "¿Cuánto se lleva el artista de tu canción? (fórmula de la serie, pero es el brazo B y esta semana el martes va con A)",
+  "3.334 escuchas para pagarle un café (muy potente, pero destripa el giro final)",
+  "Tu canción favorita: 0,00045 € por escucha (cifra difícil de leer en 1 s)",
+  "De cada 3.000 €, al artista le llegan 450 (afirmación, pero menos concreta que «1 millón»)"
+ ],
+ "guion": [
+  "Un millón de escuchas de tu canción favorita: al artista le llegan unos cuatrocientos cincuenta euros.",
+  "La plataforma paga unos tres mil euros por los derechos.",
+  "Un cuarto, para los autores y la editorial.",
+  "El resto, a la discográfica… que le pasa al artista un veinte por ciento.",
+  "Para pagarle un café, tendrías que escucharla más de tres mil veces.",
+  "¿Te parece poco o justo? Comenta uno o dos. Y sígueme: el próximo, la gasolinera de tu lleno."
+ ],
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa), length_scale 0.86, gap 0.16 → 26,5 s. Toca k_santa (el 14-dic fue v1). ElevenLabs con 1.226 caracteres hasta el 18-dic (sin los 1.000 de margen) y Creative Claw con 2 créditos (plan semanal).",
+ "etiqueta_ia": true,
+ "datos": "Supuesto: la plataforma paga a los titulares de derechos ≈ 0,003 € por escucha (≈ 0,0035 $; TuneCore y Ditto 2026: 0,003–0,005 $ de media; Expansión/Duetti: ≈ 3 $ por cada 1.000 en 2024; Spotify dice que no paga por escucha sino por cuota de escuchas) → 1.000.000 escuchas ≈ 3.000 €. Reparto grabación/edición: IPO del Reino Unido (Music creators' earnings, párr. 24: ≈ 0,006 £ grabación y ≈ 0,002 £ edición por escucha) → edición 25 % = 750 € (autores y editorial), grabación 75 % = 2.250 € (discográfica). Regalía del artista con contrato tradicional: «15-30% of label receipts» (BPI, evidencia escrita al Parlamento británico, 16-nov-2020) → 20 % de 2.250 = 450 € (15 % de lo que paga la plataforma), antes de recuperar adelantos, mánager e impuestos. 450 / 1.000.000 = 0,00045 € por escucha; café de ejemplo 1,50 € → 1,50 / 0,00045 = 3.333,3 → 3.334 escuchas («más de tres mil veces»). Recalculado con Python.",
+ "fuentes": [
+  "https://www.tunecore.com/guides/how-much-does-spotify-pay",
+  "https://dittomusic.com/es/blog/how-much-does-spotify-pay-per-stream",
+  "https://expansion.mx/tecnologia/2025/02/11/los-artistas-en-streaming-sufren-regalias",
+  "https://www.gov.uk/government/publications/music-creators-earnings-in-the-digital-era/executive-summary",
+  "https://committees.parliament.uk/publications/6501/documents/70659/default/",
+  "https://support.spotify.com/artists/article/understanding-spotify-royalties/"
+ ],
+ "listo": "Listo 'plano_tecnico' con accesorio NUEVO «auriculares» (diadema genérica sin marca, copas verdes, dos notas que suben por movimiento): fotograma 0 sorprendido con brazos abiertos y auriculares (rebote) → tiembla con «cuatrocientos» → se le van los auriculares y piensa con la plataforma → salto señalando el contador con «tres mil» → señala las fichas → en jarras preocupado con la discográfica → brazos cruzados y tiembla → se desinfla con «veinte por ciento» → piensa con el café → enseña la moneda y tiembla mientras suben las escuchas → salto sorprendido con «tres mil veces» → salto al CTA → giro con «el próximo» → firma con guiño, mano redonda en alto y los auriculares de vuelta → pulsa + SEGUIR.",
+ "musica": "chill 100 bpm, seed 415, baja (mezclar de audio.py)",
+ "mezcla": "sonido.py: música y efectos (Mixkit vía video-shotcraft) + voice.wav con amix y loudnorm −14 LUFS",
+ "duracion": 26.5,
+ "duracion_exp": "normal",
+ "cta": "A · «¿Poco o justo? Comenta 1 o 2» (botones 1 · POCO / 2 · JUSTO)",
+ "caption": "¿Cuánto se lleva el artista de tu canción? 🎧 Cálculo aproximado por 1 millón de escuchas: la plataforma paga unos 3.000 € a los dueños de los derechos (≈ 0,003 € por escucha; varía por país y por cuenta gratis o de pago). Un cuarto, unos 750 €, va a autores y editorial. El resto, unos 2.250 €, a la discográfica, que con un contrato clásico le pasa al artista entre un 15 y un 30 % (aquí, un 20 %): unos 450 €, antes de mánager, adelantos e impuestos. Para pagarle un café de 1,50 € tendrías que escucharle más de 3.000 veces.\n¿Te parece poco o justo? Comenta 1 (poco) o 2 (justo) y mándaselo a tu amigo el que tiene un grupo 🎸 Y sígueme: el próximo, ¿cuánto se lleva la gasolinera de tu lleno?\nSupuestos: 0,003–0,005 $ por escucha (TuneCore y Ditto, 2026); reparto grabación/edición ≈ 75/25 (Oficina de Propiedad Intelectual del Reino Unido); regalía del artista 15–30 % (BPI). Si además compone la canción, cobra parte de los derechos de autor. Cada contrato es distinto. Contenido educativo.\n#cuantoselleva #musica #industriamusical #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#cuantoselleva",
+  "#musica",
+  "#industriamusical",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "portada": "portada/portada.jpg (plantilla de la serie: kicker «¿CUÁNTO SE LLEVA…? #4», «¿Cuánto se lleva el ARTISTA?», funda con el disco, ficha 1.000.000, Listo sorprendido con auriculares, etiqueta «1 millón = 450 €»)",
+ "estado": "PENDIENTE de aprobación (enviado el 13-dic por la noche)"
+}

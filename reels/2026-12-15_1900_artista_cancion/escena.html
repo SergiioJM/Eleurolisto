@@ -1,0 +1,357 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="../../toolkit/mascota/listo2d.js"></script>
+<style>
+@font-face{font-family:"Archivo Black";src:url("../../toolkit/fuentes/archivo-black-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo Black";src:url("../../toolkit/fuentes/archivo-black-latin-ext-400-normal.woff2") format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"JBM";font-weight:400;src:url("../../toolkit/fuentes/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"JBM";font-weight:700;src:url("../../toolkit/fuentes/jetbrains-mono-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"JBM";font-weight:800;src:url("../../toolkit/fuentes/jetbrains-mono-latin-800-normal.woff2") format("woff2")}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0d3b8c}
+canvas{position:absolute;inset:0}
+</style></head>
+<body><canvas id="cv" width="1080" height="1920"></canvas>
+<script>
+// «¿CUÁNTO SE LLEVA…?» #4 · Look R11 PLANO TÉCNICO (plantilla de la serie): hoja de plano azul FIJA con cuadrícula.
+// Plano A: la FUNDA DE UN SINGLE dibujada como un plano en sección (el disco asoma y gira); lo que paga la plataforma por
+// 1 millón de escuchas (3.000 €) se reparte en capas rayadas: autores y editorial (25 %), discográfica (80 % del resto) y
+// la franja verde del artista (450 €). Contador 3.000 → 450 €. Plano P (empuje lateral): tique «LE LLEGA AL ARTISTA 450 €»
+// + taza de café en sección que se llena mientras el contador sube a 3.334 escuchas. Plano B: «¿POCO O JUSTO?» y ficha
+// del #5 (la gasolinera de tu lleno). Listo 'plano_tecnico' con auriculares (accesorio NUEVO 15-dic). Movimiento, nunca luz.
+const TIM = window.TIM, S = TIM.segments, DUR = TIM.total;
+const P = !!window.PORTADA;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, prog = (t, a, d) => clamp((t - a) / d);
+const eout = (k) => 1 - Math.pow(1 - k, 3), eio = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const eback = (k, s = 1.7) => { k = clamp(k); return k <= 0 ? 0 : 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
+const limpia = (w) => w.toLowerCase().replace(/[¿?¡!.,:;…]/g, "");
+const pal = (i, f, n = 0) => { const ws = S[i].words.filter((w) => limpia(w.w) === f); const w = ws[n] || ws[0]; if (!w) console.warn("falta", f); return w ? w.start : S[i].start; };
+const T = {
+  millon: pal(0, "millón"), escuchas: pal(0, "escuchas"), cancion: pal(0, "canción"), artista: pal(0, "artista"), cuatro: pal(0, "cuatrocientos"), cincuenta: pal(0, "cincuenta"),
+  s1: S[1].start, plataforma: pal(1, "plataforma"), tres: pal(1, "tres"), derechos: pal(1, "derechos"),
+  s2: S[2].start, cuarto: pal(2, "cuarto"), autores: pal(2, "autores"), editorial: pal(2, "editorial"),
+  s3: S[3].start, resto: pal(3, "resto"), disco: pal(3, "discográfica"), pasa: pal(3, "pasa"), artista2: pal(3, "artista"), veinte: pal(3, "veinte"), ciento: pal(3, "ciento"),
+  s4: S[4].start, cafe: pal(4, "café"), escucharla: pal(4, "escucharla"), mas: pal(4, "más"), tres2: pal(4, "tres"), veces: pal(4, "veces"),
+  s5: S[5].start, poco: pal(5, "poco"), justo: pal(5, "justo"), comenta: pal(5, "comenta"), uno: pal(5, "uno"), dos: pal(5, "dos"), sigueme: pal(5, "sígueme"), proximo: pal(5, "próximo"), gasolinera: pal(5, "gasolinera"), lleno: pal(5, "lleno"),
+};
+const FIN = S[5].start + S[5].dur;
+const PUSH1 = T.cafe - 0.35, PUSH2 = T.s5 - 0.3;
+const cv = document.getElementById("cv"), X = cv.getContext("2d"), W = 1080, H = 1920;
+const CB = (px) => `${px}px "Archivo Black"`, MO = (peso, px) => `${peso} ${px}px JBM`;
+const C = { tinta: "#0a1f4d", linea: "#e0f2fe", ambar: "#F59E0B", verde: "#22C55E", rojo: "#EF4444", azul: "#60a5fa", lila: "#a78bfa", papel: "#f8fafc", fondo: "#0d3b8c", oro: "#e9c46a", cafe: "#92400e" };
+const mil = (v) => { const n = Math.round(v); return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+const eur0 = (v) => mil(v) + " €";
+
+// ---------- utilidades ----------
+function rr(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+function texto(s, x, y, font, color, align = "center", alpha = 1) { if (alpha <= 0) return; X.save(); X.globalAlpha *= alpha; X.font = font; X.fillStyle = color; X.textAlign = align; X.textBaseline = "middle"; X.fillText(s, x, y); X.restore(); }
+function letra(s, x, y, px, fill, borde = C.tinta, bw = 12, align = "center") {
+  X.save(); X.font = CB(px); X.textAlign = align; X.textBaseline = "middle"; X.lineJoin = "round";
+  X.strokeStyle = borde; X.lineWidth = bw; X.strokeText(s, x, y); X.fillStyle = fill; X.fillText(s, x, y); X.restore();
+}
+function flecha(x1, y1, x2, y2, col = C.linea, lw = 3, cab = 14) {
+  X.save(); X.strokeStyle = col; X.fillStyle = col; X.lineWidth = lw; X.beginPath(); X.moveTo(x1, y1); X.lineTo(x2, y2); X.stroke();
+  const a = Math.atan2(y2 - y1, x2 - x1); X.beginPath(); X.moveTo(x2, y2); X.lineTo(x2 - Math.cos(a - 0.4) * cab, y2 - Math.sin(a - 0.4) * cab); X.lineTo(x2 - Math.cos(a + 0.4) * cab, y2 - Math.sin(a + 0.4) * cab); X.closePath(); X.fill(); X.restore();
+}
+function cotaV(x, y0, y1, k, col = C.linea) {
+  if (k <= 0) return; const ym = (y0 + y1) / 2, h = (y1 - y0) / 2 * eout(k);
+  X.save(); X.strokeStyle = col; X.lineWidth = 3; X.beginPath(); X.moveTo(x - 16, y0); X.lineTo(x + 16, y0); X.moveTo(x - 16, y1); X.lineTo(x + 16, y1); X.globalAlpha = clamp(k * 3); X.stroke(); X.restore();
+  if (h > 14) { flecha(x, ym, x, ym - h, col, 3, 12); flecha(x, ym, x, ym + h, col, 3, 12); }
+}
+const hoja = document.createElement("canvas"); hoja.width = W + 200; hoja.height = H + 200;
+(function () {
+  const g = hoja.getContext("2d"); g.fillStyle = C.fondo; g.fillRect(0, 0, hoja.width, hoja.height);
+  for (let i = 0; i < 3000; i++) { const x = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * hoja.width, y = (Math.sin(i * 78.233) * 12345.678 % 1 + 1) % 1 * hoja.height; g.fillStyle = i % 2 ? "rgba(255,255,255,0.035)" : "rgba(0,0,0,0.05)"; g.fillRect(x, y, 3, 3); }
+  g.strokeStyle = "rgba(224,242,254,0.08)"; g.lineWidth = 2; for (let k = 0; k <= hoja.height; k += 40) { g.beginPath(); g.moveTo(0, k); g.lineTo(hoja.width, k); g.stroke(); } for (let k = 0; k <= hoja.width; k += 40) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, hoja.height); g.stroke(); }
+  g.strokeStyle = "rgba(224,242,254,0.16)"; g.lineWidth = 3; for (let k = 0; k <= hoja.height; k += 200) { g.beginPath(); g.moveTo(0, k); g.lineTo(hoja.width, k); g.stroke(); } for (let k = 0; k <= hoja.width; k += 200) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, hoja.height); g.stroke(); }
+})();
+function fondo(camX, camY) { const ox = ((camX % 200) + 200) % 200, oy = ((camY % 200) + 200) % 200; X.drawImage(hoja, -ox, -oy); }
+
+// ---------- iconos de línea ----------
+function icono(tipo, x, y, s = 1, col = C.linea) {
+  X.save(); X.translate(x, y); X.scale(s, s); X.strokeStyle = col; X.fillStyle = col; X.lineWidth = 4; X.lineJoin = "round"; X.lineCap = "round"; X.beginPath();
+  if (tipo === "nota") { X.moveTo(-14, 20); X.lineTo(-14, -26); X.lineTo(22, -34); X.lineTo(22, 12); X.moveTo(-14, -12); X.lineTo(22, -20); X.stroke(); X.beginPath(); X.ellipse(-22, 22, 10, 7, -0.3, 0, 7); X.fill(); X.beginPath(); X.ellipse(14, 14, 10, 7, -0.3, 0, 7); X.fill(); }
+  if (tipo === "disco") { X.arc(0, 0, 30, 0, 7); X.stroke(); X.beginPath(); X.arc(0, 0, 18, 0, 7); X.stroke(); X.beginPath(); X.arc(0, 0, 5, 0, 7); X.fill(); }
+  if (tipo === "micro") { X.roundRect(-12, -34, 24, 40, 12); X.stroke(); X.beginPath(); X.arc(0, -4, 22, 0.1, Math.PI - 0.1); X.stroke(); X.beginPath(); X.moveTo(0, 18); X.lineTo(0, 32); X.moveTo(-14, 32); X.lineTo(14, 32); X.stroke(); }
+  X.restore();
+}
+
+// ---------- la funda del single (plano en sección) con el disco que asoma ----------
+const G = { cx: 290, top: 760, bot: 1120, w: 330 };
+const LIQ0 = 772, LIQ1 = 1108, PAGO = 3000, PXE = (LIQ1 - LIQ0) / PAGO;
+const AUT = 0.25 * PAGO, DISCO = 0.8 * (PAGO - AUT), ART = PAGO - AUT - DISCO; // 750 · 1.800 · 450
+const CORTES = [
+  { d: "AUTORES Y EDITORIAL · ≈ 25 %", big: "−750 €", v: AUT, col: C.lila, ico: "nota", tn: () => T.cuarto - 0.1, tv: () => T.editorial, row: 440 },
+  { d: "DISCOGRÁFICA · ≈ 80 % DEL RESTO", big: "−1.800 €", v: DISCO, col: C.azul, ico: "disco", tn: () => T.disco - 0.1, tv: () => T.pasa, row: 590 },
+  { d: "AL ARTISTA · ≈ 20 % DEL RESTO", big: "450 €", v: ART, col: C.verde, ico: "micro", tn: () => T.artista2 - 0.1, tv: () => T.veinte, row: 740 },
+];
+let acu = 0; for (const c of CORTES) { c.y0 = LIQ0 + acu * PXE; acu += c.v; c.y1 = LIQ0 + acu * PXE; }
+function trazoFunda(inset = 0) { const x0 = G.cx - G.w / 2 + inset, y0 = G.top + inset; rr(x0, y0, G.w - 2 * inset, G.bot - G.top - 2 * inset, 10); }
+function rayado(y0, y1, col, k, xa = 0, xb = W) {
+  if (k <= 0) return; X.save(); X.beginPath(); X.rect(xa, y0, xb - xa, y1 - y0); X.clip();
+  X.globalAlpha = 0.86 * k; X.fillStyle = col; X.fillRect(xa, y0, xb - xa, y1 - y0);
+  X.globalAlpha = 0.35 * k; X.strokeStyle = "#fff"; X.lineWidth = 3; for (let x = xa - 600; x < xb; x += 18) { X.beginPath(); X.moveTo(x, y1); X.lineTo(x + Math.max(30, y1 - y0), y0); X.stroke(); } X.restore();
+}
+function disco(t, cx, cy, r) {
+  // disco de vinilo en línea de plano: surcos concéntricos y una marca radial que gira (movimiento, no luz)
+  X.save(); X.translate(cx, cy); X.fillStyle = "rgba(10,31,77,0.92)"; X.beginPath(); X.arc(0, 0, r, 0, 7); X.fill();
+  X.strokeStyle = C.linea; X.lineWidth = 5; X.stroke(); X.lineWidth = 2; X.globalAlpha = 0.55;
+  for (let rad = r - 14; rad > r * 0.38; rad -= 11) { X.beginPath(); X.arc(0, 0, rad, 0, 7); X.stroke(); }
+  X.globalAlpha = 1; X.rotate(t * 2.2);
+  X.beginPath(); X.arc(0, 0, r * 0.34, 0, 7); X.fillStyle = C.ambar; X.fill(); X.lineWidth = 4; X.strokeStyle = C.tinta; X.stroke();
+  X.lineWidth = 4; X.strokeStyle = C.linea; X.beginPath(); X.moveTo(r * 0.4, 0); X.lineTo(r - 8, 0); X.stroke();
+  texto("SINGLE", 0, -12, CB(20), C.tinta); texto("33 RPM", 0, 14, MO(800, 14), C.tinta);
+  X.beginPath(); X.arc(0, 0, 6, 0, 7); X.fillStyle = C.tinta; X.fill(); X.restore();
+}
+function funda(t, ks) {
+  disco(t, G.cx + 30, G.top + 4, 128);
+  X.save(); trazoFunda(7); X.clip();
+  X.fillStyle = C.oro; X.fillRect(0, G.top, W, G.bot - G.top);
+  // círculo impreso de la funda y rótulos (se tapan con las capas)
+  X.strokeStyle = "rgba(10,31,77,0.3)"; X.lineWidth = 4; X.beginPath(); X.arc(G.cx, 950, 120, 0, 7); X.stroke();
+  texto("TU CANCIÓN", G.cx, 860, CB(40), "rgba(10,31,77,0.45)");
+  texto("1 MILLÓN", G.cx, 950, CB(56), "rgba(10,31,77,0.35)");
+  texto("DE ESCUCHAS", G.cx, 1010, MO(800, 24), "rgba(10,31,77,0.35)");
+  CORTES.forEach((c, j) => rayado(c.y0, c.y1 + (j === 2 ? 30 : 0), c.col, ks[j]));
+  if (ks[2] > 0) texto("EL ARTISTA", G.cx, CORTES[2].y0 + 28, CB(32), C.tinta, "center", ks[2]);
+  X.restore();
+  X.save(); X.lineJoin = "round"; X.strokeStyle = C.linea; X.lineWidth = 7; trazoFunda(0); X.stroke();
+  X.lineWidth = 2; X.globalAlpha = 0.6; trazoFunda(14); X.stroke(); X.restore();
+  CORTES.forEach((c, j) => { if (ks[j] > 0 && j < 2) { X.save(); X.setLineDash([10, 8]); X.strokeStyle = C.linea; X.lineWidth = 3; X.globalAlpha = clamp(ks[j] * 2); X.beginPath(); X.moveTo(G.cx - G.w / 2 - 14, c.y1); X.lineTo(G.cx + G.w / 2 + 14, c.y1); X.stroke(); X.restore(); } });
+}
+// ondas de sonido que salen de la funda (movimiento)
+function ondas(t, x, y, k = 1) {
+  X.save(); X.strokeStyle = C.linea; X.lineWidth = 3;
+  for (let i = 0; i < 3; i++) { const ph = (t * 0.8 + i / 3) % 1; X.globalAlpha = 0.6 * Math.sin(ph * Math.PI) * k; X.beginPath(); X.arc(x, y, 30 + ph * 70, -0.6, 0.6); X.stroke(); }
+  X.restore();
+}
+
+// ---------- tique y sellos ----------
+function sello(s, x, y, rot, col, k, w = 410, px = 38) {
+  if (k <= 0) return; const e = lerp(1.9, 1, eout(k)); X.save(); X.translate(x, y); X.rotate(rot); X.scale(e, e); X.globalAlpha = clamp(k * 2.5);
+  rr(-w / 2, -40, w, 80, 10); X.fillStyle = "rgba(255,255,255,0.9)"; X.fill(); X.lineWidth = 7; X.strokeStyle = col; X.stroke();
+  texto(s, 0, 3, CB(px), col); X.restore();
+}
+function tique(t) {
+  const L = 640 * eio(prog(t, PUSH1 + 0.2, 1.1)); if (L <= 0) return;
+  const x0 = 48, w = 440, y0 = 610;
+  X.save(); rr(x0 - 20, y0 - 30, w + 40, 44, 14); X.fillStyle = "#1e293b"; X.fill(); X.lineWidth = 4; X.strokeStyle = C.linea; X.stroke(); X.restore();
+  X.save(); X.beginPath(); X.rect(x0, y0, w, L); X.clip();
+  X.fillStyle = "rgba(0,0,0,0.25)"; X.fillRect(x0 + 10, y0 + 10, w, 640);
+  X.fillStyle = C.papel; X.beginPath(); X.moveTo(x0, y0); X.lineTo(x0 + w, y0); X.lineTo(x0 + w, y0 + 628);
+  for (let k = 0; k <= 19; k++) X.lineTo(x0 + w - k * (w / 19), y0 + (k % 2 ? 640 : 628)); X.closePath(); X.fill();
+  const ink = "#111827", L1 = (a, v, y, col = ink) => texto(a.padEnd(26 - v.length) + v, x0 + 22, y0 + y, MO(700, 23), col, "left");
+  texto("TU CANCIÓN · 1 MILLÓN", x0 + w / 2, y0 + 44, MO(800, 25), ink);
+  texto("- - - - - - - - - - - - - -", x0 + w / 2, y0 + 80, MO(400, 23), "#64748b");
+  L1("PAGA LA APP", "3.000 €", 116);
+  L1("AUTORES/EDITORIAL", "−750 €", 158, "#6d28d9");
+  L1("DISCOGRÁFICA", "−1.800 €", 200, "#1d4ed8");
+  texto("= = = = = = = = = = = = = =", x0 + w / 2, y0 + 242, MO(400, 23), "#64748b");
+  texto("LE LLEGA AL ARTISTA", x0 + w / 2, y0 + 292, CB(34), ink);
+  const kv = eback(prog(t, PUSH1 + 0.9, 0.35), 2.2);
+  if (kv > 0) { X.save(); X.translate(x0 + w / 2, y0 + 388); X.scale(kv, kv); texto(eur0(ART), 0, 0, CB(112), "#15803d"); X.restore(); }
+  texto("≈ 0,00045 € por escucha", x0 + w / 2, y0 + 478, MO(800, 23), "#334155");
+  texto("antes de mánager e impuestos", x0 + w / 2, y0 + 512, MO(700, 20), "#475569");
+  texto("cálculo aproximado", x0 + w / 2, y0 + 540, MO(700, 20), "#475569");
+  X.restore();
+  sello("0,00045 € / ESCUCHA", x0 + w / 2 + 6, y0 + 606, 0.05, "#dc2626", prog(t, T.escucharla - 0.12, 0.3), 430, 32);
+}
+
+// ---------- plano A: la funda desmontada ----------
+function planoA(t) {
+  const kHook = 1 - eio(prog(t, T.s1 - 0.2, 0.5));
+  if (kHook > 0 && !P) {
+    X.save(); X.translate(0, -(1 - kHook) * 520); X.globalAlpha = clamp(kHook * 1.6);
+    const kb = 0.9 + 0.1 * eback(prog(t, 0, 0.35), 2.5);
+    X.save(); X.translate(W / 2, 350); X.scale(kb, kb); letra("1 MILLÓN DE ESCUCHAS", 0, 0, 70, "#fff", C.tinta, 13); X.restore();
+    const kc = (0.92 + 0.08 * eback(prog(t, 0.05, 0.4), 2.4)) * (1 + 0.12 * Math.sin(Math.PI * prog(t, T.cuatro - 0.1, 0.35)) + 0.12 * Math.sin(Math.PI * prog(t, T.cincuenta - 0.05, 0.35)));
+    X.save(); X.translate(W / 2, 468); X.rotate(-0.03); X.scale(kc, kc); letra("= 450 €", 0, 0, 140, C.ambar, C.tinta, 20); X.restore();
+    const kd = 0.9 + 0.1 * eback(prog(t, T.artista - 0.12, 0.35), 2.2);
+    { X.save(); X.translate(W / 2, 584); X.scale(kd, kd); letra("PARA EL ARTISTA", 0, 0, 62, "#fff", C.tinta, 11); X.restore(); }
+    X.restore();
+  }
+  const ks = CORTES.map((c) => eout(prog(t, c.tv() - 0.12, 0.45)));
+  funda(t, ks);
+  // ficha del gancho: 1.000.000 escuchas
+  const kp = P ? 1 : 1 - eio(prog(t, T.cuarto - 0.4, 0.4));
+  if (kp > 0) { X.save(); X.globalAlpha = kp;
+    cotaV(G.cx - G.w / 2 - 40, LIQ0, LIQ1, P ? 1 : 0.6 + 0.4 * prog(t, 0, 0.5));
+    const ke = P ? 1 : (0.9 + 0.1 * eback(prog(t, 0, 0.4), 2.2)) * (1 + 0.1 * Math.sin(Math.PI * prog(t, T.millon - 0.05, 0.3))), bob = Math.sin(t * 4) * 6;
+    X.save(); X.translate(760, 815 + bob); X.rotate(-0.04); X.scale(ke, ke);
+    rr(-200, -70, 400, 140, 16); X.fillStyle = "rgba(10,31,77,0.92)"; X.fill(); X.lineWidth = 5; X.strokeStyle = C.linea; X.stroke();
+    texto("▶ ESCUCHAS DE TU CANCIÓN", 0, -38, MO(800, 20), C.linea); texto("1.000.000", 0, 18, CB(66), C.ambar); X.restore();
+    flecha(556, 840, G.cx + G.w / 2 + 14, 840, C.linea, 4, 16);
+    if (!P) { const kq = eback(prog(t, T.artista - 0.1, 0.35), 2.4); if (kq > 0) { X.save(); X.translate(700, 928); X.scale(kq, kq); texto("→ ¿Y AL ARTISTA?", 0, 0, CB(38), "#fff"); X.restore(); } }
+    X.restore(); }
+  if (P) return;
+  // contador encima de la funda: PAGA LA PLATAFORMA 3.000 € → LE LLEGA AL ARTISTA 450 €
+  const kc = eout(prog(t, T.s1 - 0.1, 0.45));
+  if (kc > 0) {
+    let v = PAGO; v -= AUT * eio(prog(t, T.editorial - 0.1, 0.45)); v -= DISCO * eio(prog(t, T.veinte - 0.1, 0.45)); v = Math.max(v, ART);
+    let golpe = 0; for (const tt of [T.editorial, T.veinte]) { const u = t - (tt + 0.3); if (u > 0 && u < 0.3) golpe = Math.max(golpe, Math.sin(u / 0.3 * Math.PI)); }
+    const fin = t > T.veinte - 0.1, col = fin ? C.verde : (v < PAGO - 1 ? "#fff" : C.ambar);
+    const lab = t < T.editorial - 0.1 ? "PAGA LA PLATAFORMA" : (fin ? "LE LLEGA AL ARTISTA" : "QUEDA");
+    const kv = eback(prog(t, T.tres - 0.12, 0.35), 2.2);
+    X.save(); X.translate(G.cx + 6, 548 + (1 - kc) * 40); X.globalAlpha = kc;
+    texto(lab, 0, -54, MO(800, 26), C.linea);
+    const e = (1 + 0.08 * golpe + (fin ? 0.06 * eback(prog(t, T.veinte - 0.1, 0.35)) : 0)) * kv; if (e > 0) { X.scale(e, e); letra(eur0(v), 0, 14, 88, col, C.tinta, 14); }
+    X.restore();
+  }
+  // cotas y fichas de cada parte
+  CORTES.forEach((c, j) => {
+    const kn = prog(t, c.tn() - 0.12, 0.4), kv = eback(prog(t, c.tv() - 0.12, 0.35), 2.4);
+    if (kn <= 0) return;
+    const xc = G.cx + G.w / 2 + 30 + (j % 2) * 26; cotaV(xc, c.y0, c.y1 + (j === 2 ? 0 : 0), kn, c.col);
+    const ym = (c.y0 + c.y1) / 2, kl = eout(kn);
+    X.save(); X.setLineDash([8, 7]); X.strokeStyle = C.linea; X.lineWidth = 3; X.globalAlpha *= clamp(kn * 2); X.beginPath(); X.moveTo(xc + 8, ym); X.lineTo(lerp(xc + 8, 548, kl), lerp(ym, c.row, kl)); X.lineTo(lerp(xc + 8, 572, kl), lerp(ym, c.row, kl)); X.stroke(); X.restore();
+    X.save(); X.translate((1 - kl) * 120, 0); X.globalAlpha *= clamp(kn * 2.5);
+    rr(572, c.row - 58, 470, 116, 14); X.fillStyle = "rgba(10,31,77,0.9)"; X.fill(); X.lineWidth = 4; X.strokeStyle = c.col; X.stroke();
+    icono(c.ico, 626, c.row + 2, 1.0, c.col);
+    texto(c.d, 680, c.row - 28, MO(800, 19), C.linea, "left");
+    if (kv > 0) { X.save(); X.translate(680, c.row + 24); X.scale(kv, kv); texto(c.big, 0, 0, CB(52), c.col, "left"); X.restore(); }
+    X.restore();
+  });
+  sello("SOLO EL 15 %", 800, 868, -0.06, "#15803d", prog(t, T.ciento - 0.1, 0.3), 360, 40);
+}
+
+// ---------- plano P: tique + el café ----------
+const TZ = { cx: 735, top: 770, bot: 1100, wt: 250, wb: 196 };
+function trazoTaza(inset = 0) { const { cx, top, bot, wt, wb } = TZ; X.beginPath(); X.moveTo(cx - wt / 2 + inset, top); X.lineTo(cx + wt / 2 - inset, top); X.lineTo(cx + wb / 2 - inset, bot - inset - 26); X.quadraticCurveTo(cx + wb / 2 - inset, bot - inset, cx + wb / 2 - 26, bot - inset); X.lineTo(cx - wb / 2 + 26, bot - inset); X.quadraticCurveTo(cx - wb / 2 + inset, bot - inset, cx - wb / 2 + inset, bot - inset - 26); X.closePath(); }
+function taza(t, lleno) {
+  // asa
+  X.save(); X.strokeStyle = C.linea; X.lineWidth = 7; X.beginPath(); X.arc(TZ.cx + TZ.wt / 2 - 4, 900, 56, -1.25, 1.25); X.stroke(); X.lineWidth = 2; X.globalAlpha = 0.6; X.beginPath(); X.arc(TZ.cx + TZ.wt / 2 - 4, 900, 42, -1.2, 1.2); X.stroke(); X.restore();
+  // café que sube (rayado marrón) según las escuchas
+  X.save(); trazoTaza(7); X.clip(); X.fillStyle = "rgba(248,250,252,0.95)"; X.fillRect(0, TZ.top, W, TZ.bot - TZ.top);
+  const ytop = lerp(TZ.bot - 8, TZ.top + 30, lleno); rayado(ytop, TZ.bot, C.cafe, 1, TZ.cx - TZ.wt / 2, TZ.cx + TZ.wt / 2);
+  X.strokeStyle = "rgba(254,243,199,0.9)"; X.lineWidth = 4; X.beginPath(); for (let x = TZ.cx - TZ.wt / 2; x <= TZ.cx + TZ.wt / 2; x += 8) { const yy = ytop + Math.sin(x * 0.05 + t * 4) * 4; x === TZ.cx - TZ.wt / 2 ? X.moveTo(x, yy) : X.lineTo(x, yy); } X.stroke();
+  texto("1,50 €", TZ.cx, 900, CB(52), lleno > 0.55 ? "#fff" : C.tinta);
+  texto("UN CAFÉ", TZ.cx, 952, MO(800, 22), lleno > 0.4 ? "#fff" : C.tinta);
+  X.restore();
+  X.save(); X.lineJoin = "round"; X.strokeStyle = C.linea; X.lineWidth = 7; trazoTaza(0); X.stroke(); X.lineWidth = 2; X.globalAlpha = 0.6; trazoTaza(14); X.stroke(); X.restore();
+  // plato
+  X.save(); X.strokeStyle = C.linea; X.lineWidth = 6; X.beginPath(); X.ellipse(TZ.cx, TZ.bot + 10, 170, 20, 0, 0, 7); X.stroke(); X.restore();
+  // vapor (movimiento)
+  X.save(); X.strokeStyle = C.linea; X.lineWidth = 4; X.lineCap = "round";
+  for (let i = 0; i < 3; i++) { const ph = (t * 0.7 + i / 3) % 1; X.globalAlpha = Math.sin(ph * Math.PI) * 0.8 * lleno; const bx = TZ.cx - 60 + i * 60, by = TZ.top - 30 - ph * 60; X.beginPath(); X.moveTo(bx, by + 40); X.bezierCurveTo(bx - 18, by + 24, bx + 18, by + 10, bx, by - 8); X.stroke(); }
+  X.restore();
+  cotaV(TZ.cx - TZ.wt / 2 - 34, TZ.top, TZ.bot, 1);
+}
+function planoP(t) {
+  const k0 = eout(prog(t, PUSH1 + 0.1, 0.5));
+  texto("PARA PAGARLE UN CAFÉ…", W / 2, 352, CB(60), "#fff", "center", k0);
+  const kn = prog(t, T.escucharla - 0.1, T.tres2 + 0.25 - T.escucharla), n = Math.ceil(3334 * eio(kn));
+  if (kn > 0) {
+    const pop = t > T.tres2 + 0.1 ? eback(prog(t, T.tres2 + 0.1, 0.3), 2.6) : 0; const e = 1 + 0.08 * Math.sin(Math.PI * clamp(pop));
+    X.save(); X.translate(W / 2, 470); X.rotate(-0.03); X.scale(e, e); letra(mil(n), -150, 0, 130, C.ambar, C.tinta, 18); X.restore();
+    texto("ESCUCHAS", W / 2 + 270, 476, CB(54), "#fff", "center", clamp(kn * 4));
+  }
+  tique(t);
+  taza(t, clamp(n / 3334));
+  texto("Café de ejemplo: 1,50 € · 450 € ÷ 1.000.000 = 0,00045 € por escucha · 1,50 ÷ 0,00045 ≈ 3.334", W / 2, 1404, MO(700, 17), "rgba(224,242,254,0.75)");
+  texto("Si además compone la canción, cobra parte de los derechos de autor (vía su editorial)", W / 2, 1428, MO(400, 16), "rgba(224,242,254,0.7)");
+}
+
+// ---------- plano B: ¿poco o justo? + el próximo ----------
+function surtidor(x, y, s, k, t) {
+  if (k <= 0) return; X.save(); X.translate(x, y); X.scale(s * eout(k), s * eout(k)); X.globalAlpha = clamp(k * 2); X.strokeStyle = C.linea; X.lineWidth = 5; X.lineJoin = "round"; X.lineCap = "round";
+  rr(-60, -110, 120, 220, 12); X.stroke(); rr(-40, -86, 80, 52, 6); X.stroke();
+  X.lineWidth = 3; X.beginPath(); X.moveTo(-26, -66); X.lineTo(26, -66); X.moveTo(-26, -52); X.lineTo(10, -52); X.stroke(); X.lineWidth = 5;
+  X.beginPath(); X.moveTo(-74, 110); X.lineTo(74, 110); X.stroke();
+  X.beginPath(); X.moveTo(60, -40); X.bezierCurveTo(110, -40, 110, 40, 92, 60); X.stroke();
+  X.save(); X.translate(92, 60); X.rotate(0.4 + Math.sin(t * 2) * 0.06); rr(-10, -4, 22, 44, 6); X.stroke(); X.restore();
+  const ph = (t * 1.2) % 1; X.globalAlpha = clamp(k * 2) * Math.sin(ph * Math.PI); X.fillStyle = C.ambar; X.beginPath(); X.ellipse(104, 112 + ph * 40, 6, 9, 0, 0, 7); X.fill();
+  X.restore();
+}
+function boton(x, y, num, txt, col, k, t, t0) {
+  if (k <= 0) return; const pulso = 1 + 0.04 * Math.sin(Math.max(0, t - t0) * 6);
+  X.save(); X.translate(x, y); X.scale(k * pulso, k * pulso);
+  rr(-215 + 10, -78 + 12, 430, 156, 30); X.fillStyle = "rgba(0,0,0,0.35)"; X.fill();
+  rr(-215, -78, 430, 156, 30); X.fillStyle = "rgba(10,31,77,0.96)"; X.fill(); X.lineWidth = 9; X.strokeStyle = col; X.stroke();
+  X.beginPath(); X.arc(-140, 0, 46, 0, 7); X.fillStyle = col; X.fill(); texto(num, -140, 4, CB(60), C.tinta);
+  texto(txt, 40, 4, CB(64), col); X.restore();
+}
+function planoB(t) {
+  const k1 = eback(prog(t, T.poco - 0.25, 0.35), 2);
+  if (k1 > 0) { X.save(); X.translate(W / 2, 352); X.scale(k1, k1); letra("¿POCO O JUSTO?", 0, 0, 88, "#fff", C.tinta, 15); X.restore(); }
+  texto("COMENTA 1 O 2", W / 2, 452, MO(800, 34), C.linea, "center", eout(prog(t, T.comenta - 0.1, 0.3)));
+  boton(290, 580, "1", "POCO", C.rojo, eback(prog(t, T.poco - 0.12, 0.35), 2.4), t, T.uno);
+  boton(790, 580, "2", "JUSTO", C.verde, eback(prog(t, T.justo - 0.12, 0.35), 2.4), t, T.dos);
+  const kc = eout(prog(t, T.proximo - 0.25, 0.4));
+  if (kc > 0) { X.save(); X.globalAlpha = kc; X.translate(0, (1 - kc) * 40);
+    rr(40, 710, 1000, 270, 18); X.fillStyle = "rgba(10,31,77,0.94)"; X.fill(); X.lineWidth = 5; X.strokeStyle = C.linea; X.stroke();
+    texto("Y EL PRÓXIMO, EL #5:", 620, 754, MO(800, 28), C.ambar);
+    texto("¿CUÁNTO SE LLEVA", 620, 812, CB(44), "#fff", "center", eout(prog(t, T.proximo, 0.35)));
+    texto("LA GASOLINERA", 620, 870, CB(44), "#fff", "center", eout(prog(t, T.gasolinera - 0.15, 0.35))); texto("DE TU LLENO?", 620, 928, CB(44), C.ambar, "center", eout(prog(t, T.lleno - 0.2, 0.35))); X.restore();
+    surtidor(165, 850, 0.82, prog(t, T.gasolinera - 0.25, 0.6), t); }
+}
+
+// ---------- subtítulos (rótulo de plano) ----------
+function subtitulos(t) {
+  if (P) return; let si = S.findIndex((s, k) => t >= s.start - 0.05 && (k === S.length - 1 || t < S[k + 1].start - 0.05)); if (si < 0) return;
+  const ws = S[si].words; let wi = ws.findIndex((w, k) => t >= w.start - 0.03 && (k === ws.length - 1 || t < ws[k + 1].start - 0.03)); if (wi < 0) wi = 0;
+  const trozos = []; let cur = [];
+  ws.forEach((w, k) => { const len = cur.map((x) => ws[x].w).join(" ").length; if (cur.length && len + w.w.length > 22) { trozos.push(cur); cur = []; } cur.push(k); }); if (cur.length) trozos.push(cur);
+  const tr = trozos.find((g) => g.includes(wi)) || trozos[0];
+  X.font = CB(48); const partes = tr.map((k) => ws[k].w.toUpperCase()); const sp = 24;
+  const anchos = partes.map((p) => X.measureText(p).width), total = anchos.reduce((a, b) => a + b, 0) + sp * (partes.length - 1);
+  const y = 1322, bw = Math.max(520, total + 80);
+  X.save(); X.translate(W / 2, y);
+  rr(-bw / 2, -58, bw, 112, 8); X.fillStyle = "rgba(10,31,77,0.95)"; X.fill(); X.lineWidth = 4; X.strokeStyle = C.linea; X.stroke();
+  X.strokeStyle = "rgba(224,242,254,0.5)"; X.lineWidth = 2; for (const sx of [-1, 1]) { X.beginPath(); X.moveTo(sx * (bw / 2 + 14), -40); X.lineTo(sx * (bw / 2 + 14), 36); X.stroke(); }
+  let x = -total / 2; partes.forEach((p, j) => { const k = tr[j]; const act = k === wi; const pas = k < wi;
+    X.textAlign = "left"; X.textBaseline = "middle"; X.font = CB(48); X.fillStyle = act ? C.ambar : pas ? "#fff" : "rgba(255,255,255,0.4)";
+    const e = act ? 1 + 0.07 * (1 - prog(t, ws[k].start, 0.15)) : 1; X.save(); X.translate(x + anchos[j] / 2, -2); X.scale(e, e); X.fillText(p, -anchos[j] / 2, 0); X.restore(); x += anchos[j] + sp; });
+  X.restore();
+}
+
+function renderAt(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1;
+  const k1 = P ? 0 : eio(prog(t, PUSH1, 1.0)), k2 = P ? 0 : eio(prog(t, PUSH2, 0.9));
+  const camX = (k1 + k2) * W, camY = Math.sin(t * 0.35) * 18;
+  fondo(camX, camY);
+  if (P) { X.save(); X.translate(130, 480); X.scale(1.12, 1.12); X.translate(-150, -380); planoA(0.9); X.restore(); }
+  else {
+    if (k1 < 1) { X.save(); X.translate(-camX, 0); planoA(t);
+      texto("CÁLCULO APROXIMADO · ≈ 0,003 € por escucha (TuneCore y Ditto 2026: 0,003–0,005 $; varía por país y cuenta)", W / 2, 1404, MO(700, 16), "rgba(224,242,254,0.75)");
+      texto("reparto grabación/edición ≈ 75/25 (IPO, R. Unido) · regalía del artista 15–30 % (BPI) · educativo", W / 2, 1428, MO(400, 16), "rgba(224,242,254,0.7)");
+      X.restore(); }
+    if (k1 > 0 && k2 < 1) { X.save(); X.translate(W - camX, 0); planoP(t); X.restore(); }
+    if (k2 > 0) { X.save(); X.translate(2 * W - camX, 0); planoB(t); X.restore(); }
+  }
+  if (!P) { X.save(); X.translate(W / 2, 236); rr(-330, -40, 660, 80, 6); X.fillStyle = "rgba(10,31,77,0.95)"; X.fill(); X.lineWidth = 4; X.strokeStyle = C.linea; X.stroke();
+    rr(-320, -30, 640, 60, 4); X.lineWidth = 2; X.stroke(); X.beginPath(); X.moveTo(190, -30); X.lineTo(190, 30); X.stroke();
+    texto("¿CUÁNTO SE LLEVA…?", -66, 3, MO(800, 34), "#fff"); texto("#4", 255, 3, CB(36), C.ambar); X.restore(); }
+
+  // --- LISTO (modelado 'plano_tecnico'; accesorio NUEVO: auriculares) ---
+  const o = { x: 920, y: 1252, s: 0.62, t, estilo: "plano_tecnico", expr: "normal", pose: "reposo", mira: [-0.6, -0.2], acc: [], accK: {} };
+  if (t < T.s1) { o.x = 955; o.y = 1252; o.s = 0.74; o.acc = ["auriculares"];
+    if (t < T.cuatro - 0.1) { o.anim = "rebote"; o.animT = t + 0.3; o.pose = "brazosAbiertos"; o.expr = "sorpresa"; }
+    else { o.anim = "temblor"; o.animT = t - T.cuatro + 0.1; o.pose = "brazosAbiertos"; o.expr = "sorpresa"; } }
+  else if (t < T.s2) { o.acc = ["auriculares"]; o.accK.auriculares = 1 - prog(t, T.s1, 0.35);
+    if (t < T.tres - 0.1) { o.pose = "piensa"; o.expr = "idea"; }
+    else { o.pose = "senalaIzq"; o.expr = "feliz"; o.mira = [-0.8, -0.6]; o.anim = "salto"; o.animT = t - T.tres + 0.1; } }
+  else if (t < T.s3) { o.pose = "senalaIzq"; o.expr = "normal"; o.mira = [-0.8, -0.7]; }
+  else if (t < PUSH1) {
+    if (t < T.disco - 0.1) { o.pose = "manosCadera"; o.expr = "preocupado"; }
+    else if (t < T.veinte - 0.15) { o.pose = "brazosCruzados"; o.expr = "preocupado"; o.anim = "temblor"; o.animT = t - T.disco + 0.1; }
+    else { o.anim = "desinfla"; o.animT = t - T.veinte + 0.15; o.expr = "preocupado"; } }
+  else if (t < PUSH2) { o.x = 965; o.s = 0.62;
+    if (t < T.escucharla - 0.1) { o.pose = "piensa"; o.expr = "idea"; }
+    else if (t < T.tres2 - 0.1) { o.pose = "moneda"; o.expr = "preocupado"; o.anim = "temblor"; o.animT = t - T.escucharla; }
+    else { o.anim = "salto"; o.animT = t - T.tres2 + 0.1; o.pose = "brazosAbiertos"; o.expr = "sorpresa"; } }
+  else if (t < T.poco + 0.2) { o.x = 900; o.s = 0.66; o.anim = "salto"; o.animT = t - PUSH2; o.pose = "senalaIzq"; o.expr = "idea"; o.mira = [-0.7, -0.6]; }
+  else { o.x = 935; o.s = 0.68;
+    if (t < T.proximo) { o.pose = "senalaIzq"; o.expr = "feliz"; o.mira = [-0.7, -0.6]; }
+    else if (t < T.proximo + 0.9) { o.anim = "giro"; o.animT = t - T.proximo; o.pose = "saludo"; o.expr = "feliz"; }
+    else { o.pose = "pulgar"; o.expr = "guino"; o.acc = ["auriculares"]; o.accK.auriculares = prog(t, T.proximo + 0.9, 0.35); } }
+  if (P) { o.anim = null; o.x = 800; o.y = 1600; o.s = 1.0; o.pose = "brazosAbiertos"; o.expr = "sorpresa"; o.mira = [-0.6, -0.3]; o.acc = ["auriculares"]; o.accK = {}; }
+  Listo2D.dibujar(X, o);
+  if (!P) { const ks = prog(t, FIN - 1.15, 0.35); if (ks > 0) { const press = prog(t, FIN - 0.45, 0.12) * (1 - prog(t, FIN - 0.2, 0.15));
+    X.save(); X.translate(430, 1205); const e = eback(ks, 2) * (1 - 0.08 * press); X.scale(e, e); rr(-200, -50, 400, 100, 50); X.fillStyle = C.linea; X.fill(); X.lineWidth = 6; X.strokeStyle = C.tinta; X.stroke();
+    texto("+ SEGUIR", 0, 3, CB(46), C.tinta); X.restore(); } }
+  subtitulos(t);
+  if (!P) texto("@eleurolisto", W / 2, 1470, CB(30), "rgba(224,242,254,0.65)");
+}
+window.DURACION = DUR;
+window.renderAt = renderAt;
+Promise.all([document.fonts.load('40px "Archivo Black"'), document.fonts.load("800 30px JBM"), document.fonts.load("700 30px JBM"), document.fonts.load("400 20px JBM")]).then(() => document.fonts.ready).then(() => { renderAt(0); window.listo = true; });
+</script></body></html>
