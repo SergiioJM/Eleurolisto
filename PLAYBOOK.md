@@ -273,6 +273,7 @@ Decisión de Sergio (16-nov): revisar noticias por la mañana (España y Europa:
 
 ## Revisión semanal (domingos 11:13, tarea aparte — Sergio, 17-nov)
 Cada domingo: métricas de los 7 días (Instagram con `vidiq_instagram_my_post_analytics` y `vidiq_instagram_my_account_analytics` —`owner_insights` ya no existe—, TikTok con `vidiq_tiktok_profile_videos`; 15 créditos reservados, ver reglas del 6-dic), mejores y peores reels y por qué, aprendizajes en `content/aprendizajes.md`, plan de la semana en `content/plan_semanal.md` (un tema por hueco + 1 experimento) y estado de créditos. Informe corto en su conversación + correo a eleurolisto@gmail.com. **La tarea nocturna usa `content/plan_semanal.md` como guía** (puede cambiarlo si sale algo viral o una noticia importante).
+- **Sin créditos de vidIQ no hay plan B gratis (revisión del 13-dic)**: las páginas públicas de TikTok devuelven «robots_disallowed» al lector web y instagram.com está bloqueado desde aquí; no se reintenta. Por eso la reserva de 15 créditos por domingo no se toca: dos revisiones seguidas (6 y 13-dic) se quedaron sin un solo dato de 13 reels.
 
 ## Proactividad e insistencia (Sergio: "sé muy proactivo, creativo e insistente")
 - **Pendientes:** todo lo que mandes a aprobar va a `content/pendientes.md` (qué es, en qué conversación está —"Reels nocturnos del <día>" o "Noticias del <día> <mañana/tarde>"—, hora límite) y se borra al aprobarse, rechazarse o caducar.

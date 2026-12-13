@@ -1033,7 +1033,8 @@
     "comp": null,
     "guard": null,
     "nota": "sin medir: vidIQ a 0 créditos hasta el 15-dic"
-   }
+   },
+   "duracion_exp": "normal"
   },
   {
    "id": "2026-12-08_1900_hacienda_cesta",
