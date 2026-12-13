@@ -2,6 +2,7 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
+| Reel mar 15-dic 19:00 «¿Cuánto se lleva…?» #4 (el artista de tu canción), con o sin portada · uploadId con portada 4a2c559f-f88e-462c-afd8-93311fcaa301 · sin portada 21766faa-29e3-4e3f-9f9a-c1ccc138248b | Reels nocturnos del 13-dic | 13-dic ~21:35 | 15-dic 19:00 (tarde: hasta las 22:00) | — |
 
 Nota 10-dic: el carrusel de la Fed salió en IG y TikTok (en IG vidIQ dio un falso «blocked/rejected»; Sergio lo vio en el perfil). Si el reel de las 19:00 da el mismo error en IG, comprobar con Sergio antes de reintentar.
 

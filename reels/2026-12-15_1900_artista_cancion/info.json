@@ -36,7 +36,7 @@
  ],
  "listo": "Listo 'plano_tecnico' con accesorio NUEVO «auriculares» (diadema genérica sin marca, copas verdes, dos notas que suben por movimiento): fotograma 0 sorprendido con brazos abiertos y auriculares (rebote) → tiembla con «cuatrocientos» → se le van los auriculares y piensa con la plataforma → salto señalando el contador con «tres mil» → señala las fichas → en jarras preocupado con la discográfica → brazos cruzados y tiembla → se desinfla con «veinte por ciento» → piensa con el café → enseña la moneda y tiembla mientras suben las escuchas → salto sorprendido con «tres mil veces» → salto al CTA → giro con «el próximo» → firma con guiño, mano redonda en alto y los auriculares de vuelta → pulsa + SEGUIR.",
  "musica": "chill 100 bpm, seed 415, baja (mezclar de audio.py)",
- "mezcla": "sonido.py: música y efectos (Mixkit vía video-shotcraft) + voice.wav con amix y loudnorm −14 LUFS",
+ "mezcla": "sonido.py: música y efectos (Mixkit vía video-shotcraft) + voice.wav con amix y loudnorm −14 LUFS (medido −14,6)",
  "duracion": 26.5,
  "duracion_exp": "normal",
  "cta": "A · «¿Poco o justo? Comenta 1 o 2» (botones 1 · POCO / 2 · JUSTO)",
@@ -49,5 +49,11 @@
   "#eleurolisto"
  ],
  "portada": "portada/portada.jpg (plantilla de la serie: kicker «¿CUÁNTO SE LLEVA…? #4», «¿Cuánto se lleva el ARTISTA?», funda con el disco, ficha 1.000.000, Listo sorprendido con auriculares, etiqueta «1 millón = 450 €»)",
- "estado": "PENDIENTE de aprobación (enviado el 13-dic por la noche)"
+ "estado": "PENDIENTE de aprobación (enviado el 13-dic por la noche)",
+ "vidiq": {
+  "uploadId_portada": "4a2c559f-f88e-462c-afd8-93311fcaa301",
+  "uploadId_sin_portada": "21766faa-29e3-4e3f-9f9a-c1ccc138248b",
+  "commit": "7f028393c0c8451285846794f5fbc4314b5910c1"
+ },
+ "brillo": "54x96 gris: 58,6–92,0, salto máximo 5,24 entre fotogramas (fotograma 608, empuje al CTA)"
 }
