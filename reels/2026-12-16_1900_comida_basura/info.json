@@ -49,5 +49,14 @@
  "mezcla": "sonido.py: audio.mezclar (música lofi 96 bpm baja + 59 efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,3 medido)",
  "brillo": "54x96 gris: 53,9–106,6 en todo el vídeo, salto máximo entre fotogramas 4,53 (< 8)",
  "portada": "portada/portada.jpg (kicker «¿X O LA BOLSA? #5», «2.800 € a la basura» con la cifra en ámbar, «Lo que tira una casa en 10 años», etiquetas «24 kg por persona y año» y «Letras: ≈ 3.200 €», Listo sorprendido con el plátano pocho); video_portada.mp4 la lleva en el fotograma 0",
- "estado": "ENVIADO a aprobar (14-dic noche)"
+ "estado": "ENVIADO a aprobar (14-dic noche)",
+ "vidiq": {
+  "con_portada": {
+   "uploadId": "d430e2de-8934-4a4e-b265-60a105e421b6"
+  },
+  "sin_portada": {
+   "uploadId": "1a82cc95-d277-4f24-880f-2f1842178fbd"
+  },
+  "sha": "4e2f7ec3b4177248ba4b95be7949b345be24062b"
+ }
 }
