@@ -1257,6 +1257,43 @@
     "guard": null,
     "nota": "sin medir; vidIQ lo dio por entregado sin enlace (13-dic ~19:00): mirar si está en el perfil público"
    }
+  },
+  {
+   "id": "2026-12-14_1900_amortizar_o_invertir",
+   "fecha": "2026-12-14",
+   "hora": "19:00",
+   "tema": "Polémica #4: ¿amortizar hipoteca o invertir? (10.000 €: amortizar al 4,06 % ≈ 14.894 € vs invertir al 7 % ≈ 17.760 € tras impuestos; euríbor nov 3,314 %)",
+   "pilar": "Inversión",
+   "look": "Terminal de bolsa",
+   "voz": "local v1",
+   "dur": 30.9,
+   "duracion_exp": "normal",
+   "gancho": "Tienes 10.000 € ahorrados: ¿hipoteca o bolsa?",
+   "serie": "Polémica",
+   "cta": "1o2",
+   "portada": true,
+   "ig": {
+    "code": "Dg8CwJUhqmw",
+    "mediaId": "18480789778137697",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: publicado el 14-dic ~18:58"
+   },
+   "tt": {
+    "id": "7719220499003231521",
+    "post_vidiq": "6e0df0f0-934c-4cad-8c5f-f91e5c9de32d",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: publicado el 14-dic ~18:59"
+   }
   }
  ],
  "posts": [
