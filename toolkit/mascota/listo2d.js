@@ -14,9 +14,9 @@
 //            'tropical' (R8 neón tropical / mundo abierto al atardecer: contorno grueso de cómic, reflejo rosa)
 //   estilo += 'comic' (contorno grueso + trama), 'papel' (recortable con sombra), 'plano_tecnico' (líneas de plano), 'vaporwave'
 //   pegatina = { color: '#fff', grosor: 10 } añade contorno de pegatina a CUALQUIER estilo (ideal sobre vídeo real)
-//   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov)|'brindis' (10-dic) con animT = s desde que empieza
+//   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov)|'brindis' (10-dic)|'asco' (16-dic) con animT = s desde que empieza
 //   dx, dy, sqx, sqy, rot = transformación manual (squash & stretch)
-//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic)]
+//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic),'platano' (16-dic)]
 //   modo   = 'vacilon' | 'rico' | 'millonario' | 'arruinado' (atajos de acc). accK = { gafas: 0..1 } anima la entrada.
 //   Listo2D.pixel(ctx, {…, px}) = versión pixel art (R6). En 3D: toolkit/mascota/listo3d.js (toon, plastilina, lowpoly).
 // Identidad (no cambiar en ningún estilo): silueta de bombilla, € verde, ojos grandes, casquillo de rosca, zapatillas verdes.
@@ -78,7 +78,7 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas', 'mancuerna', 'llave', 'auriculares'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
@@ -237,6 +237,21 @@
         if (!LINEA()) { c.fillStyle = 'rgba(255,255,255,.22)'; c.fillRect(sg * 52 - 8, -34, 6, 66); }
       }
       if (!LINEA()) { c.fillStyle = '#F59E0B'; c.font = '800 20px Poppins, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('10', -52, 0); c.fillText('10', 52, 0); }
+      c.restore();
+    }
+    if (ACC.has('platano')) { // NUEVO 16-dic: plátano pocho genérico (sin pegatina de marca) con motas marrones; la mano redonda lo sujeta por el tallo; se mece (movimiento, no luz). Desperdicio de comida, la compra, la nevera
+      const k = kA('platano'); c.save(); c.globalAlpha *= k; c.translate(hx + 2, hy - 2); c.rotate(-0.35 + Math.sin(t * 2.8) * 0.1); c.scale(0.5 + 0.5 * k, 0.5 + 0.5 * k);
+      const LC = LINEA() ? (ST.borde || '#4ADE80') : '#5b3a12';
+      c.beginPath(); c.roundRect(-7, -30, 14, 26, 4); relleno(c, '#6b4f1d'); contorno(c, LC, 3.5);
+      const pl = () => { c.beginPath(); c.moveTo(-6, -6); c.bezierCurveTo(-60, 20, -64, 96, -10, 132); c.bezierCurveTo(-2, 138, 8, 132, 4, 122); c.bezierCurveTo(-30, 92, -26, 30, 10, -2); c.closePath(); };
+      pl(); relleno(c, '#facc15'); contorno(c, LC, 4);
+      if (!LINEA()) {
+        c.save(); pl(); c.clip(); c.fillStyle = 'rgba(180,120,20,.35)'; c.beginPath(); c.ellipse(-36, 70, 10, 60, 0.15, 0, 7); c.fill();
+        c.fillStyle = '#7c4a12'; for (const [mx, my, mr] of [[-30, 30, 6], [-40, 62, 8], [-24, 84, 5], [-30, 108, 7], [-14, 50, 4], [-12, 118, 4]]) { c.beginPath(); c.ellipse(mx, my, mr, mr * 0.8, 0.4, 0, 7); c.fill(); }
+        c.restore();
+        c.fillStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.ellipse(-44, 46, 4, 14, 0.3, 0, 7); c.fill();
+      }
+      c.beginPath(); c.arc(-6, 128, 5, 0, 7); relleno(c, '#3f2a10');
       c.restore();
     }
     if (ACC.has('llave')) { // NUEVO 14-dic: llave de casa genérica con llavero de casita (hipoteca, vivienda, alquiler); la mano redonda la sujeta por la anilla; se mece (movimiento, no luz)
@@ -555,6 +570,11 @@
       else if (u < 1.1) { const k = (u - 0.5) / 0.6; T.rot = 0.14 * (1 - ease(k)) + Math.sin(k * 26) * 0.05 * Math.exp(-3 * k); T.dx = 26 * (1 - ease(k)); T.dy = -70 * (1 - ease(k)); pose = 'pulgar'; }
       else pose = 'pulgar';
       expr = u < 0.5 ? 'feliz' : 'guino'; }
+    else if (nombre === 'asco') { // NUEVO 16-dic: se echa hacia atrás con un escalofrío (algo pocho, caducado o que huele mal) y vuelve; el brazo estirado aleja lo que sujeta
+      if (u < 0.14) { const k = u / 0.14; sq(0.1 * Math.sin(k * Math.PI / 2)); pose = 'reposo'; expr = 'sorpresa'; }
+      else if (u < 0.95) { const k = ease((u - 0.14) / 0.3), d = Math.exp(-3.5 * (u - 0.14)); T.rot = -0.17 * k; T.dx = -46 * k + Math.sin(u * 62) * 6 * d; T.sqx = 1 - 0.08 * k; T.sqy = 1 + 0.05 * k; pose = 'senala'; expr = 'preocupado'; }
+      else if (u < 1.35) { const k = ease((u - 0.95) / 0.4); T.rot = -0.17 * (1 - k); T.dx = -46 * (1 - k); T.sqx = 1 - 0.08 * (1 - k); T.sqy = 1 + 0.05 * (1 - k); pose = 'senala'; expr = 'preocupado'; }
+      else { pose = 'senala'; expr = 'preocupado'; } }
     else if (nombre === 'asoma') { const k = ease(u / 0.5); T.dx = (1 - k) * -420; T.rot = (1 - k) * -0.5; pose = 'saludo'; expr = 'guino'; }
     return { trans: T, pose, expr };
   }
@@ -572,5 +592,5 @@
     c.save(); c.imageSmoothingEnabled = false; c.drawImage(off, x - W * px / 2 + ox, y - (H - Math.ceil(60 * s / px)) * px + oy, W * px, H * px); c.restore();
   }
 
-  window.Listo2D = { dibujar, pixel, anim, POSES, ESTILOS: Object.keys(ESTILOS).concat(['pixel']), MODOS, ACCESORIOS, ANIMACIONES: ['entrada', 'salto', 'giro', 'baile', 'temblor', 'cohete', 'desinfla', 'rebote', 'asoma', 'mirarAtras', 'sellazo', 'brindis'] };
+  window.Listo2D = { dibujar, pixel, anim, POSES, ESTILOS: Object.keys(ESTILOS).concat(['pixel']), MODOS, ACCESORIOS, ANIMACIONES: ['entrada', 'salto', 'giro', 'baile', 'temblor', 'cohete', 'desinfla', 'rebote', 'asoma', 'mirarAtras', 'sellazo', 'brindis', 'asco'] };
 })();

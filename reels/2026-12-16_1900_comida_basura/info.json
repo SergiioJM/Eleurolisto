@@ -1,0 +1,53 @@
+{
+ "fecha": "2026-12-16",
+ "hora": "19:00",
+ "titulo": "«¿X o la bolsa?» #5: ¿Cuánto dinero tiras a la basura? (comida tirada → Letras del Tesoro → inflación)",
+ "serie": "¿X o la bolsa? #5",
+ "pilar": "Inversión (coste de oportunidad, renta fija) + temporada (Navidad, pico de desperdicio) — comparación: Letras del Tesoro e inflación, sin S&P 500 ni índice",
+ "look": "R3 · Ilustración plana en plano de corte (plantilla de la serie): decorado NUEVO «TU COCINA» (azulejos, nevera abierta con 10 alimentos genéricos y 8 marcas rojas «sin usar», báscula de cocina 0 → 24 KG, cubo de pedal en sección que se llena de comida y de 10 billetes, pantalla «A LA BASURA» 0 → 70 → 280 → 2.800 €, mosca que ronda el cubo); silo de la serie con rótulo «LETRAS DEL TESORO» (azul) 2.800 → ≈ 3.200 €; tarjeta de barras Letras 3,07 % vs inflación ≈ 4 % con sello «NI ESO LE GANA» y cierre «LO QUE NO TIRAS… …NO LO PIERDES»",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla reels/2026-12-12_1900_gimnasio_no_vas). Kicker «¿X O LA BOLSA? #5 · LA BASURA» desde el fotograma 0, gira a «COMENTA: 1 CASI NADA · 2 MÁS DE LA CUENTA» en la frase de la inflación.",
+ "gancho": "¿Cuánto dinero tiras a la basura? (brazo B del experimento: pregunta abierta)",
+ "gancho_exp": "pregunta",
+ "ganchos_candidatos": [
+  "¿Cuánto dinero tiras a la basura? (ELEGIDO: 6 palabras, pregunta que toca a todos, dolor claro, brazo B del miércoles; nevera, cubo y Listo con el plátano pocho en el fotograma 0)",
+  "280 € a la basura cada año (cifra por delante: es el brazo A, no toca)",
+  "Tu nevera te roba 280 € (exagera: no es un robo)",
+  "24 kilos de comida… ¿cuántos euros? (más largo y menos claro)",
+  "¿Tiras comida? Mira esto (vago, sin dolor ni cifra)"
+ ],
+ "guion": [
+  "¿Cuánto dinero tiras a la basura cada año?",
+  "Cada español tira unos veinticuatro kilos de comida. Casi ocho de cada diez, cosas que compró y ni usó.",
+  "Son unos setenta euros por persona. En una casa de cuatro, doscientos ochenta al año.",
+  "En diez años, dos mil ochocientos euros… a la basura.",
+  "En Letras del Tesoro, al tres por ciento de hoy, serían unos tres mil doscientos.",
+  "Pero con la inflación de hoy, al cuatro, ni eso le gana. Lo que no tiras, no lo pierdes.",
+  "¿Tú cuánto tiras? Comenta uno, casi nada, o dos, más de la cuenta. Y sígueme."
+ ],
+ "voz": "local v1 (Hombre 1, Piper davefx), length_scale 0,86; 28,6 s. Toca v1 (el 15-dic fue k_santa). ElevenLabs con 1.226 caracteres hasta el 18-dic (sin los 1.000 de margen) y Creative Claw con 2 créditos",
+ "etiqueta_ia": true,
+ "listo": "estilo 'ilustrado'; accesorio NUEVO 'platano' (plátano pocho genérico con motas) y animación NUEVA 'asco' (se echa hacia atrás con un escalofrío y aleja lo que sujeta). Fotograma 0: aleja el plátano con asco → salta sorprendido con «basura» → piensa y señala la nevera → tiembla preocupado con «casi ocho de cada diez» → enseña la moneda con «setenta euros» → salta con «doscientos ochenta» → a la esquina: señala el cubo, se desinfla con la mosca en «a la basura» → idea y salto con gafas con «tres mil doscientos» → brazos cruzados y se desinfla con «ni eso le gana» → en jarras con guiño en «no lo pierdes» → cierre: rebote, giro con «comenta», firma (pulgar + guiño) y pulsa «+ SEGUIR»",
+ "datos": "24,3 kg o litros por persona en 2025 (MAPA, Informe de desperdicio alimentario en España 2025, vía El Español 29-sep-2026); 2024: 24,38 kg/persona y 3,7 % de lo comprado (La Moncloa 1-ago-2025); 77,5 % del desperdicio del hogar son productos que no se llegan a usar, y de ellos un 46 % fruta, verdura y hortalizas. Euros: cálculo propio aproximado, 24,3 kg × ≈ 3 €/kg (gasto en alimentación en el hogar 2025: 87.831 M€ / 27.047 M kg = 3,25 €/kg de media, MAPA 30-jul-2026; lo que más se tira es más barato) = 72,9 → «unos 70 €»; contraste: 3,7 % × 1.875 € de gasto por persona en el hogar = 69,4 €. Casa de 4: 280 €/año; 10 años: 2.800 €. Letras 12 meses al 3,071 % (tipo medio, subasta 1-dic-2026): 280 € al final de cada año durante 10 años = 3.220,40 € (al principio: 3.319,30; con IRPF del 19 % sobre los intereses: 3.140,53) → «unos 3.200». Inflación: IPC adelantado de noviembre 4,1 % (INE, 27-nov; el definitivo sale el 15-dic) → «al cuatro», «≈ 4 %».",
+ "fuentes": [
+  "https://www.elespanol.com/enclave-ods/historias/20260929/espana-reduce-desperdicio-alimentario-todavia-tira-kilos-comida-ano-batalla-gana-casa/1003744399586_0.html",
+  "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/agricultura/Paginas/2025/010825-planas-reduccion-desperdicio-alimentario.aspx",
+  "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/agricultura/Paginas/2026/300726-informe-consumo-alimentario.aspx",
+  "Tesoro Público: subasta de Letras a 12 meses del 1-dic-2026, tipo medio 3,071 % (ver reels/2026-12-09_1900_reyes_hucha/info.json)",
+  "INE: IPC adelantado de noviembre 2026, 4,1 % (ver content/noticias.md)"
+ ],
+ "caption": "¿La basura o las Letras? 🗑️ Cuánto dinero tiras en comida al año.\n🥬 Cada español tira unos 24 kg de comida al año, y casi 8 de cada 10 kg son cosas que compró y no llegó a usar (sobre todo fruta y verdura).\n💸 A unos 3 €/kg, son ~70 € por persona: en una casa de 4, 280 € al año… y 2.800 € en 10 años.\n🏛️ Esos 280 € al año en Letras del Tesoro a 12 meses, al 3,07 % de la subasta del 1-dic (si el tipo se mantuviera): unos 3.200 € antes de impuestos.\n📈 Pero con la inflación en torno al 4 % (IPC de noviembre), ni las Letras le ganan: lo que no tiras, no lo pierdes.\n¿Tú cuánta comida tiras? Comenta 1 (casi nada) o 2 (más de la cuenta) 👇 y mándaselo a quien hace la compra en casa 😅\nCálculo aproximado: 24,3 kg por persona (MAPA, desperdicio alimentario de los hogares, 2025) × unos 3 €/kg (gasto en alimentación en el hogar de 2025: 87.831 M€ por 27.047 M kg, MAPA; lo que más se tira, fruta y verdura, es más barato que la media). Contenido educativo, no es asesoramiento financiero.\n#desperdicioalimentario #letrasdeltesoro #oLaBolsa #finanzaspersonales #eleurolisto",
+ "caption_tiktok": "¿La basura o las Letras? 🗑️ Cuánto dinero tiras en comida al año.\n🥬 Cada español tira unos 24 kg de comida al año, y casi 8 de cada 10 kg son cosas que compró y no llegó a usar (sobre todo fruta y verdura).\n💸 A unos 3 €/kg, son ~70 € por persona: en una casa de 4, 280 € al año… y 2.800 € en 10 años.\n🏛️ Esos 280 € al año en Letras del Tesoro a 12 meses, al 3,07 % de la subasta del 1-dic (si el tipo se mantuviera): unos 3.200 € antes de impuestos.\n📈 Pero con la inflación en torno al 4 % (IPC de noviembre), ni las Letras le ganan: lo que no tiras, no lo pierdes.\n¿Tú cuánta comida tiras? Comenta 1 (casi nada) o 2 (más de la cuenta) 👇 y mándaselo a quien hace la compra en casa 😅\nCálculo aproximado: 24,3 kg por persona (MAPA, desperdicio alimentario de los hogares, 2025) × unos 3 €/kg (gasto en alimentación en el hogar de 2025: 87.831 M€ por 27.047 M kg, MAPA; lo que más se tira, fruta y verdura, es más barato que la media). Contenido educativo, no es asesoramiento financiero.\n#desperdicioalimentario #letrasdeltesoro #oLaBolsa #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#desperdicioalimentario",
+  "#letrasdeltesoro",
+  "#oLaBolsa",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "duracion_exp": "NORMAL (26–32 s, constante de la semana)",
+ "duracion": 28.6,
+ "mezcla": "sonido.py: audio.mezclar (música lofi 96 bpm baja + 59 efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,3 medido)",
+ "brillo": "54x96 gris: 53,9–106,6 en todo el vídeo, salto máximo entre fotogramas 4,53 (< 8)",
+ "portada": "portada/portada.jpg (kicker «¿X O LA BOLSA? #5», «2.800 € a la basura» con la cifra en ámbar, «Lo que tira una casa en 10 años», etiquetas «24 kg por persona y año» y «Letras: ≈ 3.200 €», Listo sorprendido con el plátano pocho); video_portada.mp4 la lleva en el fotograma 0",
+ "estado": "ENVIADO a aprobar (14-dic noche)"
+}
