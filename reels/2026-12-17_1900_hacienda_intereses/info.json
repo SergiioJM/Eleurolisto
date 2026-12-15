@@ -1,0 +1,55 @@
+{
+ "fecha": "2026-12-17",
+ "hora": "19:00",
+ "titulo": "«Lo que se queda Hacienda» #5: los intereses de tu cuenta",
+ "serie": "Lo que se queda Hacienda #5 (prometido en el cierre del #4)",
+ "pilar": "Dinero y ley / impuestos + ahorro (cuentas remuneradas) · actualidad: IPC de noviembre y BCE del 17-dic",
+ "look": "R9 · Cómic (plantilla de la serie, 6.ª vez): página de papel fija, 6 viñetas pastel con empuje lateral, garra de HACIENDA, onomatopeyas, sellos y cartela de narrador. Objetos NUEVOS: hucha-cerdito genérica «TU CUENTA» con monedas que caen en la ranura (la garra se lleva la moneda roja de 57 €), hoja «TU CUENTA · 3 % TAE» (saldo, intereses, retención, te llegan), barras de cómic 243 € frente a 410 € «para no perder» con el hueco discontinuo de −167 €, sello «PIERDES PODER DE COMPRA» y tarjetas «LO QUE GANAS EN EUROS +300 € · COBRA EL 19 %» frente a «LO QUE GANAS DE VERDAD −167 € · NI LO MIRA».",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla reels/2026-12-13_1900_hacienda_bote_tele) · 30,3 s (normal) · gancho A «respuesta por delante» (experimento de la semana) · CTA «¿justo o injusto? comenta 1 o 2» con botones 1 · JUSTO / 2 · INJUSTO · cierre «sígueme: el próximo, tu sueldo» + Listo pulsando + SEGUIR.",
+ "gancho": "TU CUENTA TE PAGA 300 € DE INTERESES · HACIENDA SE QUEDA 57 € (fotograma 0: etiqueta de la serie #5, título, «300 €» gigante en ámbar, estallido «HACIENDA SE QUEDA 57 €», hucha con monedas cayendo y Listo asomando sorprendido; la garra baja en 0,6 s). Voz: «Tu cuenta te paga trescientos euros de intereses. Y Hacienda se queda cincuenta y siete.»",
+ "gancho_exp": "respuesta",
+ "ganchos_candidatos": [
+  "Tu cuenta te paga 300 €… y Hacienda se queda 57 (ELEGIDO: brazo A del experimento, la emoción del n.º 3 del ranking «te da… y te quita», objeto físico + 2 cifras en el fotograma 0)",
+  "Tu cuenta te paga 300 €… y pierdes dinero (paradoja más fuerte, pero destripa el giro y no es de la serie)",
+  "Hacienda cobra por tus intereses… aunque pierdas (sin cifra)",
+  "¿Cuánto se queda Hacienda de los intereses de tu cuenta? (brazo B: pregunta; no toca hoy)",
+  "10.000 € al 3 %: ganas 243… y pierdes 167 (demasiadas cifras para el fotograma 0)"
+ ],
+ "guion": [
+  "Tu cuenta te paga trescientos euros de intereses. Y Hacienda se queda cincuenta y siete.",
+  "Son diez mil euros al tres por ciento. Te retienen el diecinueve: te llegan doscientos cuarenta y tres.",
+  "Pero con la inflación al cuatro coma uno, para no perder necesitabas cuatrocientos diez.",
+  "Te faltan ciento sesenta y siete. Pierdes… y aun así pagas.",
+  "Porque Hacienda cobra por lo que ganas en euros, no por lo que ganas de verdad.",
+  "¿Justo o injusto? Comenta uno o dos. Y sígueme: el próximo, tu sueldo."
+ ],
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa), length_scale 0.9 → 30,3 s. ElevenLabs con 1.226 caracteres hasta el 18-dic (no deja 1.000 de margen), Creative Claw 2 créditos",
+ "etiqueta_ia": true,
+ "datos": "Cálculo (Python): 10.000 € × 3 % TAE = 300 € de intereses en 12 meses; retención 19 % = 57 € (art. 101.4 LIRPF: rendimientos del capital mobiliario); te llegan 243 €; con menos de 6.000 € de base del ahorro, el 19 % es lo que pagas en la renta (escala 2026: 19/21/23/27/30 %). IPC de noviembre 4,1 % interanual (avance del INE, 27-nov; el definitivo sale el 15-dic) → 10.000 × 4,1 % = 410 € para mantener el poder de compra → 410 − 243 = 167 € de diferencia (en euros de hoy, −160 €). Aunque el banco subiera 0,25 puntos tras el BCE (3,25 %): 263 € netos, siguen faltando 147 €. Ofertas de diciembre de 2026: Bankinter 3 % TAE (hasta el 16-dic), Sabadell 3 % (1 año, hasta 50.000 €), ING 3 % (3 meses), Openbank 3,25 %, Kutxabank 3,10 %, Revolut 3,51 %, Trade Republic 4,07 % (hasta 20.000 €); «alrededor del 3 % TAE» sin condiciones (HelpMyCash). No se nombra ningún banco en el reel.",
+ "fuentes": [
+  "https://ine.es/dyngs/Prensa/adIPC1126.pdf (INE, 27-nov-2026: IPC de noviembre 4,1 %, subyacente 2,6 %, mensual −0,6 %)",
+  "https://www.que.es/2026/11/27/ipc-noviembre-2026-cesta-compra/ (27-nov-2026: IPC 4,1 %)",
+  "https://www.helpmycash.com/cuentas/cuentas-remuneradas/?pid=203 (3-dic-2026: hasta 4,07 % TAE; Openbank 3,25 %, Bankinter, Sabadell e ING 3 %)",
+  "https://finantresnoticias.com/cuentas-remuneradas/mejores-cuentas-remuneradas-diciembre-2026-cuanto-pagan-condiciones/ (2-dic-2026: ofertas de diciembre)",
+  "https://pickthebank.eu/es/blog/como-tributan-los-intereses-de-los-depositos-en-espana-2026-es/ (retención del 19 %, escala del ahorro 2026)",
+  "https://www.elespanol.com/sociedad/20260404/oficial-hacienda-sube-impuestos-depositos-irpf-intereses-renta/1003744191086_0.amp.html (4-abr-2026: escala del ahorro 19 % hasta 6.000 € … 30 % desde 300.000 €)"
+ ],
+ "listo": "Listo 'comic': asoma sorprendido con los brazos abiertos junto a la hucha en el fotograma 0 y enseña la moneda con «trescientos»; tiembla con los brazos cruzados cuando la garra se lleva la moneda roja («Hacienda»); piensa con idea ante la hoja de la cuenta, salta señalando con «retienen», en jarras con los 243; con la bolsa de la compra (accesorio) y temblor con la inflación, salta sorprendido con los 410; señala el hueco de −167, modo arruinado (gorro roto que cae) y se desinfla con «pierdes», tiembla con «pagas»; piensa con «euros» y la animación «asco» con «de verdad»; giro, firma (guiño + mano redonda en alto) y señala + SEGUIR. Portada: sorprendido con los brazos abiertos junto a la hucha y la garra con la moneda de 57 €.",
+ "musica": "upbeat 98 bpm (seed 117), baja; 45 efectos de cómic sincronizados (pasar página, garra, monedas, golpes de las cifras, sello, botones, chime final)",
+ "mezcla": "sonido.py: audio.mezclar (música + efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,8 medido)",
+ "brillo": "54x96 gris: 197,2–209,1 en todo el vídeo, salto máximo entre fotogramas 3,4 (< 8)",
+ "duracion": 30.3,
+ "duracion_exp": "normal",
+ "cta": "1o2",
+ "caption": "Los intereses de tu cuenta: ¿cuánto se queda Hacienda? 🐷🧾 Ejemplo: 10.000 € en una cuenta al 3 % TAE durante un año → 300 € de intereses. El banco te retiene el 19 % (57 €) y te llegan 243 €.\nPero con la inflación al 4,1 % (IPC de noviembre, INE), tus 10.000 € necesitaban 410 € más solo para no perder poder de compra: te faltan 167 €… y aun así pagas. Hacienda cobra por lo que ganas en euros, no por lo que ganas de verdad. Y pase lo que pase hoy en el BCE, eso no cambia mientras la inflación vaya por delante.\n¿Justo o injusto? Comenta 1 (justo) o 2 (injusto). Mándaselo a quien lo tiene todo en la cuenta «porque ahí está seguro» 😉 Y sígueme: el próximo, ¿cuánto se queda Hacienda de tu sueldo?\nCálculo aproximado: 10.000 € al 3 % TAE durante 12 meses (en diciembre de 2026 varios bancos pagan en torno al 3 %, a menudo solo un tiempo y con límite de saldo); retención del 19 % (art. 101.4 de la Ley del IRPF; en la renta, 19 % hasta 6.000 € de base del ahorro); IPC de noviembre: 4,1 % (avance del INE). Contenido educativo, no es asesoramiento financiero.\n#cuentaremunerada #inflacion #loquesequedahacienda #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#cuentaremunerada",
+  "#inflacion",
+  "#loquesequedahacienda",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "tiktok": "Texto sin «premio», «lotería», «sorteo» ni «décimo»; sin nombres de bancos.",
+ "portada": "portada/portada.jpg (kicker «LO QUE SE QUEDA HACIENDA #5», «¿Cuánto se queda Hacienda?» con Hacienda en ámbar, «De los intereses de tu cuenta», etiquetas «Intereses: 300 €» y «Hacienda: 57 €»); video_portada.mp4 la lleva en el fotograma 0",
+ "estado": "ENVIADO a aprobar el 15-dic (noche)"
+}

@@ -1,0 +1,489 @@
+{
+ "total": 30.244,
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 5.069,
+   "text": "Tu cuenta te paga trescientos euros de intereses. Y Hacienda se queda cincuenta y siete.",
+   "words": [
+    {
+     "w": "Tu",
+     "start": 0.25,
+     "end": 0.407
+    },
+    {
+     "w": "cuenta",
+     "start": 0.407,
+     "end": 0.796
+    },
+    {
+     "w": "te",
+     "start": 0.796,
+     "end": 0.943
+    },
+    {
+     "w": "paga",
+     "start": 0.943,
+     "end": 1.214
+    },
+    {
+     "w": "trescientos",
+     "start": 1.214,
+     "end": 1.836
+    },
+    {
+     "w": "euros",
+     "start": 1.836,
+     "end": 2.164
+    },
+    {
+     "w": "de",
+     "start": 2.164,
+     "end": 2.351
+    },
+    {
+     "w": "intereses.",
+     "start": 2.351,
+     "end": 2.96
+    },
+    {
+     "w": "Y",
+     "start": 2.96,
+     "end": 3.079
+    },
+    {
+     "w": "Hacienda",
+     "start": 3.079,
+     "end": 3.586
+    },
+    {
+     "w": "se",
+     "start": 3.586,
+     "end": 3.803
+    },
+    {
+     "w": "queda",
+     "start": 3.803,
+     "end": 4.073
+    },
+    {
+     "w": "cincuenta",
+     "start": 4.073,
+     "end": 4.755
+    },
+    {
+     "w": "y",
+     "start": 4.755,
+     "end": 4.873
+    },
+    {
+     "w": "siete.",
+     "start": 4.873,
+     "end": 5.319
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 5.519,
+   "dur": 6.017,
+   "text": "Son diez mil euros al tres por ciento. Te retienen el diecinueve: te llegan doscientos cuarenta y tres.",
+   "words": [
+    {
+     "w": "Son",
+     "start": 5.519,
+     "end": 5.834
+    },
+    {
+     "w": "diez",
+     "start": 5.834,
+     "end": 6.12
+    },
+    {
+     "w": "mil",
+     "start": 6.12,
+     "end": 6.384
+    },
+    {
+     "w": "euros",
+     "start": 6.384,
+     "end": 6.713
+    },
+    {
+     "w": "al",
+     "start": 6.713,
+     "end": 6.924
+    },
+    {
+     "w": "tres",
+     "start": 6.924,
+     "end": 7.21
+    },
+    {
+     "w": "por",
+     "start": 7.21,
+     "end": 7.393
+    },
+    {
+     "w": "ciento.",
+     "start": 7.393,
+     "end": 7.887
+    },
+    {
+     "w": "Te",
+     "start": 7.887,
+     "end": 8.018
+    },
+    {
+     "w": "retienen",
+     "start": 8.018,
+     "end": 8.601
+    },
+    {
+     "w": "el",
+     "start": 8.601,
+     "end": 8.777
+    },
+    {
+     "w": "diecinueve:",
+     "start": 8.777,
+     "end": 9.394
+    },
+    {
+     "w": "te",
+     "start": 9.394,
+     "end": 9.541
+    },
+    {
+     "w": "llegan",
+     "start": 9.541,
+     "end": 9.96
+    },
+    {
+     "w": "doscientos",
+     "start": 9.96,
+     "end": 10.634
+    },
+    {
+     "w": "cuarenta",
+     "start": 10.634,
+     "end": 11.109
+    },
+    {
+     "w": "y",
+     "start": 11.109,
+     "end": 11.23
+    },
+    {
+     "w": "tres.",
+     "start": 11.23,
+     "end": 11.536
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 11.736,
+   "dur": 4.966,
+   "text": "Pero con la inflación al cuatro coma uno, para no perder necesitabas cuatrocientos diez.",
+   "words": [
+    {
+     "w": "Pero",
+     "start": 11.736,
+     "end": 11.978
+    },
+    {
+     "w": "con",
+     "start": 11.978,
+     "end": 12.236
+    },
+    {
+     "w": "la",
+     "start": 12.236,
+     "end": 12.409
+    },
+    {
+     "w": "inflación",
+     "start": 12.409,
+     "end": 13.049
+    },
+    {
+     "w": "al",
+     "start": 13.049,
+     "end": 13.215
+    },
+    {
+     "w": "cuatro",
+     "start": 13.215,
+     "end": 13.572
+    },
+    {
+     "w": "coma",
+     "start": 13.572,
+     "end": 13.84
+    },
+    {
+     "w": "uno,",
+     "start": 13.84,
+     "end": 14.087
+    },
+    {
+     "w": "para",
+     "start": 14.087,
+     "end": 14.342
+    },
+    {
+     "w": "no",
+     "start": 14.342,
+     "end": 14.589
+    },
+    {
+     "w": "perder",
+     "start": 14.589,
+     "end": 14.966
+    },
+    {
+     "w": "necesitabas",
+     "start": 14.966,
+     "end": 15.706
+    },
+    {
+     "w": "cuatrocientos",
+     "start": 15.706,
+     "end": 16.447
+    },
+    {
+     "w": "diez.",
+     "start": 16.447,
+     "end": 16.702
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 16.902,
+   "dur": 3.615,
+   "text": "Te faltan ciento sesenta y siete. Pierdes… y aun así pagas.",
+   "words": [
+    {
+     "w": "Te",
+     "start": 16.902,
+     "end": 17.054
+    },
+    {
+     "w": "faltan",
+     "start": 17.054,
+     "end": 17.511
+    },
+    {
+     "w": "ciento",
+     "start": 17.511,
+     "end": 18.017
+    },
+    {
+     "w": "sesenta",
+     "start": 18.017,
+     "end": 18.588
+    },
+    {
+     "w": "y",
+     "start": 18.588,
+     "end": 18.689
+    },
+    {
+     "w": "siete.",
+     "start": 18.689,
+     "end": 19.133
+    },
+    {
+     "w": "Pierdes…",
+     "start": 19.133,
+     "end": 19.557
+    },
+    {
+     "w": "y",
+     "start": 19.557,
+     "end": 19.657
+    },
+    {
+     "w": "aun",
+     "start": 19.657,
+     "end": 19.853
+    },
+    {
+     "w": "así",
+     "start": 19.853,
+     "end": 20.18
+    },
+    {
+     "w": "pagas.",
+     "start": 20.18,
+     "end": 20.517
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 20.717,
+   "dur": 4.136,
+   "text": "Porque Hacienda cobra por lo que ganas en euros, no por lo que ganas de verdad.",
+   "words": [
+    {
+     "w": "Porque",
+     "start": 20.717,
+     "end": 21.058
+    },
+    {
+     "w": "Hacienda",
+     "start": 21.058,
+     "end": 21.565
+    },
+    {
+     "w": "cobra",
+     "start": 21.565,
+     "end": 21.88
+    },
+    {
+     "w": "por",
+     "start": 21.88,
+     "end": 22.104
+    },
+    {
+     "w": "lo",
+     "start": 22.104,
+     "end": 22.273
+    },
+    {
+     "w": "que",
+     "start": 22.273,
+     "end": 22.407
+    },
+    {
+     "w": "ganas",
+     "start": 22.407,
+     "end": 22.726
+    },
+    {
+     "w": "en",
+     "start": 22.726,
+     "end": 22.896
+    },
+    {
+     "w": "euros,",
+     "start": 22.896,
+     "end": 23.214
+    },
+    {
+     "w": "no",
+     "start": 23.214,
+     "end": 23.452
+    },
+    {
+     "w": "por",
+     "start": 23.452,
+     "end": 23.624
+    },
+    {
+     "w": "lo",
+     "start": 23.624,
+     "end": 23.805
+    },
+    {
+     "w": "que",
+     "start": 23.805,
+     "end": 23.942
+    },
+    {
+     "w": "ganas",
+     "start": 23.942,
+     "end": 24.24
+    },
+    {
+     "w": "de",
+     "start": 24.24,
+     "end": 24.421
+    },
+    {
+     "w": "verdad.",
+     "start": 24.421,
+     "end": 24.853
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 25.053,
+   "dur": 4.091,
+   "text": "¿Justo o injusto? Comenta uno o dos. Y sígueme: el próximo, tu sueldo.",
+   "words": [
+    {
+     "w": "¿Justo",
+     "start": 25.053,
+     "end": 25.445
+    },
+    {
+     "w": "o",
+     "start": 25.445,
+     "end": 25.565
+    },
+    {
+     "w": "injusto?",
+     "start": 25.565,
+     "end": 26.128
+    },
+    {
+     "w": "Comenta",
+     "start": 26.128,
+     "end": 26.646
+    },
+    {
+     "w": "uno",
+     "start": 26.646,
+     "end": 26.901
+    },
+    {
+     "w": "o",
+     "start": 26.901,
+     "end": 27.02
+    },
+    {
+     "w": "dos.",
+     "start": 27.02,
+     "end": 27.287
+    },
+    {
+     "w": "Y",
+     "start": 27.287,
+     "end": 27.41
+    },
+    {
+     "w": "sígueme:",
+     "start": 27.41,
+     "end": 27.867
+    },
+    {
+     "w": "el",
+     "start": 27.867,
+     "end": 28.06
+    },
+    {
+     "w": "próximo,",
+     "start": 28.06,
+     "end": 28.545
+    },
+    {
+     "w": "tu",
+     "start": 28.545,
+     "end": 28.699
+    },
+    {
+     "w": "sueldo.",
+     "start": 28.699,
+     "end": 29.144
+    }
+   ]
+  }
+ ]
+}
