@@ -51,5 +51,14 @@
  ],
  "tiktok": "Texto sin «premio», «lotería», «sorteo» ni «décimo»; sin nombres de bancos.",
  "portada": "portada/portada.jpg (kicker «LO QUE SE QUEDA HACIENDA #5», «¿Cuánto se queda Hacienda?» con Hacienda en ámbar, «De los intereses de tu cuenta», etiquetas «Intereses: 300 €» y «Hacienda: 57 €»); video_portada.mp4 la lleva en el fotograma 0",
- "estado": "ENVIADO a aprobar el 15-dic (noche)"
+ "estado": "ENVIADO a aprobar el 15-dic ~21:30 (chat de los reels nocturnos del 15-dic + correo + aviso); sin respuesta todavía",
+ "vidiq": {
+  "con_portada": {
+   "uploadId": "5fd447e6-2f2d-455b-99f5-ba52ba1b3b14"
+  },
+  "sin_portada": {
+   "uploadId": "9cd3cb7e-b6b2-4022-9581-b8932b2087f1"
+  },
+  "sha": "e8e568ea232a0b345ba0c25dff87f513f246d44e"
+ }
 }

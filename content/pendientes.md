@@ -2,6 +2,7 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
+| Reel jue 17-dic 19:00 · «Lo que se queda Hacienda» #5 (los intereses de tu cuenta) · `reels/2026-12-17_1900_hacienda_intereses/` | Reels nocturnos del 15-dic | 15-dic ~21:30 (chat + correo + aviso) | 17-dic 18:55 (si llega más tarde: antes de las 22:00 del 17; si no, el 18 a las 19:00) | 0 |
 
 Nota 10-dic: el carrusel de la Fed salió en IG y TikTok (en IG vidIQ dio un falso «blocked/rejected»; Sergio lo vio en el perfil). Si el reel de las 19:00 da el mismo error en IG, comprobar con Sergio antes de reintentar.
 
