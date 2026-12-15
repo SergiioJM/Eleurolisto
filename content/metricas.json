@@ -1294,6 +1294,44 @@
     "guard": null,
     "nota": "sin medir: publicado el 14-dic ~18:59"
    }
+  },
+  {
+   "id": "2026-12-15_1900_artista_cancion",
+   "fecha": "2026-12-15",
+   "hora": "19:00",
+   "tema": "¿Cuánto se lleva…? #4: el artista de tu canción (1 millón de escuchas → ≈ 3.000 € → ≈ 450 € para el artista)",
+   "pilar": "Economía del día a día + cultura pop",
+   "look": "R11 plano técnico",
+   "voz": "local k_santa",
+   "dur": 26.5,
+   "duracion_exp": "normal",
+   "gancho": "1 MILLÓN DE ESCUCHAS = 450 € PARA EL ARTISTA",
+   "gancho_exp": "respuesta",
+   "serie": "¿Cuánto se lleva…?",
+   "cta": "1o2",
+   "portada": true,
+   "ig": {
+    "code": "Dg-nj7aTGJY",
+    "mediaId": "18121283456009482",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: publicado el 15-dic ~18:58"
+   },
+   "tt": {
+    "id": "7719591602657791271",
+    "post_vidiq": "db45b155-b828-4a83-b885-21a2842a32ef",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: publicado el 15-dic ~18:59"
+   }
   }
  ],
  "posts": [

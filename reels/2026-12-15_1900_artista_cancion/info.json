@@ -49,11 +49,17 @@
   "#eleurolisto"
  ],
  "portada": "portada/portada.jpg (plantilla de la serie: kicker «¿CUÁNTO SE LLEVA…? #4», «¿Cuánto se lleva el ARTISTA?», funda con el disco, ficha 1.000.000, Listo sorprendido con auriculares, etiqueta «1 millón = 450 €»)",
- "estado": "APROBADO 14-dic ~22:45 («✅ Con portada»); aviso trig_0134K4pwbm8DjV1AyQw3Vo8G el 15-dic 18:57 (sesión de los reels nocturnos del 14-dic)",
+ "estado": "PUBLICADO 15-dic ~18:59 (con portada; aprobado el 14-dic ~22:45)",
  "vidiq": {
   "uploadId_portada": "4a2c559f-f88e-462c-afd8-93311fcaa301",
   "uploadId_sin_portada": "21766faa-29e3-4e3f-9f9a-c1ccc138248b",
   "commit": "7f028393c0c8451285846794f5fbc4314b5910c1"
  },
- "brillo": "54x96 gris: 58,6–92,0, salto máximo 5,24 entre fotogramas (fotograma 608, empuje al CTA)"
+ "brillo": "54x96 gris: 58,6–92,0, salto máximo 5,24 entre fotogramas (fotograma 608, empuje al CTA)",
+ "publicado": {
+  "instagram": "https://www.instagram.com/reel/Dg-nj7aTGJY/",
+  "ig_mediaId": "18121283456009482",
+  "tiktok": "https://www.tiktok.com/@eleurolisto/video/7719591602657791271",
+  "tt_post_vidiq": "db45b155-b828-4a83-b885-21a2842a32ef"
+ }
 }
