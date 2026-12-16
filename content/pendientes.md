@@ -2,8 +2,9 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
-| Instagram del reel mié 16-dic «¿X o la bolsa?» #5 (TikTok ya publicado): decidir «IG sin etiqueta» (vía vidiq_social_post_draft_create, sin etiqueta de IA), «IG a mano» o «IG nada». Motivo: vidiq_instagram_publish_reel ya no existe en la sesión (16-dic) | Reels nocturnos del 14-dic | 16-dic ~18:58 | 16-dic 22:00 | push 16-dic ~18:58 |
-| Reel jue 17-dic 19:00 · «Lo que se queda Hacienda» #5 (los intereses de tu cuenta) · `reels/2026-12-17_1900_hacienda_intereses/` | Reels nocturnos del 15-dic | 15-dic ~21:30 (chat + correo + aviso) | 17-dic 18:55 (si llega más tarde: antes de las 22:00 del 17; si no, el 18 a las 19:00) || 1 (16-dic 08:5x, en el aviso de noticias) |
+| Instagram del reel mié 16-dic «¿X o la bolsa?» #5 (TikTok ya publicado): decidir «IG sin etiqueta» (vía vidiq_social_post_draft_create, sin etiqueta de IA), «IG a mano» o «IG nada». Motivo: vidiq_instagram_publish_reel ya no existe en la sesión (16-dic) | Reels nocturnos del 14-dic | 16-dic ~18:58 | 16-dic 22:00 | push 16-dic ~18:58 · recordado en la nocturna del 16-dic ~21:30 |
+| Reel jue 17-dic 19:00 · «Lo que se queda Hacienda» #5 (los intereses de tu cuenta) · `reels/2026-12-17_1900_hacienda_intereses/` | Reels nocturnos del 15-dic | 15-dic ~21:30 (chat + correo + aviso) | 17-dic 18:55 (si llega más tarde: antes de las 22:00 del 17; si no, el 18 a las 19:00) || 2 (16-dic 08:5x, en el aviso de noticias; 16-dic ~21:30, en la nocturna) |
+| Reel vie 18-dic 19:00 · «¿Cuánto se lleva…?» #5 (la gasolinera de tu lleno) · `reels/2026-12-18_1900_gasolinera_lleno/` | Reels nocturnos del 16-dic | 16-dic ~21:30 (chat + correo + aviso) | 18-dic 18:55 (si llega más tarde: antes de las 22:00 del 18; si no, el 19 a las 19:00) | — |
 
 Nota 16-dic: el carrusel del BCE salió en IG y TikTok; en IG vidIQ volvió a dar «failed/rejected» («Instagram blocked this action…») y Sergio confirmó que sí está en el perfil. Ya van 2 de 2 carruseles con este falso error: si se repite en IG, no reintentar; preguntar a Sergio si lo ve.
 
