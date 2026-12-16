@@ -1,0 +1,70 @@
+{
+ "fecha": "16 dic 2026",
+ "fuente": "Raisin, CaixaBank Research, euribor.com.es y Rankia",
+ "etiqueta": "NOTICIA FLASH · BCE",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titular": "Este jueves el BCE sube los tipos (casi seguro)… y el <em>euríbor</em>, ni se inmuta",
+   "bajada": "El mercado da la subida por hecha. Por qué tu hipoteca no se dispara el viernes y qué sí puede cambiar en tu bolsillo."
+  },
+  {
+   "tipo": "cifra",
+   "etiqueta": "LO QUE SE ESPERA EL JUEVES 17",
+   "cifra": "2,75&nbsp;%",
+   "cifraTam": 200,
+   "texto": "sería el nuevo tipo del BCE (hoy, 2,50&nbsp;%): +0,25 puntos",
+   "nota": "El mercado lo ve <em>casi seguro</em> (≈100&nbsp;%, según CaixaBank Research y la herramienta ECB Watch). Sería la <em>3.ª subida del año</em>, tras las de junio y septiembre."
+  },
+  {
+   "tipo": "puntos",
+   "etiqueta": "3 CLAVES",
+   "titulo": "Por qué sube (y hasta dónde)",
+   "puntos": [
+    "<em>Inflación alta</em>: 3,7&nbsp;% en la zona euro en noviembre (4,1&nbsp;% en España), casi el doble del objetivo del 2&nbsp;%",
+    "<em>3.ª subida de 2026</em>: 2,25&nbsp;% en junio, 2,50&nbsp;% en septiembre y, si se confirma, 2,75&nbsp;% ahora",
+    "<em>¿Y después?</em> Los analistas ven otra hasta el 3&nbsp;% en primavera de 2027 (CaixaBank Research y sondeo de Reuters)"
+   ]
+  },
+  {
+   "tipo": "mito",
+   "etiqueta": "MITO VS REALIDAD",
+   "mito": "Si el BCE sube el jueves, mi hipoteca sube el viernes",
+   "realidad": "Tu cuota solo cambia en tu <em>revisión</em> (cada 6 o 12 meses) y sigue al <em>euríbor</em>, que ya cuenta con esta subida: la media de diciembre va en <em>3,313&nbsp;%</em>, igual que noviembre (3,314&nbsp;%).",
+   "nota": "Los bancos llevan semanas poniendo precio a lo que se espera; lo que movería el euríbor es una sorpresa del BCE."
+  },
+  {
+   "tipo": "vs",
+   "etiqueta": "HIPOTECA VS AHORROS",
+   "titulo": "Qué le toca a cada uno",
+   "izq": {
+    "lab": "HIPOTECA",
+    "icono": "🏠",
+    "nombre": "Variable, revisión anual",
+    "cifra": "+86&nbsp;€/mes",
+    "texto": "150.000&nbsp;€ a 25 años (euríbor + 1): de 732&nbsp;€ a 818&nbsp;€ frente a hace un año",
+    "color": "rojo"
+   },
+   "der": {
+    "lab": "AHORROS",
+    "icono": "🐷",
+    "nombre": "Depósitos y cuentas",
+    "cifra": "Pueden subir",
+    "texto": "lo que te pagan… solo si tu banco lo traslada: no es automático",
+    "color": "verde"
+   },
+   "nota": "Y de esos intereses, Hacienda se queda una parte: el <em>19&nbsp;%</em> de los primeros 6.000&nbsp;€ al año (IRPF del ahorro)."
+  },
+  {
+   "tipo": "cierre",
+   "etiqueta": "QUÉ SIGNIFICA PARA TI",
+   "titulo": "3 cosas que te tocan",
+   "puntos": [
+    "¿Hipoteca variable? Mira <em>cuándo revisa</em>: cuenta el euríbor de ese mes, no el titular del jueves",
+    "¿Ahorros a 0&nbsp;%? Con la inflación al 4,1&nbsp;% pierden valor: <em>pregunta y compara</em>",
+    "¿Vas a firmar hipoteca? Fijo, variable y mixto cambian con esto: <em>pide varias ofertas</em>"
+   ],
+   "cta": "Mándaselo a quien cree que el jueves le sube la hipoteca 🏠"
+  }
+ ]
+}
