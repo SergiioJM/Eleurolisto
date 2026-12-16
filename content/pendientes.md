@@ -3,7 +3,8 @@
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
 | Reel jue 17-dic 19:00 · «Lo que se queda Hacienda» #5 (los intereses de tu cuenta) · `reels/2026-12-17_1900_hacienda_intereses/` | Reels nocturnos del 15-dic | 15-dic ~21:30 (chat + correo + aviso) | 17-dic 18:55 (si llega más tarde: antes de las 22:00 del 17; si no, el 18 a las 19:00) || 1 (16-dic 08:5x, en el aviso de noticias) |
-| Carrusel de noticias · «Este jueves el BCE sube los tipos (casi seguro)… y el euríbor, ni se inmuta» · `noticias/2026-12-16_bce_sube_jueves/` (commit 32a60b2) | Noticias del 16-dic mañana | 16-dic ~09:00 (chat + aviso; responder «✅» o «❌ motivo») | 17-dic 13:00 (antes de la decisión del BCE; después caduca) | 0 |
+
+Nota 16-dic: el carrusel del BCE salió en TikTok (https://www.tiktok.com/@eleurolisto/photo/7719807944073973014); en IG vidIQ volvió a dar «failed/rejected» («Instagram blocked this action…»). Se pregunta a Sergio si lo ve en el perfil; si no, reintentar `vidiq_social_post_publish` con postId 5d133be0-bc98-4fc9-8265-08e351bb3f09 y publicationId 7620f863-4e51-4e58-8e86-fb32731e5974 (válido hasta el 17-dic 13:00).
 
 Nota 10-dic: el carrusel de la Fed salió en IG y TikTok (en IG vidIQ dio un falso «blocked/rejected»; Sergio lo vio en el perfil). Si el reel de las 19:00 da el mismo error en IG, comprobar con Sergio antes de reintentar.
 
