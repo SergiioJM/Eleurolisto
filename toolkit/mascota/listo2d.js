@@ -16,7 +16,7 @@
 //   pegatina = { color: '#fff', grosor: 10 } añade contorno de pegatina a CUALQUIER estilo (ideal sobre vídeo real)
 //   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov)|'brindis' (10-dic)|'asco' (16-dic) con animT = s desde que empieza
 //   dx, dy, sqx, sqy, rot = transformación manual (squash & stretch)
-//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic),'platano' (16-dic)]
+//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic),'platano' (16-dic),'pistola' (18-dic)]
 //   modo   = 'vacilon' | 'rico' | 'millonario' | 'arruinado' (atajos de acc). accK = { gafas: 0..1 } anima la entrada.
 //   Listo2D.pixel(ctx, {…, px}) = versión pixel art (R6). En 3D: toolkit/mascota/listo3d.js (toon, plastilina, lowpoly).
 // Identidad (no cambiar en ningún estilo): silueta de bombilla, € verde, ojos grandes, casquillo de rosca, zapatillas verdes.
@@ -78,7 +78,7 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano', 'pistola'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
@@ -252,6 +252,28 @@
         c.fillStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.ellipse(-44, 46, 4, 14, 0.3, 0, 7); c.fill();
       }
       c.beginPath(); c.arc(-6, 128, 5, 0, 7); relleno(c, '#3f2a10');
+      c.restore();
+    }
+    if (ACC.has('pistola')) { // NUEVO 16-dic (reel del 18-dic): pistola de surtidor genérica (sin marca ni logo) con su manguera; la mano redonda la agarra por el mango; una gota ámbar cae de la boquilla (movimiento, no luz). Gasolina, carburantes, coche, viajes
+      const k = kA('pistola'); c.save(); c.globalAlpha *= k; c.translate(hx + 2, hy - 2); c.rotate(-0.12 + Math.sin(t * 2.6) * 0.05); c.scale(0.5 + 0.5 * k, 0.5 + 0.5 * k);
+      const LC = LINEA() ? (ST.borde || '#4ADE80') : '#0f172a';
+      // manguera: sale por detrás del mango y cae (se balancea despacio)
+      c.lineCap = 'round'; c.beginPath(); c.moveTo(22, 6); c.bezierCurveTo(70, 30, 34, 110, 62 + Math.sin(t * 1.8) * 6, 176);
+      if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 4; c.stroke(); c.beginPath(); c.moveTo(34, -4); c.bezierCurveTo(84, 24, 48, 108, 76 + Math.sin(t * 1.8) * 6, 176); c.stroke(); }
+      else { c.strokeStyle = LC; c.lineWidth = 18; c.stroke(); c.strokeStyle = '#1f2937'; c.lineWidth = 11; c.stroke(); }
+      // cuerpo y mango
+      c.beginPath(); c.moveTo(-14, -26); c.lineTo(30, -26); c.quadraticCurveTo(42, -26, 40, -12); c.lineTo(32, 26); c.quadraticCurveTo(28, 36, 16, 34); c.lineTo(4, 30); c.lineTo(10, -6); c.lineTo(-14, -6); c.closePath(); relleno(c, '#22C55E'); contorno(c, LC, 4);
+      // gatillo y guarda
+      c.beginPath(); c.moveTo(-10, -6); c.quadraticCurveTo(-14, 22, 8, 26); contorno(c, LC, 4); if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); }
+      c.beginPath(); c.roundRect(-4, -4, 8, 20, 3); relleno(c, '#334155'); contorno(c, LC, 3);
+      // boquilla metálica hacia delante y abajo
+      c.save(); c.translate(-14, -18); c.rotate(0.38);
+      c.beginPath(); c.roundRect(-92, -7, 94, 14, 6); relleno(c, '#cbd5e1'); contorno(c, LC, 3.5);
+      if (!LINEA()) { c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(-86, -4, 78, 3); }
+      // gota que cae de la punta (por movimiento)
+      const ph = (t * 0.9) % 1; c.save(); c.translate(-92, 0); c.rotate(-0.38); c.globalAlpha *= Math.sin(ph * Math.PI);
+      c.beginPath(); c.moveTo(0, 6 + ph * 60); c.quadraticCurveTo(8, 18 + ph * 60, 0, 22 + ph * 60); c.quadraticCurveTo(-8, 18 + ph * 60, 0, 6 + ph * 60); relleno(c, '#F59E0B'); contorno(c, LC, 2);
+      c.restore(); c.restore();
       c.restore();
     }
     if (ACC.has('llave')) { // NUEVO 14-dic: llave de casa genérica con llavero de casita (hipoteca, vivienda, alquiler); la mano redonda la sujeta por la anilla; se mece (movimiento, no luz)

@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-15 22:30 (Madrid; IG reels del 22-nov al 15-dic y cuenta del 1 al 15-dic con vidIQ, 10 créditos; TikTok, 10 últimos posts, 5 créditos). TikTok del 30-nov al 7-dic sin medir (página antigua)",
+ "actualizado": "2026-12-16 21:15 (IG reels 6→15-dic; TikTok del 15-dic 22:28)",
  "cuenta": {
   "ig_seguidores": 2,
   "ig_5dias": {
@@ -1004,7 +1004,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_instagram_my_post_analytics)"
+    "nota": "medido 16-dic 21:15 (vidiq_instagram_my_post_analytics)"
    },
    "tt": {
     "id": "7716251889754492199",
@@ -1040,7 +1040,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_instagram_my_post_analytics)"
+    "nota": "medido 16-dic 21:15 (vidiq_instagram_my_post_analytics)"
    },
    "tt": {
     "id": "7716623086568623399",
@@ -1078,7 +1078,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 1,
-    "nota": "medido 15-dic 22:28 (vidiq_instagram_my_post_analytics)"
+    "nota": "medido 16-dic 21:15 (vidiq_instagram_my_post_analytics)"
    },
    "tt": {
     "id": "7716994044781514017",
@@ -1115,7 +1115,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_instagram_my_post_analytics)"
+    "nota": "medido 16-dic 21:15 (vidiq_instagram_my_post_analytics)"
    },
    "tt": {
     "id": "7717365193113701671",
@@ -1152,7 +1152,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_instagram_my_post_analytics)"
+    "nota": "medido 16-dic 21:15 (vidiq_instagram_my_post_analytics)"
    },
    "tt": {
     "id": "7717736235661298983",
@@ -1189,7 +1189,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_instagram_my_post_analytics)"
+    "nota": "medido 16-dic 21:15 (vidiq_instagram_my_post_analytics)"
    },
    "tt": {
     "id": "7718107295615438119",
@@ -1226,7 +1226,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_instagram_my_post_analytics)"
+    "nota": "medido 16-dic 21:15 (vidiq_instagram_my_post_analytics)"
    },
    "tt": {
     "id": "7718478376427687201",
@@ -1263,7 +1263,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_instagram_my_post_analytics)"
+    "nota": "medido 16-dic 21:15 (vidiq_instagram_my_post_analytics)"
    },
    "tt": {
     "id": "7718849483534060833",
@@ -1293,14 +1293,14 @@
    "ig": {
     "code": "Dg8CwJUhqmw",
     "mediaId": "18480789778137697",
-    "vistas": 113,
-    "visto": 20.4,
-    "skip": 59.6,
+    "vistas": 114,
+    "visto": 20.3,
+    "skip": 60,
     "likes": 0,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_instagram_my_post_analytics)"
+    "nota": "medido 16-dic 21:15 (vidiq_instagram_my_post_analytics)"
    },
    "tt": {
     "id": "7719220499003231521",
@@ -1331,14 +1331,14 @@
    "ig": {
     "code": "Dg-nj7aTGJY",
     "mediaId": "18121283456009482",
-    "vistas": 6,
-    "visto": 28.6,
-    "skip": 60,
+    "vistas": 17,
+    "visto": 29.3,
+    "skip": 56.3,
     "likes": 1,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_instagram_my_post_analytics)"
+    "nota": "medido 16-dic 21:15 (vidiq_instagram_my_post_analytics)"
    },
    "tt": {
     "id": "7719591602657791271",

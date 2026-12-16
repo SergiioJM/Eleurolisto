@@ -1,0 +1,472 @@
+{
+ "total": 27.059,
+ "voz": "local v1 (Hombre 1, Piper davefx)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 1.807,
+   "text": "¿Cuánto se lleva la gasolinera de tu lleno?",
+   "words": [
+    {
+     "w": "¿Cuánto",
+     "start": 0.25,
+     "end": 0.546
+    },
+    {
+     "w": "se",
+     "start": 0.546,
+     "end": 0.711
+    },
+    {
+     "w": "lleva",
+     "start": 0.711,
+     "end": 0.935
+    },
+    {
+     "w": "la",
+     "start": 0.935,
+     "end": 1.087
+    },
+    {
+     "w": "gasolinera",
+     "start": 1.087,
+     "end": 1.582
+    },
+    {
+     "w": "de",
+     "start": 1.582,
+     "end": 1.716
+    },
+    {
+     "w": "tu",
+     "start": 1.716,
+     "end": 1.833
+    },
+    {
+     "w": "lleno?",
+     "start": 1.833,
+     "end": 2.057
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 2.217,
+   "dur": 3.106,
+   "text": "Cincuenta litros de gasolina: unos setenta y dos euros.",
+   "words": [
+    {
+     "w": "Cincuenta",
+     "start": 2.217,
+     "end": 2.826
+    },
+    {
+     "w": "litros",
+     "start": 2.826,
+     "end": 3.254
+    },
+    {
+     "w": "de",
+     "start": 3.254,
+     "end": 3.429
+    },
+    {
+     "w": "gasolina:",
+     "start": 3.429,
+     "end": 3.94
+    },
+    {
+     "w": "unos",
+     "start": 3.94,
+     "end": 4.248
+    },
+    {
+     "w": "setenta",
+     "start": 4.248,
+     "end": 4.736
+    },
+    {
+     "w": "y",
+     "start": 4.736,
+     "end": 4.822
+    },
+    {
+     "w": "dos",
+     "start": 4.822,
+     "end": 5.03
+    },
+    {
+     "w": "euros.",
+     "start": 5.03,
+     "end": 5.323
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 5.483,
+   "dur": 3.089,
+   "text": "Casi treinta y uno son el carburante, a precio internacional.",
+   "words": [
+    {
+     "w": "Casi",
+     "start": 5.483,
+     "end": 5.743
+    },
+    {
+     "w": "treinta",
+     "start": 5.743,
+     "end": 6.167
+    },
+    {
+     "w": "y",
+     "start": 6.167,
+     "end": 6.273
+    },
+    {
+     "w": "uno",
+     "start": 6.273,
+     "end": 6.493
+    },
+    {
+     "w": "son",
+     "start": 6.493,
+     "end": 6.752
+    },
+    {
+     "w": "el",
+     "start": 6.752,
+     "end": 6.897
+    },
+    {
+     "w": "carburante,",
+     "start": 6.897,
+     "end": 7.42
+    },
+    {
+     "w": "a",
+     "start": 7.42,
+     "end": 7.54
+    },
+    {
+     "w": "precio",
+     "start": 7.54,
+     "end": 7.867
+    },
+    {
+     "w": "internacional.",
+     "start": 7.867,
+     "end": 8.571
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 8.731,
+   "dur": 2.069,
+   "text": "Veintiséis, impuestos: para Hacienda.",
+   "words": [
+    {
+     "w": "Veintiséis,",
+     "start": 8.731,
+     "end": 9.345
+    },
+    {
+     "w": "impuestos:",
+     "start": 9.345,
+     "end": 9.966
+    },
+    {
+     "w": "para",
+     "start": 9.966,
+     "end": 10.228
+    },
+    {
+     "w": "Hacienda.",
+     "start": 10.228,
+     "end": 10.8
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 10.96,
+   "dur": 5.11,
+   "text": "Y para la gasolinera y su distribuidor, unos quince euros… antes de pagar sueldos, luz y camiones.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 10.96,
+     "end": 11.06
+    },
+    {
+     "w": "para",
+     "start": 11.06,
+     "end": 11.278
+    },
+    {
+     "w": "la",
+     "start": 11.278,
+     "end": 11.469
+    },
+    {
+     "w": "gasolinera",
+     "start": 11.469,
+     "end": 12.088
+    },
+    {
+     "w": "y",
+     "start": 12.088,
+     "end": 12.168
+    },
+    {
+     "w": "su",
+     "start": 12.168,
+     "end": 12.369
+    },
+    {
+     "w": "distribuidor,",
+     "start": 12.369,
+     "end": 12.96
+    },
+    {
+     "w": "unos",
+     "start": 12.96,
+     "end": 13.25
+    },
+    {
+     "w": "quince",
+     "start": 13.25,
+     "end": 13.602
+    },
+    {
+     "w": "euros…",
+     "start": 13.602,
+     "end": 13.914
+    },
+    {
+     "w": "antes",
+     "start": 13.914,
+     "end": 14.292
+    },
+    {
+     "w": "de",
+     "start": 14.292,
+     "end": 14.457
+    },
+    {
+     "w": "pagar",
+     "start": 14.457,
+     "end": 14.775
+    },
+    {
+     "w": "sueldos,",
+     "start": 14.775,
+     "end": 15.185
+    },
+    {
+     "w": "luz",
+     "start": 15.185,
+     "end": 15.477
+    },
+    {
+     "w": "y",
+     "start": 15.477,
+     "end": 15.568
+    },
+    {
+     "w": "camiones.",
+     "start": 15.568,
+     "end": 16.071
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 16.231,
+   "dur": 4.413,
+   "text": "O sea: de tu lleno, Hacienda se lleva más que la gasolinera… sin poner ni un surtidor.",
+   "words": [
+    {
+     "w": "O",
+     "start": 16.231,
+     "end": 16.338
+    },
+    {
+     "w": "sea:",
+     "start": 16.338,
+     "end": 16.599
+    },
+    {
+     "w": "de",
+     "start": 16.599,
+     "end": 16.763
+    },
+    {
+     "w": "tu",
+     "start": 16.763,
+     "end": 16.89
+    },
+    {
+     "w": "lleno,",
+     "start": 16.89,
+     "end": 17.136
+    },
+    {
+     "w": "Hacienda",
+     "start": 17.136,
+     "end": 17.612
+    },
+    {
+     "w": "se",
+     "start": 17.612,
+     "end": 17.8
+    },
+    {
+     "w": "lleva",
+     "start": 17.8,
+     "end": 18.075
+    },
+    {
+     "w": "más",
+     "start": 18.075,
+     "end": 18.343
+    },
+    {
+     "w": "que",
+     "start": 18.343,
+     "end": 18.458
+    },
+    {
+     "w": "la",
+     "start": 18.458,
+     "end": 18.623
+    },
+    {
+     "w": "gasolinera…",
+     "start": 18.623,
+     "end": 19.202
+    },
+    {
+     "w": "sin",
+     "start": 19.202,
+     "end": 19.48
+    },
+    {
+     "w": "poner",
+     "start": 19.48,
+     "end": 19.76
+    },
+    {
+     "w": "ni",
+     "start": 19.76,
+     "end": 19.991
+    },
+    {
+     "w": "un",
+     "start": 19.991,
+     "end": 20.142
+    },
+    {
+     "w": "surtidor.",
+     "start": 20.142,
+     "end": 20.644
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 20.804,
+   "dur": 5.156,
+   "text": "¿Lo sabías? Comenta uno o dos. Y sígueme: el próximo, el bar de tu cubata en Nochevieja.",
+   "words": [
+    {
+     "w": "¿Lo",
+     "start": 20.804,
+     "end": 21.001
+    },
+    {
+     "w": "sabías?",
+     "start": 21.001,
+     "end": 21.476
+    },
+    {
+     "w": "Comenta",
+     "start": 21.476,
+     "end": 21.973
+    },
+    {
+     "w": "uno",
+     "start": 21.973,
+     "end": 22.26
+    },
+    {
+     "w": "o",
+     "start": 22.26,
+     "end": 22.406
+    },
+    {
+     "w": "dos.",
+     "start": 22.406,
+     "end": 22.655
+    },
+    {
+     "w": "Y",
+     "start": 22.655,
+     "end": 22.776
+    },
+    {
+     "w": "sígueme:",
+     "start": 22.776,
+     "end": 23.26
+    },
+    {
+     "w": "el",
+     "start": 23.26,
+     "end": 23.446
+    },
+    {
+     "w": "próximo,",
+     "start": 23.446,
+     "end": 23.956
+    },
+    {
+     "w": "el",
+     "start": 23.956,
+     "end": 24.129
+    },
+    {
+     "w": "bar",
+     "start": 24.129,
+     "end": 24.353
+    },
+    {
+     "w": "de",
+     "start": 24.353,
+     "end": 24.548
+    },
+    {
+     "w": "tu",
+     "start": 24.548,
+     "end": 24.694
+    },
+    {
+     "w": "cubata",
+     "start": 24.694,
+     "end": 25.07
+    },
+    {
+     "w": "en",
+     "start": 25.07,
+     "end": 25.253
+    },
+    {
+     "w": "Nochevieja.",
+     "start": 25.253,
+     "end": 25.959
+    }
+   ]
+  }
+ ]
+}
