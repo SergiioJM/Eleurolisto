@@ -2,7 +2,8 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
-| Reel jue 17-dic 19:00 · «Lo que se queda Hacienda» #5 (los intereses de tu cuenta) · `reels/2026-12-17_1900_hacienda_intereses/` | Reels nocturnos del 15-dic | 15-dic ~21:30 (chat + correo + aviso) | 17-dic 18:55 (si llega más tarde: antes de las 22:00 del 17; si no, el 18 a las 19:00) | 0 |
+| Reel jue 17-dic 19:00 · «Lo que se queda Hacienda» #5 (los intereses de tu cuenta) · `reels/2026-12-17_1900_hacienda_intereses/` | Reels nocturnos del 15-dic | 15-dic ~21:30 (chat + correo + aviso) | 17-dic 18:55 (si llega más tarde: antes de las 22:00 del 17; si no, el 18 a las 19:00) || 1 (16-dic 08:5x, en el aviso de noticias) |
+| Carrusel de noticias · «Este jueves el BCE sube los tipos (casi seguro)… y el euríbor, ni se inmuta» · `noticias/2026-12-16_bce_sube_jueves/` (commit 32a60b2) | Noticias del 16-dic mañana | 16-dic ~09:00 (chat + aviso; responder «✅» o «❌ motivo») | 17-dic 13:00 (antes de la decisión del BCE; después caduca) | 0 |
 
 Nota 10-dic: el carrusel de la Fed salió en IG y TikTok (en IG vidIQ dio un falso «blocked/rejected»; Sergio lo vio en el perfil). Si el reel de las 19:00 da el mismo error en IG, comprobar con Sergio antes de reintentar.
 
