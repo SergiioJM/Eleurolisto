@@ -49,7 +49,7 @@
  "mezcla": "sonido.py: audio.mezclar (música lofi 96 bpm baja + 59 efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,3 medido)",
  "brillo": "54x96 gris: 53,9–106,6 en todo el vídeo, salto máximo entre fotogramas 4,53 (< 8)",
  "portada": "portada/portada.jpg (kicker «¿X O LA BOLSA? #5», «2.800 € a la basura» con la cifra en ámbar, «Lo que tira una casa en 10 años», etiquetas «24 kg por persona y año» y «Letras: ≈ 3.200 €», Listo sorprendido con el plátano pocho); video_portada.mp4 la lleva en el fotograma 0",
- "estado": "APROBADO 14-dic ~22:40 («✅» → con portada); aviso trig_01FEHWvaBzgQr1g8fCHwMwUj el 16-dic 18:57",
+ "estado": "PUBLICADO en TikTok 16-dic ~19:01; Instagram pendiente de decisión de Sergio (vidiq_instagram_publish_reel ya no está disponible)",
  "vidiq": {
   "con_portada": {
    "uploadId": "d430e2de-8934-4a4e-b265-60a105e421b6"
@@ -58,5 +58,10 @@
    "uploadId": "1a82cc95-d277-4f24-880f-2f1842178fbd"
   },
   "sha": "4e2f7ec3b4177248ba4b95be7949b345be24062b"
+ },
+ "publicado": {
+  "tiktok": "https://www.tiktok.com/@eleurolisto/video/7719962674204806433",
+  "tt_post_vidiq": "2c0c5177-0976-4d27-a4e0-f5656ef8f5a1",
+  "instagram": null
  }
 }

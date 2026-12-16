@@ -1350,6 +1350,44 @@
     "guard": 0,
     "nota": "medido 15-dic 22:28 (vidiq_tiktok_profile_videos); ~3,5 h"
    }
+  },
+  {
+   "id": "2026-12-16_1900_comida_basura",
+   "fecha": "2026-12-16",
+   "hora": "19:00",
+   "tema": "¿X o la bolsa? #5: ¿cuánto dinero tiras a la basura? (24 kg/persona → 280 €/año casa de 4 → 2.800 € en 10 años; Letras 3,07 % ≈ 3.200 €; inflación ≈ 4 %)",
+   "pilar": "Inversión",
+   "look": "R3 ilustración en corte",
+   "voz": "local v1",
+   "dur": 28.6,
+   "duracion_exp": "normal",
+   "gancho": "¿Cuánto dinero tiras a la basura?",
+   "gancho_exp": "pregunta",
+   "serie": "¿X o la bolsa?",
+   "cta": "1o2",
+   "portada": true,
+   "ig": {
+    "code": null,
+    "mediaId": null,
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "NO publicado a las 19:00: vidiq_instagram_publish_reel ya no está en la sesión (16-dic); a la espera de Sergio (sin etiqueta / a mano / nada)"
+   },
+   "tt": {
+    "id": "7719962674204806433",
+    "post_vidiq": "2c0c5177-0976-4d27-a4e0-f5656ef8f5a1",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "sin medir: publicado el 16-dic ~19:01"
+   }
   }
  ],
  "posts": [
