@@ -3,6 +3,14 @@
 Investigación semanal con vidIQ (`vidiq_instagram_tiktok_outlier_search`, 5 créditos). Aquí se guardan los patrones, no se copian vídeos:
 cada recreación usa guion, cifras, diseño y voz propios de El Euro Listo.
 
+## 17-dic-2026 · búsqueda del jueves (concepto: finanzas en España — Hacienda, pensiones, inversión, Navidad; español, audiencia España, desde el 3-dic, ≥ 10 K vistas; 5 créditos)
+- **«Si te toca el Gordo no cobras 400.000 €: Hacienda se queda 72.000»** (@eldatomanda, TikTok, 175 K, 41,7× su mediana; 51 K seguidores): gráficos animados sobre fondo de cuadrícula fijo, el décimo rasgado por una mano «Hacienda» y «NO COBRAS 400.000 €» en el fotograma 0. Es exactamente la fórmula de «Lo que se queda Hacienda» → la serie va bien encaminada. **Ojo: con #loteríadenavidad le fue muy bien en TikTok**, así que la hipótesis de que TikTok filtra todo lo de lotería no es segura (puede que nuestro 0 del 23-nov fuera otra cosa: cuenta nueva, «décimo»/«sorteo» en el texto…). Para el 22-dic: probarlo en la revisión del 20-dic con cabeza (sin «sorteo»/«premio» en el texto).
+- **Estadística sobre ti que pica**: «Solo el 2,3 % de los españoles tiene más de 60.000 € ahorrados» (@profit_stride / @profitstride, 364 K IG y 193 K TT, 3–5×): la cifra que te compara con los demás («¿en qué % estás tú?»). Idea: «¿Cuánto tiene ahorrado el español medio?» con datos de la Encuesta Financiera de las Familias (Banco de España) y Listo midiendo dónde caes.
+- **Series con número para principiantes**: «PARTE #1 · Tienes 1.000 € ahorrados. ¿Y ahora qué?» (@itsanortega, 51 K TT, 27,8× con 3,2 K seguidores). Confirma el gancho de cifra personal («Tienes 10.000 € ahorrados», nuestro mejor TikTok de diciembre).
+- **Actualidad que toca el bolsillo**: robo masivo de datos de tarjetas tras compras de Black Friday (@adslzone, 385 K TT, 131×); subida de pensiones un 3,5 % (infografía año a año sobre fondo fijo, 136 K IG); nueva ley de bajas médicas desde el 1-dic (621 K IG). Las noticias con «te afecta a ti» arrasan; candidatas para la pasada de noticias del 19-dic (verificar antes).
+- Política de partidos (Vox/PP, patrimonio de Feijóo) también sale arriba, pero está fuera de nuestra línea (sin política de partidos).
+- **Edición**: lo que más sale son cabezas parlantes y pantallas partidas (no aplica: no tenemos cara); lo animado que funciona es cuadrícula fija + cifras que entran + una «mano»/personaje que roba → nuestro terminal y el R9 cómic ya van por ahí.
+
 ## 30-nov-2026 · búsqueda para el REENFOQUE (concepto «el dinero detrás de la cultura pop y de los negocios»; español, audiencia España, cuentas ≤ 100 K, ≥ 20 K vistas, últimos 30 días)
 | Cuenta | Vistas (x su mediana; seguidores) | Gancho (0–3 s) | Formato / edición |
 |---|---|---|---|

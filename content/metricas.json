@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-16 21:15 (IG reels 6→15-dic; TikTok del 15-dic 22:28)",
+ "actualizado": "2026-12-17 21:30 (TikTok 10 últimos; IG del 16-dic)",
  "cuenta": {
   "ig_seguidores": 2,
   "ig_5dias": {
@@ -1162,7 +1162,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_tiktok_profile_videos)"
+    "nota": "medido 17-dic 21:15 (vidiq_tiktok_profile_videos)"
    }
   },
   {
@@ -1194,12 +1194,12 @@
    "tt": {
     "id": "7718107295615438119",
     "post_vidiq": "36ae035a-20dc-420c-8410-fdb843665017",
-    "vistas": 554,
+    "vistas": 555,
     "likes": 2,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_tiktok_profile_videos)"
+    "nota": "medido 17-dic 21:15 (vidiq_tiktok_profile_videos)"
    }
   },
   {
@@ -1236,7 +1236,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_tiktok_profile_videos)"
+    "nota": "medido 17-dic 21:15 (vidiq_tiktok_profile_videos)"
    }
   },
   {
@@ -1268,12 +1268,12 @@
    "tt": {
     "id": "7718849483534060833",
     "post_vidiq": "aa7d5497-4908-4b49-be85-369dbd2a48ea",
-    "vistas": 697,
+    "vistas": 698,
     "likes": 2,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_tiktok_profile_videos)"
+    "nota": "medido 17-dic 21:15 (vidiq_tiktok_profile_videos)"
    }
   },
   {
@@ -1310,7 +1310,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_tiktok_profile_videos); TikTok redondea: 1.7K"
+    "nota": "medido 17-dic 21:15 (vidiq_tiktok_profile_videos)"
    }
   },
   {
@@ -1343,12 +1343,12 @@
    "tt": {
     "id": "7719591602657791271",
     "post_vidiq": "db45b155-b828-4a83-b885-21a2842a32ef",
-    "vistas": 190,
-    "likes": 0,
+    "vistas": 245,
+    "likes": 2,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 15-dic 22:28 (vidiq_tiktok_profile_videos); ~3,5 h"
+    "nota": "medido 17-dic 21:15 (vidiq_tiktok_profile_videos)"
    }
   },
   {
@@ -1381,12 +1381,12 @@
    "tt": {
     "id": "7719962674204806433",
     "post_vidiq": "2c0c5177-0976-4d27-a4e0-f5656ef8f5a1",
-    "vistas": null,
-    "likes": null,
-    "coment": null,
-    "comp": null,
-    "guard": null,
-    "nota": "sin medir: publicado el 16-dic ~19:01"
+    "vistas": 239,
+    "likes": 2,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "medido 17-dic 21:15 (vidiq_tiktok_profile_videos)"
    }
   }
  ],

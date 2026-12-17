@@ -49,5 +49,14 @@
   "#eleurolisto"
  ],
  "portada": "portada/portada.jpg (plantilla de la serie: kicker «POLÉMICA #5 · PLAN DE PENSIONES», «HACIENDA: 14.216 €», torre de tramos de fondo, etiqueta «40.000 € DE GOLPE», Listo neón sorprendido con el bastón)",
- "estado": "ENVIADO a aprobar el 17-dic ~21:40"
+ "estado": "ENVIADO a aprobar el 17-dic ~21:40",
+ "vidiq": {
+  "sha": "0131e20af635c375ff8fb78110fdb86a6433a2fa",
+  "con_portada": {
+   "uploadId": "97c4a790-9c19-4c39-a1c9-678715529b1a"
+  },
+  "sin_portada": {
+   "uploadId": "0301003c-5b8f-4805-892d-bc7ce3dc8466"
+  }
+ }
 }
