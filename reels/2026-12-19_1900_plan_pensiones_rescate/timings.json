@@ -1,0 +1,587 @@
+{
+ "total": 32.079,
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 5.587,
+   "text": "Sacas cuarenta mil euros de tu plan de pensiones de golpe… y Hacienda se queda catorce mil doscientos.",
+   "words": [
+    {
+     "w": "Sacas",
+     "start": 0.25,
+     "end": 0.619
+    },
+    {
+     "w": "cuarenta",
+     "start": 0.619,
+     "end": 1.021
+    },
+    {
+     "w": "mil",
+     "start": 1.021,
+     "end": 1.32
+    },
+    {
+     "w": "euros",
+     "start": 1.32,
+     "end": 1.631
+    },
+    {
+     "w": "de",
+     "start": 1.631,
+     "end": 1.773
+    },
+    {
+     "w": "tu",
+     "start": 1.773,
+     "end": 1.915
+    },
+    {
+     "w": "plan",
+     "start": 1.915,
+     "end": 2.194
+    },
+    {
+     "w": "de",
+     "start": 2.194,
+     "end": 2.337
+    },
+    {
+     "w": "pensiones",
+     "start": 2.337,
+     "end": 2.86
+    },
+    {
+     "w": "de",
+     "start": 2.86,
+     "end": 3.023
+    },
+    {
+     "w": "golpe…",
+     "start": 3.023,
+     "end": 3.418
+    },
+    {
+     "w": "y",
+     "start": 3.418,
+     "end": 3.541
+    },
+    {
+     "w": "Hacienda",
+     "start": 3.541,
+     "end": 4.022
+    },
+    {
+     "w": "se",
+     "start": 4.022,
+     "end": 4.238
+    },
+    {
+     "w": "queda",
+     "start": 4.238,
+     "end": 4.485
+    },
+    {
+     "w": "catorce",
+     "start": 4.485,
+     "end": 4.958
+    },
+    {
+     "w": "mil",
+     "start": 4.958,
+     "end": 5.245
+    },
+    {
+     "w": "doscientos.",
+     "start": 5.245,
+     "end": 5.837
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 5.977,
+   "dur": 0.949,
+   "text": "¿Por qué tanto?",
+   "words": [
+    {
+     "w": "¿Por",
+     "start": 5.977,
+     "end": 6.264
+    },
+    {
+     "w": "qué",
+     "start": 6.264,
+     "end": 6.45
+    },
+    {
+     "w": "tanto?",
+     "start": 6.45,
+     "end": 6.926
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 7.066,
+   "dur": 3.819,
+   "text": "Al sacarlo, todo tributa como sueldo: lo que metiste y lo que ganó.",
+   "words": [
+    {
+     "w": "Al",
+     "start": 7.066,
+     "end": 7.275
+    },
+    {
+     "w": "sacarlo,",
+     "start": 7.275,
+     "end": 7.754
+    },
+    {
+     "w": "todo",
+     "start": 7.754,
+     "end": 8.017
+    },
+    {
+     "w": "tributa",
+     "start": 8.017,
+     "end": 8.475
+    },
+    {
+     "w": "como",
+     "start": 8.475,
+     "end": 8.763
+    },
+    {
+     "w": "sueldo:",
+     "start": 8.763,
+     "end": 9.22
+    },
+    {
+     "w": "lo",
+     "start": 9.22,
+     "end": 9.39
+    },
+    {
+     "w": "que",
+     "start": 9.39,
+     "end": 9.531
+    },
+    {
+     "w": "metiste",
+     "start": 9.531,
+     "end": 10.083
+    },
+    {
+     "w": "y",
+     "start": 10.083,
+     "end": 10.221
+    },
+    {
+     "w": "lo",
+     "start": 10.221,
+     "end": 10.414
+    },
+    {
+     "w": "que",
+     "start": 10.414,
+     "end": 10.571
+    },
+    {
+     "w": "ganó.",
+     "start": 10.571,
+     "end": 10.885
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 11.025,
+   "dur": 8.019,
+   "text": "Y se suma a tu pensión: con mil ochocientos al mes estás en el treinta por ciento… y el plan te sube al treinta y siete y al cuarenta y cinco.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 11.025,
+     "end": 11.148
+    },
+    {
+     "w": "se",
+     "start": 11.148,
+     "end": 11.337
+    },
+    {
+     "w": "suma",
+     "start": 11.337,
+     "end": 11.654
+    },
+    {
+     "w": "a",
+     "start": 11.654,
+     "end": 11.787
+    },
+    {
+     "w": "tu",
+     "start": 11.787,
+     "end": 11.929
+    },
+    {
+     "w": "pensión:",
+     "start": 11.929,
+     "end": 12.361
+    },
+    {
+     "w": "con",
+     "start": 12.361,
+     "end": 12.564
+    },
+    {
+     "w": "mil",
+     "start": 12.564,
+     "end": 12.847
+    },
+    {
+     "w": "ochocientos",
+     "start": 12.847,
+     "end": 13.553
+    },
+    {
+     "w": "al",
+     "start": 13.553,
+     "end": 13.727
+    },
+    {
+     "w": "mes",
+     "start": 13.727,
+     "end": 14.02
+    },
+    {
+     "w": "estás",
+     "start": 14.02,
+     "end": 14.401
+    },
+    {
+     "w": "en",
+     "start": 14.401,
+     "end": 14.576
+    },
+    {
+     "w": "el",
+     "start": 14.576,
+     "end": 14.708
+    },
+    {
+     "w": "treinta",
+     "start": 14.708,
+     "end": 15.133
+    },
+    {
+     "w": "por",
+     "start": 15.133,
+     "end": 15.273
+    },
+    {
+     "w": "ciento…",
+     "start": 15.273,
+     "end": 15.718
+    },
+    {
+     "w": "y",
+     "start": 15.718,
+     "end": 15.82
+    },
+    {
+     "w": "el",
+     "start": 15.82,
+     "end": 15.974
+    },
+    {
+     "w": "plan",
+     "start": 15.974,
+     "end": 16.222
+    },
+    {
+     "w": "te",
+     "start": 16.222,
+     "end": 16.354
+    },
+    {
+     "w": "sube",
+     "start": 16.354,
+     "end": 16.682
+    },
+    {
+     "w": "al",
+     "start": 16.682,
+     "end": 16.859
+    },
+    {
+     "w": "treinta",
+     "start": 16.859,
+     "end": 17.29
+    },
+    {
+     "w": "y",
+     "start": 17.29,
+     "end": 17.4
+    },
+    {
+     "w": "siete",
+     "start": 17.4,
+     "end": 17.811
+    },
+    {
+     "w": "y",
+     "start": 17.811,
+     "end": 17.912
+    },
+    {
+     "w": "al",
+     "start": 17.912,
+     "end": 18.096
+    },
+    {
+     "w": "cuarenta",
+     "start": 18.096,
+     "end": 18.526
+    },
+    {
+     "w": "y",
+     "start": 18.526,
+     "end": 18.628
+    },
+    {
+     "w": "cinco.",
+     "start": 18.628,
+     "end": 19.044
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 19.184,
+   "dur": 4.821,
+   "text": "Poco a poco, ocho mil al año durante cinco años, no sales del treinta: pagas doce mil.",
+   "words": [
+    {
+     "w": "Poco",
+     "start": 19.184,
+     "end": 19.458
+    },
+    {
+     "w": "a",
+     "start": 19.458,
+     "end": 19.579
+    },
+    {
+     "w": "poco,",
+     "start": 19.579,
+     "end": 19.874
+    },
+    {
+     "w": "ocho",
+     "start": 19.874,
+     "end": 20.115
+    },
+    {
+     "w": "mil",
+     "start": 20.115,
+     "end": 20.391
+    },
+    {
+     "w": "al",
+     "start": 20.391,
+     "end": 20.552
+    },
+    {
+     "w": "año",
+     "start": 20.552,
+     "end": 20.777
+    },
+    {
+     "w": "durante",
+     "start": 20.777,
+     "end": 21.188
+    },
+    {
+     "w": "cinco",
+     "start": 21.188,
+     "end": 21.587
+    },
+    {
+     "w": "años,",
+     "start": 21.587,
+     "end": 21.845
+    },
+    {
+     "w": "no",
+     "start": 21.845,
+     "end": 22.085
+    },
+    {
+     "w": "sales",
+     "start": 22.085,
+     "end": 22.429
+    },
+    {
+     "w": "del",
+     "start": 22.429,
+     "end": 22.669
+    },
+    {
+     "w": "treinta:",
+     "start": 22.669,
+     "end": 23.09
+    },
+    {
+     "w": "pagas",
+     "start": 23.09,
+     "end": 23.417
+    },
+    {
+     "w": "doce",
+     "start": 23.417,
+     "end": 23.726
+    },
+    {
+     "w": "mil.",
+     "start": 23.726,
+     "end": 24.005
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 24.145,
+   "dur": 2.773,
+   "text": "Misma hucha… dos mil doscientos menos para Hacienda.",
+   "words": [
+    {
+     "w": "Misma",
+     "start": 24.145,
+     "end": 24.493
+    },
+    {
+     "w": "hucha…",
+     "start": 24.493,
+     "end": 24.771
+    },
+    {
+     "w": "dos",
+     "start": 24.771,
+     "end": 24.961
+    },
+    {
+     "w": "mil",
+     "start": 24.961,
+     "end": 25.232
+    },
+    {
+     "w": "doscientos",
+     "start": 25.232,
+     "end": 25.848
+    },
+    {
+     "w": "menos",
+     "start": 25.848,
+     "end": 26.222
+    },
+    {
+     "w": "para",
+     "start": 26.222,
+     "end": 26.468
+    },
+    {
+     "w": "Hacienda.",
+     "start": 26.468,
+     "end": 26.918
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 27.058,
+   "dur": 4.021,
+   "text": "¿Tú cómo lo sacarías? Comenta uno, de golpe, o dos, poco a poco. Y sígueme.",
+   "words": [
+    {
+     "w": "¿Tú",
+     "start": 27.058,
+     "end": 27.196
+    },
+    {
+     "w": "cómo",
+     "start": 27.196,
+     "end": 27.478
+    },
+    {
+     "w": "lo",
+     "start": 27.478,
+     "end": 27.656
+    },
+    {
+     "w": "sacarías?",
+     "start": 27.656,
+     "end": 28.233
+    },
+    {
+     "w": "Comenta",
+     "start": 28.233,
+     "end": 28.659
+    },
+    {
+     "w": "uno,",
+     "start": 28.659,
+     "end": 28.904
+    },
+    {
+     "w": "de",
+     "start": 28.904,
+     "end": 29.079
+    },
+    {
+     "w": "golpe,",
+     "start": 29.079,
+     "end": 29.454
+    },
+    {
+     "w": "o",
+     "start": 29.454,
+     "end": 29.558
+    },
+    {
+     "w": "dos,",
+     "start": 29.558,
+     "end": 29.778
+    },
+    {
+     "w": "poco",
+     "start": 29.778,
+     "end": 30.081
+    },
+    {
+     "w": "a",
+     "start": 30.081,
+     "end": 30.234
+    },
+    {
+     "w": "poco.",
+     "start": 30.234,
+     "end": 30.531
+    },
+    {
+     "w": "Y",
+     "start": 30.531,
+     "end": 30.652
+    },
+    {
+     "w": "sígueme.",
+     "start": 30.652,
+     "end": 31.079
+    }
+   ]
+  }
+ ]
+}

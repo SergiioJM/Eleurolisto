@@ -1,0 +1,324 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="../../toolkit/mascota/listo2d.js"></script>
+<style>
+@font-face{font-family:JBM;font-weight:400;src:url(../../toolkit/fuentes/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:JBM;font-weight:700;src:url(../../toolkit/fuentes/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:JBM;font-weight:800;src:url(../../toolkit/fuentes/jetbrains-mono-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:JBM;font-weight:800;src:url(../../toolkit/fuentes/jetbrains-mono-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-024F}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#04070d}
+canvas{position:absolute;inset:0}
+.ov{position:absolute;pointer-events:none}
+#head{left:40px;right:40px;top:112px;display:flex;justify-content:space-between;font:700 24px JBM;color:#3f8f63;letter-spacing:1px}
+#head i{font-style:normal;color:#6b7c90}
+#tape{left:0;right:0;top:150px;height:52px;border-top:2px solid #12341f;border-bottom:2px solid #12341f;overflow:hidden;background:rgba(10,30,18,.35)}
+#tape div{position:absolute;top:9px;white-space:nowrap;font:700 26px JBM;color:#7fd8a2;letter-spacing:.5px}
+#tape b{color:#ff5a4f;font-weight:700}#tape u{color:#f6c443;text-decoration:none}
+#kick{left:0;right:0;top:226px;text-align:center}
+#kick span{display:inline-block;font:800 28px JBM;letter-spacing:4px;color:#ff8a80;border:2px solid #ff5a4f;padding:7px 22px 5px;border-radius:8px;background:rgba(60,8,8,.45)}
+#hook{left:0;right:0;top:290px;text-align:center}
+#hook small{display:block;font:800 40px JBM;color:#d8e3ef;letter-spacing:2px}
+#hook b{display:inline-block;font:800 182px/1.05 JBM;color:#ffd166;letter-spacing:-8px;text-shadow:0 0 26px rgba(246,196,67,.35)}
+#hook div{font:800 56px JBM;color:#e6edf5;letter-spacing:-1px}
+#hook div em{display:inline-block;font-style:normal;color:#ff5a4f;text-shadow:0 0 18px rgba(255,77,66,.35)}
+#tabs{left:40px;right:40px;top:300px;height:130px}
+.tab{position:absolute;top:0;width:430px;height:120px;border-radius:14px;border:3px solid;display:flex;align-items:center;justify-content:center;font:800 54px JBM;letter-spacing:1px;box-sizing:border-box;transform-origin:50% 50%;white-space:nowrap}
+#tb{left:0;color:#ff8a80;border-color:#ff5a4f;background:rgba(70,10,8,.35)}
+#to{right:0;color:#4ade80;border-color:#22c55e;background:rgba(8,60,30,.35)}
+#vs{position:absolute;left:440px;top:30px;width:120px;text-align:center;font:800 50px JBM;color:#6b7c90}
+#args{left:60px;right:60px;top:466px;height:120px}
+.arg{position:absolute;left:0;right:0;font:700 38px/1.25 JBM;color:#e6edf5;white-space:nowrap}
+.arg .x{color:#ff5a4f}.arg .ok{color:#4ade80}.arg em{font-style:normal;color:#ffd166}.arg u{text-decoration:none;color:#4ade80}
+.arg.big{font:800 50px/1.2 JBM}
+#prompt{left:52px;right:300px;top:1196px;font:700 44px/1.3 JBM;color:#e6edf5}
+#prompt .p{color:#22c55e}#prompt .k{color:#ffd166}#prompt .cur{display:inline-block;width:24px;height:44px;background:#22c55e;vertical-align:-6px;margin-left:4px}
+#fuente{left:20px;right:20px;top:1464px;text-align:center;font:600 18px JBM;white-space:nowrap;color:rgba(160,180,200,.6)}
+#marca{left:0;right:0;top:1500px;text-align:center;font:700 26px JBM;color:rgba(255,255,255,.45)}
+#seguir{left:110px;top:960px;width:380px;height:96px;line-height:98px;text-align:center;font:800 46px JBM;color:#04070d;background:#4ade80;border:5px solid #04070d;border-radius:48px;box-shadow:0 0 0 3px #4ade80;display:none}
+#pregunta{left:0;right:0;top:560px;text-align:center;font:800 80px JBM;color:#fff;letter-spacing:-2px}
+</style></head>
+<body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="head" class="ov"><span>▌EUROLISTO_TERMINAL</span><i>PLAN DE PENSIONES · RESCATE · 19-DIC-2026</i></div>
+<div id="tape" class="ov"><div id="tapetx"></div></div>
+<div id="kick" class="ov"><span>⚔ POLÉMICA #5 · PLAN DE PENSIONES</span></div>
+<div id="hook" class="ov"><small>SACAS DEL PLAN DE GOLPE</small><b id="cifra">40.000 €</b><div>HACIENDA SE QUEDA <em id="hac">14.216 €</em></div></div>
+<div id="tabs" class="ov"><div id="tb" class="tab">DE GOLPE</div><div id="vs">VS</div><div id="to" class="tab">POCO A POCO</div></div>
+<div id="args" class="ov">
+  <div class="arg" id="a1">PLAN = <em>LO QUE METISTE</em> + <u>LO QUE GANÓ</u></div>
+  <div class="arg" id="a2" style="top:56px">→ TODO TRIBUTA COMO <span class="x">SUELDO</span> (IRPF)</div>
+  <div class="arg" id="a3">PENSIÓN <em>1.800 €</em>/MES × 14 → TRAMO <em>30 %</em></div>
+  <div class="arg" id="a4"><u>8.000 €</u>/AÑO × 5 → PAGAS <u id="n4">0</u> €</div>
+  <div class="arg big" id="a5"><u>−2.216 €</u> PARA HACIENDA</div>
+</div>
+<div id="pregunta" class="ov">¿TÚ CÓMO LO SACARÍAS?</div>
+<div id="seguir" class="ov">+ SEGUIR</div>
+<div id="prompt" class="ov"></div>
+<div id="fuente" class="ov">IRPF 2026 estatal + autonómica tipo (varía por CCAA) · pensión 1.800 €×14 · cálculo aproximado</div>
+<div id="marca" class="ov">@eleurolisto</div>
+<script>
+// «POLÉMICA» #5 · PLAN DE PENSIONES PARTE 3: ¿SACARLO DE GOLPE O POCO A POCO? (reel del sáb 19-dic-2026).
+// Look "TERMINAL DE BOLSA / DATOS" (plantilla de la serie, del reel de amortizar o invertir del 14-dic): fondo casi negro FIJO con rejilla,
+// cinta que corre, panel protagonista: la "torre" de tu base del IRPF con los tramos 19·24·30·37·45 % → la pensión (23.200 € de base)
+// y el plan de 40.000 € que cae encima de golpe y trepa al 37 % y al 45 % (3.600 + 9.176 + 1.440 = 14.216 €) → empuje lateral a 5 años
+// de 8.000 € que nunca pasan del 30 % (5 × 2.400 = 12.000 €) → empuje lateral a la comparación (−2.216 €, «MISMA HUCHA»).
+// Pestañas DE GOLPE / POCO A POCO que al final son la votación. Subtítulos de terminal letra a letra. Listo 'neon' con el accesorio NUEVO «baston».
+// Todo depende solo de t y de timings.json (voz local k_santa) -> render determinista. Sin cambios de luz: el fondo no cambia nunca.
+const TIM = window.TIM, S = TIM.segments, DUR = TIM.total;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, prog = (t, a, d) => clamp((t - a) / d);
+const easeOut = (k) => 1 - Math.pow(1 - k, 3), easeIn = (k) => k * k * k, easeInOut = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const easeBack = (k, s = 1.7) => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
+const limpia = (w) => w.toLowerCase().replace(/[¿?¡!.,:;…]/g, "");
+const pal = (i, f, n = 0) => { const ws = S[i].words.filter((w) => limpia(w.w) === f); const w = ws[n] || ws[0]; if (!w) console.warn("falta", f); return w ? w.start : S[i].start; };
+const T = {
+  cuarenta0: pal(0, "cuarenta"), plan0: pal(0, "plan"), golpe0: pal(0, "golpe"), hacienda0: pal(0, "hacienda"), catorce: pal(0, "catorce"),
+  s1: S[1].start, tanto: pal(1, "tanto"),
+  s2: S[2].start, sacarlo: pal(2, "sacarlo"), sueldo: pal(2, "sueldo"), metiste: pal(2, "metiste"), gano: pal(2, "ganó"),
+  s3: S[3].start, pension: pal(3, "pensión"), ochocientos: pal(3, "ochocientos"), treintaA: pal(3, "treinta", 0), plan3: pal(3, "plan"), sube: pal(3, "sube"),
+  siete: pal(3, "siete"), cuarenta3: pal(3, "cuarenta"), cinco3: pal(3, "cinco"),
+  s4: S[4].start, ocho: pal(4, "ocho"), cinco4: pal(4, "cinco"), sales: pal(4, "sales"), treinta4: pal(4, "treinta"), doce: pal(4, "doce"),
+  s5: S[5].start, hucha: pal(5, "hucha"), dos5: pal(5, "dos"), menos: pal(5, "menos"), hacienda5: pal(5, "hacienda"),
+  s6: S[6].start, comenta: pal(6, "comenta"), uno: pal(6, "uno"), dos6: pal(6, "dos"), sigueme: pal(6, "sígueme"),
+};
+const $ = (id) => document.getElementById(id);
+const FIN = S[S.length - 1].start + S[S.length - 1].dur;
+const cv = $("cv"), X = cv.getContext("2d"), W = 1080, H = 1920;
+const fmt = (v) => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+// ---------- datos (recalculados con Python) ----------
+// Escala general 2026 (estatal 9,5/12/15/18,5/22,5/24,5 % + autonómica tipo igual): 19 % hasta 12.450 · 24 % hasta 20.200 · 30 % hasta 35.200 ·
+// 37 % hasta 60.000 · 45 % hasta 300.000 · 47 % desde ahí. Pensión 1.800 €/mes × 14 = 25.200 € − 2.000 € de gastos deducibles = 23.200 € de base.
+// De golpe: 40.000 € encima → 23.200–35.200 al 30 % = 3.600 · 35.200–60.000 al 37 % = 9.176 · 60.000–63.200 al 45 % = 1.440 → 14.216 €.
+// Poco a poco: 8.000 €/año × 5 → 23.200–31.200 al 30 % = 2.400 €/año → 12.000 €. Diferencia 2.216 €.
+const BASE = 23200, PLAN = 40000, TR = [[0, 12450, 19], [12450, 20200, 24], [20200, 35200, 30], [35200, 60000, 37], [60000, 300000, 45]];
+const TRAMOS_PLAN = [[23200, 35200, 30, 3600], [35200, 60000, 37, 9176], [60000, 63200, 45, 1440]];
+const GOLPE = 14216, POCO = 12000, ANUAL = 2400;
+const COL = { 19: "#4ade80", 24: "#86efac", 30: "#f6c443", 37: "#ff8a3d", 45: "#ff4d42" };
+
+// ---------- dibujo ----------
+const PANEL = { x: 60, y: 690, w: 960, h: 440 };
+function rejilla() {
+  X.fillStyle = "#04070d"; X.fillRect(0, 0, W, H);
+  X.strokeStyle = "rgba(34,197,94,0.07)"; X.lineWidth = 1;
+  for (let x = 0; x <= W; x += 54) { X.beginPath(); X.moveTo(x + 0.5, 0); X.lineTo(x + 0.5, H); X.stroke(); }
+  for (let y = 0; y <= H; y += 54) { X.beginPath(); X.moveTo(0, y + 0.5); X.lineTo(W, y + 0.5); X.stroke(); }
+  X.fillStyle = "rgba(0,0,0,0.18)"; for (let y = 0; y < H; y += 4) X.fillRect(0, y, W, 1);
+}
+function marco(ox, titulo, color) {
+  const { x, y, w, h } = PANEL;
+  X.save(); X.translate(ox, 0);
+  X.fillStyle = "rgba(8,16,24,0.85)"; X.strokeStyle = "rgba(127,216,162,0.35)"; X.lineWidth = 2;
+  X.beginPath(); X.roundRect(x - 20, y - 70, w + 40, h + 110, 16); X.fill(); X.stroke();
+  X.fillStyle = color; X.font = "800 28px JBM"; X.textBaseline = "alphabetic"; X.fillText(titulo, x, y - 30);
+  X.restore();
+}
+function etiqueta(tx, x, y, color, k, tam = 30, fondo = "rgba(8,16,24,0.92)") {
+  if (k <= 0) return; X.save(); X.globalAlpha = clamp(k * 1.6); X.font = `800 ${tam}px JBM`;
+  const w = X.measureText(tx).width + 26, s = 0.7 + 0.3 * easeBack(clamp(k));
+  X.translate(x, y); X.scale(s, s); X.fillStyle = fondo; X.strokeStyle = color; X.lineWidth = 3;
+  X.beginPath(); X.roundRect(-w / 2, -tam * 0.95, w, tam * 1.45, 10); X.fill(); X.stroke();
+  X.fillStyle = color; X.textAlign = "center"; X.fillText(tx, 0, 0); X.restore();
+}
+function bloque(x, y0, y1, w, col, fondo, dash = false) { // y0 abajo, y1 arriba (px)
+  X.save(); X.fillStyle = fondo; X.strokeStyle = col; X.lineWidth = 3; if (dash) X.setLineDash([10, 8]);
+  X.beginPath(); X.roundRect(x, y1, w, Math.max(2, y0 - y1), 6); X.fill(); X.stroke(); X.restore();
+}
+// niveles de tramo (líneas horizontales con su %)
+function niveles(fy, ox, hasta, resalta) {
+  const { x, w } = PANEL;
+  X.save(); X.translate(ox, 0); X.font = "800 24px JBM"; X.textBaseline = "middle";
+  for (const [a, b, p] of TR) {
+    if (a >= hasta) break;
+    const ya = fy(a), yb = fy(Math.min(b, hasta)), on = resalta(p);
+    if (b < hasta) { X.strokeStyle = on ? COL[p] : "rgba(127,216,162,0.22)"; X.lineWidth = on ? 3 : 1.5; X.setLineDash([10, 8]); X.beginPath(); X.moveTo(x, yb); X.lineTo(x + w, yb); X.stroke(); X.setLineDash([]); }
+    X.fillStyle = on ? COL[p] : "rgba(160,180,200,0.7)"; X.globalAlpha = on ? 1 : 0.85;
+    X.fillText(p + " %", x + 8, (ya + yb) / 2); X.globalAlpha = 1;
+  }
+  X.restore();
+}
+
+// ---------- subtítulos de terminal (se escriben letra a letra al ritmo de la voz) ----------
+const CLAVE = ["cuarenta", "mil", "golpe", "hacienda", "catorce", "doscientos", "tanto", "sueldo", "metiste", "ganó", "pensión", "ochocientos", "treinta", "siete",
+  "cinco", "poco", "ocho", "doce", "hucha", "dos", "menos", "uno"];
+const trozos = [];
+S.forEach((s) => { let cur = [], n = 0; s.words.forEach((w, j) => { cur.push(w); n += w.w.length + 1; const fin = /[.?:;]$/.test(w.w) || (n > 34 && /[,…]$/.test(w.w)) || n > 44 || j === s.words.length - 1; if (fin) { trozos.push(cur); cur = []; n = 0; } }); });
+trozos.forEach((c, i) => { c.a = i === 0 ? -1 : c[0].start - 0.06; c.b = i < trozos.length - 1 ? trozos[i + 1][0].start - 0.06 : DUR + 1; });
+function prompt(t) {
+  const i = trozos.findIndex((c) => t >= c.a && t < c.b); if (i < 0) { $("prompt").innerHTML = ""; return; }
+  const c = trozos[i]; let html = '<span class="p">&gt; </span>';
+  c.forEach((w, j) => {
+    const k = i === 0 && j < 3 ? 1 : clamp((t - w.start + 0.03) / Math.max(0.12, (w.end - w.start) * 0.8));
+    const n = Math.round(w.w.length * k); if (n <= 0) return;
+    const txt = w.w.slice(0, n); html += `<span class="${CLAVE.includes(limpia(w.w)) ? "k" : ""}">${txt}</span>` + (n === w.w.length ? " " : "");
+  });
+  html += '<span class="cur"></span>';
+  $("prompt").innerHTML = html;
+}
+
+// ---------- escena por tiempo ----------
+const TAPE = "PLAN DE PENSIONES · LÍMITE 1.500 €/AÑO · PLAZO PARA APORTAR EN 2026: <u>31-DIC</u> · AL RESCATARLO: <b>RENDIMIENTO DEL TRABAJO</b> (BASE GENERAL) · TRAMOS IRPF 19 · 24 · 30 · <b>37 · 45</b> % · LIQUIDEZ A 10 AÑOS DESDE 2025 · EDUCATIVO, NO ES ASESORAMIENTO · ";
+$("tapetx").innerHTML = TAPE + TAPE + TAPE;
+const HIA = 68000, HIB = 44000;
+function renderAt(t) {
+  rejilla();
+  $("tapetx").style.left = (-((t * 95) % 2600)) + "px";
+  // --- cabecera: gancho (0 → S1), luego pestañas ---
+  const kHookOut = easeIn(prog(t, T.s1 - 0.15, 0.45));
+  const pulso = (tt, a = 0.1) => (t > tt - 0.05 ? 1 + a * Math.sin(clamp((t - tt + 0.05) / 0.3) * Math.PI) : 1);
+  $("hook").style.display = kHookOut < 1 ? "block" : "none";
+  $("hook").style.transform = `translateY(${-kHookOut * 260}px)`; $("hook").style.opacity = 1 - kHookOut;
+  $("cifra").style.transform = `scale(${(0.88 + 0.12 * easeBack(prog(t, 0, 0.45))) * pulso(T.cuarenta0)})`;
+  $("hac").style.transform = `scale(${pulso(T.hacienda0, 0.12) * pulso(T.catorce, 0.16)})`;
+  // pestañas
+  const kT = easeBack(prog(t, T.s1 - 0.1, 0.5)), kT2 = easeBack(prog(t, T.s1 + 0.1, 0.5));
+  $("tabs").style.display = t > T.s1 - 0.1 ? "block" : "none";
+  const act = t < T.s4 - 0.1 ? 1 : t < T.s5 - 0.1 ? 2 : t < T.s6 - 0.1 ? 3 : 4;
+  const escB = act === 1 ? 1.05 : act === 2 ? 0.92 : 1, escO = act === 2 ? 1.05 : act === 1 ? 0.92 : 1;
+  const opB = act === 2 ? 0.45 : 1, opO = act === 1 ? 0.45 : 1;
+  $("tb").style.transform = `translateX(${(1 - clamp(kT)) * -520}px) scale(${escB * (act === 4 ? pulso(T.uno, 0.14) : 1)})`; $("tb").style.opacity = opB;
+  $("to").style.transform = `translateX(${(1 - clamp(kT2)) * 520}px) scale(${escO * (act === 4 ? pulso(T.dos6, 0.14) : 1)})`; $("to").style.opacity = opO;
+  $("vs").style.opacity = clamp(kT2) * (act === 4 ? 0.0 : 1);
+  $("tb").textContent = act === 4 ? "1 · DE GOLPE" : "DE GOLPE"; $("to").textContent = act === 4 ? "2 · POCO A POCO" : "POCO A POCO";
+  $("tb").style.fontSize = act === 4 ? "44px" : "54px"; $("to").style.fontSize = act === 4 ? "40px" : "50px";
+  // argumentos
+  const arg = (id, a, b) => { const k = easeOut(prog(t, a, 0.35)), ko = prog(t, b, 0.3), el = $(id); el.style.display = k > 0 && ko < 1 ? "block" : "none"; el.style.opacity = (1 - ko); el.style.transform = `translateX(${(1 - k) * -60 + ko * -40}px)`; return k; };
+  arg("a1", T.sacarlo - 0.1, T.s3 - 0.3); arg("a2", T.sueldo - 0.25, T.s3 - 0.3);
+  arg("a3", T.pension - 0.1, T.s4 - 0.3);
+  arg("a4", T.ocho - 0.2, T.s5 - 0.3);
+  $("n4").textContent = fmt(t < T.treinta4 ? 0 : lerp(0, POCO, easeOut(prog(t, T.treinta4, T.doce + 0.35 - T.treinta4))));
+  { arg("a5", T.dos5 - 0.15, T.s6 - 0.2); $("a5").style.transform += ` scale(${pulso(T.dos5, 0.12)})`; }
+
+  // --- panel: la torre de golpe (S0–S3) → poco a poco (S4) → la comparación (S5) → fuera (S6) ---
+  const kB = easeInOut(prog(t, T.s4 - 0.35, 1.0)), kC = easeInOut(prog(t, T.s5 - 0.3, 1.0)), kFin = easeInOut(prog(t, T.s6 - 0.25, 0.8));
+  const oxA = -kB * 1100, oxB = (1 - kB) * 1100 - kC * 1100, oxC = (1 - kC) * 1100 - kFin * 1100;
+  const { x: PX, y: PY, w: PW, h: PH } = PANEL;
+  // A · DE GOLPE: torre de la base del IRPF
+  if (oxA > -1090) {
+    marco(oxA, "DE GOLPE · TU BASE DEL IRPF ESE AÑO", "#ff8a80");
+    const fy = (v) => PY + PH - v / HIA * PH;
+    const resalta = (p) => (p === 30 && t > T.treintaA - 0.1) || (p === 37 && t > T.siete - 0.1) || (p === 45 && t > T.cuarenta3 - 0.1);
+    niveles(fy, oxA, HIA, resalta);
+    const tx = PX + 190 + oxA, tw = 250;
+    // pensión (azul), siempre
+    const pP = pulso(T.pension, 0.06);
+    X.save(); X.translate(tx + tw / 2, fy(0)); X.scale(pP, pP); X.translate(-(tx + tw / 2), -fy(0));
+    bloque(tx, fy(0), fy(BASE), tw, "#60a5fa", "rgba(59,130,246,0.22)");
+    X.fillStyle = "#bfdbfe"; X.font = "800 28px JBM"; X.textAlign = "center"; X.fillText("TU PENSIÓN", tx + tw / 2, fy(BASE / 2) - 4);
+    X.font = "700 22px JBM"; X.fillText("23.200 € DE BASE", tx + tw / 2, fy(BASE / 2) + 28); X.restore();
+    // el plan: aparece arriba con «plan» y cae de golpe con «golpe»
+    const kAp = easeOut(prog(t, T.plan0 - 0.2, 0.4)), kCae = easeIn(prog(t, T.golpe0 - 0.35, 0.35));
+    if (kAp > 0) {
+      const off = (1 - kCae) * -48, squash = t > T.golpe0 ? 1 - 0.06 * Math.sin(clamp((t - T.golpe0) / 0.25) * Math.PI) : 1;
+      X.save(); X.beginPath(); X.rect(PX - 20 + oxA, PY - 34, PW + 40, PH + 70); X.clip(); X.globalAlpha = clamp(kAp * 1.4); X.translate(0, off);
+      X.translate(tx + tw / 2, fy(BASE)); X.scale(1 / squash, squash); X.translate(-(tx + tw / 2), -fy(BASE));
+      // por tramos: se colorea cuando la voz llega a cada tramo
+      const tramoK = [prog(t, T.plan3 - 0.1, 0.35), prog(t, T.siete - 0.1, 0.35), prog(t, T.cuarenta3 - 0.1, 0.35)];
+      TRAMOS_PLAN.forEach(([a, b, p], i) => {
+        const k = tramoK[i], c = k > 0 ? COL[p] : "#f6c443";
+        bloque(tx, fy(a), fy(b), tw, c, k > 0 ? `rgba(${p === 30 ? "246,196,67" : p === 37 ? "255,138,61" : "255,77,66"},${0.16 + 0.16 * k})` : "rgba(246,196,67,0.16)", k <= 0 && i > 0);
+      });
+      X.fillStyle = "#ffd166"; X.textAlign = "center"; X.font = "800 34px JBM"; X.fillText("PLAN 40.000 €", tx + tw / 2, fy(47000));
+      const kS = prog(t, T.sueldo - 0.1, 0.35);
+      if (kS > 0 && t < T.s3 + 0.3) { X.globalAlpha = clamp(kS * 2) * (1 - prog(t, T.s3, 0.3)); X.font = "800 22px JBM"; X.fillStyle = "#e6edf5"; X.fillText("METISTE + GANÓ", tx + tw / 2, fy(47000) + 34); }
+      X.restore();
+      if (t > T.golpe0 - 0.02 && t < T.golpe0 + 0.5) { // polvo del golpe (movimiento, no luz)
+        const k = prog(t, T.golpe0, 0.5); X.save(); X.globalAlpha = 1 - k; X.fillStyle = "#f6c443";
+        for (let i = 0; i < 10; i++) { const a = Math.PI + (i / 9) * Math.PI, r = 30 + 110 * easeOut(k); X.beginPath(); X.arc(tx + tw / 2 + Math.cos(a) * r * 1.6, fy(BASE) + Math.sin(a) * r * 0.25, 5, 0, 7); X.fill(); }
+        X.restore();
+      }
+    }
+    // sello «COMO SUELDO» (S2)
+    { const k = prog(t, T.sueldo - 0.12, 0.3), ko = prog(t, T.s3 - 0.1, 0.3); if (k > 0 && ko < 1) { X.save(); X.globalAlpha = 1 - ko; X.translate(PX + 720 + oxA, PY + 170); X.rotate(-0.12); etiqueta("= SUELDO", 0, 0, "#ff5a4f", k, 52, "rgba(40,6,6,0.9)"); X.restore(); } }
+    // tramos del plan con lo que pagas en cada uno (S3)
+    const lx = PX + 720 + oxA;
+    etiqueta("TU TRAMO: 30 %", lx, fy(BASE) + 50, "#f6c443", prog(t, T.treintaA - 0.1, 0.35) * (1 - prog(t, T.plan3 - 0.2, 0.3)), 28);
+    TRAMOS_PLAN.forEach(([a, b, p, imp], i) => {
+      const ta = [T.plan3, T.siete, T.cuarenta3][i];
+      etiqueta(`${p} % → ${fmt(imp)} €`, lx, (fy(a) + fy(b)) / 2 + 12 + (i === 2 ? -18 : 0), COL[p], prog(t, ta - 0.1, 0.35), 28);
+    });
+    // total
+    const kTot = prog(t, T.cinco3 + 0.15, 0.4);
+    if (kTot > 0) etiqueta("= 14.216 €", lx, fy(BASE) + 62, "#ff5a4f", kTot, 36);
+    // flecha de subida de tramo (S3)
+    const kUp = easeOut(prog(t, T.sube - 0.1, 0.6));
+    if (kUp > 0) { const xx = tx - 40, ya = fy(BASE), yb = lerp(ya, fy(63200), kUp); X.save(); X.strokeStyle = "#ff8a3d"; X.lineWidth = 5; X.beginPath(); X.moveTo(xx, ya); X.lineTo(xx, yb); X.stroke(); X.beginPath(); X.moveTo(xx - 13, yb + 18); X.lineTo(xx, yb); X.lineTo(xx + 13, yb + 18); X.stroke(); X.restore(); }
+  }
+  // B · POCO A POCO: 5 años de 8.000 € que nunca pasan del 30 %
+  if (oxB < 1090 && oxB > -1090) {
+    marco(oxB, "POCO A POCO · 8.000 € AL AÑO × 5", "#4ade80");
+    const fy = (v) => PY + PH - v / HIB * PH;
+    niveles(fy, oxB, HIB, (p) => p === 30);
+    // línea del 37 % que no se alcanza
+    X.save(); X.strokeStyle = "#ff4d42"; X.lineWidth = 3; X.setLineDash([12, 9]); X.beginPath(); X.moveTo(PX + oxB, fy(35200)); X.lineTo(PX + PW + oxB, fy(35200)); X.stroke(); X.restore();
+    etiqueta("NO LLEGAS AL 37 %", PX + PW / 2 + 60 + oxB, fy(35200) - 42, "#ff6b61", prog(t, T.sales - 0.1, 0.35), 26);
+    for (let i = 0; i < 5; i++) {
+      const cx = PX + 150 + i * 165 + oxB, cw = 120;
+      bloque(cx, fy(0), fy(BASE), cw, "#60a5fa", "rgba(59,130,246,0.2)");
+      const ta = lerp(T.ocho - 0.1, T.cinco4 + 0.15, i / 4), k = easeOut(prog(t, ta, 0.35)), off = (1 - k) * -120;
+      if (k > 0) { X.save(); X.globalAlpha = clamp(k * 1.5); X.translate(0, off); bloque(cx, fy(BASE), fy(BASE + 8000), cw, "#f6c443", "rgba(246,196,67,0.25)"); X.restore(); }
+      X.save(); X.fillStyle = "rgba(160,180,200,0.85)"; X.font = "800 22px JBM"; X.textAlign = "center"; X.fillText("AÑO " + (i + 1), cx + cw / 2, fy(0) - 14); X.restore();
+      etiqueta(fmt(ANUAL) + " €", cx + cw / 2, fy(BASE + 8000) - 22, "#f6c443", prog(t, T.treinta4 - 0.1 + i * 0.08, 0.3), 24);
+    }
+  }
+  // C · LA COMPARACIÓN (S5)
+  if (oxC < 1090 && oxC > -1090) {
+    marco(oxC, "MISMA HUCHA: 40.000 €", "#ffd166");
+    const x0 = PX + 40 + oxC, escx = 640 / GOLPE;
+    const filas = [["DE GOLPE", GOLPE, "#ff5a4f", "rgba(255,77,66,0.22)", PY + 70], ["POCO A POCO", POCO, "#4ade80", "rgba(74,222,128,0.2)", PY + 250]];
+    filas.forEach(([nom, v, col, fondo, yy], i) => {
+      const k = easeOut(prog(t, T.s5 - 0.1 + i * 0.3, 0.6));
+      X.save(); X.fillStyle = "#e6edf5"; X.font = "800 30px JBM"; X.fillText(nom, x0, yy - 14); X.restore();
+      X.save(); X.fillStyle = fondo; X.strokeStyle = col; X.lineWidth = 3; X.beginPath(); X.roundRect(x0, yy, Math.max(4, v * escx * k), 92, 10); X.fill(); X.stroke();
+      X.fillStyle = col; X.font = "800 40px JBM"; X.textBaseline = "middle"; if (k > 0.3) X.fillText(fmt(v * clamp((k - 0.3) / 0.7)) + " €", x0 + 20, yy + 48); X.restore();
+    });
+    const kD = easeOut(prog(t, T.dos5 - 0.1, 0.5));
+    if (kD > 0) { const xa = x0 + POCO * escx, xb = x0 + GOLPE * escx, yy = PY + 296; X.save(); X.strokeStyle = "#ffd166"; X.lineWidth = 4; X.setLineDash([8, 7]); X.beginPath(); X.moveTo(xa, yy); X.lineTo(lerp(xa, xb, kD), yy); X.stroke(); X.restore();
+      etiqueta("−2.216 €", (xa + xb) / 2 + 40, PY + 392, "#ffd166", kD, 38); }
+  }
+  // pregunta final
+  const kQ = easeBack(prog(t, T.s6 - 0.05, 0.45));
+  $("pregunta").style.display = kQ > 0 ? "block" : "none"; $("pregunta").style.transform = `scale(${Math.max(0.01, kQ)})`;
+
+  // --- Listo (neon) de presentador; al final, en grande en el centro ---
+  let o = { estilo: "neon", t, expr: "normal", pose: "reposo", mira: [-0.6, -0.2] };
+  let lx = 930, ly = 1436, ls = 0.62;
+  if (t < T.s1) {
+    if (t < 1.05) { o.anim = "entrada"; o.animT = t + 0.25; }
+    else { o.pose = "senalaIzq"; o.expr = t < T.hacienda0 ? "sorpresa" : "preocupado"; o.mira = [-0.6, -0.7]; }
+    if (t > T.hacienda0 - 0.05 && t < T.catorce + 0.8) { o.anim = "temblor"; o.animT = t - T.hacienda0 + 0.05; }
+  } else if (t < T.s2) { o.pose = "piensa"; o.expr = "normal"; o.mira = [-0.3, -0.6]; }
+  else if (t < T.s3) {
+    o.pose = "brazosCruzados"; o.expr = t < T.metiste ? "normal" : "sorpresa"; o.mira = [-0.6, -0.4];
+    if (t > T.sueldo - 0.05 && t < T.sueldo + 0.9) { o.anim = "salto"; o.animT = t - T.sueldo + 0.05; }
+  } else if (t < T.s4) {
+    o.pose = t < T.plan3 ? "pulgar" : "senalaIzq"; o.expr = t < T.siete ? "normal" : "preocupado";
+    o.acc = ["baston"]; o.accK = { baston: easeOut(prog(t, T.pension - 0.15, 0.45)) };
+    if (t > T.siete - 0.05 && t < T.cuarenta3) { o.anim = "temblor"; o.animT = t - T.siete + 0.05; }
+    if (t >= T.cuarenta3) { o.anim = "desinfla"; o.animT = t - T.cuarenta3; }
+  } else if (t < T.s5) {
+    o.pose = t < T.doce ? "manosCadera" : "celebra"; o.expr = t < T.doce ? "guino" : "feliz";
+    if (t > T.ocho - 0.05 && t < T.ocho + 0.9) { o.anim = "salto"; o.animT = t - T.ocho + 0.05; }
+    if (t > T.doce - 0.05 && t < T.doce + 1.0) { o.anim = "cohete"; o.animT = t - T.doce + 0.05; }
+  } else if (t < T.s6) {
+    o.pose = t < T.dos5 ? "moneda" : "manosCadera"; o.expr = t < T.dos5 ? "idea" : "guino";
+    if (t >= T.dos5) { o.acc = ["gafas"]; o.accK = { gafas: easeOut(prog(t, T.dos5 - 0.1, 0.45)) }; }
+  } else {
+    const k = easeInOut(prog(t, T.s6 - 0.2, 0.7)); lx = lerp(930, 830, k); ly = lerp(1436, 1150, k); ls = lerp(0.62, 0.86, k);
+    o.pose = t < T.comenta ? "saludo" : "pulgar"; o.expr = t < T.comenta ? "feliz" : "guino";
+    if (t > T.comenta - 0.05 && t < T.comenta + 0.95) { o.anim = "salto"; o.animT = t - T.comenta + 0.05; }
+    if (t > FIN - 0.6) { o.pose = "senalaIzq"; o.expr = "feliz"; o.mira = [-0.8, -0.3]; }
+  }
+  o.x = lx; o.y = ly; o.s = ls;
+  if (window.PORTADA) { o.anim = null; o.acc = ["baston"]; o.accK = { baston: 1 }; o.x = 800; o.y = 1650; o.s = 1.15; o.pose = "pulgar"; o.expr = "sorpresa"; o.mira = [-0.7, -0.6]; }
+  Listo2D.dibujar(X, o);
+
+  { const ks = prog(t, T.sigueme - 0.15, 0.35), press = prog(t, FIN - 0.45, 0.12) * (1 - prog(t, FIN - 0.2, 0.15)), el = $("seguir");
+    el.style.display = ks > 0 && !window.PORTADA ? "block" : "none"; el.style.transform = `scale(${Math.max(0.01, easeBack(ks, 2)) * (1 - 0.08 * press)})`; }
+  $("kick").style.transform = `translateY(${(1 - easeOut(prog(t, 0, 0.4))) * -30}px)`;
+  prompt(t);
+}
+window.DURACION = DUR;
+window.renderAt = renderAt;
+Promise.all([document.fonts.load("800 40px JBM"), document.fonts.load("700 40px JBM")]).then(() => document.fonts.ready).then(() => { renderAt(0); window.listo = true; });
+</script>
+</body></html>

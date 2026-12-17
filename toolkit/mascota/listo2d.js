@@ -16,7 +16,7 @@
 //   pegatina = { color: '#fff', grosor: 10 } añade contorno de pegatina a CUALQUIER estilo (ideal sobre vídeo real)
 //   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov)|'brindis' (10-dic)|'asco' (16-dic) con animT = s desde que empieza
 //   dx, dy, sqx, sqy, rot = transformación manual (squash & stretch)
-//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic),'platano' (16-dic),'pistola' (18-dic)]
+//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic),'platano' (16-dic),'pistola' (18-dic),'baston' (19-dic)]
 //   modo   = 'vacilon' | 'rico' | 'millonario' | 'arruinado' (atajos de acc). accK = { gafas: 0..1 } anima la entrada.
 //   Listo2D.pixel(ctx, {…, px}) = versión pixel art (R6). En 3D: toolkit/mascota/listo3d.js (toon, plastilina, lowpoly).
 // Identidad (no cambiar en ningún estilo): silueta de bombilla, € verde, ojos grandes, casquillo de rosca, zapatillas verdes.
@@ -78,7 +78,7 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano', 'pistola'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano', 'pistola', 'baston'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
@@ -274,6 +274,21 @@
       const ph = (t * 0.9) % 1; c.save(); c.translate(-92, 0); c.rotate(-0.38); c.globalAlpha *= Math.sin(ph * Math.PI);
       c.beginPath(); c.moveTo(0, 6 + ph * 60); c.quadraticCurveTo(8, 18 + ph * 60, 0, 22 + ph * 60); c.quadraticCurveTo(-8, 18 + ph * 60, 0, 6 + ph * 60); relleno(c, '#F59E0B'); contorno(c, LC, 2);
       c.restore(); c.restore();
+      c.restore();
+    }
+    if (ACC.has('baston')) { // NUEVO 17-dic (reel del 19-dic): bastón de madera genérico con empuñadura curva (jubilación, pensiones, plan de pensiones, «tu yo de 65»); la mano redonda lo agarra por la curva; se balancea despacio (movimiento, no luz)
+      const k = kA('baston'); c.save(); c.globalAlpha *= k; c.translate(hx + 2, hy - 6); c.rotate(0.06 + Math.sin(t * 2.1) * 0.07); c.scale(0.5 + 0.5 * k, 0.5 + 0.5 * k);
+      const LC = LINEA() ? (ST.borde || '#4ADE80') : '#3b2410';
+      const camino = () => { c.beginPath(); c.moveTo(-34, 22); c.arc(-16, 4, 18, Math.PI, 0); c.lineTo(2, 178); };
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      if (LINEA()) { camino(); c.strokeStyle = LC; c.lineWidth = 6; c.stroke(); }
+      else {
+        camino(); c.strokeStyle = LC; c.lineWidth = 19; c.stroke();
+        camino(); c.strokeStyle = '#a16207'; c.lineWidth = 12; c.stroke();
+        c.beginPath(); c.moveTo(-2, 30); c.lineTo(-2, 168); c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = 3; c.stroke();
+        c.beginPath(); c.moveTo(-6, 70); c.lineTo(8, 74); c.moveTo(-6, 122); c.lineTo(8, 126); c.strokeStyle = 'rgba(59,36,16,.45)'; c.lineWidth = 2; c.stroke();
+      }
+      c.beginPath(); c.roundRect(-7, 174, 18, 16, 5); relleno(c, LINEA() ? 'rgba(0,0,0,0)' : '#1f2937'); contorno(c, LC, LINEA() ? 4 : 3.5);
       c.restore();
     }
     if (ACC.has('llave')) { // NUEVO 14-dic: llave de casa genérica con llavero de casita (hipoteca, vivienda, alquiler); la mano redonda la sujeta por la anilla; se mece (movimiento, no luz)

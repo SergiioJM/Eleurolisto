@@ -1,0 +1,53 @@
+{
+ "fecha": "2026-12-19",
+ "hora": "19:00",
+ "titulo": "«Polémica» #5: plan de pensiones parte 3, ¿sacarlo de golpe o poco a poco? (40.000 € → 14.216 € frente a 12.000 €)",
+ "serie": "Polémica #5",
+ "pilar": "Inversión (plan de pensiones, jubilación) + fiscalidad · temporada: plazo para aportar hasta el 31-dic · secuela del n.º 3 del ranking (pensiones parte 1, 1.125 IG + 712 TT)",
+ "look": "Terminal de bolsa + Listo 'neon' (plantilla de la serie, del reel de amortizar o invertir del 14-dic) con la etiqueta «⚔ POLÉMICA #5 · PLAN DE PENSIONES»: fondo casi negro FIJO con rejilla y cinta de datos; gráfico NUEVO de la «torre» de tu base del IRPF con los tramos 19·24·30·37·45 %: la pensión (23.200 € de base) y el plan de 40.000 € que cae de golpe encima, sello «= SUELDO», flecha que sube de tramo y los tres trozos 30 % → 3.600 · 37 % → 9.176 · 45 % → 1.440 = 14.216 € → empuje lateral a 5 columnas de 8.000 €/año que nunca pasan la línea del 37 % (2.400 € cada año) → empuje lateral a la comparación «MISMA HUCHA: 40.000 €» (14.216 frente a 12.000, −2.216 €) → votación 1 · DE GOLPE / 2 · POCO A POCO y + SEGUIR.",
+ "formato": "HTML/canvas 2D + DOM con motor.mjs · 32,1 s · NORMAL · CTA A «comenta 1 o 2»",
+ "gancho": "Brazo A (respuesta por delante): «SACAS DEL PLAN DE GOLPE · 40.000 € · HACIENDA SE QUEDA 14.216 €» con la etiqueta «⚔ POLÉMICA #5 · PLAN DE PENSIONES» en el fotograma 0; la voz: «Sacas cuarenta mil euros de tu plan de pensiones de golpe… y Hacienda se queda catorce mil doscientos.»",
+ "ganchos_candidatos": [
+  "Sacas 40.000 € del plan de golpe: Hacienda se queda 14.216 € (ELEGIDO: cifra + dolor, la emoción «te da… y te quita» del n.º 3 del ranking y del bote de la tele; brazo A del experimento)",
+  "Te devolvió el 30 %… y ahora te cobra hasta el 45 % (repite la emoción de la parte 1, pero con porcentajes, menos concreto que euros)",
+  "¿De golpe o poco a poco? 2.216 € de diferencia (comparación sin dolor: la lección de la parte 2, 118 vistas)",
+  "Plan de pensiones: el error de 2.216 € (roza el gancho que exagera: depende de tu caso)",
+  "Hacienda te espera en tu jubilación (vago, sin cifra)"
+ ],
+ "guion": [
+  "Sacas cuarenta mil euros de tu plan de pensiones de golpe… y Hacienda se queda catorce mil doscientos.",
+  "¿Por qué tanto?",
+  "Al sacarlo, todo tributa como sueldo: lo que metiste y lo que ganó.",
+  "Y se suma a tu pensión: con mil ochocientos al mes estás en el treinta por ciento… y el plan te sube al treinta y siete y al cuarenta y cinco.",
+  "Poco a poco, ocho mil al año durante cinco años, no sales del treinta: pagas doce mil.",
+  "Misma hucha… dos mil doscientos menos para Hacienda.",
+  "¿Tú cómo lo sacarías? Comenta uno, de golpe, o dos, poco a poco. Y sígueme."
+ ],
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa), length_scale 0.86, gap 0.14 → 32,1 s. ElevenLabs con 1.226 caracteres hasta el 18-dic 04:30 (sin los 1.000 de margen) y Creative Claw con 2 créditos. Alterna con v1 (18-dic).",
+ "etiqueta_ia": true,
+ "datos": "El rescate de un plan de pensiones tributa íntegro (aportaciones + rentabilidad) como rendimiento del trabajo en la base general del IRPF; cobrarlo de golpe en forma de capital lo suma todo en un año y puede subir de tramo (Raisin, Taxdown, OCU, BBVA). Aportaciones hasta el 31-12-2006: reducción del 40 % si se cobran en forma de capital (DT 12.ª LIRPF, en plazo). Límite de aportación 1.500 €/año; para que cuente en 2026, antes del 31-dic. Escala general 2026 (estatal 9,5/12/15/18,5/22,5/24,5 % + autonómica tipo igual): 19 % hasta 12.450 · 24 % hasta 20.200 · 30 % hasta 35.200 · 37 % hasta 60.000 · 45 % hasta 300.000 · 47 %; cambia según la comunidad. Ejemplo: pensión 1.800 €/mes × 14 = 25.200 € − 2.000 € de gastos deducibles = 23.200 € de base (sin reducción por rendimientos del trabajo: rendimiento neto > 19.747,50 €). De golpe, 40.000 € encima: 12.000 × 30 % = 3.600 + 24.800 × 37 % = 9.176 + 3.200 × 45 % = 1.440 → 14.216 € (35,5 %). Poco a poco, 8.000 €/año × 5: 23.200 → 31.200, todo al 30 % = 2.400 €/año → 12.000 €. Diferencia 2.216 €. Recalculado con Python. Simplificación: no cuenta lo que seguiría rentando el dinero que se queda en el plan.",
+ "fuentes": [
+  "https://www.raisin.com/es-es/pensiones/planes-de-pensiones/rescate-plan-pensiones/",
+  "https://taxdown.es/deducciones/plan-de-pensiones",
+  "https://www.ocu.org/inversiones/ahorrar/planes-de-pensiones/articulos/2026/03/que-hacer-con-sus-planes-de-pensiones-con-mas-de-10-anos",
+  "https://www.bbva.es/finanzas-vistazo/ef/planes-de-pensiones/como-rescatar-plan-pensiones.html",
+  "https://guiafiscal.es/irpf/tramos-irpf-2026/"
+ ],
+ "listo": "Listo 'neon' de presentador con accesorio NUEVO «baston» (bastón de madera genérico con empuñadura curva, se balancea): entrada (cae del cielo) en el gancho → señala sorprendido los 40.000 € y tiembla, preocupado, con «Hacienda se queda» → piensa con «¿por qué tanto?» → brazos cruzados y salto con «sueldo», sorpresa con «metiste» → le cae el bastón con «pensión» (pose pulgar) y señala la torre; tiembla con «treinta y siete» y se desinfla con «cuarenta y cinco» → en jarras con guiño y salto con «poco a poco/ocho», cohete con «doce mil» → enseña la moneda con «misma hucha» y se pone las gafas (vacilón) con «dos mil doscientos» → al centro: saludo, salto con «comenta», firma (guiño y mano en alto) y señala el + SEGUIR que se pulsa. Portada: sorprendido con el bastón.",
+ "musica": "chill 88 bpm, seed 57 (mezclar de audio.py)",
+ "mezcla": "sonido.py: música y efectos de terminal (Mixkit vía video-shotcraft) + voice.wav, amix y loudnorm −14 LUFS (mean −17,5 dB, pico −1,4 dB)",
+ "brillo": "54x96 gris: 13,4–21,9, salto máximo 1,58",
+ "duracion": 32.1,
+ "duracion_exp": "normal",
+ "cta": "A «comenta 1 o 2» (1 · DE GOLPE / 2 · POCO A POCO) + compartir con destinatario («a quien tenga un plan») + Listo pulsando + SEGUIR",
+ "caption": "Polémica #5 · Plan de pensiones: ¿lo sacas de golpe o poco a poco? ⚔️ (parte 3)\nAl rescatarlo, todo tributa en el IRPF como si fuera sueldo: lo que metiste y lo que ganó.\nEjemplo (cálculo aproximado con la escala estatal + autonómica tipo de 2026; cambia según tu comunidad): pensión de 1.800 €/mes en 14 pagas (23.200 € de base) y un plan de 40.000 €.\n💥 De golpe: se suma a tu base ese año y pagas ≈ 14.216 € (una parte al 37 % y otra al 45 %).\n🐢 Poco a poco, 8.000 € al año durante 5 años: no sales del 30 % → ≈ 12.000 €.\nMisma hucha, ≈ 2.216 € menos para Hacienda. Ojo: lo aportado antes de 2007 puede tener una reducción del 40 % si se cobra de golpe. Y si vas a aportar este año, el plazo de 2026 acaba el 31-dic (muchas entidades cierran antes).\n¿Tú cómo lo sacarías? Comenta 1 (de golpe) o 2 (poco a poco) 👇 Mándaselo a quien tenga un plan. Y sígueme.\nContenido educativo, no es asesoramiento financiero.\n#plandepensiones #jubilacion #irpf #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#plandepensiones",
+  "#jubilacion",
+  "#irpf",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "portada": "portada/portada.jpg (plantilla de la serie: kicker «POLÉMICA #5 · PLAN DE PENSIONES», «HACIENDA: 14.216 €», torre de tramos de fondo, etiqueta «40.000 € DE GOLPE», Listo neón sorprendido con el bastón)",
+ "estado": "ENVIADO a aprobar el 17-dic ~21:40"
+}
