@@ -1,0 +1,544 @@
+{
+ "total": 29.818,
+ "voz": "local v1 (Hombre 1, Piper davefx)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 3.599,
+   "text": "Tu empresa paga treinta y tres mil euros al año por ti. ¿Cuánto te llega?",
+   "words": [
+    {
+     "w": "Tu",
+     "start": 0.25,
+     "end": 0.396
+    },
+    {
+     "w": "empresa",
+     "start": 0.396,
+     "end": 0.858
+    },
+    {
+     "w": "paga",
+     "start": 0.858,
+     "end": 1.092
+    },
+    {
+     "w": "treinta",
+     "start": 1.092,
+     "end": 1.494
+    },
+    {
+     "w": "y",
+     "start": 1.494,
+     "end": 1.601
+    },
+    {
+     "w": "tres",
+     "start": 1.601,
+     "end": 1.867
+    },
+    {
+     "w": "mil",
+     "start": 1.867,
+     "end": 2.13
+    },
+    {
+     "w": "euros",
+     "start": 2.13,
+     "end": 2.411
+    },
+    {
+     "w": "al",
+     "start": 2.411,
+     "end": 2.591
+    },
+    {
+     "w": "año",
+     "start": 2.591,
+     "end": 2.809
+    },
+    {
+     "w": "por",
+     "start": 2.809,
+     "end": 2.974
+    },
+    {
+     "w": "ti.",
+     "start": 2.974,
+     "end": 3.101
+    },
+    {
+     "w": "¿Cuánto",
+     "start": 3.101,
+     "end": 3.453
+    },
+    {
+     "w": "te",
+     "start": 3.453,
+     "end": 3.574
+    },
+    {
+     "w": "llega?",
+     "start": 3.574,
+     "end": 3.849
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 4.049,
+   "dur": 4.457,
+   "text": "Tu sueldo son veinticinco mil. Ocho mil se van a la Seguridad Social antes de que los veas.",
+   "words": [
+    {
+     "w": "Tu",
+     "start": 4.049,
+     "end": 4.18
+    },
+    {
+     "w": "sueldo",
+     "start": 4.18,
+     "end": 4.501
+    },
+    {
+     "w": "son",
+     "start": 4.501,
+     "end": 4.742
+    },
+    {
+     "w": "veinticinco",
+     "start": 4.742,
+     "end": 5.319
+    },
+    {
+     "w": "mil.",
+     "start": 5.319,
+     "end": 5.555
+    },
+    {
+     "w": "Ocho",
+     "start": 5.555,
+     "end": 5.804
+    },
+    {
+     "w": "mil",
+     "start": 5.804,
+     "end": 6.036
+    },
+    {
+     "w": "se",
+     "start": 6.036,
+     "end": 6.224
+    },
+    {
+     "w": "van",
+     "start": 6.224,
+     "end": 6.411
+    },
+    {
+     "w": "a",
+     "start": 6.411,
+     "end": 6.541
+    },
+    {
+     "w": "la",
+     "start": 6.541,
+     "end": 6.7
+    },
+    {
+     "w": "Seguridad",
+     "start": 6.7,
+     "end": 7.146
+    },
+    {
+     "w": "Social",
+     "start": 7.146,
+     "end": 7.523
+    },
+    {
+     "w": "antes",
+     "start": 7.523,
+     "end": 7.823
+    },
+    {
+     "w": "de",
+     "start": 7.823,
+     "end": 7.996
+    },
+    {
+     "w": "que",
+     "start": 7.996,
+     "end": 8.102
+    },
+    {
+     "w": "los",
+     "start": 8.102,
+     "end": 8.3
+    },
+    {
+     "w": "veas.",
+     "start": 8.3,
+     "end": 8.505
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 8.705,
+   "dur": 3.886,
+   "text": "Luego te quitan mil seiscientos más, y Hacienda te retiene tres mil quinientos.",
+   "words": [
+    {
+     "w": "Luego",
+     "start": 8.705,
+     "end": 9.048
+    },
+    {
+     "w": "te",
+     "start": 9.048,
+     "end": 9.177
+    },
+    {
+     "w": "quitan",
+     "start": 9.177,
+     "end": 9.482
+    },
+    {
+     "w": "mil",
+     "start": 9.482,
+     "end": 9.721
+    },
+    {
+     "w": "seiscientos",
+     "start": 9.721,
+     "end": 10.26
+    },
+    {
+     "w": "más,",
+     "start": 10.26,
+     "end": 10.519
+    },
+    {
+     "w": "y",
+     "start": 10.519,
+     "end": 10.611
+    },
+    {
+     "w": "Hacienda",
+     "start": 10.611,
+     "end": 11.067
+    },
+    {
+     "w": "te",
+     "start": 11.067,
+     "end": 11.172
+    },
+    {
+     "w": "retiene",
+     "start": 11.172,
+     "end": 11.572
+    },
+    {
+     "w": "tres",
+     "start": 11.572,
+     "end": 11.831
+    },
+    {
+     "w": "mil",
+     "start": 11.831,
+     "end": 12.075
+    },
+    {
+     "w": "quinientos.",
+     "start": 12.075,
+     "end": 12.592
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 12.792,
+   "dur": 4.4,
+   "text": "Te llegan diecinueve mil ochocientos cincuenta: unos mil seiscientos cincuenta al mes.",
+   "words": [
+    {
+     "w": "Te",
+     "start": 12.792,
+     "end": 12.903
+    },
+    {
+     "w": "llegan",
+     "start": 12.903,
+     "end": 13.24
+    },
+    {
+     "w": "diecinueve",
+     "start": 13.24,
+     "end": 13.69
+    },
+    {
+     "w": "mil",
+     "start": 13.69,
+     "end": 13.96
+    },
+    {
+     "w": "ochocientos",
+     "start": 13.96,
+     "end": 14.589
+    },
+    {
+     "w": "cincuenta:",
+     "start": 14.589,
+     "end": 15.142
+    },
+    {
+     "w": "unos",
+     "start": 15.142,
+     "end": 15.4
+    },
+    {
+     "w": "mil",
+     "start": 15.4,
+     "end": 15.651
+    },
+    {
+     "w": "seiscientos",
+     "start": 15.651,
+     "end": 16.196
+    },
+    {
+     "w": "cincuenta",
+     "start": 16.196,
+     "end": 16.735
+    },
+    {
+     "w": "al",
+     "start": 16.735,
+     "end": 16.903
+    },
+    {
+     "w": "mes.",
+     "start": 16.903,
+     "end": 17.192
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 17.392,
+   "dur": 6.124,
+   "text": "De cada cien euros que paga tu empresa, a ti te llegan sesenta. Eso sí: con eso se pagan tu pensión y tu paro.",
+   "words": [
+    {
+     "w": "De",
+     "start": 17.392,
+     "end": 17.58
+    },
+    {
+     "w": "cada",
+     "start": 17.58,
+     "end": 17.823
+    },
+    {
+     "w": "cien",
+     "start": 17.823,
+     "end": 18.131
+    },
+    {
+     "w": "euros",
+     "start": 18.131,
+     "end": 18.461
+    },
+    {
+     "w": "que",
+     "start": 18.461,
+     "end": 18.621
+    },
+    {
+     "w": "paga",
+     "start": 18.621,
+     "end": 18.911
+    },
+    {
+     "w": "tu",
+     "start": 18.911,
+     "end": 19.077
+    },
+    {
+     "w": "empresa,",
+     "start": 19.077,
+     "end": 19.581
+    },
+    {
+     "w": "a",
+     "start": 19.581,
+     "end": 19.712
+    },
+    {
+     "w": "ti",
+     "start": 19.712,
+     "end": 19.857
+    },
+    {
+     "w": "te",
+     "start": 19.857,
+     "end": 20.002
+    },
+    {
+     "w": "llegan",
+     "start": 20.002,
+     "end": 20.375
+    },
+    {
+     "w": "sesenta.",
+     "start": 20.375,
+     "end": 20.954
+    },
+    {
+     "w": "Eso",
+     "start": 20.954,
+     "end": 21.176
+    },
+    {
+     "w": "sí:",
+     "start": 21.176,
+     "end": 21.43
+    },
+    {
+     "w": "con",
+     "start": 21.43,
+     "end": 21.628
+    },
+    {
+     "w": "eso",
+     "start": 21.628,
+     "end": 21.873
+    },
+    {
+     "w": "se",
+     "start": 21.873,
+     "end": 22.087
+    },
+    {
+     "w": "pagan",
+     "start": 22.087,
+     "end": 22.427
+    },
+    {
+     "w": "tu",
+     "start": 22.427,
+     "end": 22.575
+    },
+    {
+     "w": "pensión",
+     "start": 22.575,
+     "end": 23.029
+    },
+    {
+     "w": "y",
+     "start": 23.029,
+     "end": 23.12
+    },
+    {
+     "w": "tu",
+     "start": 23.12,
+     "end": 23.269
+    },
+    {
+     "w": "paro.",
+     "start": 23.269,
+     "end": 23.516
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 23.716,
+   "dur": 5.002,
+   "text": "¿Justo o demasiado? Comenta uno o dos. Y sígueme: el próximo, tu factura de la luz.",
+   "words": [
+    {
+     "w": "¿Justo",
+     "start": 23.716,
+     "end": 24.102
+    },
+    {
+     "w": "o",
+     "start": 24.102,
+     "end": 24.224
+    },
+    {
+     "w": "demasiado?",
+     "start": 24.224,
+     "end": 24.853
+    },
+    {
+     "w": "Comenta",
+     "start": 24.853,
+     "end": 25.341
+    },
+    {
+     "w": "uno",
+     "start": 25.341,
+     "end": 25.612
+    },
+    {
+     "w": "o",
+     "start": 25.612,
+     "end": 25.743
+    },
+    {
+     "w": "dos.",
+     "start": 25.743,
+     "end": 25.988
+    },
+    {
+     "w": "Y",
+     "start": 25.988,
+     "end": 26.096
+    },
+    {
+     "w": "sígueme:",
+     "start": 26.096,
+     "end": 26.599
+    },
+    {
+     "w": "el",
+     "start": 26.599,
+     "end": 26.769
+    },
+    {
+     "w": "próximo,",
+     "start": 26.769,
+     "end": 27.217
+    },
+    {
+     "w": "tu",
+     "start": 27.217,
+     "end": 27.434
+    },
+    {
+     "w": "factura",
+     "start": 27.434,
+     "end": 27.967
+    },
+    {
+     "w": "de",
+     "start": 27.967,
+     "end": 28.163
+    },
+    {
+     "w": "la",
+     "start": 28.163,
+     "end": 28.372
+    },
+    {
+     "w": "luz.",
+     "start": 28.372,
+     "end": 28.718
+    }
+   ]
+  }
+ ]
+}

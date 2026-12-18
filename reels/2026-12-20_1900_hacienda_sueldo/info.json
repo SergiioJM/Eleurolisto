@@ -1,0 +1,53 @@
+{
+ "fecha": "2026-12-20",
+ "hora": "19:00",
+ "titulo": "«Lo que se queda Hacienda» #6: tu sueldo",
+ "serie": "Lo que se queda Hacienda #6 (prometido en el cierre del #5)",
+ "pilar": "Trabajo y nómina + dinero y ley / impuestos · temporada: paga extra de Navidad",
+ "look": "R9 · Cómic (plantilla de la serie, 7.ª vez): página de papel fija, 6 viñetas pastel con empuje lateral, onomatopeyas, sellos, estallidos y cartela de narrador. Objetos NUEVOS: sobre de nómina genérico «TU NÓMINA» con billetes que asoman y se mecen (y tres «?» que saltan), torre de cómic de lo que paga tu empresa (SEG. SOCIAL empresa · cotización tuya · IRPF · lo que te llega) cuyos trozos se llevan DOS garras (la de HACIENDA de la serie y una nueva de la SEGURIDAD SOCIAL, verde azulado) dejando huecos discontinuos «SE QUEDAN 13.185 €», y billete de 100 € que se corta en 60 / 29 / 11 con fichas «TU PENSIÓN» y «TU PARO».",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla reels/2026-12-17_1900_hacienda_intereses) · 29,9 s (normal) · gancho B «pregunta» (experimento de la semana) · CTA «¿justo o demasiado? comenta 1 o 2» con botones 1 · JUSTO / 2 · DEMASIADO · cierre «sígueme: el próximo, tu factura de la luz» + Listo pulsando + SEGUIR.",
+ "gancho": "TU EMPRESA PAGA 33.000 € POR TI, CADA AÑO · ¿CUÁNTO TE LLEGA? (fotograma 0: etiqueta de la serie #6, título, «33.000 €» gigante en ámbar, estallido «¿CUÁNTO TE LLEGA?», sobre de nómina con billetes y Listo asomando sorprendido). Voz: «Tu empresa paga treinta y tres mil euros al año por ti. ¿Cuánto te llega?»",
+ "gancho_exp": "pregunta",
+ "ganchos_candidatos": [
+  "Tu empresa paga 33.000 € por ti. ¿Cuánto te llega? (ELEGIDO: brazo B del experimento, cifra personal grande + pregunta + objeto cotidiano, la nómina, en el fotograma 0; lo que pide el aprendizaje del 15-dic para Hacienda)",
+  "De cada 100 € que paga tu empresa, te llegan 60 (brazo A, respuesta por delante; no toca hoy)",
+  "¿Cuánto se queda Hacienda de tu sueldo? (pregunta de la serie, sin cifra: Hacienda sin cifra ni objeto pierde a 6 de cada 10)",
+  "Cobras 25.000 €… ¿seguro? (provoca, pero sin dato)",
+  "Tu sueldo no es tu sueldo (sin cifra)"
+ ],
+ "guion": [
+  "Tu empresa paga treinta y tres mil euros al año por ti. ¿Cuánto te llega?",
+  "Tu sueldo son veinticinco mil. Ocho mil se van a la Seguridad Social antes de que los veas.",
+  "Luego te quitan mil seiscientos más, y Hacienda te retiene tres mil quinientos.",
+  "Te llegan diecinueve mil ochocientos cincuenta: unos mil seiscientos cincuenta al mes.",
+  "De cada cien euros que paga tu empresa, a ti te llegan sesenta. Eso sí: con eso se pagan tu pensión y tu paro.",
+  "¿Justo o demasiado? Comenta uno o dos. Y sígueme: el próximo, tu factura de la luz."
+ ],
+ "voz": "local v1 (Hombre 1, Piper davefx), length_scale 0.92 → 29,8 s. ElevenLabs sin margen (1.226 caracteres; los 10.000 del mes no se han renovado aunque tocaba el 18-dic a las 04:30) y Creative Claw sin créditos suficientes para Javier",
+ "etiqueta_ia": true,
+ "datos": "Cálculo (Python), 2026, 25.000 € brutos anuales, contrato indefinido, soltero sin hijos. Empresa: contingencias comunes 23,60 + desempleo 5,50 + FOGASA 0,20 + FP 0,60 + MEI 0,75 + AT/EP ≈ 1,50 (tarifa de oficina; la de cada empresa depende de su actividad) = 32,15 % → 8.037,50 € → coste total 33.037,50 € («unos 33.000»). Trabajador: contingencias comunes 4,70 + desempleo 1,55 + FP 0,10 + MEI 0,15 = 6,50 % → 1.625 €. Retención de IRPF (procedimiento general): base 25.000 − 1.625 − 2.000 (otros gastos) = 21.375 (sin reducción por rendimientos del trabajo: pasa de 19.747,50) → escala de retención 19/24/30 % = 4.578 − mínimo personal 5.550 × 19 % = 1.054,50 → cuota 3.523,50 → tipo 14,09 % → 3.522,50 €. Te llegan 19.852,50 € (en pantalla 19.853 €; 1.654,38 € al mes en 12 pagas; coincide con la calculadora de Taxdown 2026: 1.654,38 €). Se quedan 9.662,50 (Seguridad Social) + 3.522,50 (IRPF) = 13.185 €. De cada 100 € del coste: 60,09 tú · 29,25 Seguridad Social · 10,66 Hacienda → 60 / 29 / 11. La deducción nueva de 340 € para sueldos bajos no aplica (solo hasta 18.276 €).",
+ "fuentes": [
+  "https://www.asepeyo.es/wp-content/uploads/Bases-tipos-cotizacion-2026-ES.pdf (tipos del Régimen General 2026: CC 23,60/4,70; desempleo indefinido 5,50/1,55; FOGASA 0,20; FP 0,60/0,10; MEI 0,75/0,15)",
+  "https://www.wolterskluwer.com/es-es/expert-insights/tramos-retenciones-irpf-2026-novedades (20-feb-2026: sin cambios en la escala estatal; tipos totales 19/24/30/37/45/47 %)",
+  "https://www.hola.com/al-dia/20260202881382/irpf-2026-nomina-primera-sorpresa-cambios-retencion-como-saber-si-esta-bien (2-feb-2026: deducción de 340 € hasta 16.576 €, nada desde 18.276 €)",
+  "https://taxdown.es/herramientas/25000-brutos-a-netos (25.000 € brutos → 1.654,38 € al mes en 12 pagas, 2026)"
+ ],
+ "listo": "Listo 'comic': asoma sorprendido con los brazos abiertos en el fotograma 0, enseña la moneda con «treinta y tres mil» y salta pensando (idea) con «¿cuánto te llega?»; señala la torre y tiembla con los brazos cruzados (preocupado) cuando la garra de la Seguridad Social se lleva los 8.038 €; en jarras y luego salta señalando con «Hacienda te retiene»; se desinfla con los brazos abiertos ante «te llegan»; piensa con el billete de 100 €, salta sorprendido con «sesenta» y, con «tu pensión», le cae el bastón (accesorio del 17-dic) en la pose de firma; giro, guiño + mano redonda en alto y señala + SEGUIR. Portada: sorprendido con los brazos abiertos junto al sobre y la garra.",
+ "musica": "upbeat 94 bpm (seed 123), baja; 46 efectos de cómic sincronizados (pasar página, garras, golpes de las cifras, sello, interrogaciones, billete que se corta, botones, chime final)",
+ "mezcla": "sonido.py: audio.mezclar (música + efectos) + voice.wav con amix y loudnorm −14 LUFS (−14,3 medido)",
+ "brillo": "54x96 gris: 194,6–209,0 en todo el vídeo, salto máximo entre fotogramas 3,75 (< 8)",
+ "duracion": 29.9,
+ "duracion_exp": "normal",
+ "cta": "1o2",
+ "caption": "¿Cuánto se queda Hacienda de tu sueldo? 💼🧾 Ejemplo: 25.000 € brutos al año. A tu empresa le cuestas unos 33.000 €: antes de que veas nada, paga 8.038 € a la Seguridad Social. De tus 25.000, te quitan 1.625 € de cotización y Hacienda te retiene 3.522 € de IRPF (14,09 %).\nTe llegan 19.853 € al año: unos 1.654 € al mes en 12 pagas. De cada 100 € que paga tu empresa, a ti te llegan 60; 29 van a la Seguridad Social y 11 a Hacienda. Eso sí: con las cotizaciones se pagan tu pensión, tu paro y tus bajas.\n¿Justo o demasiado? Comenta 1 (justo) o 2 (demasiado). Mándaselo a quien cree que su sueldo es lo que pone en el contrato 😉 Y sígueme: el próximo, ¿cuánto se queda Hacienda de tu factura de la luz?\nCálculo aproximado para 2026: contrato indefinido, soltero y sin hijos; cotización de la empresa 32,15 % (con un 1,5 % de accidentes de trabajo, tarifa de oficina) y del trabajador 6,50 % (Orden de cotización 2026); retención de IRPF con la escala general (en la renta final cambia según tu comunidad y tu situación). Contenido educativo, no es asesoramiento financiero.\n#sueldoneto #nomina #loquesequedahacienda #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#sueldoneto",
+  "#nomina",
+  "#loquesequedahacienda",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "tiktok": "Mismo texto (sin «premio», «lotería», «sorteo» ni «décimo»; sin empresas reales).",
+ "portada": "portada/portada.jpg (kicker «LO QUE SE QUEDA HACIENDA #6», «Tu empresa paga 33.000 €» con la cifra en ámbar, «¿Cuánto te llega a ti?», etiquetas «Tu sueldo: 25.000 €» y «Te llega: ¿?»); video_portada.mp4 la lleva en el fotograma 0",
+ "estado": "ENVIADO a aprobar el 18-dic ~21:45 (chat de los reels nocturnos del 18-dic + correo + aviso)"
+}
