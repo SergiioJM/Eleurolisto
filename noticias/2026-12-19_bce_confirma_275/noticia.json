@@ -1,0 +1,58 @@
+{
+ "fecha": "19 dic 2026",
+ "fuente": "BCE vía euribor.com.es, CaixaBank Research y Euronews · INE vía Vozpópuli y Demócrata",
+ "etiqueta": "CONFIRMADO · BCE",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titular": "Confirmado: el BCE sube los tipos al <em>2,75&nbsp;%</em>… y avisa: el 2&nbsp;% de inflación no llega hasta 2029",
+   "bajada": "Lo que decidió el jueves, por qué tu hipoteca apenas lo nota y lo que puede venir en 2027."
+  },
+  {
+   "tipo": "cifra",
+   "etiqueta": "LO QUE DECIDIÓ EL JUEVES 17",
+   "cifra": "2,75&nbsp;%",
+   "cifraTam": 200,
+   "texto": "nuevo tipo de depósito del BCE (antes, 2,50&nbsp;%): +0,25 puntos",
+   "nota": "Es la <em>3.ª subida de 2026</em>, tras las de junio y septiembre, y el nivel más alto desde principios de 2025. El tipo principal queda en 2,90&nbsp;% y el marginal, en 3,15&nbsp;%."
+  },
+  {
+   "tipo": "puntos",
+   "etiqueta": "3 CLAVES",
+   "titulo": "Lo que dijo el BCE",
+   "puntos": [
+    "<em>Inflación más pegajosa</em>: prevé un 3,1&nbsp;% en 2026 y otro 3,1&nbsp;% en 2027 en la zona euro; el objetivo del 2&nbsp;% no llega hasta <em>2029</em>",
+    "<em>Sin promesas</em>: decidirá «reunión a reunión». Lagarde: «Estamos realmente bajo una nube de incertidumbre»",
+    "<em>¿Más subidas?</em> Unos analistas ven el 3&nbsp;% en 2027 y otros creen que esta es la última. Próxima reunión: <em>4 de febrero</em>"
+   ]
+  },
+  {
+   "tipo": "mito",
+   "etiqueta": "MITO VS REALIDAD",
+   "mito": "El BCE ha subido los tipos, así que mi hipoteca sube ya",
+   "realidad": "Tu cuota solo cambia en tu <em>revisión</em> (cada 6 o 12 meses) y sigue al <em>euríbor</em>, que ya contaba con esta subida: sigue en torno al <em>3,3&nbsp;%</em>, como en noviembre (3,314&nbsp;%).",
+   "nota": "Lo que sí se nota: con 150.000&nbsp;€ a 25 años pagas unos 85&nbsp;€ al mes más que hace un año."
+  },
+  {
+   "tipo": "puntos",
+   "etiqueta": "TUS 3 DÍAS EN 1 POST",
+   "titulo": "Y además, esta semana",
+   "puntos": [
+    "<em>IPC de noviembre: 4,0&nbsp;%</em> en España (dato definitivo del INE, una décima menos que el adelanto); la subyacente, 2,6&nbsp;%",
+    "<em>Pensiones +3,5&nbsp;% en 2027</em>: el dato lo confirma (es la media de los últimos 12 meses)",
+    "<em>Relevo en el BCE</em>: el español Pablo Hernández de Cos sustituye a Lagarde en febrero"
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "etiqueta": "QUÉ SIGNIFICA PARA TI",
+   "titulo": "3 cosas que te tocan",
+   "puntos": [
+    "¿Hipoteca variable? Cuenta el euríbor del mes de tu <em>revisión</em>, no el titular del jueves",
+    "¿Ahorros parados? Con la inflación al 4&nbsp;% pierden valor. Lo que pagan los depósitos <em>puede</em> subir, pero no es automático: <em>compara</em>",
+    "¿Vas a firmar hipoteca? Con tipos más altos, compara <em>fijo, variable y mixto</em> en varios bancos"
+   ],
+   "cta": "Mándaselo a quien te preguntó si le sube la hipoteca 🏠"
+  }
+ ]
+}
