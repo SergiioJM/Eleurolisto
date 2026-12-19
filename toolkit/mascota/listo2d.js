@@ -16,7 +16,7 @@
 //   pegatina = { color: '#fff', grosor: 10 } añade contorno de pegatina a CUALQUIER estilo (ideal sobre vídeo real)
 //   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov)|'brindis' (10-dic)|'asco' (16-dic) con animT = s desde que empieza
 //   dx, dy, sqx, sqy, rot = transformación manual (squash & stretch)
-//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic),'platano' (16-dic),'pistola' (18-dic),'baston' (19-dic)]
+//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic),'platano' (16-dic),'pistola' (18-dic),'baston' (19-dic),'bola' (21-dic)]
 //   modo   = 'vacilon' | 'rico' | 'millonario' | 'arruinado' (atajos de acc). accK = { gafas: 0..1 } anima la entrada.
 //   Listo2D.pixel(ctx, {…, px}) = versión pixel art (R6). En 3D: toolkit/mascota/listo3d.js (toon, plastilina, lowpoly).
 // Identidad (no cambiar en ningún estilo): silueta de bombilla, € verde, ojos grandes, casquillo de rosca, zapatillas verdes.
@@ -78,7 +78,7 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano', 'pistola', 'baston'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano', 'pistola', 'baston', 'bola'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
@@ -317,6 +317,21 @@
         c.fillStyle = '#cfd6e6'; c.fillRect(-66, -6, 30, 10); c.fillRect(-56, -16, 10, 30); // cruceta
         [[50, -10, '#ff3d8b'], [66, 4, '#34e5ff'], [34, 4, '#FFC547'], [50, 18, '#4ADE80']].forEach(([bx, by, col]) => { c.fillStyle = col; c.beginPath(); c.arc(bx, by, 7, 0, 7); c.fill(); });
         c.fillStyle = '#4b3d66'; c.beginPath(); c.arc(-16, 14, 9, 0, 7); c.fill(); c.beginPath(); c.arc(16, 14, 9, 0, 7); c.fill();
+      }
+      c.restore();
+    }
+    if (ACC.has('bola')) { // NUEVO 19-dic (reel del 21-dic): bola de bombo genérica de madera con un número grabado (sorteos, azar, «el Gordo»), sin logos ni palabras; la mano redonda la sujeta y la bola rueda sobre sí misma (el número se desplaza: movimiento, no luz)
+      const k = kA('bola'); c.save(); c.globalAlpha *= k; c.translate(hx + 4, hy - 34); c.rotate(Math.sin(t * 2.6) * 0.08); c.scale(0.5 + 0.5 * k, 0.5 + 0.5 * k);
+      const LC = LINEA() ? (ST.borde || '#4ADE80') : '#5b3410';
+      c.beginPath(); c.arc(0, 0, 40, 0, 7); relleno(c, '#e0b06b'); contorno(c, LC, 4);
+      if (!LINEA()) {
+        c.save(); c.beginPath(); c.arc(0, 0, 38, 0, 7); c.clip();
+        c.fillStyle = 'rgba(146,84,30,.28)'; for (let i = -3; i <= 3; i++) { c.beginPath(); c.ellipse(0, i * 12, 44, 3, 0, 0, 7); c.fill(); }   // vetas de la madera
+        const ph = ((t * 0.35) % 1) * 2 - 1;                                   // el número gira con la bola
+        c.fillStyle = '#3b2410'; c.font = '800 21px Poppins, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.save(); c.translate(ph * 30, 2); c.scale(Math.max(0.35, Math.cos(ph * 1.2)), 1); c.fillText('48271', 0, 0); c.restore();
+        c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(-13, -16, 10, 6, -0.5, 0, 7); c.fill();
+        c.restore();
       }
       c.restore();
     }

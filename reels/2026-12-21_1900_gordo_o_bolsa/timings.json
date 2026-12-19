@@ -1,0 +1,532 @@
+{
+ "total": 30.341,
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 1.348,
+   "text": "¿El Gordo… o la bolsa?",
+   "words": [
+    {
+     "w": "¿El",
+     "start": 0.25,
+     "end": 0.471
+    },
+    {
+     "w": "Gordo…",
+     "start": 0.471,
+     "end": 0.875
+    },
+    {
+     "w": "o",
+     "start": 0.875,
+     "end": 1.025
+    },
+    {
+     "w": "la",
+     "start": 1.025,
+     "end": 1.222
+    },
+    {
+     "w": "bolsa?",
+     "start": 1.222,
+     "end": 1.598
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 1.758,
+   "dur": 5.367,
+   "text": "Cada Navidad juegas veinte euros. Pero de lo que se vende, solo se reparte el setenta por ciento.",
+   "words": [
+    {
+     "w": "Cada",
+     "start": 1.758,
+     "end": 1.984
+    },
+    {
+     "w": "Navidad",
+     "start": 1.984,
+     "end": 2.459
+    },
+    {
+     "w": "juegas",
+     "start": 2.459,
+     "end": 2.801
+    },
+    {
+     "w": "veinte",
+     "start": 2.801,
+     "end": 3.224
+    },
+    {
+     "w": "euros.",
+     "start": 3.224,
+     "end": 3.524
+    },
+    {
+     "w": "Pero",
+     "start": 3.524,
+     "end": 3.773
+    },
+    {
+     "w": "de",
+     "start": 3.773,
+     "end": 3.946
+    },
+    {
+     "w": "lo",
+     "start": 3.946,
+     "end": 4.114
+    },
+    {
+     "w": "que",
+     "start": 4.114,
+     "end": 4.253
+    },
+    {
+     "w": "se",
+     "start": 4.253,
+     "end": 4.47
+    },
+    {
+     "w": "vende,",
+     "start": 4.47,
+     "end": 4.786
+    },
+    {
+     "w": "solo",
+     "start": 4.786,
+     "end": 5.131
+    },
+    {
+     "w": "se",
+     "start": 5.131,
+     "end": 5.335
+    },
+    {
+     "w": "reparte",
+     "start": 5.335,
+     "end": 5.801
+    },
+    {
+     "w": "el",
+     "start": 5.801,
+     "end": 5.957
+    },
+    {
+     "w": "setenta",
+     "start": 5.957,
+     "end": 6.487
+    },
+    {
+     "w": "por",
+     "start": 6.487,
+     "end": 6.664
+    },
+    {
+     "w": "ciento.",
+     "start": 6.664,
+     "end": 7.124
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 7.284,
+   "dur": 5.092,
+   "text": "O sea: de cada veinte euros, de media vuelven catorce… y de lo grande, Hacienda se queda su parte.",
+   "words": [
+    {
+     "w": "O",
+     "start": 7.284,
+     "end": 7.392
+    },
+    {
+     "w": "sea:",
+     "start": 7.392,
+     "end": 7.667
+    },
+    {
+     "w": "de",
+     "start": 7.667,
+     "end": 7.845
+    },
+    {
+     "w": "cada",
+     "start": 7.845,
+     "end": 8.066
+    },
+    {
+     "w": "veinte",
+     "start": 8.066,
+     "end": 8.449
+    },
+    {
+     "w": "euros,",
+     "start": 8.449,
+     "end": 8.769
+    },
+    {
+     "w": "de",
+     "start": 8.769,
+     "end": 8.93
+    },
+    {
+     "w": "media",
+     "start": 8.93,
+     "end": 9.323
+    },
+    {
+     "w": "vuelven",
+     "start": 9.323,
+     "end": 9.684
+    },
+    {
+     "w": "catorce…",
+     "start": 9.684,
+     "end": 10.176
+    },
+    {
+     "w": "y",
+     "start": 10.176,
+     "end": 10.267
+    },
+    {
+     "w": "de",
+     "start": 10.267,
+     "end": 10.418
+    },
+    {
+     "w": "lo",
+     "start": 10.418,
+     "end": 10.59
+    },
+    {
+     "w": "grande,",
+     "start": 10.59,
+     "end": 10.927
+    },
+    {
+     "w": "Hacienda",
+     "start": 10.927,
+     "end": 11.39
+    },
+    {
+     "w": "se",
+     "start": 11.39,
+     "end": 11.596
+    },
+    {
+     "w": "queda",
+     "start": 11.596,
+     "end": 11.827
+    },
+    {
+     "w": "su",
+     "start": 11.827,
+     "end": 12.056
+    },
+    {
+     "w": "parte.",
+     "start": 12.056,
+     "end": 12.376
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 12.536,
+   "dur": 4.843,
+   "text": "En treinta Navidades: seiscientos euros jugados y, de media, unos cuatrocientos de vuelta.",
+   "words": [
+    {
+     "w": "En",
+     "start": 12.536,
+     "end": 12.705
+    },
+    {
+     "w": "treinta",
+     "start": 12.705,
+     "end": 13.143
+    },
+    {
+     "w": "Navidades:",
+     "start": 13.143,
+     "end": 13.712
+    },
+    {
+     "w": "seiscientos",
+     "start": 13.712,
+     "end": 14.364
+    },
+    {
+     "w": "euros",
+     "start": 14.364,
+     "end": 14.673
+    },
+    {
+     "w": "jugados",
+     "start": 14.673,
+     "end": 15.102
+    },
+    {
+     "w": "y,",
+     "start": 15.102,
+     "end": 15.233
+    },
+    {
+     "w": "de",
+     "start": 15.233,
+     "end": 15.408
+    },
+    {
+     "w": "media,",
+     "start": 15.408,
+     "end": 15.823
+    },
+    {
+     "w": "unos",
+     "start": 15.823,
+     "end": 16.113
+    },
+    {
+     "w": "cuatrocientos",
+     "start": 16.113,
+     "end": 16.839
+    },
+    {
+     "w": "de",
+     "start": 16.839,
+     "end": 17.004
+    },
+    {
+     "w": "vuelta.",
+     "start": 17.004,
+     "end": 17.379
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 17.539,
+   "dur": 4.143,
+   "text": "En un índice mundial, suponiendo un siete por ciento al año: casi mil novecientos.",
+   "words": [
+    {
+     "w": "En",
+     "start": 17.539,
+     "end": 17.694
+    },
+    {
+     "w": "un",
+     "start": 17.694,
+     "end": 17.836
+    },
+    {
+     "w": "índice",
+     "start": 17.836,
+     "end": 18.173
+    },
+    {
+     "w": "mundial,",
+     "start": 18.173,
+     "end": 18.524
+    },
+    {
+     "w": "suponiendo",
+     "start": 18.524,
+     "end": 19.084
+    },
+    {
+     "w": "un",
+     "start": 19.084,
+     "end": 19.221
+    },
+    {
+     "w": "siete",
+     "start": 19.221,
+     "end": 19.563
+    },
+    {
+     "w": "por",
+     "start": 19.563,
+     "end": 19.724
+    },
+    {
+     "w": "ciento",
+     "start": 19.724,
+     "end": 20.149
+    },
+    {
+     "w": "al",
+     "start": 20.149,
+     "end": 20.315
+    },
+    {
+     "w": "año:",
+     "start": 20.315,
+     "end": 20.505
+    },
+    {
+     "w": "casi",
+     "start": 20.505,
+     "end": 20.748
+    },
+    {
+     "w": "mil",
+     "start": 20.748,
+     "end": 20.973
+    },
+    {
+     "w": "novecientos.",
+     "start": 20.973,
+     "end": 21.682
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 21.842,
+   "dur": 3.743,
+   "text": "Eso sí: nunca te dará cuatrocientos mil euros de golpe… y hay años que cae.",
+   "words": [
+    {
+     "w": "Eso",
+     "start": 21.842,
+     "end": 22.084
+    },
+    {
+     "w": "sí:",
+     "start": 22.084,
+     "end": 22.306
+    },
+    {
+     "w": "nunca",
+     "start": 22.306,
+     "end": 22.686
+    },
+    {
+     "w": "te",
+     "start": 22.686,
+     "end": 22.81
+    },
+    {
+     "w": "dará",
+     "start": 22.81,
+     "end": 23.065
+    },
+    {
+     "w": "cuatrocientos",
+     "start": 23.065,
+     "end": 23.751
+    },
+    {
+     "w": "mil",
+     "start": 23.751,
+     "end": 24.02
+    },
+    {
+     "w": "euros",
+     "start": 24.02,
+     "end": 24.33
+    },
+    {
+     "w": "de",
+     "start": 24.33,
+     "end": 24.482
+    },
+    {
+     "w": "golpe…",
+     "start": 24.482,
+     "end": 24.795
+    },
+    {
+     "w": "y",
+     "start": 24.795,
+     "end": 24.907
+    },
+    {
+     "w": "hay",
+     "start": 24.907,
+     "end": 25.043
+    },
+    {
+     "w": "años",
+     "start": 25.043,
+     "end": 25.296
+    },
+    {
+     "w": "que",
+     "start": 25.296,
+     "end": 25.411
+    },
+    {
+     "w": "cae.",
+     "start": 25.411,
+     "end": 25.585
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 25.745,
+   "dur": 3.296,
+   "text": "¿Ilusión o interés compuesto? Comenta uno o dos. Y sígueme.",
+   "words": [
+    {
+     "w": "¿Ilusión",
+     "start": 25.745,
+     "end": 26.222
+    },
+    {
+     "w": "o",
+     "start": 26.222,
+     "end": 26.342
+    },
+    {
+     "w": "interés",
+     "start": 26.342,
+     "end": 26.877
+    },
+    {
+     "w": "compuesto?",
+     "start": 26.877,
+     "end": 27.432
+    },
+    {
+     "w": "Comenta",
+     "start": 27.432,
+     "end": 27.919
+    },
+    {
+     "w": "uno",
+     "start": 27.919,
+     "end": 28.177
+    },
+    {
+     "w": "o",
+     "start": 28.177,
+     "end": 28.287
+    },
+    {
+     "w": "dos.",
+     "start": 28.287,
+     "end": 28.475
+    },
+    {
+     "w": "Y",
+     "start": 28.475,
+     "end": 28.574
+    },
+    {
+     "w": "sígueme.",
+     "start": 28.574,
+     "end": 29.041
+    }
+   ]
+  }
+ ]
+}

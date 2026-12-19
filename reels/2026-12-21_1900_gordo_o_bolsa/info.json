@@ -1,0 +1,52 @@
+{
+ "fecha": "2026-12-21",
+ "hora": "19:00",
+ "titulo": "«¿X o la bolsa?» #6: ¿el Gordo… o la bolsa?",
+ "serie": "¿X o la bolsa? #6",
+ "pilar": "Inversión (coste de oportunidad, interés compuesto) + temporada (víspera del 22-dic, búsqueda máxima); cumple la «parte 2» prometida en el reel del Gordo del 23-nov",
+ "look": "R3 · Ilustración plana en plano de corte (plantilla de la serie, reels/2026-12-16_1900_comida_basura): decorado NUEVO «TU 22 DE DICIEMBRE» (salón con papel pintado; tele con el bombo de latón que gira y 16 bolas de madera dando vueltas, rótulos «EN DIRECTO» y «22-DIC»; mesa camilla con faldas y un boleto genérico «22-DIC · 48271 · 20 €», taza con vapor; árbol con bolas fijas que se mecen y estrella que gira; marcador de pared «NAVIDAD Nº 1→30 · JUGADO 20→600 € · VUELVE* 14→≈ 400 €»; guirnalda) y, bajo tierra, hucha «600 €» y el silo de la serie con rótulo «ÍNDICE MUNDIAL» (verde) 0 → casi 1.900 €. Tarjetas: barra 70 % SE REPARTE / 30 %, 20 monedas de las que 6 se apagan (14 €), «EN 30 NAVIDADES 600 € / ≈ 400 €», comparativa de 3 barras (≈ 400 / 600 / casi 1.900) y matiz «NUNCA 400.000 € DE GOLPE · 2022 −17,7 %».",
+ "formato": "HTML/canvas 2D con motor.mjs · 30,4 s · NORMAL · 4 cifras dichas (veinte · setenta % · catorce · seiscientos/cuatrocientos · mil novecientos) · CTA A «comenta 1 o 2» (1 · ILUSIÓN / 2 · INTERÉS COMP.) · cierre «sígueme: cada día a las 19:00, el dinero detrás de lo que ves» + Listo pulsando + SEGUIR (bucle: «…y sígueme» → «¿El Gordo… o la bolsa?»).",
+ "gancho": "¿EL GORDO… O LA BOLSA? (fotograma 0: etiqueta «¿X O LA BOLSA? #6 · EL GORDO» + pregunta gigante con «…O LA BOLSA?» en ámbar + píldora «20 € CADA NAVIDAD · 30 AÑOS» + salón con el bombo girando + Listo sorprendido con la bola)",
+ "gancho_exp": "pregunta",
+ "ganchos_candidatos": [
+  "¿EL GORDO… O LA BOLSA? (ELEGIDO: misma estructura que el n.º 1 del ranking, «¿GTA 5 o acciones…?», 4 palabras, tema de temporada en su día de más búsqueda y sin ninguna palabra que TikTok filtre)",
+  "DE CADA 20 €, DE MEDIA VUELVEN 14 (respuesta por delante; fuerte, pero sin decir de qué en 1 s sin la palabra prohibida)",
+  "¿CUÁNTO TE DEVUELVEN TUS 20 € DEL 22-DIC? (pregunta, menos clara en 1 s)",
+  "30 NAVIDADES: 600 € → ≈ 400 € (demasiadas cifras para el fotograma 0)",
+  "EL GORDO TOCA A 1 DE CADA 100.000 (sin la comparación de la serie)"
+ ],
+ "guion": [
+  "¿El Gordo… o la bolsa?",
+  "Cada Navidad juegas veinte euros. Pero de lo que se vende, solo se reparte el setenta por ciento.",
+  "O sea: de cada veinte euros, de media vuelven catorce… y de lo grande, Hacienda se queda su parte.",
+  "En treinta Navidades: seiscientos euros jugados y, de media, unos cuatrocientos de vuelta.",
+  "En un índice mundial, suponiendo un siete por ciento al año: casi mil novecientos.",
+  "Eso sí: nunca te dará cuatrocientos mil euros de golpe… y hay años que cae.",
+  "¿Ilusión o interés compuesto? Comenta uno o dos. Y sígueme."
+ ],
+ "voz": "local k_santa (Hombre 4, Kokoro em_santa), length_scale 0,84 → 30,3 s. Toca k_santa (el 20-dic fue v1). ElevenLabs en 8.774/10.000 (no renovó el 18-dic; sin los 1.000 de margen) y Creative Claw con 2 créditos.",
+ "etiqueta_ia": true,
+ "listo": "estilo 'ilustrado'; accesorio NUEVO 'bola' (bola de bombo genérica de madera con «48271» grabado que rueda sobre sí misma por movimiento; sin palabras ni logos). Fotograma 0: junto a la mesa con la bola en alto, sorprendido y con 'rebote' → 'salto' con idea en «bolsa» → enseña la moneda con «veinte euros» → señala la tele con «se vende» → 'salto' sorprendido con «setenta» → piensa → brazos cruzados y 'desinfla' con «catorce» → 'temblor' preocupado con «Hacienda» → a la esquina: señala el marcador → en jarras y 'desinfla' con «cuatrocientos» → piensa con idea → gafas que caen y 'cohete' con «casi mil novecientos» → brazos cruzados con guiño en «nunca… de golpe» → 'desinfla' con «hay años que cae» → cierre: rebote con la bola, 'giro' con «comenta», firma (guiño + mano redonda en alto con la bola) y pulsa «+ SEGUIR».",
+ "datos": "SELAE, dossier de prensa del Sorteo Extraordinario de Navidad 2026: emisión 4.100 M€; «El total que se destina a premios (70% de la emisión)» 2.870 M€; 205 series de 100.000 números; décimo 20 €; Gordo 4.000.000 € por serie = 400.000 € por décimo; gasto por habitante en 2025: 73,15 €. Diari Més/Roams (15-dic-2026) confirma 70 % y 2.870 M€; Vozpópuli (7-dic) da 2.970 M€ (no cuadra con su propio 70 %: no se usa). Hacienda: gravamen especial del 20 % sobre lo que pase de 40.000 € por décimo (verificado para el reel del Gordo del 23-nov: El Español, Merca2, El Debate). Cálculo (Python): valor esperado por boleto 0,70 × 20 = 14 €; impuesto esperado por boleto (Gordo 360.000 × 20 % + 2.º 85.000 × 20 % + 3.º 10.000 × 20 %) / 100.000 = 0,91 € → 13,09 € (65,5 %); 30 años: 600 € jugados, 420 € antes de Hacienda y 392,70 € después → «unos 400» / «≈ 400 €»; diferencia 600 − 392,70 = 207,30 → «≈ −200 € de media». Índice: 20 € a final de cada año durante 30 años al 7 % = 1.889,22 € («casi 1.900»; a principio de año 2.021,46; tras IRPF del 19 % sobre la ganancia al vender 1.644,26). 7 % supuesto, por debajo de la media anualizada del MSCI World desde 1987 (8,87 %, USD bruta, MSCI vía fondosindexados.net a 30-nov-2026, ya usada en los #3 y #4); 2022: −17,73 % (MSCI World, USD).",
+ "fuentes": [
+  "https://www.loteriasyapuestas.es/f/loterias/documentos/Loter%C3%ADa%20Nacional/Dossier%20de%20prensa/DOSSIER-NAVIDAD-2026.pdf",
+  "https://www.diarimes.com/es/actualidad/261215/probabilidad-recuperar-dinero-gastado-loteria-13-8_247112.html",
+  "https://www.vozpopuli.com/loterias/loteria-navidad/novedades-en-la-loteria-de-navidad-2026-ganaras-mas-dinero.html"
+ ],
+ "caption": "¿El Gordo… o la bolsa? 🎄 Las cuentas de tus 20 € de cada 22 de diciembre.\n📊 De todo lo que se vende, solo se reparte el 70 %: este año, 2.870 millones de los 4.100 millones emitidos (dossier oficial de SELAE). O sea, de cada 20 €, de media vuelven 14… y de lo grande, Hacienda se queda el 20 % de lo que pase de 40.000 €.\n💸 En 30 Navidades: 600 € jugados y, de media, unos 400 € de vuelta.\n🌍 Los mismos 20 € al año en un fondo indexado a un índice mundial, suponiendo un 7 % anual (por debajo de su media desde 1987: 8,9 % anual en dólares): casi 1.900 € antes de impuestos.\nPero el índice nunca te dará 400.000 € de golpe y también cae: en 2022, un 17,7 %. Si juegas por ilusión, perfecto: solo que sepas las cuentas 😉\n¿Ilusión o interés compuesto? Comenta 1 (ilusión) o 2 (interés compuesto) 👇 y mándaselo a quien ya lleva cinco números este año. Y sígueme: cada día a las 19:00, el dinero detrás de lo que ves.\nEs la media matemática con 20 € al año durante 30 años: la mayoría no cobra nada y a unos pocos les toca mucho. Índice: MSCI World (MSCI), 7 % hipotético, aportación a final de año, sin comisiones. Las rentabilidades pasadas no garantizan las futuras. Contenido educativo, no es asesoramiento financiero.\n#oLaBolsa #navidad #interescompuesto #finanzaspersonales #eleurolisto",
+ "hashtags": [
+  "#oLaBolsa",
+  "#navidad",
+  "#interescompuesto",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "tiktok": "Ni en pantalla, ni en la voz, ni en el texto salen «lotería», «décimo», «sorteo» ni «premio» (regla del 29-nov: TikTok frena los temas de azar). Riesgo residual: el bombo y el tema pueden bastarle para no repartirlo; si a las 12 h no aparece en el perfil público, avisar a Sergio.",
+ "duracion_exp": "normal",
+ "duracion": 30.4,
+ "musica": "chill 92 bpm, seed 221, baja; 53 efectos sincronizados (Mixkit vía video-shotcraft)",
+ "mezcla": "sonido.py: audio.mezclar (música + efectos) + voice.wav con amix y loudnorm −14 LUFS (medido −14,8)",
+ "brillo": "54x96 gris: 53,6–112,0 (sube despacio con las tarjetas blancas), salto máximo 6,27 entre fotogramas (fotograma 529, 17,6 s: entra la comparativa) < 8",
+ "portada": "portada/portada.jpg (plantilla de la serie: kicker «¿X O LA BOLSA? #6», «¿El GORDO… o la bolsa?» con GORDO en ámbar, «20 € cada Navidad · 30 años», etiquetas «De media vuelven ≈ 400 €» e «Índice: casi 1.900 €», Listo sorprendido con la bola del bombo junto a la hucha y el silo); video_portada.mp4 la lleva en el fotograma 0",
+ "estado": "ENVIADO a aprobar el 19-dic ~21:45 (chat + correo + aviso)"
+}
