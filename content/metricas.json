@@ -1464,6 +1464,45 @@
     "guard": 0,
     "nota": "medido 20-dic 11:2x (vidiq_tiktok_profile_videos)"
    }
+  },
+  {
+   "id": "2026-12-20_1900_hacienda_sueldo",
+   "fecha": "2026-12-20",
+   "hora": "19:00",
+   "tema": "Lo que se queda Hacienda #6: tu sueldo (25.000 € brutos → la empresa paga ≈ 33.000 € → te llegan 19.853 €; de cada 100 €: 60 tú · 29 Seguridad Social · 11 Hacienda)",
+   "pilar": "Trabajo y nómina",
+   "look": "R9 cómic",
+   "voz": "local v1",
+   "dur": 29.9,
+   "duracion_exp": "normal",
+   "gancho": "Tu empresa paga 33.000 € por ti… ¿cuánto te llega?",
+   "gancho_exp": "pregunta",
+   "serie": "Lo que se queda Hacienda",
+   "cta": "1o2",
+   "portada": true,
+   "ig": {
+    "code": "DhLfmlmR9tt",
+    "mediaId": "18124923109752841",
+    "post_vidiq": "24da029a-9c4c-4738-9e9d-c110457e593f",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 20-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (isAiGenerated ya existe en el destino INSTAGRAM)"
+   },
+   "tt": {
+    "id": "7721447052768464161",
+    "post_vidiq": "24da029a-9c4c-4738-9e9d-c110457e593f",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 20-dic ~19:01"
+   }
   }
  ],
  "posts": [
