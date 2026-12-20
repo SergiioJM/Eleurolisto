@@ -1,8 +1,8 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2026-12-17 21:30 (TikTok 10 últimos; IG del 16-dic). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2026-12-20 11:30 (revisión semanal: IG 25 últimos reels + cuenta 14→20-dic; TikTok 10 últimos). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
-**Cuenta:** IG 2 seguidores · IG 14 días: alcance 2121, vistas 2586, visitas al perfil s/d, interacciones 34
+**Cuenta:** IG 2 seguidores · IG último periodo medido: alcance 116, vistas 138, visitas al perfil s/d (clics 0), interacciones 2
 
 | # | Fecha | Tema | Look | Voz | Gancho (0–3 s) | Vistas IG+TT | GANCHO | RETENC. | ALCANCE | INTERAC. | **TOTAL** |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@ Actualizado: 2026-12-17 21:30 (TikTok 10 últimos; IG del 16-dic). Generado con 
 | 22 | 11-26 19:00 | Plan de pensiones parte 2: ¿plan o fondo indexado? (polémica) | R5 3D plastilina | ElevenLabs Mateo | 1.500 € al año: ¿plan de pensiones o fondo indexado? | 119+677 | 49 | 28 | 88 | 6 | **50** |
 | 23 | 12-11 19:00 | ¿Cuánto se lleva…? #3: el cine y tu entrada (7 € → 3,37 € a la sala; palomitas ×10) | R11 plano técnico | local k_santa | ¿Cuánto se lleva el cine de tu entrada? Pagas 7,00 € | 117+555 | 48 | 31 | 86 | 7 | **50** |
 | 24 | 12-06 19:00 | ¿Cuánto se lleva…? #2: el castañero | R11 plano técnico | local v1 | ¿Cuánto se lleva el castañero? | 144+— | 59 | 37 | 66 | 10 | **49** |
-| 25 | 12-14 19:00 | Polémica #4: ¿amortizar hipoteca o invertir? (10.000 €: amortizar al 4,06 % ≈ 14.894 € vs invertir al 7 % ≈ 17.760 € tras impuestos; euríbor nov 3,314 %) | Terminal de bolsa | local v1 | Tienes 10.000 € ahorrados: ¿hipoteca o bolsa? | 114+1700 | 40 | 20 | 99 | 7 | **49** |
+| 25 | 12-14 19:00 | Polémica #4: ¿amortizar hipoteca o invertir? (10.000 €: amortizar al 4,06 % ≈ 14.894 € vs invertir al 7 % ≈ 17.760 € tras impuestos; euríbor nov 3,314 %) | Terminal de bolsa | local v1 | Tienes 10.000 € ahorrados: ¿hipoteca o bolsa? | 115+1700 | 40 | 20 | 99 | 7 | **49** |
 | 26 | 12-04 19:00 | Polémica #1: FIRE y la regla del 4 % | Terminal de bolsa | local v1 | ¿Dejar de trabajar con 500.000 €? | 145+— | 58 | 34 | 66 | 10 | **48** |
 | 27 | 12-13 19:00 | Lo que se queda Hacienda #4: el bote de la tele (1.000.000 € → retención 19 % → 810.000 → 244.318 más en la renta → 434.318, 43 %, en Madrid) | R9 cómic | local k_santa | ¿Cuánto se queda Hacienda del bote de la tele? | 119+698 | 45 | 26 | 89 | 4 | **48** |
 | 28 | 12-10 19:00 | Polémica #3: ¿Bitcoin, burbuja u oro digital? (−62 % desde su máximo) | Terminal + Listo neón | local v1 | Bitcoin desde su máximo −62 % (126.080 $ → 47.300 $): ¿burbuja u oro digital? | 116+530 | 44 | 25 | 86 | 5 | **47** |
@@ -39,7 +39,7 @@ Actualizado: 2026-12-17 21:30 (TikTok 10 últimos; IG del 16-dic). Generado con 
 | 31 | 11-16 13:30 | Gastos hormiga: café de 2 € | 2D reelkit | Javier | Gastos hormiga: un café de 2 € al día son 730 € al año | 125+5 | 28 | 39 | 64 | 46 | **44** |
 | 32 | 11-21 13:30 | ¿Hacienda ve tus criptos? | R2 llamadas entrantes (3D toon) | local k_santa | ¿Crees que si no pasas tus criptos a euros, Hacienda no se entera? | 126+40 | 42 | 28 | 68 | 18 | **43** |
 | 33 | 11-30 19:00 | Cyber Monday: ¿el móvil o la bolsa? (parte 2 de la tele) | R12 vaporwave | ElevenLabs Carmen | ¿El móvil del Cyber Monday de 2016… o 2.000 € hoy? | 119+— | 46 | 25 | 63 | 13 | **42** |
-| 34 | 12-16 19:00 | ¿X o la bolsa? #5: ¿cuánto dinero tiras a la basura? (24 kg/persona → 280 €/año casa de 4 → 2.800 € en 10 años; Letras 3,07 % ≈ 3.200 €; inflación ≈ 4 %) | R3 ilustración en corte | local v1 | ¿Cuánto dinero tiras a la basura? | —+239 | 50 | 0 | 72 | 13 | **41** |
+| 34 | 12-16 19:00 | ¿X o la bolsa? #5: ¿cuánto dinero tiras a la basura? (24 kg/persona → 280 €/año casa de 4 → 2.800 € en 10 años; Letras 3,07 % ≈ 3.200 €; inflación ≈ 4 %) | R3 ilustración en corte | local v1 | ¿Cuánto dinero tiras a la basura? | —+241 | 50 | 0 | 73 | 12 | **41** |
 | 35 | 12-02 19:00 | Lo que se queda Hacienda #1: Wallapop | R9 cómic | local v1 | ¿Cuánto se queda Hacienda de lo que vendes en Wallapop? | 135+— | 40 | 28 | 65 | 11 | **41** |
 | 36 | 11-20 13:30 | ¿Te piden pagar para sacar tu dinero? (estafa) | R4 móviles en abanico | local v1 | ¿Te piden pagar para sacar tu dinero? | 101+5 | 37 | 21 | 62 | 28 | **40** |
 | 37 | 12-01 19:00 | Pagar a plazos: ¿1.000 € o 1.500 €? (revolving, cuota mínima) | R1 monigotes | local k_santa | Tus regalos: ¿1.000 € o 1.500 €? | 115+— | 43 | 16 | 63 | 13 | **39** |
@@ -58,9 +58,9 @@ Actualizado: 2026-12-17 21:30 (TikTok 10 últimos; IG del 16-dic). Generado con 
 **Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
 
 - Lo que se queda Hacienda: TOTAL medio 46 (n=5 medidos, 0 sin medir) · vistas IG+TT 3147 · comentarios 0 · compartidos 0
-- Polémica: TOTAL medio 50 (n=8 medidos, 0 sin medir) · vistas IG+TT 7099 · comentarios 0 · compartidos 1
+- Polémica: TOTAL medio 50 (n=8 medidos, 0 sin medir) · vistas IG+TT 7100 · comentarios 0 · compartidos 1
 - ¿Cuánto se lleva…?: TOTAL medio 50 (n=4 medidos, 0 sin medir) · vistas IG+TT 2033 · comentarios 4 · compartidos 1
-- ¿X o la bolsa?: TOTAL medio 53 (n=7 medidos, 0 sin medir) · vistas IG+TT 5221 · comentarios 0 · compartidos 1
+- ¿X o la bolsa?: TOTAL medio 53 (n=7 medidos, 0 sin medir) · vistas IG+TT 5223 · comentarios 0 · compartidos 1
 
 - Comentarios totales: 6 · compartidos: 5 · guardados: 15 en 40 vídeos medidos.
 
@@ -77,3 +77,5 @@ Actualizado: 2026-12-17 21:30 (TikTok 10 últimos; IG del 16-dic). Generado con 
 | Tu semana: pensiones, euríbor y Black Friday | carrusel agenda | 8 | 2 | 19 |
 | Del pánico al rebote (Wall Street) | carrusel noticia | 10 | 2 | 10 |
 | Pensiones 2027 +3,5 % | carrusel noticia | 21 | 2 | 4 |
+| Fed sube los tipos (4–4,25 %) | carrusel noticia | 0 | 0 | 556 |
+| BCE: este jueves sube los tipos (previa) | carrusel noticia | 0 | 0 | 266 |
