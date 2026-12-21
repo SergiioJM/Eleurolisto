@@ -2,6 +2,7 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
+| Reel lun 21-dic 19:00 · «¿X o la bolsa?» #6 (el Gordo) · APROBADO con portada, pero el modo automático bloqueó `vidiq_social_post_publish` a las 18:58 → falta su confirmación para publicar. Borrador listo: postId 15db0102-6ed5-4e5b-8d5f-65fa99e1bb42 · revision 72e1d4e6-8d7033ff (IG con etiqueta de IA + TikTok) | Reel diario del 20-dic (nocturna) | 21-dic ~18:58 (chat + aviso) | 21-dic 22:00 (si no, al primer día libre a las 19:00) | — |
 | Instagram del reel mié 16-dic «¿X o la bolsa?» #5 (TikTok ya publicado): decidir «IG sin etiqueta» (vía vidiq_social_post_draft_create, sin etiqueta de IA), «IG a mano» o «IG nada». Motivo: vidiq_instagram_publish_reel ya no existe en la sesión (16-dic) | Reels nocturnos del 14-dic | 16-dic ~18:58 | 16-dic 22:00 | push 16-dic ~18:58 · recordado en la nocturna del 16-dic ~21:30 |
 
 Nota 16-dic: el carrusel del BCE salió en IG y TikTok; en IG vidIQ volvió a dar «failed/rejected» («Instagram blocked this action…») y Sergio confirmó que sí está en el perfil. Ya van 2 de 2 carruseles con este falso error: si se repite en IG, no reintentar; preguntar a Sergio si lo ve.
