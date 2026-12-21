@@ -1,0 +1,494 @@
+{
+ "total": 32.507,
+ "voz": "ElevenLabs Carmen (eleven_v4), ×1,12",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 3.786,
+   "text": "Tu factura de la luz: noventa y un euros. ¿Cuánto se queda Hacienda?",
+   "words": [
+    {
+     "w": "Tu",
+     "start": 0.25,
+     "end": 0.393
+    },
+    {
+     "w": "factura",
+     "start": 0.5,
+     "end": 0.75
+    },
+    {
+     "w": "de",
+     "start": 0.786,
+     "end": 0.821
+    },
+    {
+     "w": "la",
+     "start": 0.893,
+     "end": 0.929
+    },
+    {
+     "w": "luz:",
+     "start": 0.964,
+     "end": 1.536
+    },
+    {
+     "w": "noventa",
+     "start": 1.607,
+     "end": 1.893
+    },
+    {
+     "w": "y",
+     "start": 1.964,
+     "end": 2.036
+    },
+    {
+     "w": "un",
+     "start": 2.071,
+     "end": 2.107
+    },
+    {
+     "w": "euros.",
+     "start": 2.179,
+     "end": 2.607
+    },
+    {
+     "w": "¿Cuánto",
+     "start": 2.964,
+     "end": 3.214
+    },
+    {
+     "w": "se",
+     "start": 3.25,
+     "end": 3.321
+    },
+    {
+     "w": "queda",
+     "start": 3.393,
+     "end": 3.536
+    },
+    {
+     "w": "Hacienda?",
+     "start": 3.571,
+     "end": 4.036
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 4.536,
+   "dur": 5.357,
+   "text": "Luz y potencia: setenta y uno. Encima, el impuesto eléctrico: tres con sesenta.",
+   "words": [
+    {
+     "w": "Luz",
+     "start": 4.536,
+     "end": 4.75
+    },
+    {
+     "w": "y",
+     "start": 4.774,
+     "end": 4.797
+    },
+    {
+     "w": "potencia:",
+     "start": 4.821,
+     "end": 5.607
+    },
+    {
+     "w": "setenta",
+     "start": 5.679,
+     "end": 5.964
+    },
+    {
+     "w": "y",
+     "start": 6.036,
+     "end": 6.107
+    },
+    {
+     "w": "uno.",
+     "start": 6.179,
+     "end": 6.679
+    },
+    {
+     "w": "Encima,",
+     "start": 6.821,
+     "end": 7.321
+    },
+    {
+     "w": "el",
+     "start": 7.357,
+     "end": 7.393
+    },
+    {
+     "w": "impuesto",
+     "start": 7.464,
+     "end": 7.75
+    },
+    {
+     "w": "eléctrico:",
+     "start": 7.821,
+     "end": 8.536
+    },
+    {
+     "w": "tres",
+     "start": 8.607,
+     "end": 8.679
+    },
+    {
+     "w": "con",
+     "start": 8.821,
+     "end": 8.964
+    },
+    {
+     "w": "sesenta.",
+     "start": 9.071,
+     "end": 9.893
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 9.929,
+   "dur": 6.321,
+   "text": "Y el IVA del veintiuno por ciento va sobre todo, también sobre ese impuesto: pagas impuesto sobre impuesto.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 9.929,
+     "end": 9.964
+    },
+    {
+     "w": "el",
+     "start": 10.0,
+     "end": 10.036
+    },
+    {
+     "w": "IVA",
+     "start": 10.107,
+     "end": 10.25
+    },
+    {
+     "w": "del",
+     "start": 10.321,
+     "end": 10.393
+    },
+    {
+     "w": "veintiuno",
+     "start": 10.429,
+     "end": 10.75
+    },
+    {
+     "w": "por",
+     "start": 10.821,
+     "end": 10.964
+    },
+    {
+     "w": "ciento",
+     "start": 11.036,
+     "end": 11.321
+    },
+    {
+     "w": "va",
+     "start": 11.464,
+     "end": 11.536
+    },
+    {
+     "w": "sobre",
+     "start": 11.607,
+     "end": 11.821
+    },
+    {
+     "w": "todo,",
+     "start": 11.893,
+     "end": 12.25
+    },
+    {
+     "w": "también",
+     "start": 12.286,
+     "end": 12.75
+    },
+    {
+     "w": "sobre",
+     "start": 12.821,
+     "end": 13.036
+    },
+    {
+     "w": "ese",
+     "start": 13.107,
+     "end": 13.179
+    },
+    {
+     "w": "impuesto:",
+     "start": 13.25,
+     "end": 14.036
+    },
+    {
+     "w": "pagas",
+     "start": 14.107,
+     "end": 14.393
+    },
+    {
+     "w": "impuesto",
+     "start": 14.464,
+     "end": 14.964
+    },
+    {
+     "w": "sobre",
+     "start": 15.107,
+     "end": 15.321
+    },
+    {
+     "w": "impuesto.",
+     "start": 15.393,
+     "end": 16.25
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 16.429,
+   "dur": 5.321,
+   "text": "Total: diecinueve con cuarenta en cada recibo. Más de uno de cada cinco euros.",
+   "words": [
+    {
+     "w": "Total:",
+     "start": 16.429,
+     "end": 16.893
+    },
+    {
+     "w": "diecinueve",
+     "start": 17.0,
+     "end": 17.393
+    },
+    {
+     "w": "con",
+     "start": 17.464,
+     "end": 17.607
+    },
+    {
+     "w": "cuarenta",
+     "start": 17.679,
+     "end": 18.071
+    },
+    {
+     "w": "en",
+     "start": 18.179,
+     "end": 18.321
+    },
+    {
+     "w": "cada",
+     "start": 18.393,
+     "end": 18.536
+    },
+    {
+     "w": "recibo.",
+     "start": 18.607,
+     "end": 19.393
+    },
+    {
+     "w": "Más",
+     "start": 19.429,
+     "end": 19.607
+    },
+    {
+     "w": "de",
+     "start": 19.714,
+     "end": 19.821
+    },
+    {
+     "w": "uno",
+     "start": 19.893,
+     "end": 20.036
+    },
+    {
+     "w": "de",
+     "start": 20.107,
+     "end": 20.179
+    },
+    {
+     "w": "cada",
+     "start": 20.25,
+     "end": 20.393
+    },
+    {
+     "w": "cinco",
+     "start": 20.536,
+     "end": 20.821
+    },
+    {
+     "w": "euros.",
+     "start": 20.893,
+     "end": 21.75
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 21.821,
+   "dur": 3.429,
+   "text": "En primavera, con el IVA rebajado, se llevaba siete y medio.",
+   "words": [
+    {
+     "w": "En",
+     "start": 21.821,
+     "end": 21.893
+    },
+    {
+     "w": "primavera,",
+     "start": 21.964,
+     "end": 22.464
+    },
+    {
+     "w": "con",
+     "start": 22.536,
+     "end": 22.607
+    },
+    {
+     "w": "el",
+     "start": 22.643,
+     "end": 22.679
+    },
+    {
+     "w": "IVA",
+     "start": 22.75,
+     "end": 22.821
+    },
+    {
+     "w": "rebajado,",
+     "start": 22.893,
+     "end": 23.464
+    },
+    {
+     "w": "se",
+     "start": 23.536,
+     "end": 23.607
+    },
+    {
+     "w": "llevaba",
+     "start": 23.679,
+     "end": 23.964
+    },
+    {
+     "w": "siete",
+     "start": 24.107,
+     "end": 24.321
+    },
+    {
+     "w": "y",
+     "start": 24.393,
+     "end": 24.429
+    },
+    {
+     "w": "medio.",
+     "start": 24.464,
+     "end": 25.25
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 25.346,
+   "dur": 6.261,
+   "text": "¿Justo o demasiado? Comenta uno o dos. Y sígueme: el próximo, el dinero que le das a tu hijo.",
+   "words": [
+    {
+     "w": "¿Justo",
+     "start": 25.346,
+     "end": 25.607
+    },
+    {
+     "w": "o",
+     "start": 25.821,
+     "end": 25.893
+    },
+    {
+     "w": "demasiado?",
+     "start": 25.964,
+     "end": 26.821
+    },
+    {
+     "w": "Comenta",
+     "start": 26.893,
+     "end": 27.25
+    },
+    {
+     "w": "uno",
+     "start": 27.321,
+     "end": 27.536
+    },
+    {
+     "w": "o",
+     "start": 27.607,
+     "end": 27.679
+    },
+    {
+     "w": "dos.",
+     "start": 27.821,
+     "end": 28.321
+    },
+    {
+     "w": "Y",
+     "start": 28.357,
+     "end": 28.393
+    },
+    {
+     "w": "sígueme:",
+     "start": 28.464,
+     "end": 29.107
+    },
+    {
+     "w": "el",
+     "start": 29.179,
+     "end": 29.321
+    },
+    {
+     "w": "próximo,",
+     "start": 29.357,
+     "end": 29.964
+    },
+    {
+     "w": "el",
+     "start": 30.036,
+     "end": 30.107
+    },
+    {
+     "w": "dinero",
+     "start": 30.179,
+     "end": 30.464
+    },
+    {
+     "w": "que",
+     "start": 30.536,
+     "end": 30.607
+    },
+    {
+     "w": "le",
+     "start": 30.643,
+     "end": 30.679
+    },
+    {
+     "w": "das",
+     "start": 30.75,
+     "end": 30.893
+    },
+    {
+     "w": "a",
+     "start": 30.929,
+     "end": 30.964
+    },
+    {
+     "w": "tu",
+     "start": 31.036,
+     "end": 31.107
+    },
+    {
+     "w": "hijo.",
+     "start": 31.143,
+     "end": 31.607
+    }
+   ]
+  }
+ ]
+}

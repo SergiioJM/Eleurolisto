@@ -1,0 +1,53 @@
+{
+ "fecha": "2026-12-23",
+ "hora": "19:00",
+ "titulo": "«Lo que se queda Hacienda» #7: tu factura de la luz",
+ "serie": "Lo que se queda Hacienda #7 (prometido en el cierre del #6)",
+ "pilar": "Dinero y ley / impuestos · economía del día a día (la luz en invierno)",
+ "look": "R9 · Cómic (plantilla de la serie, 8.ª vez): página de papel fija, 6 viñetas pastel con empuje lateral, onomatopeyas, sellos, estallidos y cartela de narrador. Objetos NUEVOS: recibo de la luz genérico «TU FACTURA DE LA LUZ» con rayo y TOTAL 91,09 €, rayos de cómic que saltan, torre del recibo que CRECE (luz y potencia · impuesto eléctrico · contador · IVA 21 %), llave «× 21 %» sobre todo lo de debajo, impuesto eléctrico marcado con línea roja y flecha, sello «IMPUESTO SOBRE IMPUESTO», la garra de HACIENDA que se lleva los dos bloques de impuestos, 5 monedas con una roja (21,3 %) y barras primavera 7,56 € frente a ahora 19,43 € con sello «MÁS DEL DOBLE».",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla reels/2026-12-20_1900_hacienda_sueldo) · 32,5 s · gancho B «pregunta» (experimento) · CTA «¿justo o demasiado? comenta 1 o 2» con botones 1 · JUSTO / 2 · DEMASIADO · cierre «sígueme: el próximo, ¿cuánto se queda Hacienda del dinero que le das a tu hijo?» + Listo pulsando + SEGUIR.",
+ "gancho": "TU FACTURA DE LA LUZ · 91 € · ¿CUÁNTO ES HACIENDA? (fotograma 0: etiqueta de la serie #7, título, «91 €» gigante en ámbar, estallido «¿CUÁNTO ES HACIENDA?», recibo de la luz y Listo —una bombilla— asomando sorprendido). Voz: «Tu factura de la luz: noventa y un euros. ¿Cuánto se queda Hacienda?»",
+ "gancho_exp": "pregunta",
+ "ganchos_candidatos": [
+  "Tu factura de la luz: 91 €. ¿Cuánto es Hacienda? (ELEGIDO: cifra TUYA + objeto cotidiano + pregunta de la serie en el fotograma 0; brazo B del experimento, el que toca)",
+  "De tus 91 € de luz, 19 son para Hacienda (brazo A, respuesta por delante; no toca)",
+  "Pagas IVA… sobre un impuesto (curiosidad sin cifra tuya: abajo en el ranking)",
+  "Hacienda cobra de tu luz más del doble que en primavera (actualidad, pero sin cifra tuya en el fotograma 0)",
+  "¿Cuánto pagas de luz… de verdad? (vago, sin cifra)"
+ ],
+ "guion": [
+  "Tu factura de la luz: noventa y un euros. ¿Cuánto se queda Hacienda?",
+  "Luz y potencia: setenta y uno. Encima, el impuesto eléctrico: tres con sesenta.",
+  "Y el IVA del veintiuno por ciento va sobre todo, también sobre ese impuesto: pagas impuesto sobre impuesto.",
+  "Total: diecinueve con cuarenta en cada recibo. Más de uno de cada cinco euros.",
+  "En primavera, con el IVA rebajado, se llevaba siete y medio.",
+  "¿Justo o demasiado? Comenta uno o dos. Y sígueme: el próximo, el dinero que le das a tu hijo."
+ ],
+ "voz": "ElevenLabs Carmen (iHGx33VgO2KQ1Fdw6noG, eleven_v4, 1 toma, 490 caracteres; acelerada ×1,12 con atempo → 32,5 s). Brazo ElevenLabs del experimento de voz de la semana. Tiempos exactos de palabra de la propia generación.",
+ "etiqueta_ia": true,
+ "datos": "Recibo tipo de la CNMC de noviembre de 2026 (tarifa regulada PVPC, 3.240 kWh al año): 91,09 € (merca2, 6-dic-2026). Cálculo inverso (Python): base del IVA 91,09/1,21 = 75,28 € → IVA 21 % = 15,81 €; contador 0,81 €/mes (telegestión monofásico) → (75,28 − 0,81)/1,0511269632 = 70,85 € de potencia + energía (+ bono social) → impuesto especial sobre la electricidad 5,11269632 % = 3,62 €. Hacienda = 3,62 + 15,81 = 19,43 € (21,33 %; «más de 1 de cada 5 €»). IVA cobrado sobre el propio impuesto eléctrico: 3,62 × 21 % = 0,76 €. Mismo recibo con la rebaja del 22-mar al 31-may de 2026 (RDL 7/2026: IVA 10 % e impuesto 0,5 %): 0,35 + 7,20 = 7,56 € (total 79,21 €) → ahora ×2,57 («más del doble»). IVA de la luz en diciembre de 2026: 21 % (sin rebaja: el IPC eléctrico de octubre, +11,1 %, no llegó al 15 % que la activaba) y sin cambios anunciados para el 1-ene-2027. Al año, con un recibo así cada mes, ≈ 233 € (solo en el texto como «más de 200»; no se dice en la voz).",
+ "fuentes": [
+  "https://www.merca2.es/2026/12/06/pvpc-2026-recibo-luz-47-euros-2567411/ (6-dic-2026: recibo tipo CNMC nov-2026 91,09 €, 3.240 kWh/año)",
+  "https://roams.es/energia/guias/factura-luz/iva-factura-luz/ (1-dic-2026: IVA 21 % en nov y dic de 2026; IEE 5,11269632 % sobre potencia y energía; IVA sobre potencia, energía, impuesto eléctrico y contador; contador 0,81 €/mes; rebaja del 22-mar al 31-may, RDL 7/2026)",
+  "https://www.endesa.com/es/blog/blog-de-endesa/luz/iva-luz-gas-vuelve-21-junio-2026-actua-antes (27-may-2026: IVA al 21 % desde junio; impuesto del 0,5 % al 5,11269632 %)",
+  "https://www.papernest.es/estudios/factura-luz-2027/ (9/10-dic-2026: sin cambios de IVA en enero de 2027; la rebaja condicionada al IPC no se activó)"
+ ],
+ "listo": "Listo 'comic' (es una bombilla: hoy el tema es suyo): asoma sorprendido con los brazos abiertos, enseña la moneda con «noventa y un euros» y tiembla con los brazos cruzados (preocupado) cuando baja la garra de HACIENDA; señala la torre y salta en jarras (sorpresa) con el impuesto eléctrico; piensa (idea) con el IVA y salta con los brazos abiertos en «pagas impuesto sobre impuesto»; señala preocupado y se desinfla con «uno de cada cinco»; piensa con la primavera y salta escéptico (brazos cruzados) con «siete y medio»; giro, guiño + mano redonda en alto y señala + SEGUIR. Portada: sorprendido con los brazos abiertos junto al recibo y la garra.",
+ "musica": "upbeat 94 bpm (seed 127), baja; 50 efectos de cómic sincronizados (pasar página, garra, golpes de los bloques al caer, sello, monedas, botones, chime final)",
+ "mezcla": "sonido.py: audio.mezclar (música + efectos, −32,8 LUFS) + voice.wav (−22,3 LUFS) con amix y loudnorm −14 LUFS (−14,3 medido)",
+ "brillo": "54x96 gris: 199,6–209,1 en todo el vídeo, salto máximo entre fotogramas 2,14 (< 8)",
+ "duracion": 32.5,
+ "duracion_exp": "normal",
+ "cta": "1o2",
+ "caption": "¿Cuánto se queda Hacienda de tu factura de la luz? 💡🧾 Recibo tipo de noviembre de 2026 (CNMC, tarifa regulada): 91,09 €. De ahí, 70,85 € son luz y potencia y 0,81 € el contador. Encima, el impuesto eléctrico (5,11 %): 3,62 €. Y el IVA del 21 % se cobra sobre todo… también sobre ese impuesto: 15,81 € (0,76 € son IVA del propio impuesto).\nHacienda se queda 19,43 € de cada recibo: más de 1 de cada 5 €. Con la rebaja del 22 de marzo al 31 de mayo de 2026 (IVA 10 % e impuesto 0,5 %), el mismo recibo le dejaba 7,56 €: ahora, más del doble.\n¿Justo o demasiado? Comenta 1 (justo) o 2 (demasiado). Mándaselo a quien paga la luz en casa 😉 Y sígueme: el próximo, ¿cuánto se queda Hacienda del dinero que le das a tu hijo?\nCálculo aproximado con el recibo tipo de la CNMC (PVPC, 3.240 kWh al año); tu factura cambia con tu tarifa, tu potencia y tu consumo. Contenido educativo, no es asesoramiento financiero.\n#facturadelaluz #impuestos #loquesequedahacienda #finanzaspersonales #eleurolisto\n🎙 elevenlabs.io",
+ "hashtags": [
+  "#facturadelaluz",
+  "#impuestos",
+  "#loquesequedahacienda",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "tiktok": "Mismo texto (sin «premio», «lotería», «sorteo» ni «décimo»; sin comercializadoras reales).",
+ "portada": "portada/portada.jpg (kicker «LO QUE SE QUEDA HACIENDA #7», «Tu luz: 91 €» con la cifra en ámbar, «¿Cuánto es Hacienda?», etiquetas «Impuesto sobre impuesto» y «Hacienda: ¿?»); video_portada.mp4 la lleva en el fotograma 0",
+ "estado": "ENVIADO a Sergio el 21-dic ~21:35 (nocturna del 21-dic) para el mié 23-dic 19:00"
+}

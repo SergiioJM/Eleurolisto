@@ -1,0 +1,306 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="../../toolkit/mascota/listo2d.js"></script>
+<style>
+@font-face{font-family:"Archivo Black";src:url("../../toolkit/fuentes/archivo-black-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo Black";src:url("../../toolkit/fuentes/archivo-black-latin-ext-400-normal.woff2") format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f3e9d2}
+canvas{position:absolute;inset:0}
+</style></head>
+<body><canvas id="cv" width="1080" height="1920"></canvas>
+<script>
+// «LO QUE SE QUEDA HACIENDA» #7 · Look R9 CÓMIC (plantilla de la serie): página de cómic sobre papel FIJO, viñetas pastel con
+// contorno negro y trama que entran con empuje lateral, la garra de HACIENDA, onomatopeyas, sellos, cartela de narrador para los
+// subtítulos y Listo 'comic' (una bombilla: ¡el tema es la luz!) rompiendo la viñeta. Tema: ¿cuánto se queda Hacienda de tu factura de la luz?
+// Recibo tipo de la CNMC de noviembre de 2026 (PVPC, 3.240 kWh al año): 91,09 € (merca2, 6-dic-2026). Cifras comprobadas con Python:
+//  · IVA 21 % sobre todo (luz y potencia + impuesto eléctrico + contador) → base del IVA 91,09 / 1,21 = 75,28 € → IVA 15,81 €
+//  · contador 0,81 €/mes → (75,28 − 0,81) / 1,0511269632 = 70,85 € de luz y potencia → impuesto eléctrico 5,11269632 % = 3,62 €
+//  · Hacienda: 3,62 + 15,81 = 19,43 € (21,3 %: más de 1 de cada 5 €) · IVA del propio impuesto eléctrico: 0,76 €
+//  · mismo recibo con la rebaja del 22-mar al 31-may de 2026 (IVA 10 %, impuesto 0,5 %): 7,56 € → ahora ×2,57 («más del doble»)
+// Todo depende de t y de timings.json.
+const TIM = window.TIM, S = TIM.segments, DUR = TIM.total;
+const P = !!window.PORTADA;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, prog = (t, a, d) => clamp((t - a) / d);
+const eout = (k) => 1 - Math.pow(1 - k, 3), eio = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const eback = (k, s = 1.7) => { k = clamp(k); return k <= 0 ? 0 : 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
+const limpia = (w) => w.toLowerCase().replace(/[¿?¡!.,:;…]/g, "");
+const pal = (i, f, n = 0) => { const ws = S[i].words.filter((w) => limpia(w.w) === f); const w = ws[n] || ws[0]; if (!w) console.warn("falta", f); return w ? w.start : S[i].start; };
+const T = {
+  factura: pal(0, "factura"), noventa: pal(0, "noventa"), euros0: pal(0, "euros"), cuanto: pal(0, "cuánto"), hacienda0: pal(0, "hacienda"),
+  s1: S[1].start, luz1: pal(1, "luz"), setenta: pal(1, "setenta"), encima: pal(1, "encima"), impuesto1: pal(1, "impuesto"), tres: pal(1, "tres"),
+  s2: S[2].start, iva2: pal(2, "iva"), veintiuno: pal(2, "veintiuno"), todo: pal(2, "todo"), tambien: pal(2, "también"), ese: pal(2, "ese"), pagas: pal(2, "pagas"), imp2c: pal(2, "impuesto", 2),
+  s3: S[3].start, total: pal(3, "total"), diecinueve: pal(3, "diecinueve"), recibo: pal(3, "recibo"), mas3: pal(3, "más"), cinco: pal(3, "cinco"),
+  s4: S[4].start, primavera: pal(4, "primavera"), rebajado: pal(4, "rebajado"), siete: pal(4, "siete"), medio: pal(4, "medio"),
+  s5: S[5].start, justo: pal(5, "justo"), demasiado: pal(5, "demasiado"), comenta: pal(5, "comenta"), uno5: pal(5, "uno"), dos5: pal(5, "dos"), sigueme: pal(5, "sígueme"), proximo: pal(5, "próximo"), dinero: pal(5, "dinero"), hijo: pal(5, "hijo"),
+};
+const FIN = S[5].start + S[5].dur;
+const cv = document.getElementById("cv"), X = cv.getContext("2d"), W = 1080, H = 1920;
+const CB = (px) => `${px}px "Archivo Black"`, PP = (peso, px) => `${peso} ${px}px Poppins`;
+const C = { tinta: "#111111", ambar: "#F59E0B", verde: "#22C55E", rojo: "#EF4444", azul: "#3B82F6", papel: "#f3e9d2", granate: "#991b1b", hac: "#334155", luz: "#fde047", iee: "#a8a29e", iva: "#64748b" };
+const PX = 50, PY = 318, PW = 980, PH = 900;
+const FONDOS = ["#ffe066", "#a5d8ff", "#d0bfff", "#ffc9c9", "#b2f2bb", "#ffc9c9"];
+// viñetas: 0 gancho (91 € → ¿cuánto es Hacienda?) · 1 torre: luz y potencia 70,85 + impuesto eléctrico 3,62 (+ contador) · 2 IVA 21 % sobre todo, también sobre el impuesto
+//          3 la garra se lleva 19,43 € · 1 de cada 5 € · 4 primavera 7,56 € frente a ahora 19,43 € · 5 CTA
+const INI = [0, T.s1 - 0.12, T.s2 - 0.12, T.s3 - 0.12, T.s4 - 0.12, T.s5 - 0.12];
+const TR = 0.42;
+const LUZ = 70.85, IEE = 3.62, CONT = 0.81, IVA = 15.81, TOTAL = 91.09, HAC = 19.43, PRIM = 7.56;
+// ---------- utilidades (plantilla de la serie) ----------
+function rr(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+function letra(s, x, y, px, fill, borde = C.tinta, bw = 12, sombra = null, align = "center", font = null) {
+  X.save(); X.font = font || CB(px); X.textAlign = align; X.textBaseline = "middle"; X.lineJoin = "round";
+  if (sombra) { X.fillStyle = sombra; X.strokeStyle = sombra; X.lineWidth = bw; X.strokeText(s, x + px * 0.06, y + px * 0.07); X.fillText(s, x + px * 0.06, y + px * 0.07); }
+  X.strokeStyle = borde; X.lineWidth = bw; X.strokeText(s, x, y); X.fillStyle = fill; X.fillText(s, x, y); X.restore();
+}
+function texto(s, x, y, font, color, align = "center", alpha = 1) { if (alpha <= 0) return; X.save(); X.globalAlpha *= alpha; X.font = font; X.fillStyle = color; X.textAlign = align; X.textBaseline = "middle"; X.fillText(s, x, y); X.restore(); }
+function estallido(cx, cy, r1, r2, n, fill, rot = 0, k = 1) {
+  if (k <= 0) return; X.save(); X.translate(cx, cy); X.rotate(rot); X.scale(k, k); X.beginPath();
+  for (let i = 0; i < n * 2; i++) { const a = (i / (n * 2)) * Math.PI * 2, r = i % 2 ? r2 : r1; X.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+  X.closePath(); X.fillStyle = fill; X.fill(); X.lineWidth = 9; X.strokeStyle = C.tinta; X.lineJoin = "round"; X.stroke(); X.restore();
+}
+function boton(cx, cy, w, h, s, fill, k, on, px = 52) {
+  if (k <= 0) return; const e = eback(k, 2); X.save(); X.translate(cx, cy); X.scale(e, e);
+  rr(-w / 2 + 8, -h / 2 + 10, w, h, h / 2); X.fillStyle = C.tinta; X.fill();
+  rr(-w / 2, -h / 2 + (on ? 6 : 0), w, h, h / 2); X.fillStyle = fill; X.fill(); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+  letra(s, 0, (on ? 6 : 0) + 3, px, "#fff", C.tinta, 9); X.restore();
+}
+const trama = (() => { const c = document.createElement("canvas"); c.width = c.height = 24; const g = c.getContext("2d"); g.fillStyle = "rgba(0,0,0,0.07)"; g.beginPath(); g.arc(6, 6, 3.2, 0, 7); g.fill(); g.beginPath(); g.arc(18, 18, 3.2, 0, 7); g.fill(); return c; })();
+const tramaP = X.createPattern(trama, "repeat");
+const papelC = document.createElement("canvas"); papelC.width = W; papelC.height = H;
+(function pintarPapel() {
+  const g = papelC.getContext("2d"); g.fillStyle = C.papel; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 2600; i++) { const x = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * W, y = (Math.sin(i * 78.233) * 12345.678 % 1 + 1) % 1 * H; g.fillStyle = i % 2 ? "rgba(120,90,40,0.05)" : "rgba(255,255,255,0.18)"; g.fillRect(x, y, 3, 3); }
+  g.fillStyle = "rgba(120,90,40,0.06)"; for (let y = 0; y < H; y += 30) for (let x = (y / 30) % 2 * 15; x < W; x += 30) { g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); }
+})();
+function garra(x, y, ab = 0.4, carga = null, rotulo = "HACIENDA", colR = C.hac) { // la garra de HACIENDA (la de la serie)
+  X.save(); X.translate(x, y);
+  X.fillStyle = "#9ca3af"; X.strokeStyle = C.tinta; X.lineWidth = 7; X.fillRect(-26, -900, 52, 900); X.strokeRect(-26, -900, 52, 900);
+  rr(-160, -250, 320, 86, 14); X.fillStyle = colR; X.fill(); X.stroke(); texto(rotulo, 0, -206, CB(rotulo.length > 9 ? 36 : 46), "#fff");
+  if (carga) carga();
+  for (const sg of [-1, 1]) { X.save(); X.rotate(sg * ab); X.beginPath(); X.moveTo(0, 0); X.lineTo(sg * 150, 40); X.lineTo(sg * 150, 110); X.lineTo(sg * 120, 120); X.lineTo(sg * 110, 64); X.lineTo(0, 30); X.closePath(); X.fillStyle = "#cbd5e1"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke(); X.restore(); }
+  X.beginPath(); X.arc(0, 0, 34, 0, 7); X.fillStyle = "#64748b"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+  X.restore();
+}
+function etiqueta(x, y, s1, col, k, rot = -0.05, px = 56) {
+  if (k <= 0) return; X.save(); X.translate(x, y); X.rotate(rot); const e = eback(k, 2.2); X.scale(e, e);
+  X.font = CB(px); const w = X.measureText(s1).width + 60, h = px * 1.86;
+  rr(-w / 2 + 8, -h / 2 + 8, w, h, 14); X.fillStyle = C.tinta; X.fill();
+  rr(-w / 2, -h / 2, w, h, 14); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+  texto(s1, 0, 2, CB(px), col); X.restore();
+}
+function sello(x, y, l1, l2, k, rot = -0.14, sc = 1) { // sello de goma que cae
+  if (k <= 0) return; const e = (k < 1 ? lerp(2.2, 1, eout(k)) : 1) * sc; X.save(); X.translate(x, y); X.rotate(rot); X.scale(e, e); X.globalAlpha *= clamp(k * 3);
+  rr(-250, -78, 500, 156, 14); X.fillStyle = "rgba(255,253,245,0.93)"; X.fill(); X.lineWidth = 10; X.strokeStyle = C.granate; X.stroke(); rr(-236, -64, 472, 128, 8); X.lineWidth = 4; X.stroke();
+  texto(l1, 0, -24, CB(fit(l1, 44, 440)), C.granate); texto(l2, 0, 32, CB(fit(l2, 44, 440)), C.granate); X.restore();
+}
+function moneda(x, y, r, roja, k = 1) {
+  X.save(); X.translate(x, y); X.scale(k, 1); X.beginPath(); X.arc(6, 8, r, 0, 7); X.fillStyle = C.tinta; X.fill();
+  X.beginPath(); X.arc(0, 0, r, 0, 7); X.fillStyle = roja ? C.rojo : "#fbbf24"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+  X.beginPath(); X.arc(0, 0, r * 0.72, 0, 7); X.lineWidth = 4; X.stroke(); texto("€", 0, 4, CB(r * 0.9), roja ? "#fff" : "#92400e"); X.restore();
+}
+function fit(s, px, maxW) { X.font = CB(px); const w = X.measureText(s).width; return w > maxW ? Math.floor(px * maxW / w) : px; }
+function chip(x, y, s, col, k, px = 34, rot = -0.03) { etiqueta(x, y, s, col, k, rot, px); }
+
+// ---------- objetos nuevos (genéricos, sin marcas ni comercializadoras reales) ----------
+function rayo(x, y, s = 1, rot = 0) { // rayo de cómic
+  X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s); X.beginPath();
+  [[10, -60], [-26, 6], [-2, 6], [-14, 60], [28, -10], [4, -10], [18, -60]].forEach(([a, b], i) => (i ? X.lineTo(a, b) : X.moveTo(a, b)));
+  X.closePath(); X.fillStyle = C.luz; X.fill(); X.lineWidth = 6; X.strokeStyle = C.tinta; X.lineJoin = "round"; X.stroke(); X.restore();
+}
+function factura(x, y, s = 1, rot = 0, kT = 1) { // recibo de la luz genérico: «TU FACTURA DE LA LUZ» con líneas y TOTAL
+  X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s); X.lineJoin = "round";
+  const w = 420, h = 470;
+  rr(-w / 2 + 12, -h / 2 + 14, w, h, 10); X.fillStyle = C.tinta; X.fill();
+  rr(-w / 2, -h / 2, w, h, 10); X.fillStyle = "#fffdf5"; X.fill(); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+  rr(-w / 2, -h / 2, w, 96, 10); X.fillStyle = C.ambar; X.fill(); X.stroke(); rayo(-w / 2 + 52, -h / 2 + 48, 0.62, 0.1);
+  texto("TU FACTURA", 30, -h / 2 + 34, CB(36), C.tinta); texto("DE LA LUZ", 30, -h / 2 + 72, CB(30), C.tinta);
+  const filas = ["POTENCIA", "ENERGÍA", "IMPUESTO", "CONTADOR", "IVA"];
+  filas.forEach((f, j) => { const yy = -h / 2 + 140 + j * 44; texto(f, -w / 2 + 30, yy, CB(22), "rgba(17,17,17,0.55)", "left");
+    X.save(); X.setLineDash([6, 8]); X.lineWidth = 3; X.strokeStyle = "rgba(17,17,17,0.3)"; X.beginPath(); X.moveTo(-w / 2 + 190, yy + 2); X.lineTo(w / 2 - 110, yy + 2); X.stroke(); X.restore();
+    rr(w / 2 - 96, yy - 10, 66, 20, 5); X.fillStyle = "rgba(17,17,17,0.18)"; X.fill(); });
+  rr(-w / 2 + 16, h / 2 - 92, w - 32, 76, 8); X.fillStyle = "#fee2e2"; X.fill(); X.lineWidth = 5; X.strokeStyle = C.tinta; X.stroke();
+  texto("TOTAL", -w / 2 + 40, h / 2 - 54, CB(32), C.tinta, "left");
+  X.save(); X.translate(w / 2 - 40, h / 2 - 54); const e = 0.6 + 0.4 * eback(kT, 2.4); X.scale(e, e); texto("91,09 €", 0, 0, CB(42), C.rojo, "right"); X.restore();
+  X.restore();
+}
+// torre del recibo (crece hacia arriba): de abajo arriba LUZ Y POTENCIA · IMPUESTO ELÉCTRICO · CONTADOR · IVA (proporcional; el contador, mínimo 10 px)
+const TORRE = { x: 110, base: 840, w: 300, esc: 600 / TOTAL };
+function bloque(y0, h, col, k, txt, px = 30, sube = 0) { // k: caída desde arriba (0 → 1); sube: se lo lleva la garra (0 → 1)
+  if (k <= 0 || sube >= 1) return; const { x, w } = TORRE;
+  X.save(); X.translate(0, -(1 - eout(k)) * 700 - eio(sube) * 950); if (sube > 0) { X.translate(x + w / 2, y0); X.rotate(eio(sube) * 0.12); X.translate(-(x + w / 2), -y0); }
+  rr(x, y0, w, h, 6); X.fillStyle = col; X.fill(); X.save(); X.clip(); X.fillStyle = tramaP; X.fillRect(x, y0, w, h); X.restore();
+  rr(x, y0, w, h, 6); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke(); if (txt && h > 40) texto(txt, x + w / 2, y0 + h / 2 + 2, CB(px), "#0f172a"); X.restore();
+}
+function hueco(y0, y1, k) { if (k <= 0) return; X.save(); X.globalAlpha *= k; X.setLineDash([18, 12]); X.lineWidth = 6; X.strokeStyle = C.rojo; rr(TORRE.x, y0, TORRE.w, y1 - y0, 6); X.stroke(); X.restore(); }
+function flecha(x1, y1, x2, y2, col, k, ancho = 8) { // flecha de cómic que se dibuja
+  if (k <= 0) return; const xe = lerp(x1, x2, k), ye = lerp(y1, y2, k); X.save(); X.lineCap = "round"; X.lineWidth = ancho + 6; X.strokeStyle = C.tinta; X.beginPath(); X.moveTo(x1, y1); X.lineTo(xe, ye); X.stroke();
+  X.lineWidth = ancho; X.strokeStyle = col; X.stroke(); const a = Math.atan2(y2 - y1, x2 - x1); X.translate(xe, ye); X.rotate(a); X.beginPath(); X.moveTo(8, 0); X.lineTo(-26, -20); X.lineTo(-26, 20); X.closePath();
+  X.fillStyle = col; X.fill(); X.lineWidth = 5; X.strokeStyle = C.tinta; X.stroke(); X.restore();
+}
+
+// ---------- contenido de cada viñeta (coordenadas relativas a la viñeta) ----------
+function vineta(i, t) {
+  if (i === 0) { // TU FACTURA DE LA LUZ: 91 € · ¿CUÁNTO ES HACIENDA?
+    X.save(); X.strokeStyle = "rgba(0,0,0,0.10)"; X.lineWidth = 6; for (let k = 0; k < 28; k++) { const a = (k / 28) * Math.PI * 2; X.beginPath(); X.moveTo(640 + Math.cos(a) * 250, 650 + Math.sin(a) * 250); X.lineTo(640 + Math.cos(a) * 900, 650 + Math.sin(a) * 900); X.stroke(); } X.restore();
+    if (P) { // PORTADA: viñeta alta con el recibo y la garra (el título lo pone portada.mjs)
+      X.save(); X.strokeStyle = "rgba(0,0,0,0.10)"; X.lineWidth = 6; for (let k = 0; k < 32; k++) { const a = (k / 32) * Math.PI * 2; X.beginPath(); X.moveTo(620 + Math.cos(a) * 280, 1050 + Math.sin(a) * 280); X.lineTo(620 + Math.cos(a) * 1100, 1050 + Math.sin(a) * 1100); X.stroke(); } X.restore();
+      factura(640, 1080, 1.12, 0.05, 1); garra(720, 800, 0.2, null, "HACIENDA", C.hac); rayo(200, 760, 1.3, -0.2); rayo(890, 1420, 1.0, 0.25); return;
+    }
+    const kk = eback(prog(t, 0, 0.35), 2.5), kb = 0.92 + 0.08 * kk;
+    const kg = eout(prog(t, T.hacienda0 - 0.35, 0.45));
+    factura(640, 640 + Math.sin(t * 2.3) * 6, 0.86, 0.05 + Math.sin(t * 2.1) * 0.012, prog(t, T.noventa - 0.1, 0.35));
+    if (kg > 0) garra(850, lerp(-330, 430, kg) + Math.sin(t * 3) * 5, lerp(0.55, 0.22, prog(t, T.hacienda0 + 0.1, 0.25)), null, "HACIENDA", C.hac);
+    [[470, 440, 0], [900, 470, 0.15]].forEach(([qx, qy, d], j) => { const kq = eback(prog(t, 0.05 + d, 0.35), 2.4); if (kq > 0) { X.save(); X.translate(qx, qy + Math.sin(t * 4 + j) * 7); X.scale(kq, kq); rayo(0, 0, 0.9, (j - 0.5) * 0.4); X.restore(); } });
+    X.save(); X.translate(PW / 2, 92); X.scale(kb, kb); letra("TU FACTURA DE LA LUZ", 0, 0, fit("TU FACTURA DE LA LUZ", 70, 900), "#fff", C.tinta, 14, C.rojo); X.restore();
+    X.save(); X.translate(PW / 2, 236); X.rotate(-0.03); X.scale(kb, kb); letra("91 €", 0, 0, 150, C.ambar, C.tinta, 18, C.tinta); X.restore();
+    texto("AL MES · RECIBO TIPO", PW / 2, 342, CB(36), C.tinta);
+    const pul = 1 + 0.03 * Math.sin(t * 9);
+    estallido(220, 650, 215, 165, 14, "#fff", 0.1, (0.85 + 0.15 * eback(prog(t, 0, 0.4), 2)) * pul);
+    texto("¿CUÁNTO ES", 220, 615, CB(48), C.tinta); letra("HACIENDA?", 220, 682, 50, C.rojo, C.tinta, 10);
+  }
+  if (i >= 1 && i <= 3) { // la torre del recibo
+    const { x, w, base, esc } = TORRE;
+    const hL = LUZ * esc, hE = IEE * esc, hC = Math.max(10, CONT * esc), hV = IVA * esc;
+    const topL = base - hL, topE = topL - hE, topC = topE - hC, topV = topC - hV;
+    const kL = i === 1 ? prog(t, T.luz1 - 0.2, 0.45) : 1;
+    const kE = i === 1 ? prog(t, T.impuesto1 - 0.15, 0.4) : 1;
+    const kC = i === 1 ? prog(t, T.tres + 0.35, 0.3) : 1;
+    const kV = i === 1 ? 0 : i === 2 ? prog(t, T.iva2 - 0.2, 0.45) : 1;
+    const sV = i === 3 ? prog(t, T.diecinueve + 0.1, 0.8) : 0, sE = sV;   // en la viñeta 3 la garra se los lleva
+    if (i === 3) hueco(topV, topC + hE, prog(t, T.diecinueve + 0.7, 0.3));
+    bloque(topL, hL, C.luz, kL, "LUZ Y POTENCIA", 32);
+    X.save(); X.beginPath(); X.rect(x, topL, w, hL); X.clip(); if (kL >= 1) for (let b = 1; b < 7; b++) { X.fillStyle = "rgba(120,80,0,0.13)"; X.fillRect(x, topL + b * hL / 7, w, 4); } X.restore();
+    bloque(topE, hE, C.iee, kE, null, 30, sE);
+    bloque(topC + hE * eio(prog(t, T.diecinueve + 0.5, 0.4)) * (i === 3 ? 1 : 0), hC, "#e5e7eb", kC, null);
+    bloque(topV, hV, C.iva, kV, "IVA 21 %", 34, sV);
+    X.beginPath(); X.moveTo(x - 40, base + 4); X.lineTo(x + w + 40, base + 4); X.lineWidth = 9; X.strokeStyle = C.tinta; X.stroke();
+    texto("TU RECIBO", x + w / 2, base + 40, CB(30), "#7c2d12");
+    if (i === 1) {
+      letra("LO QUE PAGAS…", PW / 2, 92, 74, "#fff", C.tinta, 14, C.azul);
+      chip(705, 620, "LUZ Y POTENCIA: 70,85 €", "#a16207", prog(t, T.setenta - 0.12, 0.35), 28, -0.02);
+      const ke = eback(prog(t, T.tres - 0.12, 0.35), 2.6);
+      if (ke > 0) { X.save(); X.translate(690, 330); X.rotate(-0.05); X.scale(ke * 0.8, ke * 0.8); estallido(0, 0, 240, 165, 15, "#fff"); texto("IMPUESTO ELÉCTRICO", 0, -50, CB(28), C.tinta); letra("+3,62 €", 0, 6, 64, C.rojo, C.tinta, 11); texto("5,11 %", 0, 60, CB(30), C.tinta); X.restore(); }
+      flecha(560, 390, x + w + 14, topE + hE / 2, C.rojo, eout(prog(t, T.tres + 0.15, 0.3)), 7);
+      chip(640, 760, "+ CONTADOR 0,81 €", "#475569", prog(t, T.tres + 0.35, 0.3), 26, 0.02);
+    }
+    if (i === 2) {
+      letra("Y ENCIMA…", PW / 2, 92, 78, "#fff", C.tinta, 14, C.rojo);
+      // llave del IVA: va sobre TODO lo de debajo (luz y potencia + impuesto + contador)
+      const kl = eout(prog(t, T.todo - 0.2, 0.35));
+      if (kl > 0) { X.save(); X.globalAlpha *= kl; X.lineWidth = 8; X.strokeStyle = C.tinta; X.beginPath(); X.moveTo(x + w + 18, topC); X.lineTo(x + w + 44, topC); X.lineTo(x + w + 44, base); X.lineTo(x + w + 18, base); X.stroke(); X.restore();
+        letra("× 21 %", x + w + 130, (topC + base) / 2 + 40, 52, "#fff", C.tinta, 10, null); }
+      const ki = eback(prog(t, T.veintiuno - 0.1, 0.35), 2.6);
+      if (ki > 0) { X.save(); X.translate(720, 262); X.rotate(0.04); X.scale(ki * 0.76, ki * 0.76); estallido(0, 0, 220, 155, 15, "#fff"); texto("IVA SOBRE TODO", 0, -46, CB(30), C.tinta); letra("15,81 €", 0, 8, 64, C.rojo, C.tinta, 11); X.restore(); }
+      // también sobre el impuesto: el impuesto eléctrico se marca y sale el IVA de ese impuesto
+      const km = prog(t, T.tambien - 0.1, 0.3);
+      if (km > 0) { X.save(); X.globalAlpha *= km; X.setLineDash([14, 9]); X.lineWidth = 7; X.strokeStyle = C.rojo; rr(x - 12, topE - 12, w + 24, hE + 24, 10); X.stroke(); X.restore();
+        flecha(560, 505, x + w + 24, topE + hE / 2, C.rojo, eout(prog(t, T.ese - 0.1, 0.3)), 7); }
+      chip(700, 472, "IMPUESTO: 3,62 €", "#57534e", prog(t, T.tambien - 0.1, 0.3), 34, -0.03);
+      sello(660, 720, "IMPUESTO SOBRE", "IMPUESTO", prog(t, T.pagas - 0.05, 0.22), -0.1, 0.78);
+    }
+    if (i === 3) {
+      const kg = eout(prog(t, T.s3 - 0.1, 0.45)), cierra = prog(t, T.diecinueve - 0.1, 0.25);
+      if (kg > 0) garra(x + w / 2, lerp(-330, topV - 30, kg) - eio(sV) * 950 + Math.sin(t * 3) * 5 * (1 - sV), lerp(0.55, 0.14, cierra), null, "HACIENDA", C.hac);
+      letra("HACIENDA SE LLEVA…", PW / 2, 92, fit("HACIENDA SE LLEVA…", 72, 900), "#fff", C.tinta, 14, C.hac);
+      const kz = eback(prog(t, T.diecinueve - 0.12, 0.35), 2.6);
+      if (kz > 0) { X.save(); X.translate(690, 330); X.rotate(-0.05); X.scale(kz * 0.84, kz * 0.84); estallido(0, 0, 250, 175, 16, "#fff"); texto("EN CADA RECIBO", 0, -52, CB(30), C.tinta); letra("19,43 €", 0, 10, 70, C.rojo, C.tinta, 12); X.restore(); }
+      // MÁS DE 1 DE CADA 5 €: cinco monedas y una es de Hacienda
+      const kc = eout(prog(t, T.mas3 - 0.15, 0.35));
+      if (kc > 0) { X.save(); X.globalAlpha *= kc; letra("MÁS DE 1 DE CADA 5 €", 680, 610, fit("MÁS DE 1 DE CADA 5 €", 44, 520), "#fff", C.tinta, 10, C.rojo); X.restore(); }
+      for (let m = 0; m < 5; m++) { const km = eback(prog(t, T.mas3 + m * 0.1, 0.3), 2.4); if (km > 0) { X.save(); X.translate(500 + m * 92, 720 + (m === 0 ? -14 * eout(prog(t, T.cinco, 0.3)) : 0)); X.scale(km, km); moneda(0, 0, 38, m === 0); X.restore(); } }
+      texto("21,3 %", 500, 795, CB(26), C.rojo, "center", prog(t, T.cinco, 0.3));
+    }
+  }
+  if (i === 4) { // EN PRIMAVERA (IVA 10 %): 7,56 € · AHORA (IVA 21 %): 19,43 €
+    letra("EN PRIMAVERA…", PW / 2, 92, 76, "#fff", C.tinta, 14, "#15803d");
+    texto("EL MISMO RECIBO, LO QUE SE LLEVA HACIENDA", PW / 2, 178, CB(fit("EL MISMO RECIBO, LO QUE SE LLEVA HACIENDA", 30, 880)), C.tinta, "center", eout(prog(t, T.s4 - 0.05, 0.3)));
+    const bx = 90, bw = 780, bh = 120;
+    const barra = (y, frac, col, k, l1, l2, cifra) => { if (k <= 0) return; const ww = Math.max(40, bw * frac * eout(k));
+      texto(l1, bx, y - 44, CB(30), C.tinta, "left", clamp(k * 3)); texto(l2, bx + bw, y - 44, CB(26), "rgba(17,17,17,0.65)", "right", clamp(k * 3));
+      rr(bx + 8, y + 10, ww, bh, 12); X.fillStyle = C.tinta; X.fill(); rr(bx, y, ww, bh, 12); X.fillStyle = col; X.fill(); X.save(); X.clip(); X.fillStyle = tramaP; X.fillRect(bx, y, ww, bh); X.restore();
+      rr(bx, y, ww, bh, 12); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+      const kc = eback(prog(k, 0.6, 0.4), 2.4); if (kc > 0) { X.save(); X.translate(bx + ww + 20, y + bh / 2 + 4); X.scale(kc, kc); letra(cifra, 0, 0, 62, "#fff", C.tinta, 11, null, "left"); X.restore(); } };
+    barra(300, PRIM / HAC * 0.62, "#4ade80", prog(t, T.primavera - 0.2, 0.6), "MAR–MAY 2026", "IVA 10 % · IMPUESTO 0,5 %", "7,56 €");
+    barra(530, 0.62, C.rojo, prog(t, T.siete - 0.3, 0.6), "AHORA", "IVA 21 % · IMPUESTO 5,11 %", "19,43 €");
+    sello(600, 760, "MÁS DEL", "DOBLE", prog(t, T.medio - 0.05, 0.22), -0.12, 0.74);
+  }
+  if (i === 5) { // ¿JUSTO O DEMASIADO? COMENTA 1 O 2 + SÍGUEME
+    const kq = eback(prog(t, T.s5 - 0.05, 0.4), 2);
+    X.save(); X.translate(PW / 2, 105); X.scale(Math.max(0.001, kq), Math.max(0.001, kq)); letra("¿JUSTO O DEMASIADO?", 0, 0, fit("¿JUSTO O DEMASIADO?", 66, 900), "#fff", C.tinta, 13, C.rojo); X.restore();
+    texto("COMENTA 1 O 2", PW / 2, 228, CB(46), C.tinta, "center", eout(prog(t, T.comenta - 0.15, 0.3)));
+    const p1 = prog(t, T.uno5 - 0.05, 0.12) * (1 - prog(t, T.uno5 + 0.25, 0.12)), p2 = prog(t, T.dos5 - 0.05, 0.12) * (1 - prog(t, T.dos5 + 0.25, 0.12));
+    boton(255, 365, 390, 110, "1 · JUSTO", C.verde, prog(t, T.justo - 0.05, 0.35), p1 > 0.5, 44);
+    boton(705, 365, 470, 110, "2 · DEMASIADO", C.rojo, prog(t, T.demasiado - 0.05, 0.35), p2 > 0.5, 40);
+    const ks = eout(prog(t, T.sigueme - 0.15, 0.4));
+    if (ks > 0) { X.save(); X.globalAlpha = ks; X.translate(0, (1 - ks) * 40); rr(40, 510, 720, 300, 18); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+      texto("SÍGUEME · EL PRÓXIMO:", 400, 556, CB(32), C.rojo);
+      const km = eout(prog(t, T.proximo + 0.05, 0.35)); texto("¿CUÁNTO SE QUEDA HACIENDA", 400, 626, CB(fit("¿CUÁNTO SE QUEDA HACIENDA", 34, 660)), C.tinta, "center", km);
+      const kn = eout(prog(t, T.dinero - 0.2, 0.35)); texto("DEL DINERO QUE LE DAS", 400, 694, CB(fit("DEL DINERO QUE LE DAS", 46, 670)), "#7c3aed", "center", kn);
+      texto("A TU HIJO?", 400, 756, CB(46), "#7c3aed", "center", eout(prog(t, T.hijo - 0.25, 0.3))); X.restore(); }
+  }
+}
+function subtitulos(t) {
+  if (P) return; let si = S.findIndex((s, k) => t >= s.start - 0.05 && (k === S.length - 1 || t < S[k + 1].start - 0.05)); if (si < 0) return;
+  const ws = S[si].words; let wi = ws.findIndex((w, k) => t >= w.start - 0.03 && (k === ws.length - 1 || t < ws[k + 1].start - 0.03)); if (wi < 0) wi = 0;
+  const trozos = []; let cur = [];
+  ws.forEach((w, k) => { const len = cur.map((x) => ws[x].w).join(" ").length; if (cur.length && len + w.w.length > 22) { trozos.push(cur); cur = []; } cur.push(k); }); if (cur.length) trozos.push(cur);
+  const tr = trozos.find((g) => g.includes(wi)) || trozos[0];
+  X.font = CB(50); const partes = tr.map((k) => ws[k].w.toUpperCase()); const sp = 28;
+  const anchos = partes.map((p) => X.measureText(p).width), total = anchos.reduce((a, b) => a + b, 0) + sp * (partes.length - 1);
+  const y = 1318, bw = Math.max(520, total + 80);
+  X.save(); X.translate(W / 2, y); X.rotate(-0.012);
+  rr(-bw / 2 + 8, -58, bw, 116, 6); X.fillStyle = C.tinta; X.fill();
+  rr(-bw / 2, -66, bw, 116, 6); X.fillStyle = "#fff8dc"; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+  let x = -total / 2; partes.forEach((p, j) => { const k = tr[j]; const act = k === wi; const pas = k < wi;
+    X.textAlign = "left"; X.textBaseline = "middle"; X.font = CB(50); X.fillStyle = act ? C.rojo : pas ? C.tinta : "rgba(17,17,17,0.35)";
+    const e = act ? 1 + 0.07 * (1 - prog(t, ws[k].start, 0.15)) : 1; X.save(); X.translate(x + anchos[j] / 2, -6); X.scale(e, e); X.fillText(p, -anchos[j] / 2, 0); X.restore(); x += anchos[j] + sp; });
+  X.restore();
+}
+
+function renderAt(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.drawImage(papelC, 0, 0);
+  if (!P) { X.save(); X.translate(W / 2, 236); X.rotate(-0.025); rr(-360, -38, 720, 76, 6); X.fillStyle = C.hac; X.fill(); X.lineWidth = 7; X.strokeStyle = C.tinta; X.stroke();
+    texto("LO QUE SE QUEDA HACIENDA · #7", 0, 3, CB(36), "#fff"); X.restore(); }
+  let cur = 0; for (let k = 0; k < INI.length; k++) if (t >= INI[k]) cur = k;
+  const kt = P || cur === 0 ? 1 : eio(prog(t, INI[cur], TR));
+  const ph = P ? 1380 : PH;
+  const dib = (k, off, rot) => { if (k < 0) return; X.save(); X.translate(PX + PW / 2 + off, PY + ph / 2); X.rotate(rot); X.translate(-PW / 2, -ph / 2);
+    rr(14, 16, PW, ph, 18); X.fillStyle = C.tinta; X.fill();
+    rr(0, 0, PW, ph, 18); X.fillStyle = FONDOS[k]; X.fill(); X.save(); X.clip(); X.fillStyle = tramaP; X.fillRect(0, 0, PW, ph); vineta(k, t); X.restore();
+    rr(0, 0, PW, ph, 18); X.lineWidth = 11; X.strokeStyle = C.tinta; X.stroke(); X.restore(); };
+  if (cur > 0 && kt < 1) dib(cur - 1, -kt * (W + 60), -0.05 * kt);
+  dib(cur, (1 - kt) * (W + 60), 0.05 * (1 - kt));
+
+  // --- LISTO (modelado 'comic'), rompe la viñeta por abajo. Es una bombilla: hoy el tema es suyo ---
+  const o = { x: 860, y: 1252, s: 0.74, t, estilo: "comic", expr: "sorpresa", pose: "saludo", mira: [-0.6, -0.3] };
+  if (cur === 0) { o.x = 955; o.s = 0.66;
+    if (t < T.cuanto - 0.1) { o.anim = t < 0.9 ? "asoma" : "rebote"; o.animT = t < 0.9 ? t + 0.2 : t; o.pose = t < T.noventa + 0.3 ? "brazosAbiertos" : "moneda"; o.expr = t < 0.9 ? "sorpresa" : "feliz"; }
+    else { o.pose = "brazosCruzados"; o.expr = "preocupado"; o.anim = "temblor"; o.animT = t - T.hacienda0; } }
+  else if (cur === 1) { o.x = 945; o.s = 0.62;
+    if (t < T.impuesto1 - 0.1) { o.pose = "senalaIzq"; o.expr = "normal"; }
+    else { o.pose = "manosCadera"; o.expr = "sorpresa"; o.anim = "salto"; o.animT = t - T.impuesto1 + 0.1; } }
+  else if (cur === 2) { o.x = 945; o.s = 0.62;
+    if (t < T.pagas - 0.1) { o.pose = "piensa"; o.expr = "idea"; }
+    else { o.pose = "brazosAbiertos"; o.expr = "sorpresa"; o.anim = "salto"; o.animT = t - T.pagas + 0.1; } }
+  else if (cur === 3) { o.x = 945; o.s = 0.6;
+    if (t < T.mas3 - 0.1) { o.pose = "senalaIzq"; o.expr = "preocupado"; }
+    else { o.pose = "brazosAbiertos"; o.expr = "preocupado"; o.anim = "desinfla"; o.animT = t - T.mas3 + 0.1; } }
+  else if (cur === 4) { o.x = 945; o.s = 0.6;
+    if (t < T.siete - 0.1) { o.pose = "piensa"; o.expr = "normal"; }
+    else { o.pose = "brazosCruzados"; o.expr = "sorpresa"; o.anim = "salto"; o.animT = t - T.siete + 0.1; } }
+  else { o.x = 840; o.s = 0.8;
+    if (t < T.s5 + 0.9) { o.anim = "giro"; o.animT = t - T.s5 + 0.1; o.pose = "saludo"; o.expr = "feliz"; }
+    else if (t < FIN - 1.0) { o.pose = "pulgar"; o.expr = "guino"; }
+    else { o.pose = "senalaIzq"; o.expr = "feliz"; } }
+  if (P) { o.anim = null; o.x = 250; o.y = 1360; o.s = 1.0; o.pose = "brazosAbiertos"; o.expr = "sorpresa"; o.mira = [0.6, -0.3]; o.modo = null; o.acc = []; }
+  Listo2D.dibujar(X, o);
+  if (!P) { const ks = prog(t, FIN - 1.15, 0.35); if (ks > 0) { const press = prog(t, FIN - 0.45, 0.12) * (1 - prog(t, FIN - 0.2, 0.15));
+    X.save(); X.translate(430, 1196); const e = eback(ks, 2) * (1 - 0.08 * press); X.scale(e, e); rr(-200, -52, 400, 104, 52); X.fillStyle = "#fff"; X.fill(); X.lineWidth = 8; X.strokeStyle = C.tinta; X.stroke();
+    texto("+ SEGUIR", 0, 2, CB(46), C.tinta); X.restore(); } }
+  subtitulos(t);
+  if (!P) { texto("Recibo tipo CNMC nov-2026 (PVPC): 91,09 € · IVA 21 % · impuesto eléctrico 5,11 % · contador 0,81 € · aprox. · educativo", W / 2, 1438, PP(600, 18), "rgba(60,45,20,0.7)");
+    texto("@eleurolisto", W / 2, 1484, CB(30), "rgba(17,17,17,0.6)"); }
+}
+window.DURACION = DUR;
+window.renderAt = renderAt;
+Promise.all([document.fonts.load('40px "Archivo Black"'), document.fonts.load("700 40px Poppins"), document.fonts.load("600 20px Poppins")]).then(() => document.fonts.ready).then(() => { renderAt(0); window.listo = true; });
+</script></body></html>
