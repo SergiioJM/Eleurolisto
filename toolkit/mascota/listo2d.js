@@ -16,7 +16,7 @@
 //   pegatina = { color: '#fff', grosor: 10 } añade contorno de pegatina a CUALQUIER estilo (ideal sobre vídeo real)
 //   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov)|'brindis' (10-dic)|'asco' (16-dic) con animT = s desde que empieza
 //   dx, dy, sqx, sqy, rot = transformación manual (squash & stretch)
-//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic),'platano' (16-dic),'pistola' (18-dic),'baston' (19-dic),'bola' (21-dic)]
+//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic),'platano' (16-dic),'pistola' (18-dic),'baston' (19-dic),'bola' (21-dic),'tarjeta' (22-dic)]
 //   modo   = 'vacilon' | 'rico' | 'millonario' | 'arruinado' (atajos de acc). accK = { gafas: 0..1 } anima la entrada.
 //   Listo2D.pixel(ctx, {…, px}) = versión pixel art (R6). En 3D: toolkit/mascota/listo3d.js (toon, plastilina, lowpoly).
 // Identidad (no cambiar en ningún estilo): silueta de bombilla, € verde, ojos grandes, casquillo de rosca, zapatillas verdes.
@@ -78,7 +78,7 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano', 'pistola', 'baston', 'bola'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano', 'pistola', 'baston', 'bola', 'tarjeta'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
@@ -318,6 +318,20 @@
         [[50, -10, '#ff3d8b'], [66, 4, '#34e5ff'], [34, 4, '#FFC547'], [50, 18, '#4ADE80']].forEach(([bx, by, col]) => { c.fillStyle = col; c.beginPath(); c.arc(bx, by, 7, 0, 7); c.fill(); });
         c.fillStyle = '#4b3d66'; c.beginPath(); c.arc(-16, 14, 9, 0, 7); c.fill(); c.beginPath(); c.arc(16, 14, 9, 0, 7); c.fill();
       }
+      c.restore();
+    }
+    if (ACC.has('tarjeta')) { // NUEVO 22-dic (reel del 25-dic): tarjeta de crédito genérica, sin marca ni logo de red de pago: chip, banda y «A PLAZOS»; la mano redonda la sujeta y se mece despacio (movimiento, no luz). Para deudas, revolving, compras a plazos y bancos
+      const k = kA('tarjeta'); c.save(); c.globalAlpha *= k; c.translate(hx + 6, hy - 30); c.rotate(-0.2 + Math.sin(t * 2.2) * 0.07); c.scale(0.5 + 0.5 * k, 0.5 + 0.5 * k);
+      const LC = LINEA() ? (ST.borde || '#4ADE80') : '#1e1b4b';
+      c.beginPath(); c.roundRect(-54, -34, 108, 68, 10); relleno(c, '#7c3aed'); contorno(c, LC, 4);
+      if (!LINEA()) {
+        c.fillStyle = '#a78bfa'; c.beginPath(); c.moveTo(-54, 14); c.quadraticCurveTo(0, -6, 54, 20); c.lineTo(54, 34); c.lineTo(-54, 34); c.closePath(); c.fill();
+        c.beginPath(); c.roundRect(-40, -20, 22, 17, 4); relleno(c, '#fbbf24'); contorno(c, '#92400e', 2);
+        c.strokeStyle = '#92400e'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-29, -20); c.lineTo(-29, -3); c.moveTo(-40, -11.5); c.lineTo(-18, -11.5); c.stroke();
+        c.fillStyle = '#f5f3ff'; c.font = '800 11px Poppins, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('•••• 2026', -40, 9);
+        c.fillStyle = '#fde68a'; c.font = '800 10px Poppins, sans-serif'; c.textAlign = 'right'; c.fillText('A PLAZOS', 46, 24);
+        c.fillStyle = 'rgba(255,255,255,.3)'; c.beginPath(); c.ellipse(-24, -26, 22, 5, -0.1, 0, 7); c.fill();
+      } else { c.beginPath(); c.roundRect(-40, -20, 22, 17, 4); contorno(c, LC, 3); }
       c.restore();
     }
     if (ACC.has('bola')) { // NUEVO 19-dic (reel del 21-dic): bola de bombo genérica de madera con un número grabado (sorteos, azar, «el Gordo»), sin logos ni palabras; la mano redonda la sujeta y la bola rueda sobre sí misma (el número se desplaza: movimiento, no luz)

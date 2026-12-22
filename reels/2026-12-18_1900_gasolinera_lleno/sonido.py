@@ -14,7 +14,7 @@ T = dict(gasolinera0=pal(0, "gasolinera"), lleno0=pal(0, "lleno"), s1=st(1), lit
          casi=pal(2, "casi"), treinta=pal(2, "treinta"), carburante=pal(2, "carburante"), veintiseis=pal(3, "veintiséis"), hacienda=pal(3, "hacienda"),
          gasolinera=pal(4, "gasolinera"), quince=pal(4, "quince"), sueldos=pal(4, "sueldos"), luz=pal(4, "luz"), camiones=pal(4, "camiones"),
          s5=st(5), hacienda5=pal(5, "hacienda"), gasolinera5=pal(5, "gasolinera"), sin=pal(5, "sin"),
-         s6=st(6), sabias=pal(6, "sabías"), uno=pal(6, "uno"), dos6=pal(6, "dos"), proximo=pal(6, "próximo"), bar=pal(6, "bar"), cubata=pal(6, "cubata"))
+         s6=st(6), sabias=pal(6, "sabías"), uno=pal(6, "uno"), dos6=pal(6, "dos"), proximo=pal(6, "cada"), bar=pal(6, "dinero"), cubata=pal(6, "siete"))
 FIN = S[-1]["start"] + S[-1]["dur"]
 PUSH1, PUSH2 = T["s5"] - 0.35, T["s6"] - 0.3
 ev = [(0.0, "lib:impact/hit-fast-exciting", 0.45), (0.05, "lib:mech/machine-activate-short", 0.3),

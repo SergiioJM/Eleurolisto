@@ -1,0 +1,582 @@
+{
+ "total": 33.297,
+ "voz": "ElevenLabs Lucía (eleven_v4), ×1,22",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "dur": 4.262,
+   "text": "¿Pagas la Navidad a plazos? Igual la acabas de pagar… en dos mil treinta.",
+   "words": [
+    {
+     "w": "¿Pagas",
+     "start": 0.25,
+     "end": 0.512
+    },
+    {
+     "w": "la",
+     "start": 0.545,
+     "end": 0.578
+    },
+    {
+     "w": "Navidad",
+     "start": 0.643,
+     "end": 0.906
+    },
+    {
+     "w": "a",
+     "start": 0.939,
+     "end": 0.971
+    },
+    {
+     "w": "plazos?",
+     "start": 1.037,
+     "end": 1.627
+    },
+    {
+     "w": "Igual",
+     "start": 1.824,
+     "end": 2.086
+    },
+    {
+     "w": "la",
+     "start": 2.119,
+     "end": 2.152
+    },
+    {
+     "w": "acabas",
+     "start": 2.217,
+     "end": 2.414
+    },
+    {
+     "w": "de",
+     "start": 2.48,
+     "end": 2.545
+    },
+    {
+     "w": "pagar…",
+     "start": 2.611,
+     "end": 3.201
+    },
+    {
+     "w": "en",
+     "start": 3.266,
+     "end": 3.398
+    },
+    {
+     "w": "dos",
+     "start": 3.463,
+     "end": 3.529
+    },
+    {
+     "w": "mil",
+     "start": 3.594,
+     "end": 3.66
+    },
+    {
+     "w": "treinta.",
+     "start": 3.725,
+     "end": 4.512
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 4.545,
+   "dur": 4.066,
+   "text": "Pensamos gastar unos ochocientos dieciocho euros por persona, según la OCU.",
+   "words": [
+    {
+     "w": "Pensamos",
+     "start": 4.545,
+     "end": 4.84
+    },
+    {
+     "w": "gastar",
+     "start": 4.906,
+     "end": 5.168
+    },
+    {
+     "w": "unos",
+     "start": 5.234,
+     "end": 5.496
+    },
+    {
+     "w": "ochocientos",
+     "start": 5.627,
+     "end": 6.152
+    },
+    {
+     "w": "dieciocho",
+     "start": 6.217,
+     "end": 6.545
+    },
+    {
+     "w": "euros",
+     "start": 6.611,
+     "end": 6.873
+    },
+    {
+     "w": "por",
+     "start": 6.939,
+     "end": 7.004
+    },
+    {
+     "w": "persona,",
+     "start": 7.07,
+     "end": 7.529
+    },
+    {
+     "w": "según",
+     "start": 7.594,
+     "end": 7.725
+    },
+    {
+     "w": "la",
+     "start": 7.791,
+     "end": 7.857
+    },
+    {
+     "w": "OCU.",
+     "start": 7.988,
+     "end": 8.611
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 8.84,
+   "dur": 3.344,
+   "text": "Pásalo a una revolving al veintidós por ciento, a treinta euros al mes.",
+   "words": [
+    {
+     "w": "Pásalo",
+     "start": 8.84,
+     "end": 9.168
+    },
+    {
+     "w": "a",
+     "start": 9.201,
+     "end": 9.234
+    },
+    {
+     "w": "una",
+     "start": 9.299,
+     "end": 9.365
+    },
+    {
+     "w": "revolving",
+     "start": 9.43,
+     "end": 9.824
+    },
+    {
+     "w": "al",
+     "start": 9.857,
+     "end": 9.889
+    },
+    {
+     "w": "veintidós",
+     "start": 9.955,
+     "end": 10.217
+    },
+    {
+     "w": "por",
+     "start": 10.283,
+     "end": 10.414
+    },
+    {
+     "w": "ciento,",
+     "start": 10.48,
+     "end": 10.939
+    },
+    {
+     "w": "a",
+     "start": 11.004,
+     "end": 11.07
+    },
+    {
+     "w": "treinta",
+     "start": 11.102,
+     "end": 11.266
+    },
+    {
+     "w": "euros",
+     "start": 11.332,
+     "end": 11.529
+    },
+    {
+     "w": "al",
+     "start": 11.594,
+     "end": 11.66
+    },
+    {
+     "w": "mes.",
+     "start": 11.758,
+     "end": 12.184
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 12.217,
+   "dur": 4.492,
+   "text": "Treinta y siete cuotas: unos mil cien euros. Casi trescientos, de intereses.",
+   "words": [
+    {
+     "w": "Treinta",
+     "start": 12.217,
+     "end": 12.381
+    },
+    {
+     "w": "y",
+     "start": 12.414,
+     "end": 12.447
+    },
+    {
+     "w": "siete",
+     "start": 12.512,
+     "end": 12.643
+    },
+    {
+     "w": "cuotas:",
+     "start": 12.709,
+     "end": 13.299
+    },
+    {
+     "w": "unos",
+     "start": 13.43,
+     "end": 13.561
+    },
+    {
+     "w": "mil",
+     "start": 13.758,
+     "end": 13.824
+    },
+    {
+     "w": "cien",
+     "start": 13.955,
+     "end": 14.086
+    },
+    {
+     "w": "euros.",
+     "start": 14.152,
+     "end": 14.742
+    },
+    {
+     "w": "Casi",
+     "start": 14.807,
+     "end": 14.939
+    },
+    {
+     "w": "trescientos,",
+     "start": 15.004,
+     "end": 15.857
+    },
+    {
+     "w": "de",
+     "start": 15.889,
+     "end": 15.922
+    },
+    {
+     "w": "intereses.",
+     "start": 16.053,
+     "end": 16.709
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 16.906,
+   "dur": 4.59,
+   "text": "Tus ahorros ganan un tres o un cuatro por ciento… y la revolving te cobra un veintidós.",
+   "words": [
+    {
+     "w": "Tus",
+     "start": 16.906,
+     "end": 17.037
+    },
+    {
+     "w": "ahorros",
+     "start": 17.102,
+     "end": 17.365
+    },
+    {
+     "w": "ganan",
+     "start": 17.398,
+     "end": 17.627
+    },
+    {
+     "w": "un",
+     "start": 17.66,
+     "end": 17.693
+    },
+    {
+     "w": "tres",
+     "start": 17.824,
+     "end": 18.086
+    },
+    {
+     "w": "o",
+     "start": 18.152,
+     "end": 18.217
+    },
+    {
+     "w": "un",
+     "start": 18.283,
+     "end": 18.348
+    },
+    {
+     "w": "cuatro",
+     "start": 18.414,
+     "end": 18.611
+    },
+    {
+     "w": "por",
+     "start": 18.676,
+     "end": 18.807
+    },
+    {
+     "w": "ciento…",
+     "start": 18.895,
+     "end": 19.398
+    },
+    {
+     "w": "y",
+     "start": 19.43,
+     "end": 19.463
+    },
+    {
+     "w": "la",
+     "start": 19.496,
+     "end": 19.529
+    },
+    {
+     "w": "revolving",
+     "start": 19.594,
+     "end": 19.988
+    },
+    {
+     "w": "te",
+     "start": 20.053,
+     "end": 20.119
+    },
+    {
+     "w": "cobra",
+     "start": 20.184,
+     "end": 20.381
+    },
+    {
+     "w": "un",
+     "start": 20.512,
+     "end": 20.578
+    },
+    {
+     "w": "veintidós.",
+     "start": 20.643,
+     "end": 21.496
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 21.529,
+   "dur": 4.0,
+   "text": "Ni la bolsa da eso: el índice mundial, de media, menos de un nueve por ciento.",
+   "words": [
+    {
+     "w": "Ni",
+     "start": 21.529,
+     "end": 21.561
+    },
+    {
+     "w": "la",
+     "start": 21.627,
+     "end": 21.693
+    },
+    {
+     "w": "bolsa",
+     "start": 21.758,
+     "end": 22.02
+    },
+    {
+     "w": "da",
+     "start": 22.086,
+     "end": 22.152
+    },
+    {
+     "w": "eso:",
+     "start": 22.283,
+     "end": 22.742
+    },
+    {
+     "w": "el",
+     "start": 22.775,
+     "end": 22.807
+    },
+    {
+     "w": "índice",
+     "start": 22.873,
+     "end": 23.07
+    },
+    {
+     "w": "mundial,",
+     "start": 23.135,
+     "end": 23.594
+    },
+    {
+     "w": "de",
+     "start": 23.627,
+     "end": 23.66
+    },
+    {
+     "w": "media,",
+     "start": 23.725,
+     "end": 24.119
+    },
+    {
+     "w": "menos",
+     "start": 24.184,
+     "end": 24.381
+    },
+    {
+     "w": "de",
+     "start": 24.447,
+     "end": 24.48
+    },
+    {
+     "w": "un",
+     "start": 24.512,
+     "end": 24.578
+    },
+    {
+     "w": "nueve",
+     "start": 24.643,
+     "end": 24.775
+    },
+    {
+     "w": "por",
+     "start": 24.84,
+     "end": 24.971
+    },
+    {
+     "w": "ciento.",
+     "start": 25.037,
+     "end": 25.529
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 25.758,
+   "dur": 6.689,
+   "text": "¿Al contado o a plazos? Comenta uno o dos. Y sígueme: el próximo, ¿las comisiones de tu banco… o la bolsa?",
+   "words": [
+    {
+     "w": "¿Al",
+     "start": 25.758,
+     "end": 25.824
+    },
+    {
+     "w": "contado",
+     "start": 25.889,
+     "end": 26.283
+    },
+    {
+     "w": "o",
+     "start": 26.414,
+     "end": 26.48
+    },
+    {
+     "w": "a",
+     "start": 26.512,
+     "end": 26.545
+    },
+    {
+     "w": "plazos?",
+     "start": 26.611,
+     "end": 27.004
+    },
+    {
+     "w": "Comenta",
+     "start": 27.266,
+     "end": 27.594
+    },
+    {
+     "w": "uno",
+     "start": 27.725,
+     "end": 27.922
+    },
+    {
+     "w": "o",
+     "start": 28.053,
+     "end": 28.119
+    },
+    {
+     "w": "dos.",
+     "start": 28.184,
+     "end": 28.709
+    },
+    {
+     "w": "Y",
+     "start": 28.742,
+     "end": 28.775
+    },
+    {
+     "w": "sígueme:",
+     "start": 28.84,
+     "end": 29.496
+    },
+    {
+     "w": "el",
+     "start": 29.561,
+     "end": 29.627
+    },
+    {
+     "w": "próximo,",
+     "start": 29.66,
+     "end": 30.283
+    },
+    {
+     "w": "¿las",
+     "start": 30.326,
+     "end": 30.414
+    },
+    {
+     "w": "comisiones",
+     "start": 30.48,
+     "end": 30.84
+    },
+    {
+     "w": "de",
+     "start": 30.873,
+     "end": 30.939
+    },
+    {
+     "w": "tu",
+     "start": 30.971,
+     "end": 31.004
+    },
+    {
+     "w": "banco…",
+     "start": 31.07,
+     "end": 31.66
+    },
+    {
+     "w": "o",
+     "start": 31.693,
+     "end": 31.725
+    },
+    {
+     "w": "la",
+     "start": 31.791,
+     "end": 31.824
+    },
+    {
+     "w": "bolsa?",
+     "start": 31.857,
+     "end": 32.447
+    }
+   ]
+  }
+ ]
+}

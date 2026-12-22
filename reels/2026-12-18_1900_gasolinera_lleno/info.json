@@ -1,11 +1,11 @@
 {
- "fecha": "2026-12-18",
+ "fecha": "2026-12-24",
  "hora": "19:00",
  "titulo": "«¿Cuánto se lleva…?» #5: la gasolinera de tu lleno",
  "serie": "¿Cuánto se lleva…? #5",
  "pilar": "Economía del día a día (el dinero detrás de lo que pagas) + secuela cruzada de «Lo que se queda Hacienda» #2 (gasolina, 5-dic); promesa del cierre del #4",
  "look": "R11 · Plano técnico (plantilla de la serie, 6.ª vez): hoja azul FIJA con cuadrícula; objeto NUEVO: surtidor en sección con cartel «GASOLINA 95 1,439», pantalla cuyos dígitos ruedan desde el fotograma 0 hasta 71,95 € / 50,00 L, manguera y pistola en su soporte; capas rayadas CARBURANTE (azul, −30,83 €) · HACIENDA (rojo, −26,12 €) · franja verde GASOLINERA (≈ 15,00 €) con cotas y fichas; contador PAGAS 71,95 → SE LLEVA LA GASOLINERA ≈ 15,00 €; chips «− SUELDOS / − LUZ / − CAMIONES»; empuje lateral al plano NUEVO del tique «LO QUE SE LLEVA LA GASOLINERA ≈ 15,00 €» + barras HACIENDA 26,12 € vs GASOLINERA 15,00 € y sello «SIN PONER NI UN SURTIDOR»; empuje al CTA «¿LO SABÍAS?» 1 · LO SABÍA / 2 · NI IDEA y ficha del #6 con un cubata de plano.",
- "formato": "HTML/canvas 2D con motor.mjs (plantilla del artista) · 27,1 s · NORMAL · 4 cifras dichas (setenta y dos · treinta y uno · veintiséis · quince) · CTA A «comenta 1 o 2» · cierre «sígueme: el próximo, el bar de tu cubata en Nochevieja» + Listo con guiño, pistola y + SEGUIR.",
+ "formato": "HTML/canvas 2D con motor.mjs (plantilla del artista) · 27,1 s · NORMAL · 4 cifras dichas (setenta y dos · treinta y uno · veintiséis · quince) · CTA A «comenta 1 o 2» · cierre «sígueme: cada día a las siete, el dinero detrás de lo que ves» (22-dic: antes prometía el cubata, sin datos con fuente) + Listo con guiño, pistola y + SEGUIR.",
  "gancho": "¿CUÁNTO SE LLEVA LA GASOLINERA DE TU LLENO? (experimento semanal, brazo B «pregunta»; fotograma 0: etiqueta de la serie #5 + pregunta gigante con GASOLINERA en ámbar + surtidor en sección con los dígitos rodando + ficha «TU LLENO 71,95 €» + Listo sorprendido con la pistola)",
  "gancho_exp": "pregunta",
  "ganchos_candidatos": [
@@ -22,7 +22,7 @@
   "Veintiséis, impuestos: para Hacienda.",
   "Y para la gasolinera y su distribuidor, unos quince euros… antes de pagar sueldos, luz y camiones.",
   "O sea: de tu lleno, Hacienda se lleva más que la gasolinera… sin poner ni un surtidor.",
-  "¿Lo sabías? Comenta uno o dos. Y sígueme: el próximo, el bar de tu cubata en Nochevieja."
+  "¿Lo sabías? Comenta uno o dos. Y sígueme: cada día a las siete, el dinero detrás de lo que ves."
  ],
  "voz": "local v1 (Hombre 1, Piper davefx), length_scale 0.90, gap 0.16 → 27,1 s. Toca v1 (el 17-dic fue k_santa). ElevenLabs con 1.226 caracteres hasta el 18-dic 04:30 (sin los 1.000 de margen) y Creative Claw con 2 créditos.",
  "etiqueta_ia": true,
@@ -35,7 +35,8 @@
   "https://blog.cnmc.es/2026/10/07/margenes-precios-y-mas-supervision-de-los-carburantes/",
   "https://blog.cnmc.es/2026/10/22/el-gasoleo-protagoniza-las-subidas-de-precios-y-margenes/",
   "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/septiembre/30/nuevas-medidas-marco-plan-integral-medio.html",
-  "https://tarifaluzhora.es/noticias/gasolina-diesel-2026-diciembre-rebaja-20-centimos"
+  "https://tarifaluzhora.es/noticias/gasolina-diesel-2026-diciembre-rebaja-20-centimos",
+  "https://www.motorpasion.com/industria/oficial-gobierno-prorroga-mes-descuentos-a-gasolina-diesel"
  ],
  "listo": "Listo 'plano_tecnico' con accesorio NUEVO «pistola» (pistola de surtidor genérica sin marca, con manguera y una gota ámbar que cae por movimiento): fotograma 0 sorprendido con brazos abiertos y la pistola (rebote) → salto con «lleno» → señala el surtidor y rebota con «setenta» → deja la pistola y piensa con el carburante → brazos cruzados y tiembla con Hacienda → en jarras → celebra con «quince» → se desinfla con «sueldos» → piensa → en jarras preocupado y tiembla con «Hacienda se lleva más» → salto sorprendido con la pistola en «sin poner ni un surtidor» → salto al CTA → giro con «el próximo» → firma con guiño, mano redonda en alto y la pistola → pulsa + SEGUIR.",
  "musica": "upbeat 96 bpm, seed 518, baja (mezclar de audio.py)",
@@ -43,7 +44,7 @@
  "duracion": 27.1,
  "duracion_exp": "normal",
  "cta": "A · «¿Lo sabías? Comenta 1 o 2» (botones 1 · LO SABÍA / 2 · NI IDEA)",
- "caption": "¿Cuánto se lleva la gasolinera de tu lleno? ⛽ Cálculo aproximado: 50 litros de gasolina 95 a 1,439 €/l (media del 16-dic, MITECO) = 71,95 €. Unos 30,83 € son el carburante a precio internacional. 26,12 € son impuestos para Hacienda: 13,63 € de hidrocarburos (con la rebaja de 20 céntimos, que acaba el 31-dic) y 12,49 € de IVA al 21 %, que se cobra también sobre ese impuesto. Y para la gasolinera y su distribuidor, unos 15 € de margen bruto (≈ 0,30 €/l), antes de pagar sueldos, luz, transporte y reservas obligatorias.\nDe tu lleno, Hacienda se lleva más que la gasolinera 🧾\n¿Lo sabías? Comenta 1 (lo sabía) o 2 (ni idea) y mándaselo a quien llena el depósito cada semana 🚗 Y sígueme: el próximo, ¿cuánto se lleva el bar de tu cubata en Nochevieja? 🥃\nMargen bruto = precio antes de impuestos − cotización internacional (CNMC); en 2026, entre unos 30 y 36 céntimos por litro (30,9 en marzo, 35,7 en junio). Península y Baleares. Contenido educativo.\n#cuantoselleva #gasolina #gasolinera #finanzaspersonales #eleurolisto",
+ "caption": "¿Cuánto se lleva la gasolinera de tu lleno? ⛽ Cálculo aproximado: 50 litros de gasolina 95 a 1,439 €/l (media del 16-dic, MITECO; el 21-dic, 1,434) = 71,95 €. Unos 30,83 € son el carburante a precio internacional. 26,12 € son impuestos para Hacienda: 13,63 € de hidrocarburos (con la rebaja de 20 céntimos de diciembre; en enero, 15 en la gasolina) y 12,49 € de IVA al 21 %, que se cobra también sobre ese impuesto. Y para la gasolinera y su distribuidor, unos 15 € de margen bruto (≈ 0,30 €/l), antes de pagar sueldos, luz, transporte y reservas obligatorias.\nDe tu lleno, Hacienda se lleva más que la gasolinera 🧾\n¿Lo sabías? Comenta 1 (lo sabía) o 2 (ni idea) y mándaselo a quien llena el depósito cada semana 🚗 Y sígueme: cada día a las 19:00, el dinero detrás de lo que ves 🧾\nMargen bruto = precio antes de impuestos − cotización internacional (CNMC); en 2026, entre unos 30 y 36 céntimos por litro (30,9 en marzo, 35,7 en junio). Península y Baleares. Contenido educativo.\n#cuantoselleva #gasolina #gasolinera #finanzaspersonales #eleurolisto",
  "hashtags": [
   "#cuantoselleva",
   "#gasolina",
@@ -52,11 +53,12 @@
   "#eleurolisto"
  ],
  "portada": "portada/portada.jpg (plantilla de la serie: kicker «¿CUÁNTO SE LLEVA…? #5», «¿Cuánto se lleva la GASOLINERA?», surtidor con 71,95 €, Listo sorprendido con la pistola, etiqueta «Tu lleno: 71,95 €»)",
- "estado": "ENVIADO a aprobar el 16-dic ~21:30 (chat + correo + aviso)",
- "brillo": "54x96 gris: 59,1–94,0, salto máximo 5,87 entre fotogramas (fotograma 627, empuje al CTA)",
+ "estado": "REENVIADO a aprobar el 22-dic ~21:50 para el jue 24-dic 19:00 (chat + correo + aviso)",
+ "brillo": "54x96 gris (render del 22-dic): 59,3–94,0, salto máximo 5,37 (fotograma 627, empuje al CTA)",
  "vidiq": {
   "uploadId_portada": "6d7cba81-9ff6-4df0-b231-8570fbaf22d4",
   "uploadId_sin_portada": "86eb81ba-990d-463e-8b1f-fcf7c0f4db1c",
   "commit": "73e6890386fe8d1760b97a1c52b89ee359cc640f"
- }
+ },
+ "refresco_22dic": "Reenvío para el jue 24-dic 19:00 (plan semanal). Cambios: (1) cierre genérico en voz y pantalla (ficha «Y SÍGUEME: CADA DÍA A LAS 19:00 · EL DINERO DETRÁS DE LO QUE VES» con un reloj de plano que marca las 19:00) porque el cubata de Nochevieja sigue sin precio medio ni escandallo con fuente; (2) texto: la rebaja de 20 cént. sigue todo diciembre y el Consejo de Ministros del 21-dic la prorroga en enero (gasolina 15 cént., gasóleo 20) → se quita «acaba el 31-dic»; precio del 21-dic 1,434 €/l (Motorpasión) en el texto: con él el lleno serían 71,70 € y Hacienda 26,07 €, la voz («unos setenta y dos», «casi treinta y uno», «veintiséis», «quince») sigue valiendo y la pantalla mantiene la media verificada del 16-dic. Voz local v1 regenerada (misma duración, 27,1 s), render nuevo, brillo 59,3–94,0 con salto máx. 5,37."
 }

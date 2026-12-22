@@ -17,8 +17,8 @@ canvas{position:absolute;inset:0}
 // importe se reparte en capas rayadas: carburante a precio internacional (30,83 €), Hacienda (26,12 €) y la franja verde
 // de la gasolinera y su distribuidor (≈ 15 €). Contador 71,95 → 15,00 €. Etiquetas «− SUELDOS / − LUZ / − CAMIONES».
 // Plano P (empuje lateral): tique «LO QUE SE LLEVA ≈ 15,00 €» + barras HACIENDA 26,12 € vs GASOLINERA 15,00 € y sello
-// «SIN PONER NI UN SURTIDOR». Plano B: «¿LO SABÍAS?» 1 · LO SABÍA / 2 · NI IDEA y ficha del #6 (el bar de tu cubata en
-// Nochevieja). Listo 'plano_tecnico' con la pistola del surtidor (accesorio NUEVO 18-dic). Movimiento, nunca luz.
+// «SIN PONER NI UN SURTIDOR». Plano B: «¿LO SABÍAS?» 1 · LO SABÍA / 2 · NI IDEA y ficha «SÍGUEME: cada día a las 19:00, el dinero detrás de lo que ves»
+// (reenvío del 22-dic: el #6 aún no tiene datos). Listo 'plano_tecnico' con la pistola del surtidor (accesorio NUEVO 18-dic). Movimiento, nunca luz.
 const TIM = window.TIM, S = TIM.segments, DUR = TIM.total;
 const P = !!window.PORTADA;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, prog = (t, a, d) => clamp((t - a) / d);
@@ -33,7 +33,7 @@ const T = {
   s3: S[3].start, veintiseis: pal(3, "veintiséis"), impuestos: pal(3, "impuestos"), hacienda: pal(3, "hacienda"),
   s4: S[4].start, gasolinera: pal(4, "gasolinera"), distribuidor: pal(4, "distribuidor"), quince: pal(4, "quince"), antes: pal(4, "antes"), sueldos: pal(4, "sueldos"), luz: pal(4, "luz"), camiones: pal(4, "camiones"),
   s5: S[5].start, lleno5: pal(5, "lleno"), hacienda5: pal(5, "hacienda"), mas: pal(5, "más"), gasolinera5: pal(5, "gasolinera"), sin: pal(5, "sin"), surtidor: pal(5, "surtidor"),
-  s6: S[6].start, sabias: pal(6, "sabías"), comenta: pal(6, "comenta"), uno: pal(6, "uno"), dos6: pal(6, "dos"), sigueme: pal(6, "sígueme"), proximo: pal(6, "próximo"), bar: pal(6, "bar"), cubata: pal(6, "cubata"), nochevieja: pal(6, "nochevieja"),
+  s6: S[6].start, sabias: pal(6, "sabías"), comenta: pal(6, "comenta"), uno: pal(6, "uno"), dos6: pal(6, "dos"), sigueme: pal(6, "sígueme"), proximo: pal(6, "cada"), bar: pal(6, "dinero"), cubata: pal(6, "siete"), nochevieja: pal(6, "ves"),
 };
 const FIN = S[6].start + S[6].dur;
 const PUSH1 = T.s5 - 0.35, PUSH2 = T.s6 - 0.3;
@@ -255,13 +255,14 @@ function planoP(t) {
 }
 
 // ---------- plano B: ¿lo sabías? + el próximo ----------
-function cubata(x, y, s, k, t) {
-  if (k <= 0) return; X.save(); X.translate(x, y); X.scale(s * eout(k), s * eout(k)); X.globalAlpha = clamp(k * 2); X.strokeStyle = C.linea; X.lineWidth = 5; X.lineJoin = "round"; X.lineCap = "round";
-  X.beginPath(); X.moveTo(-50, -100); X.lineTo(-42, 100); X.lineTo(42, 100); X.lineTo(50, -100); X.stroke();
-  X.save(); X.beginPath(); X.moveTo(-48, -60); X.lineTo(-42, 98); X.lineTo(42, 98); X.lineTo(48, -60); X.closePath(); X.clip(); rayado(-60, 100, C.ambar, 0.8, -60, 60); X.restore();
-  X.strokeStyle = C.linea; X.lineWidth = 4; for (const [cx, cy, r] of [[-16, -40, 15], [14, -20, 14]]) { X.save(); X.translate(cx, cy + Math.sin(t * 2 + cx) * 3); X.rotate(0.3); X.strokeRect(-r, -r, 2 * r, 2 * r); X.restore(); }
-  X.lineWidth = 6; X.beginPath(); X.moveTo(18, 60); X.lineTo(44, -150); X.lineTo(70, -160); X.stroke();
-  for (let i = 0; i < 4; i++) { const ph = (t * 0.8 + i / 4) % 1; X.globalAlpha = clamp(k * 2) * Math.sin(ph * Math.PI) * 0.8; X.beginPath(); X.arc(-20 + i * 13, 80 - ph * 130, 4, 0, 7); X.stroke(); }
+function cubata(x, y, s, k, t) { // reloj de plano que marca las 19:00 (las agujas giran por movimiento hasta su sitio)
+  if (k <= 0) return; X.save(); X.translate(x, y); X.scale(s * eout(k), s * eout(k)); X.globalAlpha = clamp(k * 2); X.strokeStyle = C.linea; X.lineWidth = 5; X.lineCap = "round";
+  X.beginPath(); X.arc(0, 0, 92, 0, 7); X.stroke(); X.setLineDash([10, 9]); X.beginPath(); X.arc(0, 0, 112, 0, 7); X.stroke(); X.setLineDash([]);
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; X.beginPath(); X.moveTo(Math.sin(a) * 74, -Math.cos(a) * 74); X.lineTo(Math.sin(a) * 86, -Math.cos(a) * 86); X.stroke(); }
+  const kk = eout(clamp(k)); const aH = lerp(-2.2, Math.PI * 7 / 6, kk), aM = lerp(-6, 0, kk);
+  X.lineWidth = 9; X.strokeStyle = C.ambar; X.beginPath(); X.moveTo(0, 0); X.lineTo(Math.sin(aH) * 48, -Math.cos(aH) * 48); X.stroke();
+  X.lineWidth = 6; X.strokeStyle = "#fff"; X.beginPath(); X.moveTo(0, 0); X.lineTo(Math.sin(aM) * 70, -Math.cos(aM) * 70); X.stroke();
+  X.beginPath(); X.arc(0, 0, 8, 0, 7); X.fillStyle = C.ambar; X.fill();
   X.restore();
 }
 function boton(x, y, num, txt, col, k, t, t0) {
@@ -282,9 +283,9 @@ function planoB(t) {
   const kc = eout(prog(t, T.proximo - 0.25, 0.4));
   if (kc > 0) { X.save(); X.globalAlpha = kc; X.translate(0, (1 - kc) * 40);
     rr(40, 710, 1000, 270, 18); X.fillStyle = "rgba(10,31,77,0.94)"; X.fill(); X.lineWidth = 5; X.strokeStyle = C.linea; X.stroke();
-    texto("Y EL PRÓXIMO, EL #6:", 620, 754, MO(800, 28), C.ambar);
-    texto("¿CUÁNTO SE LLEVA", 620, 812, CB(44), "#fff", "center", eout(prog(t, T.proximo, 0.35)));
-    texto("EL BAR DE TU CUBATA", 620, 870, CB(44), "#fff", "center", eout(prog(t, T.bar - 0.15, 0.35))); texto("EN NOCHEVIEJA?", 620, 928, CB(44), C.ambar, "center", eout(prog(t, T.nochevieja - 0.2, 0.35))); X.restore();
+    texto("Y SÍGUEME:", 620, 754, MO(800, 28), C.ambar);
+    texto("CADA DÍA A LAS 19:00", 620, 812, CB(44), "#fff", "center", eout(prog(t, T.proximo, 0.35)));
+    texto("EL DINERO DETRÁS", 620, 870, CB(44), "#fff", "center", eout(prog(t, T.bar - 0.15, 0.35))); texto("DE LO QUE VES", 620, 928, CB(44), C.ambar, "center", eout(prog(t, T.nochevieja - 0.2, 0.35))); X.restore();
     cubata(165, 860, 0.8, prog(t, T.cubata - 0.25, 0.6), t); }
 }
 

@@ -1,0 +1,55 @@
+{
+ "fecha": "2026-12-25",
+ "hora": "19:00",
+ "titulo": "«¿X o la bolsa?» #7: ¿tu Navidad a plazos… o la bolsa?",
+ "serie": "¿X o la bolsa? #7",
+ "pilar": "Deudas, crédito y bancos (revolving) + inversión (lo que ganan tus ahorros y la bolsa frente a lo que cobra la tarjeta) · temporada: Navidad",
+ "look": "R3 ilustración plana en plano de corte (plantilla de la serie, 7.ª vez; base: el Gordo del 21-dic). Decorado NUEVO «TU 25 DE DICIEMBRE»: salón con calendario de pared cuyas hojas vuelan con las cuotas (DIC 2026 · 25 → ENE 2030 · ÚLTIMA CUOTA), montón de regalos con etiqueta «818 €» que se balancea, mesa camilla con tarjeta genérica «A PLAZOS», turrón y taza con vapor, copos fuera, marcador «TU NAVIDAD: GASTAS / A PLAZOS»; bajo tierra, la hucha «AHORROS: 3–4 %» y el silo de la serie con rótulo NUEVO «TU REVOLVING · 22 %» que se llena de monedas de oro (818 €) y rojas con «%» (intereses) hasta 1.101 €. Tarjetas: 818 € con reparto OCU, tarjeta revolving 22 % TAE + cuota 30 €/mes, 37 cuotas con barra de 37 segmentos (PAGAS 1.101 € · SOLO INTERESES 283 €) y sello «LA ÚLTIMA, EN 2030», barras AHORROS 3–4 % · LA BOLSA ≈ 8,9 % · REVOLVING 22 % con sellos «TE PAGAN 3 · TE COBRAN 22» y «UNA INVERSIÓN AL REVÉS».",
+ "formato": "HTML/canvas 2D con motor.mjs · 33,3 s · CTA A «comenta 1 o 2» (1 · AL CONTADO / 2 · A PLAZOS) · cierre «sígueme: el próximo, ¿las comisiones de tu banco… o la bolsa?» + Listo con guiño, tarjeta y + SEGUIR · bucle: «…o la bolsa?» → «¿Pagas la Navidad a plazos?»",
+ "gancho": "TU NAVIDAD A PLAZOS… LA ACABAS EN 2030 (brazo A «respuesta por delante» del experimento; fotograma 0: etiqueta «¿X O LA BOLSA? #7 · TU NAVIDAD», texto gigante con 2030 en ámbar, píldora «818 € · 30 €/MES · 22 % TAE», calendario «DIC 2026 · 25» y Listo con la tarjeta)",
+ "gancho_exp": "respuesta",
+ "ganchos_candidatos": [
+  "TU NAVIDAD A PLAZOS… LA ACABAS EN 2030 (ELEGIDO: miedo + fecha que sorprende + elección contado/plazos; la emoción del n.º 3 del ranking, «te devuelve… y te cobra»; brazo A que toca el 25)",
+  "818 € DE NAVIDAD = 1.101 € A PLAZOS (cifra tuya, pero dos cifras en 1 s)",
+  "TE PAGAN UN 3 % · TE COBRAN UN 22 % (potente, pero no dice Navidad: pierde la búsqueda de temporada)",
+  "TU NAVIDAD: 283 € SOLO DE INTERESES (dolor claro, sin la fecha que engancha)",
+  "¿AL CONTADO O A PLAZOS? (pregunta binaria, brazo B; sin cifra tuya)"
+ ],
+ "guion": [
+  "¿Pagas la Navidad a plazos? Igual la acabas de pagar… en dos mil treinta.",
+  "Pensamos gastar unos ochocientos dieciocho euros por persona, según la OCU.",
+  "Pásalo a una revolving al veintidós por ciento, a treinta euros al mes.",
+  "Treinta y siete cuotas: unos mil cien euros. Casi trescientos, de intereses.",
+  "Tus ahorros ganan un tres o un cuatro por ciento… y la revolving te cobra un veintidós.",
+  "Ni la bolsa da eso: el índice mundial, de media, menos de un nueve por ciento.",
+  "¿Al contado o a plazos? Comenta uno o dos. Y sígueme: el próximo, ¿las comisiones de tu banco… o la bolsa?"
+ ],
+ "voz": "ElevenLabs Lucía (eleven_v4, 1 toma, 572 caracteres; 1.062 de 10.000 usados tras ella) acelerada ×1,22 con atempo (sin cambiar el tono) → 33,3 s; tiempos de palabra exactos de la generación (sin Scribe). Plan semanal: Lucía el 25 (brazo ElevenLabs del experimento de voz).",
+ "etiqueta_ia": true,
+ "listo": "Listo 'ilustrado' con accesorio NUEVO «tarjeta» (tarjeta de crédito genérica sin marca ni red de pago, con chip, «•••• 2026» y «A PLAZOS», se mece por movimiento): fotograma 0 con la tarjeta y guiño (rebote) → salto sorprendido con «pagar» → tiembla preocupado con «2030» → señala los regalos → baila feliz con el regalo con «818» → la tarjeta entra cayendo (accK) con guiño → salto con brazos abiertos con «veintidós» → piensa con las cuotas → rebote sorprendido con «mil cien» → modo «arruinado» (gorro roto, parche, bufanda rota, bolsillos fuera, mosca) que se desinfla con «casi trescientos» → brazos cruzados → en jarras y tiembla con «te cobra» → piensa con la bolsa → señala con guiño en «nueve» → idea con la tarjeta → giro → firma con guiño, mano redonda en alto y la tarjeta → + SEGUIR.",
+ "datos": "OCU, encuesta de Navidad 2026 (10-dic-2026, 2.000 personas de 18 a 74 años): 818 € de gasto previsto por persona (+3 %): regalos 367 (Reyes 192, Nochebuena 176), comidas y cenas 134, viajes 133, celebraciones 77, sorteos 72, decoración 35 (en pantalla «EL RESTO 184» para no escribir palabras de azar); el 52 % cree que gastará más de lo previsto. Revolving: Finantres (14-sep-2026) «TAE por encima del 22 %» (ejemplos 22,42 % y 23,85 % para 1.500 € a 48 meses; el anteproyecto de ley de enero de 2026 fija un límite transitorio del 22 %); Asufin/EFE: media de 2025 23,34 % (resto de tarjetas 18,34 %) → 22 % TAE como ejemplo conservador. Cálculo (Python): interés mensual (1,22)^(1/12) − 1 = 1,6709 %; 818 € con cuota de 30 €: 36 cuotas de 30 € + 1 de 20,90 € = 37 cuotas, 1.100,90 € pagados, 282,90 € de intereses; con la primera cuota en enero o febrero de 2027, la 37.ª cae en enero o febrero de 2030. Ahorros: mejores cuentas remuneradas de dic-2026 entre 3 % y 4,07 % TAE (HelpMyCash 3-dic; Finantres 2-dic) → «un tres o un cuatro por ciento». Índice mundial: MSCI World ≈ 8,9 % anual desde 1987 en dólares; 2022 −17,7 % (verificado para la Polémica #4 del 14-dic).",
+ "fuentes": [
+  "https://www.ocu.org/consumo-familia/derechos-consumidor/notas-de-prensa/encuestanavidad2026",
+  "https://www.democrata.es/economia/la-ocu-cifra-en-818-euros-el-gasto-navideno-previsto-por-persona-un-3-mas-que-el-ano-anterior/",
+  "https://finantresnoticias.com/bancos/tarjetas-revolving-por-encima-22-por-ciento-ley-debe-limitar-coste-sigue-pendiente/",
+  "https://www.menorca.info/actualidad/nacional/2025/12/22/2536523/tipo-interes-tarjetas-revolving-fue-puntos-mas-resto.html",
+  "https://www.helpmycash.com/cuentas/cuentas-remuneradas/?pid=203",
+  "https://finantresnoticias.com/cuentas-remuneradas/mejores-cuentas-remuneradas-diciembre-2026-cuanto-pagan-condiciones/"
+ ],
+ "caption": "¿Tu Navidad a plazos… o la bolsa? 🎄💳 Cálculo aproximado: estas fiestas pensamos gastar 818 € por persona (encuesta de Navidad de la OCU, dic-2026: 367 € en regalos, 134 en comidas, 133 en viajes…).\nSi lo pasas a una tarjeta revolving al 22 % TAE (en 2026 las hay por encima de ese tipo) pagando 30 € al mes: 37 cuotas, 1.100,90 € en total y 282,90 € solo de intereses. La última cuota, en 2030.\nTus ahorros, en las mejores cuentas remuneradas, ganan un 3–4 %. El índice mundial (MSCI World) ha dado de media un 8,9 % al año desde 1987 (en dólares; con años como 2022, −17,7 %). La revolving te cobra un 22 %: pagar a plazos es una inversión al revés 🔁\n¿Tú, al contado o a plazos? Comenta 1 o 2 y mándaselo a quien estrena tarjeta estas fiestas 🎁 Y sígueme: el próximo, ¿las comisiones de tu banco… o la bolsa?\nLas rentabilidades pasadas no garantizan las futuras. Contenido educativo, no es asesoramiento financiero.\n#tarjetarevolving #navidad #oLaBolsa #finanzaspersonales #eleurolisto\n🎙 elevenlabs.io",
+ "hashtags": [
+  "#tarjetarevolving",
+  "#navidad",
+  "#oLaBolsa",
+  "#finanzaspersonales",
+  "#eleurolisto"
+ ],
+ "tiktok": "Sin palabras de azar en el texto ni en pantalla (el reparto de la OCU agrupa «sorteos» dentro de «EL RESTO»).",
+ "duracion": 33.3,
+ "duracion_exp": "normal",
+ "musica": "chill 90 bpm, seed 1225, baja (mezclar de audio.py)",
+ "mezcla": "sonido.py: música y efectos (Mixkit vía video-shotcraft) + voice.wav con amix y loudnorm −14 LUFS (medido −14,5)",
+ "brillo": "54x96 gris: 53,3–107,6 (sube despacio con la cámara al sótano), salto máximo 5,89 (fotograma 512)",
+ "portada": "portada/portada.jpg (plantilla de la serie: kicker «¿X O LA BOLSA? #7», «Tu Navidad a plazos… 2030» con 2030 en ámbar, «818 € · 30 €/mes · 22 % TAE», etiquetas «La última cuota, en 2030» y «283 € solo de intereses», Listo sorprendido con la tarjeta junto a la hucha y el silo lleno); video_portada.mp4 la lleva en el fotograma 0",
+ "estado": "ENVIADO a aprobar el 22-dic ~21:50 (chat + correo + aviso)"
+}
