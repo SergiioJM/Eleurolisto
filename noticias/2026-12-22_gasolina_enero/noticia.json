@@ -1,0 +1,56 @@
+{
+ "fecha": "22 dic 2026",
+ "fuente": "Consejo de Ministros (21-dic) vía Motorpasión, El Folio, Segre y El Diario de Madrid",
+ "etiqueta": "NOTICIA FLASH · CARBURANTES",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titular": "La rebaja de la gasolina sigue en enero… pero <em>5&nbsp;céntimos</em> más pequeña",
+   "bajada": "El diésel mantiene sus 20 cént./l hasta el 31 de enero. Qué cambia el 1 de enero y cuánto te toca al llenar el depósito."
+  },
+  {
+   "tipo": "cifra",
+   "etiqueta": "LO QUE SE APROBÓ EL LUNES 21",
+   "cifra": "15&nbsp;cént.",
+   "cifraTam": 190,
+   "texto": "de rebaja por litro de gasolina en enero (en diciembre, 20): es un descuento en el Impuesto sobre Hidrocarburos",
+   "nota": "El <em>diésel</em> mantiene los <em>20 cént./l</em>. Las dos rebajas duran hasta el <em>31 de enero de 2027</em>: un mes más de lo previsto."
+  },
+  {
+   "tipo": "vs",
+   "etiqueta": "TU DEPÓSITO DE 50 LITROS",
+   "titulo": "Gasolina: diciembre vs enero",
+   "izq": {"lab": "DICIEMBRE", "icono": "⛽", "nombre": "Te ahorras", "cifra": "12,10&nbsp;€", "texto": "de impuestos (20 cént./l + IVA)", "color": "verde"},
+   "der": {"lab": "ENERO", "icono": "⛽", "nombre": "Te ahorras", "cifra": "9,08&nbsp;€", "texto": "de impuestos (15 cént./l + IVA)", "color": "ambar"},
+   "nota": "≈ <em>3&nbsp;€ más por depósito</em> (unos 6 cént./l con IVA) si el precio antes de impuestos no cambia. En diésel, todo igual: sigues ahorrando 12,10&nbsp;€."
+  },
+  {
+   "tipo": "mito",
+   "etiqueta": "MITO VS REALIDAD",
+   "mito": "Han prorrogado la rebaja, así que en enero pago lo mismo",
+   "realidad": "En <em>gasolina</em> la rebaja baja de 20 a 15 cént./l: unos <em>6 cént. más por litro</em> con IVA. En <em>diésel</em> no cambia (20 cént./l).",
+   "nota": "El precio final también depende del petróleo: hoy la gasolina 95 ronda 1,44&nbsp;€/l y el diésel, 1,6&nbsp;€/l."
+  },
+  {
+   "tipo": "puntos",
+   "etiqueta": "3 CLAVES",
+   "titulo": "Qué más trae el decreto",
+   "puntos": [
+    "<em>Transportistas</em>: 5 cént./l más de devolución en el gasóleo profesional, y ayudas para agricultores y pescadores",
+    "<em>Bono social de la luz</em>: siguen los descuentos del 42,5&nbsp;% (vulnerables) y del 57,5&nbsp;% (vulnerables severos), y no se puede cortar la luz, el agua ni el gas a esos hogares",
+    "<em>Falta un paso</em>: es un real decreto-ley y el nuevo Congreso tiene que convalidarlo"
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "etiqueta": "QUÉ SIGNIFICA PARA TI",
+   "titulo": "3 cosas que te tocan",
+   "puntos": [
+    "¿Coche de <em>gasolina</em>? Desde el 1 de enero, unos <em>3&nbsp;€ más</em> por depósito de 50 litros. Si ibas a llenar igual, antes de Nochevieja te sale algo mejor",
+    "¿<em>Diésel</em>? En enero, como ahora. La rebaja acaba el <em>31 de enero</em> salvo nueva prórroga",
+    "¿<em>Bono social</em>? Sigues con el descuento en la luz (solo con la tarifa regulada, PVPC)"
+   ],
+   "cta": "Mándaselo a quien llena el depósito cada semana ⛽"
+  }
+ ]
+}

@@ -2,6 +2,7 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
+| Carrusel de noticias · «La rebaja de la gasolina sigue en enero… pero 5 céntimos más pequeña» (`noticias/2026-12-22_gasolina_enero/`) | Noticias del 22-dic mañana | 22-dic ~09:0x (chat + aviso) | 31-dic 13:00 | push 22-dic ~09:0x (junto al recordatorio del Gordo) |
 | Reel lun 21-dic 19:00 · «¿X o la bolsa?» #6 (el Gordo) · APROBADO con portada, pero el modo automático bloqueó `vidiq_social_post_publish` a las 18:58 → falta su confirmación para publicar. Borrador listo: postId 15db0102-6ed5-4e5b-8d5f-65fa99e1bb42 · revision 72e1d4e6-8d7033ff (IG con etiqueta de IA + TikTok) | Reel diario del 20-dic (nocturna) | 21-dic ~18:58 (chat + aviso) | 21-dic 22:00 (si no, al primer día libre a las 19:00) | push + mensaje en la nocturna del 21-dic ~21:12 y ~21:35 (a las 21:35 seguía en borrador) |
 | Instagram del reel mié 16-dic «¿X o la bolsa?» #5 (TikTok ya publicado): decidir «IG sin etiqueta» (vía vidiq_social_post_draft_create, sin etiqueta de IA), «IG a mano» o «IG nada». Motivo: vidiq_instagram_publish_reel ya no existe en la sesión (16-dic) | Reels nocturnos del 14-dic | 16-dic ~18:58 | 16-dic 22:00 | push 16-dic ~18:58 · recordado en la nocturna del 16-dic ~21:30 |
 
