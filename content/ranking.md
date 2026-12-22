@@ -1,6 +1,6 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2026-12-20 11:30 (revisión semanal: IG 25 últimos reels + cuenta 14→20-dic; TikTok 10 últimos). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2026-12-22 19:00 (alta del reel de pensiones parte 3). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
 **Cuenta:** IG 2 seguidores · IG último periodo medido: alcance 116, vistas 138, visitas al perfil s/d (clics 0), interacciones 2
 
@@ -58,7 +58,7 @@ Actualizado: 2026-12-20 11:30 (revisión semanal: IG 25 últimos reels + cuenta 
 **Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
 
 - Lo que se queda Hacienda: TOTAL medio 46 (n=5 medidos, 1 sin medir) · vistas IG+TT 3147 · comentarios 0 · compartidos 0
-- Polémica: TOTAL medio 50 (n=8 medidos, 0 sin medir) · vistas IG+TT 7100 · comentarios 0 · compartidos 1
+- Polémica: TOTAL medio 50 (n=8 medidos, 1 sin medir) · vistas IG+TT 7100 · comentarios 0 · compartidos 1
 - ¿Cuánto se lleva…?: TOTAL medio 50 (n=4 medidos, 0 sin medir) · vistas IG+TT 2033 · comentarios 4 · compartidos 1
 - ¿X o la bolsa?: TOTAL medio 53 (n=7 medidos, 0 sin medir) · vistas IG+TT 5223 · comentarios 0 · compartidos 1
 
@@ -67,6 +67,7 @@ Actualizado: 2026-12-20 11:30 (revisión semanal: IG 25 últimos reels + cuenta 
 ## Sin medir (fuera del ranking y de las medias; no son ceros)
 
 - 12-20 19:00 · Lo que se queda Hacienda #6: tu sueldo (25.000 € brutos → la empresa paga ≈ 33.000 € → te llegan 19.853 €; de cada 100 €: 60 tú · 29 Seguridad Social · 11 Hacienda) · Lo que se queda Hacienda · R9 cómic · local v1 · CTA 1o2
+- 12-22 19:00 · Polémica #5: plan de pensiones parte 3, ¿de golpe o poco a poco? (40.000 € de golpe → 14.216 € a Hacienda; en 5 años → 12.000 €) · Polémica · Terminal de bolsa · local k_santa · CTA 1o2
 
 ## Posts de imágenes (carruseles)
 

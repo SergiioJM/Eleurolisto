@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-20 11:30 (revisión semanal: IG 25 últimos reels + cuenta 14→20-dic; TikTok 10 últimos)",
+ "actualizado": "2026-12-22 19:00 (alta del reel de pensiones parte 3)",
  "cuenta": {
   "ig_seguidores": 2,
   "ig_5dias": {
@@ -1502,6 +1502,46 @@
     "comp": null,
     "guard": null,
     "nota": "publicado 20-dic ~19:01"
+   }
+  },
+  {
+   "id": "2026-12-22_1900_plan_pensiones_rescate",
+   "fecha": "2026-12-22",
+   "hora": "19:00",
+   "tema": "Polémica #5: plan de pensiones parte 3, ¿de golpe o poco a poco? (40.000 € de golpe → 14.216 € a Hacienda; en 5 años → 12.000 €)",
+   "pilar": "Inversión",
+   "look": "Terminal de bolsa",
+   "voz": "local k_santa",
+   "dur": 32.1,
+   "duracion_exp": "normal",
+   "gancho": "Sacas 40.000 € del plan de golpe… y Hacienda se queda 14.216 €",
+   "gancho_exp": "respuesta",
+   "serie": "Polémica",
+   "cta": "1o2",
+   "portada": true,
+   "carpeta": "reels/2026-12-19_1900_plan_pensiones_rescate",
+   "ig": {
+    "code": "DhQpK3rqo3J",
+    "mediaId": "18150294967606610",
+    "post_vidiq": "9eda4553-9e65-4e61-a437-856cc47a5875",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 22-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (reserva del 19-dic reenviada)"
+   },
+   "tt": {
+    "id": "7722189214770679079",
+    "post_vidiq": "9eda4553-9e65-4e61-a437-856cc47a5875",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 22-dic ~19:00"
    }
   }
  ],
