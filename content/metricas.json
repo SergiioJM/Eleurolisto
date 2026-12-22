@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-22 19:00 (alta del reel de pensiones parte 3)",
+ "actualizado": "2026-12-22 21:15 (TikTok de los 10 últimos; IG sin medir esta noche: el miércoles, 5 créditos)",
  "cuenta": {
   "ig_seguidores": 2,
   "ig_5dias": {
@@ -1303,12 +1303,12 @@
    "tt": {
     "id": "7718478376427687201",
     "post_vidiq": "6171b026-c047-4739-a71d-c2e0e57ce97f",
-    "vistas": 523,
+    "vistas": 524,
     "likes": 7,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_tiktok_profile_videos)"
+    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos)"
    }
   },
   {
@@ -1341,12 +1341,12 @@
    "tt": {
     "id": "7718849483534060833",
     "post_vidiq": "aa7d5497-4908-4b49-be85-369dbd2a48ea",
-    "vistas": 698,
+    "vistas": 699,
     "likes": 2,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_tiktok_profile_videos)"
+    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos)"
    }
   },
   {
@@ -1384,7 +1384,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_tiktok_profile_videos)"
+    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos)"
    },
    "gancho_exp": "pregunta"
   },
@@ -1419,12 +1419,12 @@
    "tt": {
     "id": "7719591602657791271",
     "post_vidiq": "db45b155-b828-4a83-b885-21a2842a32ef",
-    "vistas": 245,
+    "vistas": 248,
     "likes": 2,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_tiktok_profile_videos)"
+    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos)"
    }
   },
   {
@@ -1457,12 +1457,12 @@
    "tt": {
     "id": "7719962674204806433",
     "post_vidiq": "2c0c5177-0976-4d27-a4e0-f5656ef8f5a1",
-    "vistas": 241,
+    "vistas": 244,
     "likes": 2,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_tiktok_profile_videos)"
+    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos)"
    }
   },
   {
@@ -1496,12 +1496,12 @@
    "tt": {
     "id": "7721447052768464161",
     "post_vidiq": "24da029a-9c4c-4738-9e9d-c110457e593f",
-    "vistas": null,
-    "likes": null,
-    "coment": null,
-    "comp": null,
-    "guard": null,
-    "nota": "publicado 20-dic ~19:01"
+    "vistas": 764,
+    "likes": 5,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos)"
    }
   },
   {
@@ -1536,12 +1536,12 @@
    "tt": {
     "id": "7722189214770679079",
     "post_vidiq": "9eda4553-9e65-4e61-a437-856cc47a5875",
-    "vistas": null,
-    "likes": null,
-    "coment": null,
-    "comp": null,
-    "guard": null,
-    "nota": "publicado 22-dic ~19:00"
+    "vistas": 75,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos) · ~2 h tras publicar"
    }
   }
  ],
