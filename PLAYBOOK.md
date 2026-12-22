@@ -2,6 +2,44 @@
 
 Cada noche se crean **dos reels originales para el día siguiente**, se envían a Sergio para que los apruebe en el chat de Claude y, si los aprueba, se publican solos a su hora. Si rechaza uno, se hace otro y se vuelve a enviar.
 
+## NIVEL DE PRODUCCIÓN 22-dic (Sergio: «usa opus 5.6 en extra, y saca el máximo partido a la creación y edición de vídeos»)
+MANDA sobre lo que este PLAYBOOK diga de eficiencia en el vídeo, de «look fijo» por serie y de «3D como mucho 1 de cada 3». Lo demás sigue igual: 1 reel a las 19:00, las 4 series, Listo, sin cambios de luz, música baja, datos verificados y aprobación de Sergio. Se ahorra en investigación, mensajes y papeleo; **en el vídeo no**.
+
+**Por qué (37 reels nuestros medidos fotograma a fotograma con `toolkit/revisar.py` y cruzados con Instagram, 22-dic)**. Son correlaciones, mezcladas con la voz y la fecha, pero apuntan todas al mismo sitio:
+| Lo que se ve | Cumplen: skip mediano / % visto | No cumplen |
+|---|---|---|
+| ≥ 3 cambios fuertes cada 10 s | **37,8 % / 40,8 %** (n = 16) | 56,3 % / 28,2 % (n = 21) |
+| Primer cambio fuerte antes de 2 s | **36,8 % / 45,3 %** (n = 11) | 55,8 % / 30,0 % (n = 26) |
+| Pantalla llena hasta abajo | **36,8 % / 32,4 %** (n = 13) | 56,3 % / 30,0 % (n = 24) |
+Y nos habíamos ido al lado malo: de noviembre a diciembre los cambios fuertes bajaron de 3,7 a **1,5 cada 10 s** y la franja vacía de abajo subió del 9,5 % al **22 %**. Los reels de diciembre se ven como diapositivas: cámara fija, un panel con texto arriba, Listo en la esquina y un tercio de pantalla sin dibujar. Los 3D de bloques son de los que más se ven hasta el final (57, 70 y 52 % visto) y no se hace ninguno desde el 29-nov.
+
+**Reglas de puesta en escena (en TODOS los reels)**
+1. **El gancho es una acción, no un cartel.** En los primeros 1,5 s pasa algo físico (la garra arranca un trozo del recibo, la hucha revienta, la cámara cae dentro del surtidor) con el texto gigante encima. Primer cambio de plano o de cámara **antes de 2 s**.
+2. **La cámara trabaja.** Al menos 5 encuadres distintos por reel (general, medio, macro del objeto, cenital o contrapicado, travelling o seguimiento) y **≥ 4 cambios fuertes cada 10 s**. Nunca la misma composición más de 3 s, tampoco en la gráfica ni en el cierre. Transiciones con sentido: atravesar un objeto, corte por coincidencia de forma, seguir una moneda que cae.
+3. **Las cifras viven en el decorado**, no en tarjetas: impresas en el tique, grabadas en el lingote, en el marcador del surtidor, como pilas de monedas que crecen. Como mucho **2 paneles o gráficas planas** por reel, y se mueven (cámara, capas, objetos que entran y salen).
+4. **Dibuja los 1920 px.** El decorado llega hasta el borde de abajo (suelo, sótano, mesa, calle) y tiene al menos 3 capas de profundidad con paralaje. El texto y lo importante siguen entre y = 250 e y = 1450.
+5. **Un plano estrella por reel**: un momento que por sí solo merezca que lo compartan (un 3D bien iluminado, una destrucción, una maqueta que se abre en sección, una lluvia de monedas con física). Dedícale el tiempo que haga falta.
+6. **Listo actúa**: tira, empuja, se cae, persigue la moneda; ≥ 5 acciones ligadas al guion, a tamaños distintos (alguna en primer plano), no solo gestos en la esquina.
+7. **Acabado**: easing con anticipación y rebote en todo lo que entra; sombras de contacto; nada aparece por fundido si puede entrar moviéndose; letra mínima 34 px (la fuente larga va en el texto del post; en pantalla, corta).
+8. **Sonido**: cada golpe visual con su efecto de la biblioteca (video-shotcraft o `vidiq_sound_effect_search`, gratis), 2–3 capas en el plano estrella, un hueco de 0,2–0,4 s sin música justo antes de la cifra clave y música distinta a la de los 3 últimos reels. Música baja, como siempre.
+
+**3D: 2–3 reels por semana** en `escena3d` (bloques low-poly, objetos o maqueta en sección), en la serie que toque. La serie se reconoce por su etiqueta con número, su color, su portada y su cierre; **el look ya no es fijo**: puede ser su look de siempre o su versión 3D (el bar en maqueta que se abre, la garra de Hacienda en 3D, el silo en 3D). En 3D: sombras suaves, luz principal + relleno + contraluz fijas, materiales con variación, profundidad con objetos en primer término y cámara con inercia (`camaraSuave`).
+
+**Proceso (obligatorio y en este orden)**
+1. **Guion y ganchos**: 5 ganchos, elegir 1. El guion se escribe pensando en lo que se VE en cada frase.
+2. **`storyboard.md`** en la carpeta del reel, ANTES de programar: tabla con 12–16 planos (segundo, encuadre, qué se mueve, qué hace Listo, transición, sonido) y el plano estrella marcado. Si dos planos seguidos tienen la misma composición, se cambia uno.
+3. **Voz** y tiempos exactos por palabra.
+4. **Borrador**: `node toolkit/escena3d/motor.mjs escena.html borrador.mp4 --escala 0.5` y `python3 toolkit/revisar.py borrador.mp4 --hoja hoja.jpg` (el aviso de formato es normal en el borrador). Mira la hoja a 1 fotograma por segundo y, a tamaño completo, los momentos con más cosas (`--stills`).
+5. **Crítica en frío**: apunta los 5 puntos más flojos como si fuera de otro («¿pararía el dedo?», «¿parece una diapositiva?», «¿se entiende sin sonido?») y arréglalos. Hasta 4 rondas de borrador; para un solo plano, `--rango a,b`.
+6. **Render final**: con `--mb 3` (desenfoque de movimiento real) en 2D; en 3D, `--mb 2` si el tiempo lo permite. 2D ≈ 2 min × mb; 3D ≈ 5 min × mb.
+7. **Control final**: `revisar.py` sobre el vídeo terminado, sin nada en ROJO. Guarda el resultado (`--json`) en `info.json`, campo `calidad`, y pon `"produccion": "v2"` en `info.json` y en `content/metricas.json` para comparar con los anteriores en la revisión del domingo.
+
+**Fallos vistos en los reels de diciembre (repásalos en cada revisión)**: texto que se sale de su caja («LUZ Y POTENCIA», «PLAN 40.000 €»), estrellas y sellos que pisan un título, Listo tapando la cifra o el sello, paneles vacíos esperando a que hable la voz, títulos que se ven a través de la tarjeta que entra, pies de página ilegibles, la misma gráfica 10 s seguidos.
+
+**Plugins, para sumar planos y no por usarlos**: 1–2 tarjetas de **video-shotcraft** por reel (su lógica de cámara, llevada a nuestra escena), **animation-studio** cuando el tema pida dibujo a mano, **vidIQ** para efectos de sonido y stock con personas, **ElevenLabs** para la voz, **BlitzReels** solo para ideas de gancho. Generar imagen o vídeo con IA (Creative Claw, vidIQ, CellCog), solo para un plano estrella, si hay créditos y con etiqueta de IA.
+
+**Créditos diarios de vidIQ (descubierto el 22-dic)**: `vidiq_daily_credits_claim` suma **20 créditos gratis cada día** (uno por día UTC; no se acumulan más de 20). Reclámalos al empezar CADA noche y gástalos en medir: IG reels (5) + TikTok (5) todas las noches y virales (5) lunes y jueves. Los créditos del plan (150 al mes) quedan de reserva y la regla de «15 para cada domingo» solo hace falta si un día no se pueden reclamar.
+
 ## REENFOQUE 30-nov · «El dinero detrás de lo que ves cada día» (decisión de Sergio)
 Sergio, 30-nov: «analiza lo que funciona y lo que no, y aplica reels del estilo a partir de ahora; la idea es crecer» → eligió **reenfocar** (no pivote total): misma marca y Listo, pero se deja de hacer «finanzas personales genéricas» y la cuenta pasa a explicar **el dinero detrás de lo que la gente ve, compra y comenta**. Esto MANDA sobre la rotación de pilares, el giro del 18-nov y la regla de variedad de looks cuando choquen (lo demás del PLAYBOOK sigue: 1 reel a las 19:00, aprobación de Sergio, Listo, sin cambios de luz, datos verificados, CNMV).
 - **Por qué (datos del 16 al 30-nov)**: 5.642 vistas en IG en 14 días, 16 visitas al perfil (0,3 %) y 0 seguidores nuevos: se ve un reel suelto y no hay motivo para seguir. Lo que sí tira son las cifras sobre algo cotidiano o de moda (GTA 5 o acciones 1.295 IG; «¿La tele de 2016 o 1.500 € hoy?» 488 IG con 33,6 % de skip; «Hacienda te devuelve 450 €… y te los cobra» 1.125 IG) y, en TikTok, las polémicas de inversión (700–1.800). En la búsqueda de outliers del 30-nov, cuentas diminutas de España revientan con este ángulo y animación sin cara: @negociosdesmontados (796 seguidores) 100 K con «¿Cuánto se lleva el dueño de la pista de pádel?»; @libertaddesdecero (271) 416 K con «Mi madre decía que GTA 6 era tirar el dinero» (ver `content/virales.md`).
@@ -22,7 +60,7 @@ Esto MANDA sobre todo lo que este PLAYBOOK diga de dos reels al día, de las 13:
 - **1 reel al día a las 19:00** (Madrid), en Instagram y TikTok. La tarea nocturna hace UN reel por noche; el aviso de publicación es un `send_later` a las 18:57. Duración 20–32 s. Voz premium siempre que se pueda (ElevenLabs rotando Carmen, Mateo, Juanjo y Lucía, o Javier si Creative Claw tiene ≥ 12 créditos); si no hay margen, voz local `v1`/`k_santa`.
 - Pilares: inversión unos 3–4 días por semana; nunca el mismo pilar dos días seguidos (salvo secuela de un ganador). La regla de "1 reel de inversión al día" y "los dos reels del día de pilares distintos" ya no aplica.
 - **Noticias: una pasada cada 3 días a las 08:47** (repasa los últimos 3 días de España, Europa y EE. UU.) y como mucho un carrusel por pasada.
-- **Eficiencia**: reutilizar plantillas, como mucho 2 rondas de fotogramas antes del render final, 2–5 búsquedas web, sin subagentes salvo que haga falta, virales (outlier search) solo lunes y jueves, TikTok en noches alternas, mensajes cortos.
+- **Eficiencia** (desde el 22-dic, solo en investigación y mensajes; en el vídeo manda «NIVEL DE PRODUCCIÓN»): 2–5 búsquedas web, sin subagentes salvo que haga falta, virales (outlier search) solo lunes y jueves, TikTok en noches alternas, mensajes cortos.
 
 ## Modo automático (decisión de Sergio, 16-nov)
 Funcionas en automático: decide tú temas, formatos (3D, 2D, animation-studio, planos de video-shotcraft, personas), voces, herramientas, música, hashtags, horarios de trabajo y gasto de créditos con criterio. **Lo único manual es la aprobación de cada vídeo y su texto**: Sergio responde "ok" (se publica en Instagram y TikTok) o pide cambios (los haces y se lo reenvías). No le hagas otras preguntas: si dudas, elige la opción más razonable y sigue. Lo que no puedes hacer tú (comprar créditos, crear cuentas, dar permisos) se lo comentas en una línea al enviarle los vídeos, sin bloquear el trabajo.
@@ -124,7 +162,7 @@ Cada noche, ANTES de elegir temas:
 - **Lleva etiqueta de IA** (Meta la exige en reels narrados con voz sintética realista): se publica con `vidiq_instagram_publish_reel` e `isAiGenerated: true`.
 
 ## 6. Revisar antes de enviar
-- `python3 render.py frames` y mira el contact sheet: nada cortado, texto legible, contenido entre y=250 e y=1450.
+- `python3 toolkit/revisar.py video.mp4 --hoja hoja.jpg` (nada en ROJO) y mira la hoja de contacto: nada cortado, texto legible, contenido entre y=250 e y=1450.
 - Recalcula cada cifra con Python. Formato español (1.500 €, 3,5 %).
 - Si hay rentabilidades: "hipotético / no garantizado". Nada de recomendar productos, brokers ni valores concretos; contenido educativo general.
 
@@ -228,7 +266,7 @@ Capturas en `content/referencias/estilos/` (míralas con Read antes de elegir). 
 
 ### Catálogo completo de looks (apunta el elegido en `content/registro.md`, columna "Look")
 Los R1–R7 de arriba más estos:
-1. **3D de bloques** (escena3d con personajes): como mucho 1 de cada 3 reels, nunca dos seguidos ni dos días seguidos en el mismo hueco.
+1. **3D de bloques** (escena3d con personajes): 2–3 por semana (22-dic), nunca dos días seguidos con el mismo decorado.
 2. **Tipografía cinética** (motion graphics planos, sin personajes): palabras enormes que golpean al ritmo de la voz sobre un fondo FIJO, cifras tipo odómetro, iconos planos, tarjetas de color, pantalla partida con tintes suaves y cortes con empuje lateral. HTML puro renderizado con `motor.mjs`. Plantilla: `reels/2026-11-18_2030_subida_de_sueldo/escena_kinetic_v2.html` (aprobada por Sergio el 17-nov). NO usar la v1 (`escena_kinetic.html`): la rechazó por los cambios de luz.
 3. **Interfaz / pantalla**: app del banco, WhatsApp, notificaciones que se apilan, Excel que se rellena solo, buscador, calculadora (plantilla: Bizum del 18-nov).
 4. **Dibujado a mano / libreta** (animation-studio): cuentas a mano, flechas, tachones, rotulador.
@@ -254,7 +292,7 @@ Reglas:
 - **Personas (1–2 veces por semana)**: con vídeo de stock real, no generado. `vidiq_find_broll` (1 crédito, vertical) para clips de gente (pagando, comprando, haciendo cuentas…). El workspace no puede descargarlos, así que se montan en vidIQ con `vidiq_compose` (1 crédito por cada 4 s): escenas = clips de stock + nuestras escenas animadas (renderizadas como MP4 y subidas al repo, URL raw) + voz (`voice.wav` convertida a MP3 y subida al repo) + música. Acredita al autor del clip en el caption ("Vídeo: Nombre / Pexels").
 - Si Sergio configura CellCog u otro plugin de vídeo con IA, se pueden usar personajes o avatares generados, siempre con etiqueta de IA y nunca imitando a personas reales.
 
-## Reels 3D (a Sergio le encantan, pero como un look más: máx. 1 de cada 3 reels, ver "Variedad de edición")
+## Reels 3D (a Sergio le encantan; desde el 22-dic, 2–3 por semana: ver «NIVEL DE PRODUCCIÓN»)
 Motor propio en `toolkit/escena3d/`: Three.js renderizado fotograma a fotograma en Chrome headless → movimiento 100 % fluido. Plantilla: `reels/2026-11-17_1330_ladron_inflacion/` (habitación low-poly, personaje de bloques con expresiones, día/noche con sol entrando por la ventana, objetos que salen volando, contador tipo "simulación", subtítulos palabra a palabra con recuadro de selección azul).
 1. Guion + voz Javier → `transcribe` → `toolkit/tiempos.py` (`estimar(frases, duración)`) → `timings.json` con tiempos por palabra.
 2. `escena.html`: define `window.DURACION`, `window.renderAt(t)` y `window.listo`; todo lo animado depende solo de `t` y de los tiempos de la voz.

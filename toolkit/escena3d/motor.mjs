@@ -2,6 +2,11 @@
 //
 //   node motor.mjs <escena.html> <salida.mp4> [--fps 30] [--w 1080] [--h 1920]
 //   node motor.mjs <escena.html> --stills 0.5,3,8.2 [--out carpeta]    -> PNG de esos instantes (revisión)
+//   Opciones (22-dic):
+//     --rango 4,9     solo ese tramo (s): para rehacer o probar un plano sin repetir el vídeo entero
+//     --escala 0.5    borrador a media resolución (mucho más rápido): el "animatic" antes del render final
+//     --mb 3          desenfoque de movimiento real: promedia 3 instantes por fotograma (obturador de 180º);
+//                     multiplica el tiempo por 3 -> úsalo en el render final si el tiempo lo permite
 //
 // La escena debe definir window.DURACION (s), window.listo (true cuando ha cargado) y window.renderAt(t).
 // Si junto a la escena hay timings.json, se inyecta como window.TIM antes de cargar.
@@ -16,6 +21,8 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const html = path.resolve(args[0]);
 const fps = +opt("--fps", 30), W = +opt("--w", 1080), H = +opt("--h", 1920);
 const stills = opt("--stills", null);
+const escala = +opt("--escala", 1), MB = Math.max(1, +opt("--mb", 1));
+const rango = opt("--rango", null)?.split(",").map(Number);
 const out = stills ? null : path.resolve(args[1]);
 const CHROME = process.env.CHROME || "/usr/bin/google-chrome";
 
@@ -27,7 +34,7 @@ const browser = await puppeteer.launch({
 const page = await browser.newPage();
 page.on("console", (m) => { if (m.type() === "error" || m.type() === "warn") console.log("[escena]", m.text()); });
 page.on("pageerror", (e) => console.log("[escena error]", e.message));
-await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
+await page.setViewport({ width: W, height: H, deviceScaleFactor: escala });
 const tim = path.join(path.dirname(html), "timings.json");
 if (fs.existsSync(tim)) await page.evaluateOnNewDocument(`window.TIM = ${fs.readFileSync(tim, "utf8")};`);
 await page.goto("file://" + html);
@@ -45,14 +52,18 @@ if (stills) {
   console.log("stills ->", dir);
 } else {
   const tmp = out.replace(/\.mp4$/, ".tmp.mp4");
-  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg",
-    "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", String(fps), tmp],
+  const mezcla = MB > 1 ? ["-vf", `tmix=frames=${MB},select='eq(mod(n\\,${MB})\\,${MB - 1})',setpts=N/${fps}/TB`] : [];
+  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps * MB), "-c:v", "mjpeg",
+    "-i", "-", ...mezcla, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", String(fps), tmp],
     { stdio: ["pipe", "inherit", "inherit"] });
-  const N = Math.round(dur * fps), t0 = Date.now();
+  const ini = rango ? rango[0] : 0, fin = rango ? Math.min(rango[1], dur) : dur;
+  const N = Math.round((fin - ini) * fps), t0 = Date.now();
   for (let f = 0; f < N; f++) {
-    await page.evaluate((t) => window.renderAt(t), f / fps);
-    const buf = await page.screenshot({ type: "jpeg", quality: 92, optimizeForSpeed: true });
-    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
+    for (let k = 0; k < MB; k++) {
+      await page.evaluate((t) => window.renderAt(t), ini + f / fps + (k / MB) * (0.5 / fps));
+      const buf = await page.screenshot({ type: "jpeg", quality: 92, optimizeForSpeed: true });
+      if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
+    }
     if (f % 90 === 0) console.log(`fotograma ${f}/${N}  (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   }
   ff.stdin.end();
