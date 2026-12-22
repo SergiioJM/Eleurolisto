@@ -15,7 +15,7 @@ skip mediano 36,8 % (n=11) frente a 55,8 %; con >= 3 cambios fuertes cada 10 s, 
 Devuelve código 1 si algo está en ROJO. Los umbrales son una ayuda: mira SIEMPRE la hoja.
 """
 import json, re, subprocess, sys
-import numpy as np, cv2
+import numpy as np
 
 W, H = 108, 192
 
