@@ -49,7 +49,7 @@
  ],
  "tiktok": "Mismo texto (sin «premio», «lotería», «sorteo» ni «décimo»; sin comercializadoras reales).",
  "portada": "portada/portada.jpg (kicker «LO QUE SE QUEDA HACIENDA #7», «Tu luz: 91 €» con la cifra en ámbar, «¿Cuánto es Hacienda?», etiquetas «Impuesto sobre impuesto» y «Hacienda: ¿?»); video_portada.mp4 la lleva en el fotograma 0",
- "estado": "APROBADO el 21-dic ~22:55 en el chat de la nocturna del 21-dic con «✅» (se toma CON portada, la versión enviada). Aviso de publicación trig_01P1ezPFBTD6KNLHFQTnRbJg (23-dic 18:57, Europe/Madrid).",
+ "estado": "PUBLICADO el 23-dic ~18:58 con portada (aprobado el 21-dic ~22:55, «✅»). IG https://www.instagram.com/reel/DhTN83ugf7p/ (etiqueta de IA) · TikTok https://www.tiktok.com/@eleurolisto/video/7722560303052999975",
  "vidiq": {
   "con_portada": {
    "uploadId": "ed6d5e31-bb13-499d-98dd-22adb349f529"
@@ -66,5 +66,10 @@
   "flow_id": "4bYRGg0G5x4qgzkvHcPw",
   "generation_id": "rfkpmeUg1FL0UY6M6nT2",
   "caracteres": 490
+ },
+ "publicacion": {
+  "post_vidiq": "9c5db153-76a2-49c0-b0ed-6fc840914768",
+  "ig": "https://www.instagram.com/reel/DhTN83ugf7p/",
+  "tt": "https://www.tiktok.com/@eleurolisto/video/7722560303052999975"
  }
 }

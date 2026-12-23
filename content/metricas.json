@@ -1543,6 +1543,46 @@
     "guard": 0,
     "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos) · ~2 h tras publicar"
    }
+  },
+  {
+   "id": "2026-12-23_1900_hacienda_factura_luz",
+   "fecha": "2026-12-23",
+   "hora": "19:00",
+   "tema": "Lo que se queda Hacienda #7: tu factura de la luz (91,09 € → 19,43 € a Hacienda; impuesto sobre impuesto; primavera 7,56 €)",
+   "pilar": "Dinero y ley / impuestos",
+   "look": "R9 cómic",
+   "voz": "ElevenLabs Carmen",
+   "dur": 32.5,
+   "duracion_exp": "normal",
+   "gancho": "Tu factura de la luz: 91 €. ¿Cuánto es Hacienda?",
+   "gancho_exp": "pregunta",
+   "serie": "Lo que se queda Hacienda",
+   "cta": "1o2",
+   "portada": true,
+   "carpeta": "reels/2026-12-23_1900_hacienda_factura_luz",
+   "ig": {
+    "code": "DhTN83ugf7p",
+    "mediaId": "18154356040489561",
+    "post_vidiq": "9c5db153-76a2-49c0-b0ed-6fc840914768",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 23-dic ~18:58 con vidiq_social_post_draft_create + publish, CON etiqueta de IA"
+   },
+   "tt": {
+    "id": "7722560303052999975",
+    "post_vidiq": "9c5db153-76a2-49c0-b0ed-6fc840914768",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 23-dic ~18:59 (isAiGenerated true)"
+   }
   }
  ],
  "posts": [
