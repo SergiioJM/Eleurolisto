@@ -3,6 +3,14 @@
 Investigación semanal con vidIQ (`vidiq_instagram_tiktok_outlier_search`, 5 créditos). Aquí se guardan los patrones, no se copian vídeos:
 cada recreación usa guion, cifras, diseño y voz propios de El Euro Listo.
 
+## 24-dic-2026 (jueves; España, 10 → 24-dic; 5 créditos)
+- **@noticias_explicadas** (IG, 89,7 K · 14,6× su mediana): «¿Por qué el próximo Gobierno hereda un agujero de 20.000 millones?» → 3D sencillo: monedas de euro que caen por un agujero rojo delante de un edificio; ritmo rápido, subtítulos dinámicos, música que rebota. **Edición**: una metáfora física en el segundo 0 y todo el vídeo cuelga de ella.
+- **@suenaencocoteo** (TT, 51,7 K · 40× · 412 seguidores): «si hace 10.000 € al mes, ¿cuánto le queda de verdad?» → es nuestro «¿Cuánto se lleva…?» con una cifra redonda.
+- **@tu_blog_fiscal** (TT, 1,5 M): «Peligro al ingresar dinero a tus hijos» sigue subiendo → refuerza Hacienda #8 (sáb 26).
+- **@stratexlab** (TT, 103 K · 7× · 732 seguidores): «Donuts valía 900 millones, lo malvendieron por 190» → historia de una marca con dos cifras en el fotograma 0.
+- **@mario_marzo** (IG, 691 K) y **@finanzasesp** (TT, 459 K · 39,6×): impuestos «infinitos» y tabla de premios netos → Hacienda sigue siendo el tema.
+- **Aplicado**: el taxi de Nochevieja (#6) usa la pregunta «¿cuánto le queda de verdad?» y una sola metáfora física (el taxi que se desmonta).
+
 ## 21-dic-2026 · búsqueda del lunes (concepto: finanzas en España — impuestos, Hacienda, luz, sueldo, Navidad, inversión; español, audiencia España, desde el 7-dic, ≥ 10 K vistas; 5 créditos)
 - **EL tema de la semana: «Hacienda: ingresar dinero en la cuenta de tu hijo es una donación que tributa»** (18-dic, a raíz de un «Hacienda confirma»): @tuexpertafiscal 1,6 M en TikTok (**1.373× su mediana**, 30,7 K seguidores), @tu_blog_fiscal «Peligro al ingresar dinero a tus hijos» 1,4 M (4,8×), @davidjimenezabogado 422 K en IG (3,7×). Todos cabeza parlante + titular de noticia en pantalla, 2 min. **Adaptación: «Lo que se queda Hacienda» #8 el sáb 26-dic** (antes de Reyes), con objeto cotidiano + cifra tuya en el fotograma 0 («LE DAS 100 € EN REYES · ¿HACIENDA?»), el matiz que no cuentan (impuesto de donaciones autonómico, plazo de 30 días hábiles, bonificaciones de casi el 100 % entre padres e hijos en muchas comunidades, qué pasa con los regalos de costumbre) — verificar con la DGT/AEAT y las normas autonómicas la noche del 24; sin alarmismo («tributa cada 30 días» engaña).
 - @noticias_explicadas 68 K en IG (11,6×): **motion graphics 3D con una metáfora visual** (monedas que caen a un agujero rojo delante de un edificio «GOBIERNO») para explicar un número grande (déficit de 20.000 M€), ritmo rápido, música + efectos. Mismo lenguaje que nuestras series animadas → confirma la fórmula «objeto + cifra + metáfora».

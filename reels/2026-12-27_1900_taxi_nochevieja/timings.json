@@ -1,0 +1,500 @@
+{
+ "total": 27.956,
+ "voz": "ElevenLabs · Juanjo (30jLfQdV8RTduXvosh02, eleven_v4)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.2,
+   "dur": 4.982,
+   "text": "Un taxi en Nochevieja: veintitrés euros. ¿El taxista se lleva veinte… o doce?",
+   "words": [
+    {
+     "w": "Un",
+     "start": 0.2,
+     "end": 0.304
+    },
+    {
+     "w": "taxi",
+     "start": 0.339,
+     "end": 0.617
+    },
+    {
+     "w": "en",
+     "start": 0.687,
+     "end": 0.739
+    },
+    {
+     "w": "Nochevieja:",
+     "start": 0.757,
+     "end": 1.557
+    },
+    {
+     "w": "veintitrés",
+     "start": 1.626,
+     "end": 2.113
+    },
+    {
+     "w": "euros.",
+     "start": 2.183,
+     "end": 2.644
+    },
+    {
+     "w": "¿El",
+     "start": 2.697,
+     "end": 2.767
+    },
+    {
+     "w": "taxista",
+     "start": 2.837,
+     "end": 3.254
+    },
+    {
+     "w": "se",
+     "start": 3.324,
+     "end": 3.393
+    },
+    {
+     "w": "lleva",
+     "start": 3.428,
+     "end": 3.671
+    },
+    {
+     "w": "veinte…",
+     "start": 3.88,
+     "end": 4.625
+    },
+    {
+     "w": "o",
+     "start": 4.695,
+     "end": 4.764
+    },
+    {
+     "w": "doce?",
+     "start": 4.869,
+     "end": 5.182
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 5.397,
+   "dur": 1.822,
+   "text": "Siete ya son solo por ser Nochevieja.",
+   "words": [
+    {
+     "w": "Siete",
+     "start": 5.397,
+     "end": 5.606
+    },
+    {
+     "w": "ya",
+     "start": 5.676,
+     "end": 5.745
+    },
+    {
+     "w": "son",
+     "start": 5.815,
+     "end": 5.954
+    },
+    {
+     "w": "solo",
+     "start": 6.024,
+     "end": 6.163
+    },
+    {
+     "w": "por",
+     "start": 6.232,
+     "end": 6.371
+    },
+    {
+     "w": "ser",
+     "start": 6.441,
+     "end": 6.51
+    },
+    {
+     "w": "Nochevieja.",
+     "start": 6.58,
+     "end": 7.219
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 7.275,
+   "dur": 5.168,
+   "text": "Ahora, desmonta el taxi: fuera el IVA, la gasolina, el coche, el seguro y los autónomos.",
+   "words": [
+    {
+     "w": "Ahora,",
+     "start": 7.275,
+     "end": 7.692
+    },
+    {
+     "w": "desmonta",
+     "start": 7.797,
+     "end": 8.145
+    },
+    {
+     "w": "el",
+     "start": 8.179,
+     "end": 8.249
+    },
+    {
+     "w": "taxi:",
+     "start": 8.353,
+     "end": 8.686
+    },
+    {
+     "w": "fuera",
+     "start": 8.721,
+     "end": 8.895
+    },
+    {
+     "w": "el",
+     "start": 8.965,
+     "end": 9.034
+    },
+    {
+     "w": "IVA,",
+     "start": 9.173,
+     "end": 9.451
+    },
+    {
+     "w": "la",
+     "start": 9.486,
+     "end": 9.521
+    },
+    {
+     "w": "gasolina,",
+     "start": 9.591,
+     "end": 10.217
+    },
+    {
+     "w": "el",
+     "start": 10.286,
+     "end": 10.356
+    },
+    {
+     "w": "coche,",
+     "start": 10.425,
+     "end": 10.912
+    },
+    {
+     "w": "el",
+     "start": 10.947,
+     "end": 10.982
+    },
+    {
+     "w": "seguro",
+     "start": 11.051,
+     "end": 11.469
+    },
+    {
+     "w": "y",
+     "start": 11.608,
+     "end": 11.643
+    },
+    {
+     "w": "los",
+     "start": 11.678,
+     "end": 11.817
+    },
+    {
+     "w": "autónomos.",
+     "start": 11.921,
+     "end": 12.443
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 12.601,
+   "dur": 1.935,
+   "text": "Le quedan doce. ¡Como las uvas!",
+   "words": [
+    {
+     "w": "Le",
+     "start": 12.601,
+     "end": 12.671
+    },
+    {
+     "w": "quedan",
+     "start": 12.741,
+     "end": 13.019
+    },
+    {
+     "w": "doce.",
+     "start": 13.158,
+     "end": 13.571
+    },
+    {
+     "w": "¡Como",
+     "start": 13.622,
+     "end": 13.831
+    },
+    {
+     "w": "las",
+     "start": 13.901,
+     "end": 14.04
+    },
+    {
+     "w": "uvas!",
+     "start": 14.109,
+     "end": 14.536
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 14.585,
+   "dur": 1.716,
+   "text": "¿Y una noche normal? Ni la mitad.",
+   "words": [
+    {
+     "w": "¿Y",
+     "start": 14.585,
+     "end": 14.654
+    },
+    {
+     "w": "una",
+     "start": 14.724,
+     "end": 14.793
+    },
+    {
+     "w": "noche",
+     "start": 14.863,
+     "end": 15.002
+    },
+    {
+     "w": "normal?",
+     "start": 15.072,
+     "end": 15.419
+    },
+    {
+     "w": "Ni",
+     "start": 15.627,
+     "end": 15.697
+    },
+    {
+     "w": "la",
+     "start": 15.766,
+     "end": 15.836
+    },
+    {
+     "w": "mitad.",
+     "start": 15.905,
+     "end": 16.301
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 16.366,
+   "dur": 4.911,
+   "text": "Y lo más caro del taxi no es el coche. Es la licencia: casi doscientos mil euros.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 16.366,
+     "end": 16.436
+    },
+    {
+     "w": "lo",
+     "start": 16.47,
+     "end": 16.505
+    },
+    {
+     "w": "más",
+     "start": 16.575,
+     "end": 16.714
+    },
+    {
+     "w": "caro",
+     "start": 16.783,
+     "end": 16.923
+    },
+    {
+     "w": "del",
+     "start": 16.957,
+     "end": 16.992
+    },
+    {
+     "w": "taxi",
+     "start": 17.062,
+     "end": 17.34
+    },
+    {
+     "w": "no",
+     "start": 17.549,
+     "end": 17.688
+    },
+    {
+     "w": "es",
+     "start": 17.757,
+     "end": 17.827
+    },
+    {
+     "w": "el",
+     "start": 17.896,
+     "end": 17.966
+    },
+    {
+     "w": "coche.",
+     "start": 18.036,
+     "end": 18.383
+    },
+    {
+     "w": "Es",
+     "start": 18.465,
+     "end": 18.604
+    },
+    {
+     "w": "la",
+     "start": 18.674,
+     "end": 18.743
+    },
+    {
+     "w": "licencia:",
+     "start": 18.813,
+     "end": 19.538
+    },
+    {
+     "w": "casi",
+     "start": 19.631,
+     "end": 19.816
+    },
+    {
+     "w": "doscientos",
+     "start": 19.955,
+     "end": 20.582
+    },
+    {
+     "w": "mil",
+     "start": 20.651,
+     "end": 20.79
+    },
+    {
+     "w": "euros.",
+     "start": 20.86,
+     "end": 21.277
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 21.389,
+   "dur": 2.955,
+   "text": "¿Tú eres de taxi o de app? Comenta uno o dos.",
+   "words": [
+    {
+     "w": "¿Tú",
+     "start": 21.389,
+     "end": 21.459
+    },
+    {
+     "w": "eres",
+     "start": 21.529,
+     "end": 21.737
+    },
+    {
+     "w": "de",
+     "start": 21.807,
+     "end": 21.876
+    },
+    {
+     "w": "taxi",
+     "start": 21.946,
+     "end": 22.294
+    },
+    {
+     "w": "o",
+     "start": 22.433,
+     "end": 22.502
+    },
+    {
+     "w": "de",
+     "start": 22.537,
+     "end": 22.572
+    },
+    {
+     "w": "app?",
+     "start": 22.642,
+     "end": 22.92
+    },
+    {
+     "w": "Comenta",
+     "start": 23.033,
+     "end": 23.381
+    },
+    {
+     "w": "uno",
+     "start": 23.52,
+     "end": 23.729
+    },
+    {
+     "w": "o",
+     "start": 23.868,
+     "end": 23.903
+    },
+    {
+     "w": "dos.",
+     "start": 23.937,
+     "end": 24.344
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "start": 24.411,
+   "dur": 2.852,
+   "text": "Y sígueme: el próximo, el conductor de la app.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 24.411,
+     "end": 24.481
+    },
+    {
+     "w": "sígueme:",
+     "start": 24.55,
+     "end": 25.107
+    },
+    {
+     "w": "el",
+     "start": 25.177,
+     "end": 25.246
+    },
+    {
+     "w": "próximo,",
+     "start": 25.281,
+     "end": 25.872
+    },
+    {
+     "w": "el",
+     "start": 25.942,
+     "end": 26.011
+    },
+    {
+     "w": "conductor",
+     "start": 26.081,
+     "end": 26.568
+    },
+    {
+     "w": "de",
+     "start": 26.603,
+     "end": 26.637
+    },
+    {
+     "w": "la",
+     "start": 26.707,
+     "end": 26.777
+    },
+    {
+     "w": "app.",
+     "start": 26.916,
+     "end": 27.263
+    }
+   ]
+  }
+ ]
+}
