@@ -7,8 +7,9 @@
 //           'lowpoly'    (R7 simulación low-poly: facetas planas, € y ojos de bloques, como persona() de lib3d)
 //   expr: 'normal' | 'feliz' | 'idea' | 'sorpresa' | 'preocupado' | 'habla' | 'guino'
 //   anim: 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma' (+ animT = s desde que empieza): mismas animaciones que en 2D
-//   acc: ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','gorroRoto','parche','bufandaRota','bolsillos','mosca','sobre'], modo: 'vacilon'|'rico'|'millonario'|'arruinado', accK: { gafas: 0..1 }
+//   acc: ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','gorroRoto','parche','bufandaRota','bolsillos','mosca','sobre','gorraTaxi'], modo: 'vacilon'|'rico'|'millonario'|'arruinado', accK: { gafas: 0..1 }
 //   sobre (26-dic): sobre crema con lacre rojo de corona; va en la mano derecha o donde digas: sobre: { pos:[x,y,z], rot:[x,y,z], k: tamaño, billete: 0..1 (asoma el billete) }
+//   gorraTaxi (27-dic): gorra de taxista genérica azul marino con banda de cuadros ámbar y visera; entra cayendo con accK: { gorraTaxi: 0..1 } y se ladea o se quita con gorra: { pos:[dx,dy,dz], rot:[x,y,z] }. Suelta en la escena: crearGorraTaxi()
 //   poseDe + poseK (0→1): funde los brazos desde otra pose, sin salto (26-dic). Poses nuevas: 'cuelga' | 'escudo' | 'empuja' | 'espalda' | 'abrazaPecho' | 'brazosAbiertos' | 'manosCadera'
 //   pose: 'reposo' | 'saludo' | 'senala' | 'senalaIzq' | 'pulgar' | 'celebra' | 'piensa' | 'abrazo' | 'brazosCruzados' | 'telefono' (mira el móvil con una gráfica)
 // Mide ~3,1 unidades (pies → punta). El brillo es estable: glow cambia despacio, nunca parpadea.
@@ -64,6 +65,23 @@ export function crearSobre({ cifra = "50" } = {}) {
   add(new THREE.CylinderGeometry(0.19, 0.205, 0.05, 28), rojo, [0, 0, 0], [Math.PI / 2, 0, 0], la); for (let i = 0; i < 9; i++) { const a = i * 0.7; add(new THREE.SphereGeometry(0.045, 10, 8), rojo, [Math.cos(a) * 0.19, Math.sin(a) * 0.19, 0], [0, 0, 0], la); }
   add(tri([[-0.1, -0.075], [0.1, -0.075], [0.12, 0.075], [0.052, 0.005], [0, 0.1], [-0.052, 0.005], [-0.12, 0.075]], 0.016), oro, [0, 0, 0.026], [0, 0, 0], la);
   g.userData.billete = (k) => { bil.position.y = 0.05 + 0.5 * k; };
+  return g;
+}
+
+// Gorra de taxista genérica (27-dic): plato azul marino con vivo ámbar, banda de cuadros, visera de charol y un botón dorado liso. Sin escudos ni letras. Origen en la base de la banda; visera hacia +z.
+export function crearGorraTaxi() {
+  const g = new THREE.Group(), std = (c, r = 0.75, m = 0, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...o });
+  const add = (geo, m, p = [0, 0, 0], r = [0, 0, 0], s = [1, 1, 1]) => { const o = new THREE.Mesh(geo, m); o.position.set(...p); o.rotation.set(...r); o.scale.set(...s); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
+  const marino = std(0x31418f, 0.8), oro = std(0xffb52e, 0.4, 0.15), charol = std(0x161b3d, 0.16);
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 64; const x = c.getContext("2d"); x.fillStyle = "#ffc547"; x.fillRect(0, 0, 1024, 64); x.fillStyle = "#1a2148"; for (let i = 0; i < 32; i++) for (let j = 0; j < 2; j++) if ((i + j) % 2) x.fillRect(i * 32, j * 32, 32, 32);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = THREE.RepeatWrapping; tx.anisotropy = 8;
+  add(new THREE.CylinderGeometry(0.7, 0.735, 0.17, 56, 1, true), std(0xffffff, 0.7, 0, { map: tx, side: THREE.DoubleSide }), [0, 0.085, 0]);
+  const perfil = [[0.69, 0.16], [0.8, 0.2], [0.93, 0.29], [0.955, 0.36], [0.9, 0.41], [0.7, 0.455], [0.35, 0.485], [0.001, 0.49]].map((q) => new THREE.Vector2(...q));
+  add(new THREE.LatheGeometry(new THREE.SplineCurve(perfil).getPoints(36), 64), marino, [0, 0, -0.03], [-0.1, 0, 0]); add(new THREE.TorusGeometry(0.95, 0.018, 10, 72), oro, [0, 0.352, 0.005], [Math.PI / 2 - 0.1, 0, 0]);
+  add(new THREE.SphereGeometry(0.05, 16, 12), marino, [0, 0.49, -0.08]); add(new THREE.SphereGeometry(0.062, 20, 14), oro, [0, 0.1, 0.735], [0, 0, 0], [1, 1, 0.5]);
+  { const N = 40, K = 10, pos = [], idx = []; for (let cara = 0; cara < 2; cara++) for (let j = 0; j <= K; j++) for (let i = 0; i <= N; i++) { const a = (i / N - 0.5) * 2.15, k = j / K, sal = 0.44 * Math.pow(Math.cos((a / 2.15) * Math.PI), 0.62), r = 0.72 + sal * k; pos.push(Math.sin(a) * r, 0.03 - 0.17 * k * k * (0.6 + 0.4 * Math.cos(a)) - 0.05 * Math.sin(a) ** 2 * k - cara * 0.03 * (1 - 0.5 * k), Math.cos(a) * r); }
+    const W = N + 1, B = W * (K + 1); for (let j = 0; j < K; j++) for (let i = 0; i < N; i++) { const a = j * W + i; idx.push(a, a + W, a + 1, a + 1, a + W, a + W + 1); const b = B + a; idx.push(b, b + 1, b + W, b + 1, b + W + 1, b + W); } for (let i = 0; i < N; i++) { const a = K * W + i, b = B + a; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    const q = new THREE.BufferGeometry(); q.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); q.setIndex(idx); q.computeVertexNormals(); charol.side = THREE.DoubleSide; add(q, charol); }
   return g;
 }
 
@@ -196,6 +214,7 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
   { const g = mk("mosca"); const cu = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), std(0x111111)); g.add(cu);
     for (const sx of [-1, 1]) { const ala = new THREE.Mesh(new THREE.CircleGeometry(0.06, 10), new THREE.MeshBasicMaterial({ color: 0xdcebff, transparent: true, opacity: 0.8, side: THREE.DoubleSide })); ala.position.set(sx * 0.05, 0.05, 0); ala.name = "ala"; g.add(ala); } }
   A.sobre = crearSobre(); A.sobre.visible = false; cuerpo.add(A.sobre); // sobre con lacre (26-dic)
+  A.gorraTaxi = crearGorraTaxi(); A.gorraTaxi.visible = false; cuerpo.add(A.gorraTaxi); // gorra de taxista (27-dic)
   // --- brazos (se regeneran cada fotograma) ---
   const POSES = {
     reposo: [[-1.1, 0.25, 0.2], [1.1, 0.25, 0.2]], saludo: [[-1.1, 0.25, 0.2], [1.45, 2.05, 0.3]],
@@ -225,6 +244,7 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
     for (const n in A) { A[n].visible = ACC.has(n); const k = accK[n] == null ? 1 : Math.max(0, Math.min(1, accK[n])); A[n].userData.k = k; }
     if (A.mosca.visible) { A.mosca.position.set(1.15 + Math.sin(t * 6.3) * 0.3, 2.35 + Math.sin(t * 9.7) * 0.18, 0.4); A.mosca.children.forEach((c) => { if (c.name === "ala") c.scale.y = 0.3 + 0.7 * Math.abs(Math.sin(t * 38)); }); }
     for (const n of ["gafas", "chistera", "corona", "gorroRoto"]) if (A[n].visible) A[n].position.y = (n === "gafas" ? 0 : n === "chistera" ? 1.97 : n === "corona" ? 1.9 : 1.62) + (1 - A[n].userData.k) * 0.8;
+    if (A.gorraTaxi.visible) { const o = opts.gorra || {}, d = o.pos || [0, 0, 0], q = o.rot || [0, 0, 0]; A.gorraTaxi.position.set(d[0], 1.7 + (1 - A.gorraTaxi.userData.k) * 0.8 + d[1], -0.05 + d[2]); A.gorraTaxi.rotation.set(-0.13 + q[0], q[1], -0.09 + q[2]); }
     const gl = glow == null ? (expr === "idea" ? 1.35 : expr === "preocupado" ? 0.6 : 1) : glow;
     // animación: px de Listo 2D → unidades 3D (≈ 3,1 u / 320 px); squash con el pivote en los pies
     const KP = 3.1 / 320;

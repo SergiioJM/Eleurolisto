@@ -56,7 +56,70 @@ def thud(dur=0.3):
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 12) * 0.9
 
 
-SOUNDS = {"whoosh": whoosh, "pop": pop, "ding": ding, "tick": tick, "thud": thud}
+def campana(dur=2.6, f=392.0):
+    """Campanada de campanario (parciales de campana: bordón, prima, tercera menor, quinta, octava). Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; s = np.zeros(n)
+    for r, a, d in ((0.5, 0.55, 0.9), (1.0, 1.0, 1.5), (1.19, 0.65, 2.1), (1.5, 0.35, 2.6), (2.0, 0.75, 2.4), (2.52, 0.3, 4.0), (3.01, 0.22, 5.0), (4.17, 0.16, 7.5), (5.43, 0.1, 10.0)):
+        s += a * np.sin(2 * np.pi * f * r * t + r) * np.exp(-t * d)
+    g = _rng.standard_normal(n); s += (g - _lp(g, 2500)) * np.exp(-t * 70) * 0.35
+    s[: int(0.002 * SR)] *= np.linspace(0, 1, int(0.002 * SR))
+    return s / np.max(np.abs(s)) * 0.8
+
+
+def moneda(dur=0.4, f=4200.0):
+    """Moneda que cae: parciales inarmónicos agudos y secos."""
+    n = int(dur * SR); t = np.arange(n) / SR
+    s = sum(a * np.sin(2 * np.pi * f * r * t + r * 2) * np.exp(-t * d) for r, a, d in ((1.0, 1.0, 15), (1.47, 0.7, 19), (2.09, 0.5, 26), (2.56, 0.3, 34), (0.53, 0.25, 24)))
+    s[:40] *= np.linspace(0, 1, 40)
+    return s / np.max(np.abs(s)) * 0.6
+
+
+def claxon(dur=0.42):
+    """Claxon de coche genérico, dos notas (tercera menor), con ataque de aire."""
+    n = int(dur * SR); t = np.arange(n) / SR; s = np.zeros(n)
+    for f in (415.3, 493.9):
+        x = np.sign(np.sin(2 * np.pi * f * t)) * 0.6 + (2 * ((f * t) % 1) - 1) * 0.5; s += _lp(x, 2600)
+    e = np.minimum(1, t / 0.012) * np.minimum(1, (dur - t) / 0.05)
+    return s / np.max(np.abs(s)) * e * 0.6
+
+
+def frenazo(dur=0.6):
+    """Neumáticos que chirrían: dos tonos ásperos que bajan, sobre ruido."""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur
+    f = 1500 - 420 * k + 26 * np.sin(2 * np.pi * 31 * t); ph = 2 * np.pi * np.cumsum(f) / SR
+    g = _rng.standard_normal(n); g = _lp(g - _lp(g, 900), 3800)
+    s = np.sin(ph) * 0.5 + np.sin(ph * 1.52) * 0.3 + np.sin(ph * 2.03) * 0.16; s = np.tanh(s * (1 + 0.8 * g) * 1.6) * 0.6 + g * 0.5
+    e = np.minimum(1, t / 0.03) * (1 - k) ** 0.7
+    return s * e / 1.4
+
+
+def matasuegras(dur=0.5):
+    """Matasuegras: lengüeta zumbona que sube, tiembla y se apaga."""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur
+    f = 330 + 190 * np.minimum(1, k * 5) + 14 * np.sin(2 * np.pi * 27 * t) - 160 * np.maximum(0, k - 0.72) / 0.28
+    ph = np.cumsum(f) / SR; s = np.where((ph % 1) < 0.22, 1.0, -0.35); s = s - _lp(s, 380); s = _lp(s, 3600)
+    e = np.minimum(1, t / 0.02) * np.minimum(1, (dur - t) / 0.07)
+    return s / np.max(np.abs(s)) * e * 0.55
+
+
+def muelle(dur=0.55, f0=150.0):
+    """Suspensión que rebota: «boing» con vibrato que se amortigua."""
+    n = int(dur * SR); t = np.arange(n) / SR
+    f = f0 * (1 + 0.9 * np.exp(-t * 9)) * (1 + 0.16 * np.sin(2 * np.pi * 15 * t) * np.exp(-t * 4)); ph = 2 * np.pi * np.cumsum(f) / SR
+    return (np.sin(ph) + 0.45 * np.sin(2 * ph) + 0.2 * np.sin(3.01 * ph)) * np.exp(-t * 7) * 0.5
+
+
+def motor(dur=0.9, f0=62.0, f1=96.0):
+    """Motor pequeño que acelera (f0 → f1), redondo y sin marca."""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur; f = f0 + (f1 - f0) * k; ph = np.cumsum(f) / SR
+    s = (2 * (ph % 1) - 1) * 0.6 + np.sin(2 * np.pi * ph * 0.5) * 0.6; s = _lp(s, 520) + 0.12 * _lp(_rng.standard_normal(n), 900)
+    e = np.minimum(1, t / 0.08) * np.minimum(1, (dur - t) / 0.12)
+    return s / np.max(np.abs(s)) * e * 0.6
+
+
+SOUNDS = {"whoosh": whoosh, "pop": pop, "ding": ding, "tick": tick, "thud": thud,
+          # 27-dic (el taxi de Nochevieja), todos originales:
+          "campana": campana, "moneda": moneda, "claxon": claxon, "frenazo": frenazo, "matasuegras": matasuegras, "muelle": muelle, "motor": motor}
 
 # ---- Biblioteca de efectos reales (plugin video-shotcraft, Mixkit SFX Free License: uso comercial sin atribución) ----
 # Se usan desde la carpeta del plugin, nunca se copian a este repo (es público y la licencia no permite redistribuirlos).

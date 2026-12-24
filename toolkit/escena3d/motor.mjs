@@ -37,6 +37,7 @@ page.on("pageerror", (e) => console.log("[escena error]", e.message));
 await page.setViewport({ width: W, height: H, deviceScaleFactor: escala });
 const tim = path.join(path.dirname(html), "timings.json");
 if (fs.existsSync(tim)) await page.evaluateOnNewDocument(`window.TIM = ${fs.readFileSync(tim, "utf8")};`);
+await page.evaluateOnNewDocument(`window.MB = ${stills ? 1 : MB};`); // la escena puede ahorrar antialias y toques si va a promediar N submuestras (cine_noche.js)
 await page.goto("file://" + html);
 await page.waitForFunction("window.listo === true", { timeout: 60000 });
 await page.evaluate("document.fonts.ready");

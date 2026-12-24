@@ -2,7 +2,8 @@
 
 Uso: python3 music.py SALIDA.wav DURACION_S [bpm] [estilo]
 estilo: 'upbeat' (por defecto), 'chill', 'chip' (chiptune de 8 bits, para el look pixel art R6) o
-'juguete' (26-dic: pizzicato, marimba, piano de juguete y caja china; travieso y de puntillas, para 3D de maqueta)
+'juguete' (26-dic: pizzicato, marimba, piano de juguete y caja china; travieso y de puntillas, para 3D de maqueta) o
+'nochevieja' (27-dic: swing de fiesta con contrabajo que camina, metales con sordina, escobillas, cascabeles y campanitas)
 """
 import sys
 import numpy as np
@@ -210,7 +211,70 @@ def render_juguete(duration, bpm=108, seed=1):
     return np.stack([out, np.concatenate([np.zeros(d), (mar + toy + per)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
 
 
+def render_nochevieja(duration, bpm=132, seed=1):
+    """Swing de fin de año: contrabajo que camina, metales con sordina a contratiempo, escobillas, cascabeles y campanitas. Original, en mayor."""
+    from scipy.signal import lfilter
+    rng = np.random.default_rng(seed)
+    beat, n = 60 / bpm, int(duration * SR)
+    sw = beat * 0.64  # corchea atresillada
+    bajo, met, cam, per = np.zeros(n), np.zeros(n), np.zeros(n), np.zeros(n)
+    tr = [0, 2, -3, 3, -5][seed % 5]
+    # I6  VI7  ii7  V7  ·  I6  I7  IV6  iv6 (cadencia de big band)
+    prog = [([60, 64, 67, 69], 48, [0, 4, 7, 9]), ([61, 64, 67, 69], 45, [0, 4, 7, 10]), ([60, 62, 65, 69], 50, [0, 3, 7, 5]), ([59, 62, 65, 67], 43, [0, 4, 7, 5]),
+            ([60, 64, 67, 69], 48, [0, 7, 9, 7]), ([58, 60, 64, 67], 48, [0, 4, 7, 10]), ([57, 60, 62, 65], 41, [0, 4, 7, 9]), ([56, 60, 62, 65], 41, [0, 3, 7, 9])]
+    mel = [[(0, 2), (1.64, 3), (2, 2)], [(0.64, 1), (1, 2), (2.64, 0)], [(0, 1), (1, 3), (1.64, 2), (3, 1)], [(0.64, 2), (2, 1)],
+           [(0, 3), (1.64, 2), (2, 3), (3.64, 2)], [(1, 1), (2.64, 2)], [(0, 3), (1, 2), (2, 1), (3, 0)], [(0.64, 1), (2, 2)]]
+
+    def pon(pista, t0, x, g):
+        i = int(t0 * SR)
+        if 0 <= i < n:
+            m = min(len(x), n - i); pista[i:i + m] += x[:m] * g
+
+    def cuerda(f, dur):
+        L = int(dur * SR); t = np.arange(L) / SR
+        s = np.sin(2 * np.pi * f * t) + 0.55 * np.sin(4 * np.pi * f * t) * np.exp(-t * 7) + 0.22 * np.sin(6 * np.pi * f * t) * np.exp(-t * 12)
+        r = rng.standard_normal(L); s += lp(r, 1400) * np.exp(-t * 90) * 0.7
+        return s * np.exp(-t * 3.6) * np.minimum(1, t / 0.004) * np.minimum(1, (dur - t) / 0.03)
+
+    def metal(f, dur):
+        L = int(dur * SR); t = np.arange(L) / SR; v = f * (1 + 0.004 * np.sin(2 * np.pi * 5.6 * t) * np.minimum(1, t * 6) - 0.03 * np.exp(-t * 60))
+        ph = np.cumsum(v) / SR; s = 2 * (ph % 1) - 1; e = np.minimum(1, t / 0.014) * np.exp(-t * 5.5) * np.minimum(1, (dur - t) / 0.03)
+        s = lp(s, 2100) - lp(s, 520) * 0.55  # sordina: sin graves y con la boca medio tapada
+        return s * e
+
+    def lamina(f, dur):
+        t = np.arange(int(dur * SR)) / SR
+        return (np.sin(2 * np.pi * f * t) + 0.32 * np.sin(2 * np.pi * 2.76 * f * t) * np.exp(-t * 14) + 0.14 * np.sin(2 * np.pi * 5.4 * f * t) * np.exp(-t * 30)) * np.exp(-t * 5.5)
+
+    for b in range(int(np.ceil(duration / (4 * beat))) + 1):
+        t0, (ac, ra, paso) = b * 4 * beat, prog[b % 8]
+        for k in range(4):  # contrabajo que camina
+            q = ra + paso[k]; q -= 12 if q > 55 else 0
+            pon(bajo, t0 + k * beat, cuerda(midi(q + tr), beat * 0.98), 0.55)
+        golpes = [[0.64, 2.64], [1, 2.64], [0.64, 1.64, 3], [1.64, 3.64]][(b + seed) % 4]
+        for g in golpes:
+            for j, q in enumerate(ac):
+                pon(met, t0 + (int(g) + (sw / beat if g % 1 else 0)) * beat, metal(midi(q + tr), 0.24 if g % 1 else 0.34), 0.15 + 0.02 * j)
+        if b % 8 not in (3,) or b == 0:
+            for g, i in mel[b % 8]:
+                pon(cam, t0 + (int(g) + (sw / beat if g % 1 else 0)) * beat, lamina(midi(ac[i] + 24 + tr), 0.9), 0.17)
+        for k in range(4):  # escobillas (cha · cha-ca), cascabeles y bombo suave
+            for d, v in ((0, 0.16 if k % 2 else 0.09), (sw, 0.07 if k % 2 else 0.0)):
+                r = rng.standard_normal(int(0.16 * SR)); tt = np.arange(len(r)) / SR; pon(per, t0 + k * beat + d, (r - lp(r, 3200)) * np.exp(-tt * 26) * np.minimum(1, tt / 0.012), v)
+            for d in (0, sw):
+                r = rng.standard_normal(int(0.07 * SR)); tt = np.arange(len(r)) / SR; c = sum(np.sin(2 * np.pi * f * tt + f) for f in (5200, 6830, 8120)) / 3; pon(per, t0 + k * beat + d, (0.5 * c + 0.35 * (r - lp(r, 7000))) * np.exp(-tt * 60), 0.10 if d == 0 else 0.06)
+            if k in (0, 2):
+                tk = np.arange(int(0.2 * SR)) / SR; pon(per, t0 + k * beat, np.sin(2 * np.pi * np.cumsum(46 + 50 * np.exp(-tk * 38)) / SR) * np.exp(-tk * 15), 0.42)
+    out = bajo * 0.9 + met + cam + per
+    fi, fo = int(0.02 * SR), int(0.8 * SR); out[:fi] *= np.linspace(0, 1, fi); out[-fo:] *= np.linspace(1, 0, fo)
+    out = np.tanh(out * 1.1); out /= np.max(np.abs(out)) + 1e-9
+    d = int(0.012 * SR)
+    return np.stack([out, np.concatenate([np.zeros(d), (met + cam + per)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
+
+
 def render(duration, bpm=100, style="upbeat", seed=1):
+    if style == "nochevieja":
+        return render_nochevieja(duration, bpm, seed)
     if style == "juguete":
         return render_juguete(duration, bpm, seed)
     if style == "chip":
