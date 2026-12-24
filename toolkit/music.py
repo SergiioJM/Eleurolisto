@@ -1,7 +1,8 @@
 """Música de fondo original sintetizada (instrumental, sin derechos de terceros).
 
 Uso: python3 music.py SALIDA.wav DURACION_S [bpm] [estilo]
-estilo: 'upbeat' (por defecto), 'chill' o 'chip' (chiptune de 8 bits, para el look pixel art R6)
+estilo: 'upbeat' (por defecto), 'chill', 'chip' (chiptune de 8 bits, para el look pixel art R6) o
+'juguete' (26-dic: pizzicato, marimba, piano de juguete y caja china; travieso y de puntillas, para 3D de maqueta)
 """
 import sys
 import numpy as np
@@ -145,7 +146,73 @@ def render_chip(duration, bpm=128, seed=1):
     return np.stack([out, right], axis=1) * 0.8
 
 
+def render_juguete(duration, bpm=108, seed=1):
+    """Pizzicato travieso con marimba, piano de juguete, caja china y chasquidos. Original, en menor, con algo de swing."""
+    from scipy.signal import lfilter
+    rng = np.random.default_rng(seed)
+    beat, n = 60 / bpm, int(duration * SR)
+    sw = 0.08 * beat  # la corchea a contratiempo llega un pelín tarde
+    pizz, mar, toy, per = np.zeros(n), np.zeros(n), np.zeros(n), np.zeros(n)
+    tr = [0, 2, -3, -5, 4][seed % 5]
+    # i  VI  iv  V (menor armónica) y su variante; seed elige
+    acordes = [([[57, 60, 64], [53, 57, 60], [50, 53, 57], [52, 56, 59]], [45, 41, 38, 40]),
+               ([[57, 60, 64], [55, 59, 62], [53, 57, 60], [52, 56, 59]], [45, 43, 41, 40])][seed % 2]
+    prog, bajos = acordes
+    mel = [[0, 2, 1, 2, 0, None, 1, None], [2, 1, 0, 1, 2, None, None, 0], [0, 1, 2, None, 1, 0, None, 2], [2, None, 1, None, 0, 1, 2, None]]
+
+    def cuerda(f, dur, brillo=0.5):
+        L, N = int(dur * SR), max(2, int(round(SR / f - 0.5)))
+        x = np.zeros(L)
+        x[:N] = lp(rng.uniform(-1, 1, N), 900 + 5200 * brillo)
+        a = np.zeros(N + 2); a[0] = 1; a[N] = a[N + 1] = -0.4965
+        y = lfilter([1.0], a, x)
+        return y / (np.max(np.abs(y)) + 1e-9) * np.exp(-np.arange(L) / SR * 7)
+
+    def lamina(f, dur, k=9):
+        t = np.arange(int(dur * SR)) / SR
+        return (np.sin(2 * np.pi * f * t) + 0.28 * np.sin(2 * np.pi * 3.93 * f * t) * np.exp(-t * 22) + 0.1 * np.sin(2 * np.pi * 9.2 * f * t) * np.exp(-t * 45)) * np.exp(-t * k)
+
+    def pon(pista, t0, x, g):
+        i = int(t0 * SR)
+        if i < n:
+            m = min(len(x), n - i)
+            pista[i:i + m] += x[:m] * g
+
+    for b in range(int(np.ceil(duration / (4 * beat))) + 1):
+        t0, ac, ba = b * 4 * beat, [x + tr for x in prog[b % 4]], bajos[b % 4] + tr
+        for k in range(8):
+            t = t0 + k * beat / 2 + (sw if k % 2 else 0)
+            if k in (0, 3, 4, 6):
+                pon(pizz, t, cuerda(midi(ba + (7 if k == 3 else 12 if k == 6 else 0)), 0.5, 0.25), 0.62)
+            elif k in (2, 5):
+                for q in ac:
+                    pon(pizz, t, cuerda(midi(q), 0.3, 0.6), 0.2)
+            m = mel[(b + seed) % 4][k]
+            if m is not None and b >= 1:
+                pon(mar, t, lamina(midi(ac[m] + 12), 0.5), 0.34)
+                if b % 4 == 3 or b % 2 == 0 and k % 4 == 0:
+                    pon(toy, t, lamina(midi(ac[m] + 24), 0.7, 5), 0.13)
+            ru = rng.standard_normal(int(0.045 * SR)); tt = np.arange(len(ru)) / SR
+            pon(per, t, (ru - lp(ru, 5000)) * np.exp(-tt * 95), 0.05 + 0.05 * (k % 2))
+            if k in (2, 6):  # chasquido
+                pon(per, t, (ru - lp(ru, 1600)) * np.exp(-tt * 70), 0.2)
+            if k in (0, 4):
+                tk = np.arange(int(0.16 * SR)) / SR
+                pon(per, t, np.sin(2 * np.pi * np.cumsum(48 + 60 * np.exp(-tk * 40)) / SR) * np.exp(-tk * 20), 0.5)
+            if k in (3, 7) and b % 2:  # caja china
+                tw = np.arange(int(0.07 * SR)) / SR
+                pon(per, t, np.sin(2 * np.pi * (980 if k == 3 else 760) * tw) * np.exp(-tw * 60), 0.2)
+    out = pizz + mar + toy + per
+    fi, fo = int(0.02 * SR), int(0.8 * SR)
+    out[:fi] *= np.linspace(0, 1, fi); out[-fo:] *= np.linspace(1, 0, fo)
+    out = np.tanh(out * 1.1); out /= np.max(np.abs(out)) + 1e-9
+    d = int(0.011 * SR)
+    return np.stack([out, np.concatenate([np.zeros(d), (mar + toy + per)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
+
+
 def render(duration, bpm=100, style="upbeat", seed=1):
+    if style == "juguete":
+        return render_juguete(duration, bpm, seed)
     if style == "chip":
         return render_chip(duration, bpm, seed)
     rng = np.random.default_rng(seed)

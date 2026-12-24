@@ -7,7 +7,9 @@
 //           'lowpoly'    (R7 simulación low-poly: facetas planas, € y ojos de bloques, como persona() de lib3d)
 //   expr: 'normal' | 'feliz' | 'idea' | 'sorpresa' | 'preocupado' | 'habla' | 'guino'
 //   anim: 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma' (+ animT = s desde que empieza): mismas animaciones que en 2D
-//   acc: ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','gorroRoto','parche','bufandaRota','bolsillos','mosca'], modo: 'vacilon'|'rico'|'millonario'|'arruinado', accK: { gafas: 0..1 }
+//   acc: ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','gorroRoto','parche','bufandaRota','bolsillos','mosca','sobre'], modo: 'vacilon'|'rico'|'millonario'|'arruinado', accK: { gafas: 0..1 }
+//   sobre (26-dic): sobre crema con lacre rojo de corona; va en la mano derecha o donde digas: sobre: { pos:[x,y,z], rot:[x,y,z], k: tamaño, billete: 0..1 (asoma el billete) }
+//   poseDe + poseK (0→1): funde los brazos desde otra pose, sin salto (26-dic). Poses nuevas: 'cuelga' | 'escudo' | 'empuja' | 'espalda' | 'abrazaPecho' | 'brazosAbiertos' | 'manosCadera'
 //   pose: 'reposo' | 'saludo' | 'senala' | 'senalaIzq' | 'pulgar' | 'celebra' | 'piensa' | 'abrazo' | 'brazosCruzados' | 'telefono' (mira el móvil con una gráfica)
 // Mide ~3,1 unidades (pies → punta). El brillo es estable: glow cambia despacio, nunca parpadea.
 // Para un look NUEVO: añade aquí (o en listo2d.js) un estilo que siga la estética de ese look sin cambiar la identidad.
@@ -43,6 +45,28 @@ export function animListo(nombre, u) {
   return { trans: T, pose, expr };
 }
 
+// Sobre de aguinaldo genérico: papel crema, solapa, lacre rojo con corona y un billete genérico («50») que asoma. Frente en +z; ancho 1,3 × alto 0,86.
+export function crearSobre({ cifra = "50" } = {}) {
+  const g = new THREE.Group(), std = (c, r = 0.75, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+  const add = (geo, m, p = [0, 0, 0], r = [0, 0, 0], padre = g) => { const o = new THREE.Mesh(geo, m); o.position.set(...p); o.rotation.set(...r); o.castShadow = o.receiveShadow = true; padre.add(o); return o; };
+  const crema = std(0xffedc9), crema2 = std(0xf3d9a4), rojo = std(0xd92c2c, 0.35), oro = std(0xffcf4d, 0.35, 0.35);
+  const tri = (pts, d) => new THREE.ExtrudeGeometry(new THREE.Shape(pts.map((q) => new THREE.Vector2(...q))), { depth: d, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.008, bevelSegments: 2 });
+  add(new THREE.BoxGeometry(1.3, 0.86, 0.05), crema);
+  const c = document.createElement("canvas"); c.width = 512; c.height = 256; const x = c.getContext("2d");
+  x.fillStyle = "#e07b1f"; x.fillRect(0, 0, 512, 256); x.fillStyle = "#ffe2ba"; x.fillRect(20, 20, 472, 216); x.fillStyle = "#e07b1f"; x.beginPath(); x.arc(256, 128, 84, 0, 7); x.fill();
+  x.font = "800 92px Inter, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fff8ec"; x.fillText(cifra, 256, 134); x.fillStyle = "#e07b1f"; x.font = "800 64px Inter, sans-serif"; x.fillText("€", 80, 72); x.fillText("€", 432, 190);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+  const bil = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.6, 0.012), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.75 })); bil.castShadow = true; bil.position.set(0, 0.05, -0.033); g.add(bil);
+  add(new THREE.BoxGeometry(1.3, 0.86, 0.012), crema2, [0, 0, -0.052]);
+  add(tri([[-0.64, -0.42], [0.64, -0.42], [0, 0.12]], 0.012), std(0xfff4dc), [0, 0, 0.028]);
+  add(tri([[-0.64, 0.42], [0.64, 0.42], [0, -0.13]], 0.014), std(0xffe6b8), [0, 0, 0.042]);
+  const la = new THREE.Group(); la.position.set(0, -0.09, 0.075); g.add(la);
+  add(new THREE.CylinderGeometry(0.19, 0.205, 0.05, 28), rojo, [0, 0, 0], [Math.PI / 2, 0, 0], la); for (let i = 0; i < 9; i++) { const a = i * 0.7; add(new THREE.SphereGeometry(0.045, 10, 8), rojo, [Math.cos(a) * 0.19, Math.sin(a) * 0.19, 0], [0, 0, 0], la); }
+  add(tri([[-0.1, -0.075], [0.1, -0.075], [0.12, 0.075], [0.052, 0.005], [0, 0.1], [-0.052, 0.005], [-0.12, 0.075]], 0.016), oro, [0, 0, 0.026], [0, 0, 0], la);
+  g.userData.billete = (k) => { bil.position.y = 0.05 + 0.5 * k; };
+  return g;
+}
+
 export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
   const LP = estilo === "lowpoly", CL = estilo === "plastilina";
   const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: CL ? 0.95 : 0.5, metalness: 0, flatShading: LP, ...o });
@@ -64,7 +88,8 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
   // --- cuerpo de bombilla (torno) ---
   const perfil = [[0.36, 0], [0.37, 0.12], [0.5, 0.32], [0.78, 0.62], [0.95, 0.98], [0.98, 1.3], [0.9, 1.6], [0.68, 1.84], [0.36, 1.97], [0.001, 2.0]]
     .map(([r, y]) => new THREE.Vector2(r, y));
-  const geoV = new THREE.LatheGeometry(perfil, LP ? 8 : CL ? 40 : 48);
+  // toon (26-dic): mismo perfil pasado por una curva, para que el cristal no enseñe facetas en primer plano
+  const geoV = new THREE.LatheGeometry(LP || CL ? perfil : new THREE.SplineCurve(perfil).getPoints(48), LP ? 8 : CL ? 40 : 64);
   if (CL) { // pequeñas irregularidades "hechas a mano"
     const p = geoV.attributes.position;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + 0.012 * Math.sin(x * 9 + y * 7) * Math.cos(z * 8 - y * 5); p.setXYZ(i, x * n, y, z * n); }
@@ -127,7 +152,7 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
   // --- piernas y zapatillas ---
   for (const sx of [-1, 1]) {
     const p = new THREE.Mesh(LP ? new THREE.BoxGeometry(0.09, 0.5, 0.09) : new THREE.CylinderGeometry(CL ? 0.06 : 0.045, CL ? 0.06 : 0.045, 0.5, 8), M.alambre); p.position.set(sx * 0.16, -0.75, 0); cuerpo.add(p);
-    const z = LP ? new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.16, 0.42), M.zapa) : new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.22, 4, 12), M.zapa);
+    const z = LP ? new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.16, 0.42), M.zapa) : new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.22, 10, 28), M.zapa);
     if (!LP) z.rotation.x = Math.PI / 2; z.position.set(sx * 0.18, -1.0, 0.08); cuerpo.add(z);
     const s = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.04, 0.44), M.suela); s.position.set(sx * 0.18, -1.1, 0.08); cuerpo.add(s);
   }
@@ -170,12 +195,16 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
   { const g = mk("bolsillos"); for (const sx of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.24, 0.04), std(0xf8fafc)); b.position.set(sx * 0.42, -0.28, 0.12); b.rotation.z = sx * 0.4; g.add(b); } }
   { const g = mk("mosca"); const cu = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), std(0x111111)); g.add(cu);
     for (const sx of [-1, 1]) { const ala = new THREE.Mesh(new THREE.CircleGeometry(0.06, 10), new THREE.MeshBasicMaterial({ color: 0xdcebff, transparent: true, opacity: 0.8, side: THREE.DoubleSide })); ala.position.set(sx * 0.05, 0.05, 0); ala.name = "ala"; g.add(ala); } }
+  A.sobre = crearSobre(); A.sobre.visible = false; cuerpo.add(A.sobre); // sobre con lacre (26-dic)
   // --- brazos (se regeneran cada fotograma) ---
   const POSES = {
     reposo: [[-1.1, 0.25, 0.2], [1.1, 0.25, 0.2]], saludo: [[-1.1, 0.25, 0.2], [1.45, 2.05, 0.3]],
     senala: [[-1.1, 0.25, 0.2], [2.0, 1.15, 0.5]], senalaIzq: [[-2.0, 1.15, 0.5], [1.1, 0.25, 0.2]],
     pulgar: [[-1.1, 0.25, 0.2], [1.3, 0.9, 0.6]], celebra: [[-1.5, 2.2, 0.2], [1.5, 2.2, 0.2]], piensa: [[-1.1, 0.25, 0.2], [0.35, 1.05, 1.0]],
     abrazo: [[-2.0, 1.05, 0.35], [2.0, 1.05, 0.35]], brazosCruzados: [[0.5, 0.45, 1.2], [-0.5, 0.52, 1.25]], telefono: [[-1.1, 0.25, 0.2], [0.95, 1.12, 1.15]],
+    // 26-dic: colgado de las dos manos, aguantando algo encima, empujando, manos a la espalda y abrazando algo contra el pecho
+    cuelga: [[-0.42, 2.75, 0.25], [0.42, 2.75, 0.25]], escudo: [[-0.95, 2.35, 0.45], [0.95, 2.35, 0.45]], empuja: [[-0.62, 1.05, 1.75], [0.62, 1.05, 1.75]], espalda: [[-0.42, 0.55, -1.15], [0.42, 0.55, -1.15]], abrazaPecho: [[-0.52, 0.42, 1.2], [0.52, 0.42, 1.2]],
+    brazosAbiertos: [[-1.75, 1.45, 0.55], [1.75, 1.45, 0.55]], manosCadera: [[-0.6, 0.3, 0.42], [0.6, 0.3, 0.42]],
   };
   // teléfono (pose 'telefono': Listo hablando por el móvil)
   const movil = new THREE.Group(); cuerpo.add(movil); movil.visible = false;
@@ -221,7 +250,8 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
     sonrisa.position.y = expr === "preocupado" ? 1.17 : 1.25;
     sonrisa.scale.setScalar(expr === "feliz" || expr === "idea" ? 1.35 : 1);
     if (expr === "habla") bocaO.scale.set(1, 0.5 + 1.1 * Math.abs(Math.sin(t * 13)), LP ? 1 : 0.4); else bocaO.scale.set(1, LP ? 1 : 1.3, LP ? 1 : 0.4);
-    const P = POSES[pose] || POSES.reposo;
+    let P = POSES[pose] || POSES.reposo;
+    if (opts.poseDe && POSES[opts.poseDe] && opts.poseK != null && opts.poseK < 1) { const Q = POSES[opts.poseDe], k = clamp(opts.poseK); P = P.map((h, i) => h.map((v, j) => Q[i][j] + (v - Q[i][j]) * k)); }
     movil.visible = pose === "telefono"; if (movil.visible) { movil.position.set(0.95, 1.45, 1.15); movil.rotation.set(-0.15, -0.35, 0.12); }
     brazos.forEach((b, i) => {
       const sx = i === 0 ? -1 : 1;
@@ -229,13 +259,14 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
       if (pose === "saludo" && sx === 1) { h.x += Math.sin(t * 9) * 0.22; h.y += Math.cos(t * 9) * 0.05; }
       if (pose === "celebra") h.y += Math.sin(t * 7 + i) * 0.08;
       if (pose === "reposo") h.y += Math.sin(t * 2.2 + i) * 0.03;
-      const mid = a.clone().add(h).multiplyScalar(0.5).add(new THREE.Vector3(sx * (pose === "brazosCruzados" ? 0.35 : 0.18), -0.2, pose === "brazosCruzados" ? 0.75 : 0.1));
+      const mid = a.clone().add(h).multiplyScalar(0.5).add(new THREE.Vector3(sx * (pose === "brazosCruzados" ? 0.35 : pose === "manosCadera" ? 0.85 : 0.18), -0.2, pose === "brazosCruzados" ? 0.75 : 0.1));
       b.m.geometry.dispose();
       b.m.geometry = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, h), LP ? 3 : 16, LP ? 0.05 : CL ? 0.05 : 0.035, LP ? 4 : 8);
       b.h.position.copy(h);
       if (sx === 1 && A.billetes.visible) A.billetes.position.copy(h);
+      if (sx === 1 && A.sobre.visible) { const o = opts.sobre || {}; if (o.pos) A.sobre.position.set(...o.pos); else A.sobre.position.set(h.x, h.y + 0.3, h.z + 0.12); A.sobre.rotation.set(...(o.rot || [0, 0, 0.06 + Math.sin(t * 2.6) * 0.05])); A.sobre.scale.setScalar(o.k || 1); A.sobre.userData.billete(o.billete || 0); }
     });
   }
   actualizar(0);
-  return { root, cuerpo, actualizar, POSES, estilo, MODOS, accesorios: Object.keys(A), ANIMACIONES: ["entrada", "salto", "giro", "baile", "temblor", "cohete", "desinfla", "rebote", "asoma"] };
+  return { root, cuerpo, cara, vidrio, actualizar, POSES, estilo, MODOS, accesorios: Object.keys(A), ANIMACIONES: ["entrada", "salto", "giro", "baile", "temblor", "cohete", "desinfla", "rebote", "asoma"] };
 }

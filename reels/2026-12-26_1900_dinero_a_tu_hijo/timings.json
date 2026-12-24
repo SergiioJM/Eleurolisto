@@ -1,0 +1,497 @@
+{
+ "total": 28.523,
+ "voz": "ElevenLabs · Mateo (gpMzl7dbkfC9dIxAqQZT, eleven_v4)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.2,
+   "dur": 4.498,
+   "text": "Le das diez mil euros a tu hijo. ¿Hacienda se queda ocho euros… o quinientos?",
+   "words": [
+    {
+     "w": "Le",
+     "start": 0.2,
+     "end": 0.343
+    },
+    {
+     "w": "das",
+     "start": 0.45,
+     "end": 0.557
+    },
+    {
+     "w": "diez",
+     "start": 0.629,
+     "end": 0.843
+    },
+    {
+     "w": "mil",
+     "start": 0.914,
+     "end": 0.986
+    },
+    {
+     "w": "euros",
+     "start": 1.057,
+     "end": 1.343
+    },
+    {
+     "w": "a",
+     "start": 1.379,
+     "end": 1.414
+    },
+    {
+     "w": "tu",
+     "start": 1.486,
+     "end": 1.557
+    },
+    {
+     "w": "hijo.",
+     "start": 1.593,
+     "end": 1.968
+    },
+    {
+     "w": "¿Hacienda",
+     "start": 2.022,
+     "end": 2.45
+    },
+    {
+     "w": "se",
+     "start": 2.522,
+     "end": 2.593
+    },
+    {
+     "w": "queda",
+     "start": 2.772,
+     "end": 2.95
+    },
+    {
+     "w": "ocho",
+     "start": 3.022,
+     "end": 3.165
+    },
+    {
+     "w": "euros…",
+     "start": 3.307,
+     "end": 3.888
+    },
+    {
+     "w": "o",
+     "start": 3.924,
+     "end": 3.959
+    },
+    {
+     "w": "quinientos?",
+     "start": 4.031,
+     "end": 4.698
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 4.863,
+   "dur": 1.288,
+   "text": "Depende de dónde viva él.",
+   "words": [
+    {
+     "w": "Depende",
+     "start": 4.863,
+     "end": 5.22
+    },
+    {
+     "w": "de",
+     "start": 5.291,
+     "end": 5.363
+    },
+    {
+     "w": "dónde",
+     "start": 5.399,
+     "end": 5.577
+    },
+    {
+     "w": "viva",
+     "start": 5.649,
+     "end": 5.863
+    },
+    {
+     "w": "él.",
+     "start": 5.97,
+     "end": 6.151
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 6.167,
+   "dur": 3.156,
+   "text": "¿En Madrid? El impuesto está casi perdonado: ocho euros.",
+   "words": [
+    {
+     "w": "¿En",
+     "start": 6.167,
+     "end": 6.31
+    },
+    {
+     "w": "Madrid?",
+     "start": 6.382,
+     "end": 6.726
+    },
+    {
+     "w": "El",
+     "start": 6.812,
+     "end": 6.884
+    },
+    {
+     "w": "impuesto",
+     "start": 6.955,
+     "end": 7.241
+    },
+    {
+     "w": "está",
+     "start": 7.312,
+     "end": 7.455
+    },
+    {
+     "w": "casi",
+     "start": 7.598,
+     "end": 7.884
+    },
+    {
+     "w": "perdonado:",
+     "start": 7.955,
+     "end": 8.514
+    },
+    {
+     "w": "ocho",
+     "start": 8.585,
+     "end": 8.8
+    },
+    {
+     "w": "euros.",
+     "start": 8.871,
+     "end": 9.323
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 9.365,
+   "dur": 3.416,
+   "text": "¿En Barcelona? Quinientos. Y sin notario, setecientos.",
+   "words": [
+    {
+     "w": "¿En",
+     "start": 9.365,
+     "end": 9.508
+    },
+    {
+     "w": "Barcelona?",
+     "start": 9.58,
+     "end": 10.116
+    },
+    {
+     "w": "Quinientos.",
+     "start": 10.2,
+     "end": 10.879
+    },
+    {
+     "w": "Y",
+     "start": 10.986,
+     "end": 11.022
+    },
+    {
+     "w": "sin",
+     "start": 11.057,
+     "end": 11.2
+    },
+    {
+     "w": "notario,",
+     "start": 11.272,
+     "end": 11.843
+    },
+    {
+     "w": "setecientos.",
+     "start": 11.914,
+     "end": 12.781
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 12.816,
+   "dur": 3.998,
+   "text": "Y ojo: no lo pagas tú. Lo paga tu hijo, y tiene más o menos un mes.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 12.816,
+     "end": 12.852
+    },
+    {
+     "w": "ojo:",
+     "start": 12.924,
+     "end": 13.352
+    },
+    {
+     "w": "no",
+     "start": 13.495,
+     "end": 13.566
+    },
+    {
+     "w": "lo",
+     "start": 13.638,
+     "end": 13.709
+    },
+    {
+     "w": "pagas",
+     "start": 13.781,
+     "end": 13.995
+    },
+    {
+     "w": "tú.",
+     "start": 14.066,
+     "end": 14.306
+    },
+    {
+     "w": "Lo",
+     "start": 14.429,
+     "end": 14.5
+    },
+    {
+     "w": "paga",
+     "start": 14.572,
+     "end": 14.715
+    },
+    {
+     "w": "tu",
+     "start": 14.786,
+     "end": 14.857
+    },
+    {
+     "w": "hijo,",
+     "start": 14.929,
+     "end": 15.286
+    },
+    {
+     "w": "y",
+     "start": 15.322,
+     "end": 15.357
+    },
+    {
+     "w": "tiene",
+     "start": 15.429,
+     "end": 15.643
+    },
+    {
+     "w": "más",
+     "start": 15.786,
+     "end": 15.929
+    },
+    {
+     "w": "o",
+     "start": 16.0,
+     "end": 16.036
+    },
+    {
+     "w": "menos",
+     "start": 16.072,
+     "end": 16.286
+    },
+    {
+     "w": "un",
+     "start": 16.357,
+     "end": 16.429
+    },
+    {
+     "w": "mes.",
+     "start": 16.5,
+     "end": 16.814
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 16.893,
+   "dur": 5.646,
+   "text": "¿Y el sobre de Reyes? En teoría también cuenta. En la práctica, Hacienda no persigue los regalos pequeños.",
+   "words": [
+    {
+     "w": "¿Y",
+     "start": 16.893,
+     "end": 16.964
+    },
+    {
+     "w": "el",
+     "start": 17.036,
+     "end": 17.107
+    },
+    {
+     "w": "sobre",
+     "start": 17.179,
+     "end": 17.393
+    },
+    {
+     "w": "de",
+     "start": 17.429,
+     "end": 17.464
+    },
+    {
+     "w": "Reyes?",
+     "start": 17.536,
+     "end": 17.995
+    },
+    {
+     "w": "En",
+     "start": 18.077,
+     "end": 18.22
+    },
+    {
+     "w": "teoría",
+     "start": 18.256,
+     "end": 18.649
+    },
+    {
+     "w": "también",
+     "start": 18.72,
+     "end": 19.006
+    },
+    {
+     "w": "cuenta.",
+     "start": 19.077,
+     "end": 19.538
+    },
+    {
+     "w": "En",
+     "start": 19.609,
+     "end": 19.681
+    },
+    {
+     "w": "la",
+     "start": 19.716,
+     "end": 19.752
+    },
+    {
+     "w": "práctica,",
+     "start": 19.823,
+     "end": 20.323
+    },
+    {
+     "w": "Hacienda",
+     "start": 20.359,
+     "end": 20.823
+    },
+    {
+     "w": "no",
+     "start": 20.895,
+     "end": 20.966
+    },
+    {
+     "w": "persigue",
+     "start": 21.038,
+     "end": 21.395
+    },
+    {
+     "w": "los",
+     "start": 21.466,
+     "end": 21.538
+    },
+    {
+     "w": "regalos",
+     "start": 21.609,
+     "end": 21.895
+    },
+    {
+     "w": "pequeños.",
+     "start": 21.966,
+     "end": 22.539
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 22.635,
+   "dur": 5.176,
+   "text": "¿Justo o injusto? Comenta uno o dos. Y sígueme: el próximo, la herencia de un piso.",
+   "words": [
+    {
+     "w": "¿Justo",
+     "start": 22.635,
+     "end": 22.896
+    },
+    {
+     "w": "o",
+     "start": 23.111,
+     "end": 23.182
+    },
+    {
+     "w": "injusto?",
+     "start": 23.253,
+     "end": 23.885
+    },
+    {
+     "w": "Comenta",
+     "start": 23.92,
+     "end": 24.242
+    },
+    {
+     "w": "uno",
+     "start": 24.313,
+     "end": 24.456
+    },
+    {
+     "w": "o",
+     "start": 24.527,
+     "end": 24.599
+    },
+    {
+     "w": "dos.",
+     "start": 24.706,
+     "end": 25.027
+    },
+    {
+     "w": "Y",
+     "start": 25.063,
+     "end": 25.099
+    },
+    {
+     "w": "sígueme:",
+     "start": 25.17,
+     "end": 25.668
+    },
+    {
+     "w": "el",
+     "start": 25.74,
+     "end": 25.811
+    },
+    {
+     "w": "próximo,",
+     "start": 25.847,
+     "end": 26.382
+    },
+    {
+     "w": "la",
+     "start": 26.454,
+     "end": 26.525
+    },
+    {
+     "w": "herencia",
+     "start": 26.597,
+     "end": 26.954
+    },
+    {
+     "w": "de",
+     "start": 27.025,
+     "end": 27.097
+    },
+    {
+     "w": "un",
+     "start": 27.132,
+     "end": 27.168
+    },
+    {
+     "w": "piso.",
+     "start": 27.24,
+     "end": 27.811
+    }
+   ]
+  }
+ ]
+}

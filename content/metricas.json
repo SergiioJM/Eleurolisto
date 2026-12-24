@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-22 21:15 (TikTok de los 10 últimos; IG sin medir esta noche: el miércoles, 5 créditos)",
+ "actualizado": "2026-12-23 21:15 (IG 14 últimos reels y TikTok 10 últimos posts)",
  "cuenta": {
   "ig_seguidores": 2,
   "ig_5dias": {
@@ -1027,7 +1027,7 @@
     "mediaId": "18103866203436540",
     "vistas": 119,
     "visto": 19.3,
-    "skip": 66,
+    "skip": 66.0,
     "likes": 0,
     "coment": 0,
     "comp": 0,
@@ -1177,8 +1177,8 @@
     "code": "DgvK4OzTOpj",
     "mediaId": "18122451934800826",
     "vistas": 137,
-    "visto": 31.8,
-    "skip": 53,
+    "visto": 31.5,
+    "skip": 53.0,
     "likes": 1,
     "coment": 0,
     "comp": 0,
@@ -1215,7 +1215,7 @@
     "code": "DgxvrfJux_1",
     "mediaId": "18142130152645336",
     "vistas": 116,
-    "visto": 25.0,
+    "visto": 24.8,
     "skip": 56.3,
     "likes": 1,
     "coment": 0,
@@ -1253,7 +1253,7 @@
     "code": "Dg0UZQRsen7",
     "mediaId": "18656300128028415",
     "vistas": 117,
-    "visto": 31.4,
+    "visto": 31.1,
     "skip": 52.4,
     "likes": 1,
     "coment": 0,
@@ -1291,7 +1291,7 @@
     "code": "Dg25NB3TqVA",
     "mediaId": "18107740091378889",
     "vistas": 138,
-    "visto": 32.4,
+    "visto": 32.2,
     "skip": 48.8,
     "likes": 0,
     "coment": 0,
@@ -1329,7 +1329,7 @@
     "code": "Dg5eB3jSniW",
     "mediaId": "18201611905393345",
     "vistas": 119,
-    "visto": 25.5,
+    "visto": 25.3,
     "skip": 55.2,
     "likes": 0,
     "coment": 0,
@@ -1367,7 +1367,7 @@
     "code": "Dg8CwJUhqmw",
     "mediaId": "18480789778137697",
     "vistas": 115,
-    "visto": 20.2,
+    "visto": 20.1,
     "skip": 60.4,
     "likes": 0,
     "coment": 0,
@@ -1407,7 +1407,7 @@
     "code": "Dg-nj7aTGJY",
     "mediaId": "18121283456009482",
     "vistas": 17,
-    "visto": 29.3,
+    "visto": 28.0,
     "skip": 56.3,
     "likes": 1,
     "coment": 0,
@@ -1484,19 +1484,19 @@
     "code": "DhLfmlmR9tt",
     "mediaId": "18124923109752841",
     "post_vidiq": "24da029a-9c4c-4738-9e9d-c110457e593f",
-    "vistas": null,
-    "visto": null,
-    "skip": null,
-    "likes": null,
-    "coment": null,
-    "comp": null,
-    "guard": null,
-    "nota": "publicado 20-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (isAiGenerated ya existe en el destino INSTAGRAM)"
+    "vistas": 115,
+    "visto": 14.1,
+    "skip": 55.6,
+    "likes": 1,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "publicado 20-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (isAiGenerated ya existe en el destino INSTAGRAM) · medido 23-dic ~21:12"
    },
    "tt": {
     "id": "7721447052768464161",
     "post_vidiq": "24da029a-9c4c-4738-9e9d-c110457e593f",
-    "vistas": 764,
+    "vistas": 765,
     "likes": 5,
     "coment": 0,
     "comp": 0,
@@ -1524,24 +1524,24 @@
     "code": "DhQpK3rqo3J",
     "mediaId": "18150294967606610",
     "post_vidiq": "9eda4553-9e65-4e61-a437-856cc47a5875",
-    "vistas": null,
-    "visto": null,
-    "skip": null,
-    "likes": null,
-    "coment": null,
-    "comp": null,
-    "guard": null,
-    "nota": "publicado 22-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (reserva del 19-dic reenviada)"
-   },
-   "tt": {
-    "id": "7722189214770679079",
-    "post_vidiq": "9eda4553-9e65-4e61-a437-856cc47a5875",
-    "vistas": 75,
+    "vistas": 121,
+    "visto": 15.5,
+    "skip": 60.4,
     "likes": 0,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos) · ~2 h tras publicar"
+    "nota": "publicado 22-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (reserva del 19-dic reenviada) · medido 23-dic ~21:12"
+   },
+   "tt": {
+    "id": "7722189214770679079",
+    "post_vidiq": "9eda4553-9e65-4e61-a437-856cc47a5875",
+    "vistas": 238,
+    "likes": 1,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos) · ~2 h tras publicar · medido 23-dic ~21:12"
    }
   },
   {
@@ -1564,24 +1564,24 @@
     "code": "DhTN83ugf7p",
     "mediaId": "18154356040489561",
     "post_vidiq": "9c5db153-76a2-49c0-b0ed-6fc840914768",
-    "vistas": null,
-    "visto": null,
-    "skip": null,
-    "likes": null,
-    "coment": null,
-    "comp": null,
-    "guard": null,
-    "nota": "publicado 23-dic ~18:58 con vidiq_social_post_draft_create + publish, CON etiqueta de IA"
+    "vistas": 3,
+    "visto": 9.2,
+    "skip": 33.3,
+    "likes": 1,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "publicado 23-dic ~18:58 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 23-dic ~21:12"
    },
    "tt": {
     "id": "7722560303052999975",
     "post_vidiq": "9c5db153-76a2-49c0-b0ed-6fc840914768",
-    "vistas": null,
-    "likes": null,
-    "coment": null,
-    "comp": null,
-    "guard": null,
-    "nota": "publicado 23-dic ~18:59 (isAiGenerated true)"
+    "vistas": 88,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "publicado 23-dic ~18:59 (isAiGenerated true) · medido 23-dic ~21:12"
    }
   }
  ],
@@ -1749,12 +1749,32 @@
    },
    "tt": {
     "id": "7719807944073973014",
-    "vistas": 266,
+    "vistas": 268,
     "likes": 1,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic"
+    "nota": "medido 23-dic"
+   }
+  },
+  {
+   "tema": "BCE: confirmado, sube los tipos al 2,75 %",
+   "tipo": "carrusel noticia",
+   "fecha": "2026-12-21",
+   "ig": {
+    "vistas": null,
+    "alcance": null,
+    "likes": null,
+    "nota": "IG sin medir (mediaType all, 5 créditos)"
+   },
+   "tt": {
+    "id": "7721544174855654678",
+    "vistas": 769,
+    "likes": 5,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "medido 23-dic"
    }
   }
  ],
