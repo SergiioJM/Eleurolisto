@@ -44,7 +44,7 @@
   "opening/crane-rise-reveal (plano 16: de la placa legible a la explanada entera con una sola curva que frena al llegar; la ola de mini taxis sigue a la cámara)"
  ],
  "musica": "«nochevieja» (estilo NUEVO de music.py: swing con contrabajo que camina, metales con sordina, escobillas, cascabeles y campanitas) 132 bpm, seed 1, baja, con dos huecos de silencio: tras el tirón de la anilla y antes de «doce»",
- "mezcla": "sonido.py: audio.mezclar (música + 249 efectos sincronizados: Mixkit vía video-shotcraft y sintéticos nuevos: campana, moneda, claxon, frenazo, matasuegras, muelle y motor) + voice.wav con amix y loudnorm −14 LUFS; música y efectos −11 dB durante cada palabra (máscara AGACHA con timings.json) y compresor suave en la voz",
+ "mezcla": "sonido.py: audio.mezclar (música + 249 efectos sincronizados: Mixkit vía video-shotcraft y sintéticos nuevos: campana, moneda, claxon, frenazo, matasuegras, muelle y motor) + voice.wav con amix y loudnorm −14 LUFS; música y efectos −11 dB durante cada palabra (máscara AGACHA con timings.json) y compresor suave en la voz · Revisión de la coordinación: «la app» (última palabra) +5,5 dB en la voz y la cama −6 dB ahí; el resto de palabras queda ≥ 10 dB por encima de música y efectos (mediana 18,8 dB)",
  "brillo": "108x192 gris: 125,1–142,8 en todo el vídeo, salto máximo entre fotogramas 6,9 (< 8). Se iguala con una ganancia de exposición por fotograma (revelado.js, toolkit/escena3d/tabla.py); las luces no cambian",
  "duracion": 28.6,
  "duracion_exp": "normal",

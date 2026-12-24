@@ -66,8 +66,9 @@ if __name__ == "__main__":
     sv = sys.argv[2] if len(sys.argv) > 2 else "video_sin_voz.mp4"; fin = sys.argv[3] if len(sys.argv) > 3 else "video.mp4"
     mezclar(ent, sv, TIM, ev, bpm=132, style="nochevieja", seed=1, music_gain=0.28, duck_gain=0.10, sfx_gain=0.145, huecos=HUECOS)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", sv, "-i", "voice.wav", "-filter_complex",
+                    # «la app» se dice floja en la toma: +5,5 dB solo ahí, y la cama baja otros 6 dB
                     # efectos y música se agachan 11 dB en cada palabra (rampas de 50 ms) y la voz lleva un compresor suave que levanta los finales de frase
-                    "[1:a]aresample=44100,acompressor=threshold=0.018:ratio=2.6:attack=6:release=110:makeup=2.3,apad[v];[0:a]volume='" + AGACHA + "':eval=frame[c];"
+                    "[1:a]aresample=44100,volume='1+0.9*clip((t-26.72)/0.12,0,1)':eval=frame,acompressor=threshold=0.018:ratio=2.6:attack=6:release=110:makeup=2.3,apad[v];[0:a]volume='" + AGACHA + "':eval=frame,volume='1-0.5*clip((t-26.75)/0.06,0,1)*clip((27.22-t)/0.06,0,1)':eval=frame[c];"
                     "[c][v]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-3:LRA=11,aresample=48000[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", fin], check=True)
     print("ok", len(ev), "efectos")
