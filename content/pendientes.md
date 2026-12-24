@@ -2,7 +2,8 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
-| Carrusel de noticias · «La rebaja de la gasolina sigue en enero… pero 5 céntimos más pequeña» (`noticias/2026-12-22_gasolina_enero/`) | Noticias del 22-dic mañana | 22-dic ~09:0x (chat + aviso) | 31-dic 13:00 | push 22-dic ~09:0x (junto al recordatorio del Gordo) · recordado en la nocturna del 22-dic ~21:50 (push + chat) |
+| Reel sáb 26-dic 19:00 · «Lo que se queda Hacienda» #8, el dinero que le das a tu hijo (3D) (`reels/2026-12-26_1900_dinero_a_tu_hijo/`; con portada 38e96718-94df-413a-8f58-f5ea7ba4c452 · sin portada fff086a3-ba60-4899-b1fe-795c9db13d45) | Reel diario del 23-dic (nocturna) | 24-dic ~02:15 (chat + correo + aviso) | 26-dic 19:00 (tope 22:00) | — |
+| Carrusel de noticias · «La rebaja de la gasolina sigue en enero… pero 5 céntimos más pequeña» (`noticias/2026-12-22_gasolina_enero/`) | Noticias del 22-dic mañana | 22-dic ~09:0x (chat + aviso) | 31-dic 13:00 | push 22-dic ~09:0x (junto al recordatorio del Gordo) · recordado en la nocturna del 22-dic ~21:50 (push + chat) · recordado en la nocturna del 23-dic (push + chat + correo) |
 
 Nota 22-dic (nocturna): **caducados** sin publicar — el reel del Gordo del lun 21 (aprobado; el modo automático bloqueó la publicación a las 18:58 y no hubo confirmación antes del sorteo → `content/reserva.md`) y la decisión del IG del reel de la basura del 16-dic (límite 16-dic; desde el 20-dic IG admite la etiqueta de IA en el borrador, así que si Sergio lo pide se puede publicar con etiqueta).
 

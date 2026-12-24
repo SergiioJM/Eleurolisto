@@ -113,10 +113,22 @@
   "lufs": -14.3,
   "pico": "-1.8"
  },
- "estado": "PENDIENTE de aprobar",
+ "estado": "ENVIADO a aprobar el 24-dic ~02:15 (chat + correo + aviso)",
  "elevenlabs": {
   "flow_id": "GLyK7xBF1aIluh2ssiKy",
   "generation_id": "XJvhF1j14iBAaCzm3lLu",
   "caracteres": 474
+ },
+ "vidiq": {
+  "con_portada": {
+   "uploadId": "38e96718-94df-413a-8f58-f5ea7ba4c452"
+  },
+  "sin_portada": {
+   "uploadId": "fff086a3-ba60-4899-b1fe-795c9db13d45"
+  }
+ },
+ "sha": "c6950d54d9aca537a4ee4e1d83eae82b58951854",
+ "correo": {
+  "threadId": "1a2a598f5832faaf"
  }
 }
