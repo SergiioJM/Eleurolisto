@@ -53,7 +53,7 @@
   "#eleurolisto"
  ],
  "portada": "portada/portada.jpg (plantilla de la serie: kicker «¿CUÁNTO SE LLEVA…? #5», «¿Cuánto se lleva la GASOLINERA?», surtidor con 71,95 €, Listo sorprendido con la pistola, etiqueta «Tu lleno: 71,95 €»)",
- "estado": "APROBADO el 22-dic ~22:24 («✅», con portada) · aviso de publicación trig_01DDNdToudX9nPB2DyStvBmy a las 18:57",
+ "estado": "PUBLICADO 24-dic ~18:59 (con portada, etiqueta de IA)",
  "brillo": "54x96 gris (render del 22-dic): 59,3–94,0, salto máximo 5,37 (fotograma 627, empuje al CTA)",
  "vidiq": {
   "uploadId_portada": "b97dc338-2588-490a-b158-da8fa0e79afb",
@@ -65,5 +65,10 @@
   "uploadId_portada": "6d7cba81-9ff6-4df0-b231-8570fbaf22d4",
   "uploadId_sin_portada": "86eb81ba-990d-463e-8b1f-fcf7c0f4db1c",
   "commit": "73e6890386fe8d1760b97a1c52b89ee359cc640f"
+ },
+ "publicado": {
+  "instagram": "https://www.instagram.com/reel/DhVyzIPiubq/",
+  "tiktok": "https://www.tiktok.com/@eleurolisto/video/7722931453222243617",
+  "post_vidiq": "857e92e1-7b41-4047-b0c7-42def75e0fc9"
  }
 }

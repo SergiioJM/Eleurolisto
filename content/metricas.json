@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-23 21:15 (IG 14 últimos reels y TikTok 10 últimos posts)",
+ "actualizado": "2026-12-24 19:00 (alta del reel de la gasolinera)",
  "cuenta": {
   "ig_seguidores": 2,
   "ig_5dias": {
@@ -1582,6 +1582,46 @@
     "comp": 0,
     "guard": 0,
     "nota": "publicado 23-dic ~18:59 (isAiGenerated true) · medido 23-dic ~21:12"
+   }
+  },
+  {
+   "id": "2026-12-24_1900_gasolinera_lleno",
+   "fecha": "2026-12-24",
+   "hora": "19:00",
+   "tema": "¿Cuánto se lleva…? #5: la gasolinera de tu lleno (71,95 € → carburante 30,83 · Hacienda 26,12 · gasolinera y distribuidor ≈ 15)",
+   "pilar": "Economía del día a día",
+   "look": "R11 plano técnico",
+   "voz": "local v1",
+   "dur": 27.1,
+   "duracion_exp": "normal",
+   "gancho": "¿Cuánto se lleva la gasolinera de tu lleno?",
+   "gancho_exp": "pregunta",
+   "serie": "¿Cuánto se lleva…?",
+   "cta": "1o2",
+   "portada": true,
+   "carpeta": "reels/2026-12-18_1900_gasolinera_lleno",
+   "ig": {
+    "code": "DhVyzIPiubq",
+    "mediaId": "18145600270617022",
+    "post_vidiq": "857e92e1-7b41-4047-b0c7-42def75e0fc9",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 24-dic ~18:58 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (reserva del 18-dic reenviada el 22-dic)"
+   },
+   "tt": {
+    "id": "7722931453222243617",
+    "post_vidiq": "857e92e1-7b41-4047-b0c7-42def75e0fc9",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 24-dic ~18:59"
    }
   }
  ],
