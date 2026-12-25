@@ -117,7 +117,40 @@ def motor(dur=0.9, f0=62.0, f1=96.0):
     return s / np.max(np.abs(s)) * e * 0.6
 
 
-SOUNDS = {"whoosh": whoosh, "pop": pop, "ding": ding, "tick": tick, "thud": thud,
+def persiana(dur=0.32, n=9):
+    """Persiana metálica que cae: repique de lamas cada vez más junto y golpe seco al final."""
+    L = int((dur + 0.35) * SR); x = np.zeros(L)
+    for i in range(n):
+        a = int(dur * (i / n) ** 0.8 * SR); m = int(0.05 * SR); t = np.arange(m) / SR; r = _rng.standard_normal(m)
+        x[a:a + m] += ((r - _lp(r, 1500)) * np.exp(-t * 90) * 0.6 + np.sin(2 * np.pi * (620 + 45 * i) * t) * np.exp(-t * 70) * 0.5) * (0.4 + 0.6 * i / n)
+    a = int(dur * SR); t = np.arange(L - a) / SR; r = _rng.standard_normal(L - a); x[a:] += (np.sin(2 * np.pi * (96 + 60 * np.exp(-t * 30)) * t) * np.exp(-t * 14) + (r - _lp(r, 900)) * np.exp(-t * 45) * 0.6 + 0.35 * np.sin(2 * np.pi * 410 * t) * np.exp(-t * 16))
+    return x / np.max(np.abs(x)) * 0.7
+
+
+def timbre(dur=1.5, f=2093.0):
+    """Timbre de mostrador: clic del pulsador y campana limpia y larga."""
+    t = np.arange(int(dur * SR)) / SR; r = _rng.standard_normal(len(t))
+    s = sum(a * np.sin(2 * np.pi * f * k * t) * np.exp(-t * d) for k, a, d in ((1, 1.0, 3.2), (2.0, 0.4, 5.0), (2.76, 0.32, 8), (5.4, 0.14, 16))) + (r - _lp(r, 3000)) * np.exp(-t * 220) * 0.5
+    return s / np.max(np.abs(s)) * 0.55
+
+
+def succion(dur=0.5):
+    """Tubo neumático que aspira: soplido que sube de tono y «tup» al final."""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur; r = _rng.standard_normal(n); f = 500 + 2600 * k ** 2; ph = 2 * np.pi * np.cumsum(f) / SR
+    s = _lp(r, 1800) * (0.25 + 0.75 * np.sin(ph)) * np.sin(np.pi * k) ** 0.6 + np.sin(2 * np.pi * np.cumsum(170 + 420 * k) / SR) * 0.25 * np.sin(np.pi * k)
+    m = int(0.09 * SR); q = np.arange(m) / SR; out = np.concatenate([s / np.max(np.abs(s)), np.zeros(m)]); out[n - 1:n - 1 + m] += np.sin(2 * np.pi * (240 - 900 * q) * q) * np.exp(-q * 35)
+    return out * 0.6
+
+
+def crujido(dur=0.22):
+    """Cristal que se agrieta: ráfaga de chasquidos agudos."""
+    x = np.zeros(int(dur * SR)); m = int(0.012 * SR); t = np.arange(m) / SR
+    for i in range(16): a = int((_rng.random() ** 1.6) * (dur - 0.02) * SR); r = _rng.standard_normal(m); x[a:a + m] += (r - _lp(r, 3500)) * np.exp(-t * 500) * _rng.uniform(0.3, 1)
+    return x / np.max(np.abs(x)) * 0.6
+
+
+SOUNDS = {"persiana": persiana, "timbre": timbre, "succion": succion, "crujido": crujido,  # 28-dic (el banco en corte), originales
+          "whoosh": whoosh, "pop": pop, "ding": ding, "tick": tick, "thud": thud,
           # 27-dic (el taxi de Nochevieja), todos originales:
           "campana": campana, "moneda": moneda, "claxon": claxon, "frenazo": frenazo, "matasuegras": matasuegras, "muelle": muelle, "motor": motor}
 

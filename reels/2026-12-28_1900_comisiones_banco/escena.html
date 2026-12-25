@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"../../toolkit/escena3d/node_modules/three/build/three.module.js","three/addons/":"../../toolkit/escena3d/node_modules/three/examples/jsm/","lib3d":"../../toolkit/escena3d/lib3d.js","tinta":"../../toolkit/escena3d/tinta.js","slab":"../../toolkit/escena3d/letras_slab.js","seccion":"../../toolkit/escena3d/seccion.js","listo3d":"../../toolkit/mascota/listo3d.js"}}</script>
+<style>
+@font-face{font-family:'Alfa Slab One';src:url(../../toolkit/fuentes/alfa-slab-one-latin-ext-400-normal.woff2);unicode-range:U+100-24F,U+1E00-1EFF}
+@font-face{font-family:'Alfa Slab One';src:url(../../toolkit/fuentes/alfa-slab-one-latin-400-normal.woff2);unicode-range:U+20-7E,U+A0-FF,U+2013-2026,U+20AC}
+@font-face{font-family:'Alfa Slab One';src:url(../../toolkit/fuentes/alfa-slab-one-extra-400-normal.woff2);unicode-range:U+2212,U+2248,U+2260}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fbe7bd}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.ov{position:absolute;pointer-events:none}
+#gancho{left:0;right:0;top:252px;text-align:center;will-change:transform}
+#gancho .k{display:inline-block;font:700 37px Poppins;letter-spacing:4px;color:#fff;background:#e8442f;border:5px solid #38211a;padding:7px 28px 6px;border-radius:40px;box-shadow:5px 6px 0 #38211a}
+#gancho h1{margin:0;font-family:'Alfa Slab One';font-weight:400;color:#fff6df;line-height:.94;-webkit-text-stroke:17px #38211a;paint-order:stroke fill}
+#gancho .a{display:block;font-size:66px;letter-spacing:0;margin-top:22px;white-space:nowrap}
+#gancho .c{display:flex;justify-content:center;align-items:flex-end;gap:20px;padding-left:6px;font-size:212px;color:#ffb52e;letter-spacing:-3px;margin-top:18px;filter:drop-shadow(7px 9px 0 #38211a)}
+#gancho .c i{display:block;font:400 46px/1.16 'Alfa Slab One';margin-bottom:22px;filter:none;letter-spacing:0;color:#fff6df;background:#e8442f;-webkit-text-stroke:0;border:5px solid #38211a;padding:10px 16px 12px;border-radius:14px;transform:rotate(-5deg)}
+#subs{left:40px;right:40px;top:1330px;height:120px;display:flex;align-items:center;justify-content:center}
+#subs .l{display:flex;align-items:center;height:98px;padding:0 34px;border-radius:14px;background:#fff6df;border:6px solid #38211a;box-shadow:8px 9px 0 #38211a;font:800 61px/1 Inter;letter-spacing:-1.2px;color:#38211a;white-space:nowrap}
+#subs .w{display:inline-block;margin:0 .13em}
+#subs .w.on{color:#d5381f}
+#marca{left:0;right:0;top:300px;text-align:center}
+#marca b{display:inline-block;font:400 46px 'Alfa Slab One';color:#fff6df;background:#38211a;padding:14px 34px;border-radius:14px}
+#marca i{font-style:normal;color:#ffb52e}
+</style></head>
+<body>
+<div id="gancho" class="ov"><div class="k">¿X O LA BOLSA? #8</div><h1><span class="a">Tu banco te cobra hasta</span><span class="c">240 €<i>AL<br>AÑO</i></span></h1></div>
+<div id="subs" class="ov"></div>
+<div id="marca" class="ov"><b>SÍGUEME · <i>@eleurolisto</i></b></div>
+<script type="module" src="./escena.js"></script>
+</body></html>

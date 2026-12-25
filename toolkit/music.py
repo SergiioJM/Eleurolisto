@@ -3,7 +3,8 @@
 Uso: python3 music.py SALIDA.wav DURACION_S [bpm] [estilo]
 estilo: 'upbeat' (por defecto), 'chill', 'chip' (chiptune de 8 bits, para el look pixel art R6) o
 'juguete' (26-dic: pizzicato, marimba, piano de juguete y caja china; travieso y de puntillas, para 3D de maqueta) o
-'nochevieja' (27-dic: swing de fiesta con contrabajo que camina, metales con sordina, escobillas, cascabeles y campanitas)
+'nochevieja' (27-dic: swing de fiesta con contrabajo que camina, metales con sordina, escobillas, cascabeles y campanitas) o
+'maquina' (28-dic: ragtime mecánico de oficina antigua: tuba, clarinete picado, armonio, máquina de escribir y tic-tac; 4 compases en menor y luego mayor)
 """
 import sys
 import numpy as np
@@ -272,7 +273,66 @@ def render_nochevieja(duration, bpm=132, seed=1):
     return np.stack([out, np.concatenate([np.zeros(d), (met + cam + per)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
 
 
+def render_maquina(duration, bpm=116, seed=1):
+    """Ragtime mecánico: tuba «um-pa», armonio a contratiempo, clarinete picado, tic-tac de reloj, teclas de máquina de escribir y su campanilla. Original.
+    Forma pensada para «problema → giro»: 4 compases en la menor, después do mayor (a 116 ppm el giro cae en 8,28 s) y un compás menor de aviso en el 10.º."""
+    rng = np.random.default_rng(seed)
+    beat, n = 60 / bpm, int(duration * SR)
+    sw = beat * 0.58
+    tub, arm, cla, per = np.zeros(n), np.zeros(n), np.zeros(n), np.zeros(n)
+    Am, E7, C, F, G7, Dm, C7, Fm = [57, 60, 64], [56, 59, 62], [60, 64, 67], [60, 65, 69], [59, 62, 65], [57, 62, 65], [58, 60, 64], [60, 65, 68]
+    prog = [(Am, 45), (Am, 45), (Dm, 38), (E7, 40), (C, 48), (F, 41), (G7, 43), (C7, 48), (F, 41), (Am, 45), (E7, 40), (C, 48), (F, 41), (G7, 43), (C, 48), (E7, 40)]
+    mel = [[(0, 76), (0.58, 75), (1, 76), (2, 72), (2.58, 69)], [(0, 76), (0.58, 75), (1, 76), (1.58, 81), (3, 76)], [(0, 74), (0.58, 73), (1, 74), (2, 77), (2.58, 74)], [(0, 71), (1, 68), (1.58, 71), (2, 76)],
+           [(0, 79), (0.58, 78), (1, 79), (1.58, 84), (3, 79)], [(0, 81), (0.58, 79), (1, 77), (2, 81), (3, 84)], [(0, 83), (0.58, 81), (1, 79), (2, 77), (2.58, 74)], [(0, 76), (0.58, 79), (1, 82), (2, 84)],
+           [(0, 81), (1, 77), (1.58, 81), (2, 84)], [(0, 76), (0.58, 75), (1, 74), (1.58, 72), (2, 71)], [(0, 68), (1, 71), (2, 74), (3, 76)], [(0, 79), (0.58, 78), (1, 79), (1.58, 84), (3, 88)],
+           [(0, 86), (0.58, 84), (1, 81), (2, 77)], [(0, 79), (0.58, 77), (1, 74), (2, 71), (3, 74)], [(0, 72), (0.58, 76), (1, 79), (2, 84)], [(0, 76), (0.58, 75), (1, 74), (2, 71)]]
+
+    def pon(pista, t0, x, g):
+        i = int(t0 * SR)
+        if 0 <= i < n:
+            m = min(len(x), n - i); pista[i:i + m] += x[:m] * g
+
+    def tuba(f, dur):
+        L = int(dur * SR); t = np.arange(L) / SR; ph = np.cumsum(f * (1 - 0.06 * np.exp(-t * 45))) / SR
+        s = lp(2 * (ph % 1) - 1, 420) * 1.6 + 0.5 * np.sin(2 * np.pi * ph)
+        return s * np.minimum(1, t / 0.018) * np.exp(-t * 4.2) * np.minimum(1, (dur - t) / 0.04)
+
+    def clarinete(f, dur):
+        L = int(dur * SR); t = np.arange(L) / SR; ph = np.cumsum(f * (1 + 0.005 * np.sin(2 * np.pi * 5.2 * t) * np.minimum(1, t * 5))) / SR
+        s = sum(a * np.sin(2 * np.pi * k * ph) for k, a in ((1, 1.0), (3, 0.42), (5, 0.2), (7, 0.09), (2, 0.05)))
+        return s * np.minimum(1, t / 0.012) * np.exp(-t * 4.5) * np.minimum(1, (dur - t) / 0.03)
+
+    def armonio(f, dur):
+        L = int(dur * SR); t = np.arange(L) / SR; s = sum(lp(2 * ((f * d * t + 0.3 * d) % 1) - 1, 1500) for d in (0.997, 1.004)); return s * np.minimum(1, t / 0.02) * np.minimum(1, (dur - t) / 0.05)
+
+    def tecla(v):  # clac de máquina de escribir
+        r = rng.standard_normal(int(0.05 * SR)); tt = np.arange(len(r)) / SR; return ((r - lp(r, 2600)) * np.exp(-tt * 130) + 0.5 * np.sin(2 * np.pi * (1700 + 300 * v) * tt) * np.exp(-tt * 160))
+
+    for b in range(int(np.ceil(duration / (4 * beat))) + 1):
+        t0, (ac, ra) = b * 4 * beat, prog[b % 16]
+        for k in range(4):
+            if k % 2 == 0: pon(tub, t0 + k * beat, tuba(midi(ra - (12 if ra > 46 else 0) + (7 if k == 2 else 0)), beat * 0.9), 0.6)
+            else:
+                for q in ac: pon(arm, t0 + k * beat, armonio(midi(q), beat * 0.34), 0.085)
+        for g, q in mel[b % 16]:
+            pon(cla, t0 + (int(g) + (sw / beat if g % 1 else 0)) * beat, clarinete(midi(q - 12), 0.26), 0.2)
+        for k in range(8):  # teclas a ritmo de oficina, tic-tac y campanilla de fin de renglón
+            t = t0 + (k // 2) * beat + (sw if k % 2 else 0)
+            if (k * 5 + b * 3) % 8 not in (2, 5): pon(per, t, tecla(k % 3), 0.15 + 0.07 * (k % 4 == 0))
+        for k in range(4):
+            tt = np.arange(int(0.05 * SR)) / SR; pon(per, t0 + k * beat, np.sin(2 * np.pi * (1250 if k % 2 else 940) * tt) * np.exp(-tt * 90), 0.13)
+            if k in (0, 2): tk = np.arange(int(0.18 * SR)) / SR; pon(per, t0 + k * beat, np.sin(2 * np.pi * np.cumsum(48 + 46 * np.exp(-tk * 40)) / SR) * np.exp(-tk * 17), 0.36)
+        if b % 4 == 3: tt = np.arange(int(0.7 * SR)) / SR; pon(per, t0 + 3 * beat, (np.sin(2 * np.pi * 2350 * tt) + 0.4 * np.sin(2 * np.pi * 4710 * tt)) * np.exp(-tt * 6.5), 0.1)
+    out = tub * 0.9 + arm + cla + per
+    fi, fo = int(0.02 * SR), int(0.8 * SR); out[:fi] *= np.linspace(0, 1, fi); out[-fo:] *= np.linspace(1, 0, fo)
+    out = np.tanh(out * 1.05); out /= np.max(np.abs(out)) + 1e-9
+    d = int(0.012 * SR)
+    return np.stack([out, np.concatenate([np.zeros(d), (arm + cla + per)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
+
+
 def render(duration, bpm=100, style="upbeat", seed=1):
+    if style == "maquina":
+        return render_maquina(duration, bpm, seed)
     if style == "nochevieja":
         return render_nochevieja(duration, bpm, seed)
     if style == "juguete":

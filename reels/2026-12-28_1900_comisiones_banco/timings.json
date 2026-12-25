@@ -1,0 +1,568 @@
+{
+ "total": 30.867,
+ "voz": "ElevenLabs · Carmen (iHGx33VgO2KQ1Fdw6noG, eleven_v4)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.2,
+   "dur": 4.72,
+   "text": "Tu banco te puede cobrar hasta doscientos cuarenta euros al año… por guardarte TU dinero.",
+   "words": [
+    {
+     "w": "Tu",
+     "start": 0.2,
+     "end": 0.342
+    },
+    {
+     "w": "banco",
+     "start": 0.412,
+     "end": 0.625
+    },
+    {
+     "w": "te",
+     "start": 0.696,
+     "end": 0.766
+    },
+    {
+     "w": "puede",
+     "start": 0.837,
+     "end": 0.979
+    },
+    {
+     "w": "cobrar",
+     "start": 1.05,
+     "end": 1.333
+    },
+    {
+     "w": "hasta",
+     "start": 1.368,
+     "end": 1.616
+    },
+    {
+     "w": "doscientos",
+     "start": 1.687,
+     "end": 2.253
+    },
+    {
+     "w": "cuarenta",
+     "start": 2.324,
+     "end": 2.678
+    },
+    {
+     "w": "euros",
+     "start": 2.749,
+     "end": 2.961
+    },
+    {
+     "w": "al",
+     "start": 3.032,
+     "end": 3.103
+    },
+    {
+     "w": "año…",
+     "start": 3.173,
+     "end": 3.536
+    },
+    {
+     "w": "por",
+     "start": 3.581,
+     "end": 3.651
+    },
+    {
+     "w": "guardarte",
+     "start": 3.722,
+     "end": 4.218
+    },
+    {
+     "w": "TU",
+     "start": 4.289,
+     "end": 4.43
+    },
+    {
+     "w": "dinero.",
+     "start": 4.501,
+     "end": 4.92
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 4.995,
+   "dur": 3.212,
+   "text": "En diez años: dos mil cuatrocientos. Y no vuelven.",
+   "words": [
+    {
+     "w": "En",
+     "start": 4.995,
+     "end": 5.103
+    },
+    {
+     "w": "diez",
+     "start": 5.174,
+     "end": 5.28
+    },
+    {
+     "w": "años:",
+     "start": 5.315,
+     "end": 6.004
+    },
+    {
+     "w": "dos",
+     "start": 6.075,
+     "end": 6.145
+    },
+    {
+     "w": "mil",
+     "start": 6.287,
+     "end": 6.358
+    },
+    {
+     "w": "cuatrocientos.",
+     "start": 6.499,
+     "end": 7.449
+    },
+    {
+     "w": "Y",
+     "start": 7.476,
+     "end": 7.512
+    },
+    {
+     "w": "no",
+     "start": 7.582,
+     "end": 7.653
+    },
+    {
+     "w": "vuelven.",
+     "start": 7.724,
+     "end": 8.207
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 8.283,
+   "dur": 3.858,
+   "text": "¿Y ese dinero en la bolsa española? En la última década: más de cinco mil.",
+   "words": [
+    {
+     "w": "¿Y",
+     "start": 8.283,
+     "end": 8.312
+    },
+    {
+     "w": "ese",
+     "start": 8.336,
+     "end": 8.478
+    },
+    {
+     "w": "dinero",
+     "start": 8.549,
+     "end": 8.761
+    },
+    {
+     "w": "en",
+     "start": 8.832,
+     "end": 8.903
+    },
+    {
+     "w": "la",
+     "start": 8.938,
+     "end": 8.974
+    },
+    {
+     "w": "bolsa",
+     "start": 9.009,
+     "end": 9.221
+    },
+    {
+     "w": "española?",
+     "start": 9.257,
+     "end": 9.736
+    },
+    {
+     "w": "En",
+     "start": 9.808,
+     "end": 9.849
+    },
+    {
+     "w": "la",
+     "start": 9.919,
+     "end": 9.99
+    },
+    {
+     "w": "última",
+     "start": 10.026,
+     "end": 10.273
+    },
+    {
+     "w": "década:",
+     "start": 10.344,
+     "end": 11.012
+    },
+    {
+     "w": "más",
+     "start": 11.083,
+     "end": 11.225
+    },
+    {
+     "w": "de",
+     "start": 11.296,
+     "end": 11.437
+    },
+    {
+     "w": "cinco",
+     "start": 11.508,
+     "end": 11.72
+    },
+    {
+     "w": "mil.",
+     "start": 11.791,
+     "end": 12.141
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 12.171,
+   "dur": 4.738,
+   "text": "Y agárrate: casi cuatro de cada diez euros de ese índice… ¡son bancos!",
+   "words": [
+    {
+     "w": "Y",
+     "start": 12.171,
+     "end": 12.207
+    },
+    {
+     "w": "agárrate:",
+     "start": 12.277,
+     "end": 13.155
+    },
+    {
+     "w": "casi",
+     "start": 13.202,
+     "end": 13.531
+    },
+    {
+     "w": "cuatro",
+     "start": 13.602,
+     "end": 13.814
+    },
+    {
+     "w": "de",
+     "start": 13.885,
+     "end": 14.026
+    },
+    {
+     "w": "cada",
+     "start": 14.073,
+     "end": 14.168
+    },
+    {
+     "w": "diez",
+     "start": 14.239,
+     "end": 14.451
+    },
+    {
+     "w": "euros",
+     "start": 14.522,
+     "end": 14.805
+    },
+    {
+     "w": "de",
+     "start": 14.84,
+     "end": 14.876
+    },
+    {
+     "w": "ese",
+     "start": 14.947,
+     "end": 15.159
+    },
+    {
+     "w": "índice…",
+     "start": 15.194,
+     "end": 15.977
+    },
+    {
+     "w": "¡son",
+     "start": 16.072,
+     "end": 16.26
+    },
+    {
+     "w": "bancos!",
+     "start": 16.331,
+     "end": 16.909
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 16.983,
+   "dur": 1.839,
+   "text": "O les pagas tú… o te pagan ellos.",
+   "words": [
+    {
+     "w": "O",
+     "start": 16.983,
+     "end": 17.018
+    },
+    {
+     "w": "les",
+     "start": 17.089,
+     "end": 17.23
+    },
+    {
+     "w": "pagas",
+     "start": 17.301,
+     "end": 17.513
+    },
+    {
+     "w": "tú…",
+     "start": 17.549,
+     "end": 17.905
+    },
+    {
+     "w": "o",
+     "start": 17.926,
+     "end": 17.958
+    },
+    {
+     "w": "te",
+     "start": 18.029,
+     "end": 18.1
+    },
+    {
+     "w": "pagan",
+     "start": 18.171,
+     "end": 18.383
+    },
+    {
+     "w": "ellos.",
+     "start": 18.454,
+     "end": 18.822
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 18.913,
+   "dur": 3.464,
+   "text": "Ojo: la bolsa también se cae, y nadie te garantiza nada.",
+   "words": [
+    {
+     "w": "Ojo:",
+     "start": 18.913,
+     "end": 19.323
+    },
+    {
+     "w": "la",
+     "start": 19.375,
+     "end": 19.445
+    },
+    {
+     "w": "bolsa",
+     "start": 19.516,
+     "end": 19.87
+    },
+    {
+     "w": "también",
+     "start": 19.941,
+     "end": 20.295
+    },
+    {
+     "w": "se",
+     "start": 20.366,
+     "end": 20.437
+    },
+    {
+     "w": "cae,",
+     "start": 20.507,
+     "end": 20.867
+    },
+    {
+     "w": "y",
+     "start": 20.891,
+     "end": 20.925
+    },
+    {
+     "w": "nadie",
+     "start": 21.067,
+     "end": 21.35
+    },
+    {
+     "w": "te",
+     "start": 21.421,
+     "end": 21.492
+    },
+    {
+     "w": "garantiza",
+     "start": 21.563,
+     "end": 21.987
+    },
+    {
+     "w": "nada.",
+     "start": 22.023,
+     "end": 22.377
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 22.413,
+   "dur": 1.46,
+   "text": "Pero hay cuentas a cero euros.",
+   "words": [
+    {
+     "w": "Pero",
+     "start": 22.413,
+     "end": 22.508
+    },
+    {
+     "w": "hay",
+     "start": 22.579,
+     "end": 22.65
+    },
+    {
+     "w": "cuentas",
+     "start": 22.685,
+     "end": 23.003
+    },
+    {
+     "w": "a",
+     "start": 23.074,
+     "end": 23.145
+    },
+    {
+     "w": "cero",
+     "start": 23.18,
+     "end": 23.357
+    },
+    {
+     "w": "euros.",
+     "start": 23.428,
+     "end": 23.873
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "start": 23.955,
+   "dur": 3.252,
+   "text": "¿Tu banco te cobra? Comenta uno si pagas, dos si no.",
+   "words": [
+    {
+     "w": "¿Tu",
+     "start": 23.955,
+     "end": 24.009
+    },
+    {
+     "w": "banco",
+     "start": 24.08,
+     "end": 24.221
+    },
+    {
+     "w": "te",
+     "start": 24.292,
+     "end": 24.363
+    },
+    {
+     "w": "cobra?",
+     "start": 24.434,
+     "end": 24.861
+    },
+    {
+     "w": "Comenta",
+     "start": 24.912,
+     "end": 25.266
+    },
+    {
+     "w": "uno",
+     "start": 25.337,
+     "end": 25.549
+    },
+    {
+     "w": "si",
+     "start": 25.62,
+     "end": 25.691
+    },
+    {
+     "w": "pagas,",
+     "start": 25.762,
+     "end": 26.328
+    },
+    {
+     "w": "dos",
+     "start": 26.399,
+     "end": 26.611
+    },
+    {
+     "w": "si",
+     "start": 26.824,
+     "end": 26.894
+    },
+    {
+     "w": "no.",
+     "start": 26.965,
+     "end": 27.207
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "start": 27.22,
+   "dur": 2.941,
+   "text": "Y sígueme: el próximo, ¿tu coche nuevo… o la bolsa?",
+   "words": [
+    {
+     "w": "Y",
+     "start": 27.22,
+     "end": 27.248
+    },
+    {
+     "w": "sígueme:",
+     "start": 27.319,
+     "end": 27.801
+    },
+    {
+     "w": "el",
+     "start": 27.86,
+     "end": 27.931
+    },
+    {
+     "w": "próximo,",
+     "start": 27.966,
+     "end": 28.495
+    },
+    {
+     "w": "¿tu",
+     "start": 28.518,
+     "end": 28.599
+    },
+    {
+     "w": "coche",
+     "start": 28.67,
+     "end": 28.882
+    },
+    {
+     "w": "nuevo…",
+     "start": 28.918,
+     "end": 29.392
+    },
+    {
+     "w": "o",
+     "start": 29.418,
+     "end": 29.453
+    },
+    {
+     "w": "la",
+     "start": 29.489,
+     "end": 29.524
+    },
+    {
+     "w": "bolsa?",
+     "start": 29.595,
+     "end": 30.161
+    }
+   ]
+  }
+ ]
+}

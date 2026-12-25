@@ -2,3 +2,4 @@ Fuentes con licencia SIL Open Font License 1.1 (redistribución permitida), desc
 - Anton (Vernon Adams)
 - JetBrains Mono (JetBrains)
 - Archivo Black (Omnibus-Type)
+- Alfa Slab One (JM Solé) — rótulos de cartel antiguo del look R3 v2; en 3D, toolkit/escena3d/letras_slab.js

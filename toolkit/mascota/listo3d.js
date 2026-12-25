@@ -5,11 +5,14 @@
 //   estilo: 'toon'       (por defecto · R2 "Tienes X años": cristal transparente, ojos grandes brillantes, suave)
 //           'plastilina' (R5: todo mate y opaco tipo plastilina, € en relieve en el frente, ojos negros ovalados)
 //           'lowpoly'    (R7 simulación low-poly: facetas planas, € y ojos de bloques, como persona() de lib3d)
+//           'ilustrado'  (R3 v2, 28-dic: lámina ilustrada con tinta; necesita los materiales de escena3d/tinta.js: crearListo({ estilo: 'ilustrado', tinta: { T, ponId } }). Opaco, brazos de línea,
+//                         cejas que actúan (ceja: [altura, giro] a mano), boca con lengua, € neón pegado al cristal y brillo de vidrio dibujado)
 //   expr: 'normal' | 'feliz' | 'idea' | 'sorpresa' | 'preocupado' | 'habla' | 'guino'
 //   anim: 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma' (+ animT = s desde que empieza): mismas animaciones que en 2D
-//   acc: ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','gorroRoto','parche','bufandaRota','bolsillos','mosca','sobre','gorraTaxi'], modo: 'vacilon'|'rico'|'millonario'|'arruinado', accK: { gafas: 0..1 }
+//   acc: ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','gorroRoto','parche','bufandaRota','bolsillos','mosca','sobre','gorraTaxi','hucha'], modo: 'vacilon'|'rico'|'millonario'|'arruinado', accK: { gafas: 0..1 }
 //   sobre (26-dic): sobre crema con lacre rojo de corona; va en la mano derecha o donde digas: sobre: { pos:[x,y,z], rot:[x,y,z], k: tamaño, billete: 0..1 (asoma el billete) }
 //   gorraTaxi (27-dic): gorra de taxista genérica azul marino con banda de cuadros ámbar y visera; entra cayendo con accK: { gorraTaxi: 0..1 } y se ladea o se quita con gorra: { pos:[dx,dy,dz], rot:[x,y,z] }. Suelta en la escena: crearGorraTaxi()
+//   hucha (28-dic): cerdito genérico; va abrazado contra el pecho o donde digas: hucha: { pos:[x,y,z], rot:[x,y,z], k: tamaño, llena: 0..1 (flaco → gordo), cara: 'normal'|'susto'|'feliz' }. Suelta en la escena: crearHucha()
 //   poseDe + poseK (0→1): funde los brazos desde otra pose, sin salto (26-dic). Poses nuevas: 'cuelga' | 'escudo' | 'empuja' | 'espalda' | 'abrazaPecho' | 'brazosAbiertos' | 'manosCadera'
 //   pose: 'reposo' | 'saludo' | 'senala' | 'senalaIzq' | 'pulgar' | 'celebra' | 'piensa' | 'abrazo' | 'brazosCruzados' | 'telefono' (mira el móvil con una gráfica)
 // Mide ~3,1 unidades (pies → punta). El brillo es estable: glow cambia despacio, nunca parpadea.
@@ -85,9 +88,29 @@ export function crearGorraTaxi() {
   return g;
 }
 
-export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
-  const LP = estilo === "lowpoly", CL = estilo === "plastilina";
-  const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: CL ? 0.95 : 0.5, metalness: 0, flatShading: LP, ...o });
+// Hucha de cerdito genérica (28-dic): cuerpo de loza con ranura, hocico, orejas, patas y rabo en espiral. Frente (hocico) hacia +x; centro en el origen; largo ≈ 1,5. userData.llena(k) la engorda y userData.cara('susto') le cambia la expresión.
+export function crearHucha({ color = 0xf0937c, color2 = 0xf7b5a0 } = {}) {
+  const g = new THREE.Group(), std = (c, r = 0.45) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+  const rosa = std(color), claro = std(color2), osc = std(0x4a2519), bl = std(0xffffff);
+  const cu = new THREE.Group(); g.add(cu); const add = (geo, m, p, r = [0, 0, 0], s = [1, 1, 1], pa = cu) => { const o = new THREE.Mesh(geo, m); o.position.set(...p); o.rotation.set(...r); o.scale.set(...s); o.castShadow = o.receiveShadow = true; pa.add(o); return o; };
+  const panza = add(new THREE.SphereGeometry(0.5, 48, 32), rosa, [0, 0, 0], [0, 0, 0], [1.2, 1, 1]);
+  const cab = new THREE.Group(); cab.position.set(0.46, 0.08, 0); g.add(cab);
+  add(new THREE.SphereGeometry(0.34, 40, 28), rosa, [0, 0, 0], [0, 0, 0], [0.95, 1, 1.02], cab); add(new THREE.CylinderGeometry(0.155, 0.175, 0.16, 32), claro, [0.35, -0.05, 0], [0, 0, -Math.PI / 2], [1, 1, 1.15], cab);
+  for (const z of [-0.06, 0.06]) add(new THREE.SphereGeometry(0.032, 14, 10), osc, [0.43, -0.04, z], [0, 0, 0], [0.5, 1.2, 1], cab);
+  for (const z of [-1, 1]) add(new THREE.ConeGeometry(0.13, 0.24, 4), claro, [-0.02, 0.34, z * 0.2], [z * 0.45, 0.6, 0.35], [1, 1, 0.55], cab);
+  const ojos = [-1, 1].map((z) => { const o = new THREE.Group(); o.position.set(0.255, 0.1, z * 0.185); o.rotation.y = -z * 0.75 + Math.PI / 2; cab.add(o); const b = add(new THREE.SphereGeometry(0.085, 20, 14), bl, [0, 0, 0], [0, 0, 0], [1, 1.1, 0.45], o), p = add(new THREE.SphereGeometry(0.045, 16, 12), osc, [0, 0, 0.032], [0, 0, 0], [1, 1, 0.5], o), a = add(new THREE.TorusGeometry(0.06, 0.017, 8, 18, Math.PI), osc, [0, -0.01, 0.03], [0, 0, 0], [1, 1, 1], o); a.visible = false; return { o, b, p, a }; });
+  for (const [x, z] of [[-0.3, -0.2], [-0.3, 0.2], [0.27, -0.2], [0.27, 0.2]]) add(new THREE.CylinderGeometry(0.09, 0.075, 0.2, 20), claro, [x, -0.47, z], [0, 0, 0], [1, 1, 1], g);
+  const pts = []; for (let i = 0; i <= 30; i++) { const a = i * 0.36; pts.push(new THREE.Vector3(-0.6 - i * 0.006, 0.08 + 0.06 * Math.sin(a), 0.06 * Math.cos(a) - 0.06)); } add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.022, 8), claro, [0, 0, 0], [0, 0, 0], [1, 1, 1], g);
+  const ranura = add(new THREE.BoxGeometry(0.34, 0.03, 0.07), osc, [-0.02, 0.495, 0], [0, 0, 0], [1, 1, 1], g);
+  g.userData.llena = (k) => { const s = 0.8 + 0.42 * k; cu.scale.set(0.94 + 0.12 * k, s, s); ranura.position.y = 0.5 * s - 0.004; };
+  g.userData.cara = (c) => ojos.forEach((o) => { const f = c === "feliz"; o.a.visible = f; o.b.visible = o.p.visible = !f; o.o.scale.setScalar(c === "susto" ? 1.28 : 1); o.p.scale.set(c === "susto" ? 0.62 : 1, c === "susto" ? 0.62 : 1, 0.5); });
+  g.userData.llena(0.5); g.userData.cab = cab; return g;
+}
+
+export function crearListo({ estilo = "toon", escala = 1, luz = true, tinta = null } = {}) {
+  const IL = estilo === "ilustrado"; if (IL && !tinta) throw new Error("Listo 'ilustrado' necesita { tinta: { T, ponId } } de escena3d/tinta.js");
+  const LP = estilo === "lowpoly", CL = estilo === "plastilina" || IL;
+  const std = IL ? (color, o = {}) => tinta.T(color, { brillo: (o.roughness ?? 1) < 0.45 ? 0.8 : 0, doble: o.side === THREE.DoubleSide, trama: 0.6 }) : (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: CL ? 0.95 : 0.5, metalness: 0, flatShading: LP, ...o });
   const root = new THREE.Group();
   const cuerpo = new THREE.Group(); cuerpo.position.y = 1.05; root.add(cuerpo);
   root.scale.setScalar(escala);
@@ -103,12 +126,18 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
     blanco: std(0xffffff, { roughness: 0.3 }), negro: std(0x0e1220, { roughness: CL ? 0.25 : 0.3 }),
     mejilla: new THREE.MeshBasicMaterial({ color: 0xf87171, transparent: true, opacity: CL ? 0.5 : 0.35, depthWrite: false }),
   };
+  const uGlow = { value: 1 };
+  if (IL) Object.assign(M, { vidrio: tinta.T(0xbfe9cf, { trama: 0.8, uni: { uGlow }, pars: "uniform float uGlow;\n", // cristal dibujado: anillo de grosor, brillo de ventana y halo verde alrededor del €
+      pinta: `{ float rr = length(normal.xy); float an = atan(normal.y, normal.x); float gq = texture2D(tGrano, gl_FragCoord.xy / uDpr / 512.).r - .5; float dE = length(vLoc - vec3(0., .84, .8)); alb = mix(alb, vec3(.80, .98, .84), uGlow * .85 * smoothstep(.78, .30, dE + gq * .16));
+        alb = mix(alb, vec3(.55, .80, .67), smoothstep(.885, .90, rr)); alb = mix(alb, vec3(.93, 1., .95), smoothstep(.845, .855, rr) * (1. - smoothstep(.875, .885, rr)));
+        float bri = smoothstep(.60, .615, rr) * (1. - smoothstep(.735, .75, rr)) * smoothstep(1.95, 1.98, an) * (1. - smoothstep(2.62, 2.65, an)) + smoothstep(.60, .615, rr) * (1. - smoothstep(.735, .75, rr)) * smoothstep(2.76, 2.79, an) * (1. - smoothstep(2.93, 2.96, an)); alb = mix(alb, vec3(1., 1., .97), clamp(bri, 0., 1.)); }` }),
+    neon: tinta.T(0x1fc15a, { luz: 1, trama: 0, peso: 0.7 }), rosca1: tinta.T(0xd9cfc4, { brillo: 0.6 }), rosca2: tinta.T(0xa79a93), punta: tinta.T(0x4a3a36), alambre: tinta.T(0x4b2d22, { peso: 0.35, trama: 0, luz: 0.6 }), mano: tinta.T(0xfff6e4, { trama: 0.5 }), zapa: tinta.T(0x22c55e, { brillo: 0.5 }), suela: tinta.T(0xfff9ee), blanco: tinta.T(0xffffff, { luz: 0.75, trama: 0 }), negro: tinta.T(0x2a1812, { luz: 1, trama: 0, peso: 0.02 }), mejilla: tinta.T(0xf59c8d, { luz: 0.7, trama: 0, peso: 0.02 }) });
   // --- cuerpo de bombilla (torno) ---
   const perfil = [[0.36, 0], [0.37, 0.12], [0.5, 0.32], [0.78, 0.62], [0.95, 0.98], [0.98, 1.3], [0.9, 1.6], [0.68, 1.84], [0.36, 1.97], [0.001, 2.0]]
     .map(([r, y]) => new THREE.Vector2(r, y));
   // toon (26-dic): mismo perfil pasado por una curva, para que el cristal no enseñe facetas en primer plano
-  const geoV = new THREE.LatheGeometry(LP || CL ? perfil : new THREE.SplineCurve(perfil).getPoints(48), LP ? 8 : CL ? 40 : 64);
-  if (CL) { // pequeñas irregularidades "hechas a mano"
+  const geoV = new THREE.LatheGeometry(LP || (CL && !IL) ? perfil : new THREE.SplineCurve(perfil).getPoints(48), LP ? 8 : IL ? 72 : CL ? 40 : 64);
+  if (CL && !IL) { // pequeñas irregularidades "hechas a mano"
     const p = geoV.attributes.position;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + 0.012 * Math.sin(x * 9 + y * 7) * Math.cos(z * 8 - y * 5); p.setXYZ(i, x * n, y, z * n); }
     geoV.computeVertexNormals();
@@ -122,6 +151,11 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
     for (let i = 0; i < 7; i++) { const a = Math.PI * (0.32 + 1.36 * i / 6);
       const b = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.14, 0.09), M.neon); b.position.set(Math.cos(a) * 0.3 + 0.03, Math.sin(a) * 0.3, 0); b.rotation.z = a; fil.add(b); }
     for (const y of [-0.085, 0.085]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.07, 0.07), M.neon); b.position.set(-0.14, y, 0); fil.add(b); }
+  } else if (IL) { // € pegado a la superficie del cristal: cada punto sale del perfil del torno
+    const cur = new THREE.SplineCurve(perfil).getPoints(160), rad = (y) => { for (let i = 0; i < cur.length - 1; i++) if (y <= cur[i + 1].y) return cur[i].x + (cur[i + 1].x - cur[i].x) * clamp((y - cur[i].y) / Math.max(1e-5, cur[i + 1].y - cur[i].y)); return 0; };
+    const en = (x, y) => { const R = rad(y); return new THREE.Vector3(x, y, Math.sqrt(Math.max(0.01, R * R - x * x)) + 0.012); }, cy0 = 0.82, R0 = 0.235, tubo = (pts, g = 0.047) => { const o = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, g, 10), M.neon); fil.add(o); for (const p of [pts[0], pts[pts.length - 1]]) { const b = new THREE.Mesh(new THREE.SphereGeometry(g, 12, 10), M.neon); b.position.copy(p); fil.add(b); } };
+    const pts = []; for (let i = 0; i <= 36; i++) { const a = Math.PI * (0.27 + 1.46 * i / 36); pts.push(en(Math.cos(a) * R0 + 0.05, cy0 + Math.sin(a) * R0)); } tubo(pts);
+    for (const [y, a, b] of [[-0.062, -0.31, 0.10], [0.062, -0.31, 0.13]]) tubo(Array.from({ length: 9 }, (_, i) => en(a + (b - a) * i / 8 + 0.02, cy0 + y)), 0.036);
   } else {
     fil.position.set(CL ? 0.02 : 0.03, CL ? 0.7 : 0.98, CL ? 0.86 : 0);
     if (CL) { fil.scale.setScalar(0.72); fil.rotation.x = -0.25; }
@@ -150,9 +184,10 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
     const g = new THREE.Group(); g.position.set(sx * 0.33, 1.47, 0.93); g.rotation.y = sx * 0.36;
     let blanco, pupila, brillo;
     if (LP) { blanco = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.29, 0.06), M.blanco); blanco.position.z = 0.03; pupila = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.15, 0.04), M.negro); pupila.position.z = 0.08; brillo = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.02), M.blanco); brillo.position.set(0.025, 0.03, 0.07); }
-    else if (CL) { blanco = new THREE.Mesh(new THREE.SphereGeometry(0.01, 4, 4), M.blanco); blanco.visible = false; pupila = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.12, 6, 12), M.negro); pupila.scale.z = 0.5; pupila.position.z = 0.02; brillo = new THREE.Mesh(new THREE.SphereGeometry(0.025, 10, 8), M.blanco); brillo.position.set(0.025, 0.07, 0.06); }
+    else if (CL && !IL) { blanco = new THREE.Mesh(new THREE.SphereGeometry(0.01, 4, 4), M.blanco); blanco.visible = false; pupila = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.12, 6, 12), M.negro); pupila.scale.z = 0.5; pupila.position.z = 0.02; brillo = new THREE.Mesh(new THREE.SphereGeometry(0.025, 10, 8), M.blanco); brillo.position.set(0.025, 0.07, 0.06); }
     else { blanco = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 16), M.blanco); blanco.scale.set(1, 1.18, 0.45); pupila = new THREE.Mesh(new THREE.SphereGeometry(0.085, 20, 12), M.negro); pupila.position.z = 0.07; brillo = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 8), M.blanco); brillo.position.set(0.035, 0.04, 0.13); }
     const arco = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.026, LP ? 3 : 8, LP ? 5 : 20, Math.PI * 0.8), M.negro); arco.rotation.z = Math.PI * 0.1; arco.position.z = 0.06;
+    if (IL) { blanco.geometry = new THREE.SphereGeometry(0.17, 48, 32); pupila.geometry = new THREE.SphereGeometry(0.085, 40, 24); blanco.scale.set(1.24, 1.42, 0.4); pupila.scale.set(1.18, 1.18, 0.7); pupila.position.z = 0.055; brillo.geometry = new THREE.SphereGeometry(0.036, 12, 10); brillo.position.set(0.04, 0.05, 0.125); arco.geometry = new THREE.TorusGeometry(0.13, 0.034, 10, 24, Math.PI * 0.86); arco.rotation.z = Math.PI * 0.07; }
     g.add(blanco, pupila, brillo, arco); cara.add(g);
     const mej = new THREE.Mesh(LP ? new THREE.PlaneGeometry(0.2, 0.1) : new THREE.CircleGeometry(0.09, 20), M.mejilla); if (!LP) mej.scale.set(1.3, 0.75, 1);
     mej.position.set(sx * 0.6, 1.24, 0.8); mej.rotation.y = sx * 0.62; cara.add(mej);
@@ -160,11 +195,16 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
   });
   const sonrisa = new THREE.Mesh(new THREE.TorusGeometry(0.12, LP ? 0.035 : 0.028, LP ? 3 : 8, LP ? 5 : 24, Math.PI), M.negro);
   sonrisa.position.set(0, 1.25, 1.0); sonrisa.rotation.z = Math.PI; cara.add(sonrisa);
-  const bocaO = new THREE.Mesh(LP ? new THREE.BoxGeometry(0.13, 0.13, 0.05) : new THREE.SphereGeometry(0.075, 16, 12), M.negro);
+  const bocaO = new THREE.Mesh(LP ? new THREE.BoxGeometry(0.13, 0.13, 0.05) : new THREE.SphereGeometry(0.075, IL ? 36 : 16, IL ? 24 : 12), M.negro);
   bocaO.position.set(0, 1.23, 0.99); cara.add(bocaO);
+  let risa = null, lengua = null, cejas = null;
+  if (IL) { // boca abierta de media luna con lengua y cejas de tinta: actúan con la expresión
+    sonrisa.geometry = new THREE.TorusGeometry(0.13, 0.03, 8, 24, Math.PI); const sh = new THREE.Shape(); sh.moveTo(-0.19, 0.05); sh.quadraticCurveTo(0, 0.0, 0.19, 0.05); sh.bezierCurveTo(0.19, -0.2, -0.19, -0.2, -0.19, 0.05); risa = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.02, bevelEnabled: false, curveSegments: 20 }), M.negro); risa.position.set(0, 1.24, 0.985); cara.add(risa);
+    lengua = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), tinta.T(0xf0705c, { luz: 1, trama: 0, peso: 0.02 })); lengua.scale.set(1.15, 0.62, 0.3); lengua.position.set(0.0, -0.09, 0.02); risa.add(lengua);
+    cejas = [-1, 1].map((sx) => { const c = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.19, 6, 12), M.negro); c.rotation.order = "YXZ"; cara.add(c); return c; }); }
   const destellos = new THREE.Group(); cuerpo.add(destellos);
   for (let i = 0; i < 5; i++) {
-    const r = new THREE.Mesh(LP ? new THREE.BoxGeometry(0.06, 0.28, 0.06) : new THREE.CylinderGeometry(0.03, 0.03, 0.28, 6), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+    const r = new THREE.Mesh(LP ? new THREE.BoxGeometry(0.06, 0.28, 0.06) : new THREE.CylinderGeometry(0.03, 0.03, 0.28, 6), IL ? tinta.T(0xffc02e, { luz: 1, trama: 0 }) : new THREE.MeshBasicMaterial({ color: 0xfde047 }));
     const a = Math.PI / 2 + (i - 2) * 0.42; r.position.set(Math.cos(a) * 1.35, 1.1 + Math.sin(a) * 1.35, 0); r.rotation.z = a - Math.PI / 2; destellos.add(r);
   }
   // --- piernas y zapatillas ---
@@ -215,6 +255,7 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
     for (const sx of [-1, 1]) { const ala = new THREE.Mesh(new THREE.CircleGeometry(0.06, 10), new THREE.MeshBasicMaterial({ color: 0xdcebff, transparent: true, opacity: 0.8, side: THREE.DoubleSide })); ala.position.set(sx * 0.05, 0.05, 0); ala.name = "ala"; g.add(ala); } }
   A.sobre = crearSobre(); A.sobre.visible = false; cuerpo.add(A.sobre); // sobre con lacre (26-dic)
   A.gorraTaxi = crearGorraTaxi(); A.gorraTaxi.visible = false; cuerpo.add(A.gorraTaxi); // gorra de taxista (27-dic)
+  A.hucha = crearHucha(); A.hucha.visible = false; cuerpo.add(A.hucha); // cerdito (28-dic)
   // --- brazos (se regeneran cada fotograma) ---
   const POSES = {
     reposo: [[-1.1, 0.25, 0.2], [1.1, 0.25, 0.2]], saludo: [[-1.1, 0.25, 0.2], [1.45, 2.05, 0.3]],
@@ -234,8 +275,11 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
   const brazos = [-1, 1].map(() => {
     const m = new THREE.Mesh(new THREE.BufferGeometry(), M.alambre); cuerpo.add(m);
     const h = new THREE.Mesh(LP ? new THREE.BoxGeometry(0.19, 0.19, 0.19) : new THREE.SphereGeometry(CL ? 0.13 : 0.11, 16, 12), M.mano); cuerpo.add(h);
+    if (IL) h.geometry = new THREE.SphereGeometry(0.15, 24, 18);
     return { m, h };
   });
+  if (IL) root.traverse((o) => { if (!o.isMesh) return; if (!o.material.userData.tinta) { const c = o.material; o.material = tinta.T(c.color.getHex(), { map: c.map || undefined, luz: c.isMeshBasicMaterial ? 1 : 0, doble: c.side === THREE.DoubleSide, brillo: c.roughness < 0.5 ? 0.7 : 0 }); } o.geometry = o.geometry.clone(); if (o.geometry.attributes.position) tinta.ponId(o.geometry); o.castShadow = o.receiveShadow = true; });
+  if (IL) { const n = brazos[0].h.geometry.attributes.aId.array[0]; for (const o of fil.children) tinta.ponId(o.geometry, n + 200); for (const o of ojos) { o.pupila.castShadow = o.blanco.castShadow = o.brillo.castShadow = false; } brazos.forEach((b, i) => { b.id = n + 210 + i; }); }
   function actualizar(t, opts = {}) {
     let { expr = "normal", pose = "reposo", glow, mira = [0, 0], acc = [], modo = null, accK = {}, anim = null, animT = null } = opts;
     let TR = { dx: 0, dy: 0, sqx: 1, sqy: 1, rot: 0, giroY: 0 };
@@ -251,7 +295,8 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
     cuerpo.scale.set(TR.sqx, TR.sqy, TR.sqx);
     cuerpo.position.set(TR.dx * KP, 1.1 * TR.sqy - 0.05 + Math.sin(t * 2.4) * 0.03 - TR.dy * KP, 0);
     cuerpo.rotation.set(0, TR.giroY, -TR.rot);
-    if (!CL) { M.vidrio.emissiveIntensity = (LP ? 0.15 : 0.06) * gl; halo.material.opacity = clamp(0.55 * gl, 0, 1); M.neon.color.setHex(gl > 1.1 ? 0xb9ffd2 : 0x5dff98); }
+    if (IL) { uGlow.value = gl; M.neon.color.setHex(gl > 1.1 ? 0x35dd74 : gl < 0.75 ? 0x4aa873 : 0x1fc15a); }
+    else if (!CL) { M.vidrio.emissiveIntensity = (LP ? 0.15 : 0.06) * gl; halo.material.opacity = clamp(0.55 * gl, 0, 1); M.neon.color.setHex(gl > 1.1 ? 0xb9ffd2 : 0x5dff98); }
     else M.neon.color.setHex(gl > 1.1 ? 0x22c55e : 0x16a34a);
     if (luzP) luzP.intensity = 2.2 * gl;
     destellos.visible = expr === "idea"; destellos.rotation.z = Math.sin(t * 1.5) * 0.03;
@@ -259,10 +304,10 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
     ojos.forEach((o, i) => {
       const cerrado = expr === "feliz" || (expr === "guino" && i === 1);
       const sy = (expr === "sorpresa" ? 1.2 : 1) * (1 - 0.9 * parp);
-      o.blanco.visible = !cerrado && !CL; o.arco.visible = cerrado; o.pupila.visible = o.brillo.visible = !cerrado && sy > 0.3;
+      o.blanco.visible = !cerrado && (!CL || IL); o.arco.visible = cerrado; o.pupila.visible = o.brillo.visible = !cerrado && sy > 0.3;
       o.g.scale.set(1, cerrado ? 1 : Math.max(0.08, sy), 1);
       o.pupila.position.x = mira[0] * 0.05; o.pupila.position.y = mira[1] * 0.05; if (LP) o.pupila.position.z = 0.08;
-      o.pupila.scale.setScalar(expr === "sorpresa" && !CL ? 0.75 : 1); if (CL) o.pupila.scale.z = 0.5;
+      o.pupila.scale.setScalar(expr === "sorpresa" && (!CL || IL) ? 0.75 : 1); if (CL) o.pupila.scale.z = 0.5; if (IL) { const cx = mira[0] * 0.085 - (i ? 1 : -1) * 0.036; o.pupila.position.set(cx, mira[1] * 0.085, 0.055); o.brillo.position.set(cx + 0.04, mira[1] * 0.085 + 0.05, 0.125); if (expr === "sorpresa") o.pupila.scale.set(0.78, 0.78, 0.5); else o.pupila.scale.set(1.18, 1.18, 0.7); }
     });
     const abierta = expr === "sorpresa" || expr === "habla";
     sonrisa.visible = !abierta; bocaO.visible = abierta;
@@ -270,6 +315,9 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
     sonrisa.position.y = expr === "preocupado" ? 1.17 : 1.25;
     sonrisa.scale.setScalar(expr === "feliz" || expr === "idea" ? 1.35 : 1);
     if (expr === "habla") bocaO.scale.set(1, 0.5 + 1.1 * Math.abs(Math.sin(t * 13)), LP ? 1 : 0.4); else bocaO.scale.set(1, LP ? 1 : 1.3, LP ? 1 : 0.4);
+    if (IL) { const rie = expr === "feliz" || expr === "idea" || expr === "guino"; risa.visible = rie; if (rie) sonrisa.visible = false; risa.scale.setScalar(expr === "guino" ? 0.8 : 1.12); if (expr === "sorpresa") bocaO.scale.set(1.35, 1.7, 0.4);
+      const C = opts.ceja || { normal: [0, 0.05], feliz: [0.03, 0.12], idea: [0.1, 0.16], sorpresa: [0.13, 0.2], preocupado: [0.02, 0.42], guino: [0.04, 0.1], habla: [0.03, 0.08], enfado: [-0.05, -0.42] }[opts.cejas || expr] || [0, 0.05];
+      cejas.forEach((c, i) => { const sx = i ? 1 : -1, y = 1.765 + C[0] - 0.02 * parp; c.position.set(sx * 0.31, y, 0.80 - (y - 1.765) * 0.95); c.rotation.set(-0.7, sx * 0.36, Math.PI / 2 - sx * (C[1])); }); }
     let P = POSES[pose] || POSES.reposo;
     if (opts.poseDe && POSES[opts.poseDe] && opts.poseK != null && opts.poseK < 1) { const Q = POSES[opts.poseDe], k = clamp(opts.poseK); P = P.map((h, i) => h.map((v, j) => Q[i][j] + (v - Q[i][j]) * k)); }
     movil.visible = pose === "telefono"; if (movil.visible) { movil.position.set(0.95, 1.45, 1.15); movil.rotation.set(-0.15, -0.35, 0.12); }
@@ -281,8 +329,9 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true } = {}) {
       if (pose === "reposo") h.y += Math.sin(t * 2.2 + i) * 0.03;
       const mid = a.clone().add(h).multiplyScalar(0.5).add(new THREE.Vector3(sx * (pose === "brazosCruzados" ? 0.35 : pose === "manosCadera" ? 0.85 : 0.18), -0.2, pose === "brazosCruzados" ? 0.75 : 0.1));
       b.m.geometry.dispose();
-      b.m.geometry = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, h), LP ? 3 : 16, LP ? 0.05 : CL ? 0.05 : 0.035, LP ? 4 : 8);
+      b.m.geometry = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, h), LP ? 3 : 16, LP ? 0.05 : CL ? 0.05 : 0.035, LP ? 4 : 8); if (IL) tinta.ponId(b.m.geometry, b.id);
       b.h.position.copy(h);
+      if (sx === 1 && A.hucha.visible) { const o = opts.hucha || {}; A.hucha.position.set(...(o.pos || [0.05, 0.42, 1.2])); A.hucha.rotation.set(...(o.rot || [0, -0.5, Math.sin(t * 2.6) * 0.03])); A.hucha.scale.setScalar(o.k || 0.85); A.hucha.userData.llena(o.llena ?? 0.5); A.hucha.userData.cara(o.cara || "normal"); }
       if (sx === 1 && A.billetes.visible) A.billetes.position.copy(h);
       if (sx === 1 && A.sobre.visible) { const o = opts.sobre || {}; if (o.pos) A.sobre.position.set(...o.pos); else A.sobre.position.set(h.x, h.y + 0.3, h.z + 0.12); A.sobre.rotation.set(...(o.rot || [0, 0, 0.06 + Math.sin(t * 2.6) * 0.05])); A.sobre.scale.setScalar(o.k || 1); A.sobre.userData.billete(o.billete || 0); }
     });

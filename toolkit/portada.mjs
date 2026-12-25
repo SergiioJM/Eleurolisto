@@ -4,6 +4,8 @@
 //   {"fondo": "frame.jpg", "salida": "portada.jpg", "kicker": "GASTOS HORMIGA",
 //    "titulo": "2 € al día = <em>7.300 €</em>", "sub": "en 10 años", "posicion": "abajo"|"centro"}
 //
+//   Opcional: "marca": false quita @eleurolisto; "marcaTop" (px) y "marcaColor" lo mueven si cae encima de algo del fondo.
+//
 // El texto va dentro de la zona que se ve en la cuadrícula del perfil (recorte 3:4, y 240–1680).
 // Sirve para cambiar la portada a mano en Instagram (Editar → Editar portada → Añadir desde el carrete).
 // En los reels nuevos la portada va en el fotograma 0 del propio vídeo (vidIQ no permite subir portada aparte).
@@ -33,11 +35,11 @@ h1{margin:0;font:800 132px/0.98 'Inter';color:#fff;letter-spacing:-4px;text-tran
 h1 em{font-style:normal;color:#ffc547}
 .sub{font:700 56px 'Poppins';color:#fff;margin-top:30px;background:rgba(255,255,255,.14);padding:12px 34px;border-radius:50px}
 .eti{position:absolute;white-space:nowrap;transform:translateX(-50%);font:800 76px 'Inter';color:#fff;padding:6px 26px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.marca{position:absolute;left:0;right:0;top:1740px;text-align:center;font:700 34px 'Poppins';color:rgba(255,255,255,.75)}
+.marca{position:absolute;left:0;right:0;top:${spec.marcaTop ?? 1740}px;text-align:center;font:700 34px 'Poppins';color:${spec.marcaColor || "rgba(255,255,255,.75)"}}
 </style></head><body><div class="bg"></div><div class="sh"></div>
 <div class="t">${spec.kicker ? `<div class="kicker">${spec.kicker}</div>` : ""}<h1>${spec.titulo}</h1>${spec.sub ? `<div class="sub">${spec.sub}</div>` : ""}</div>
 ${(spec.etiquetas || []).map((e) => `<div class="eti" style="left:${e.x}px;top:${e.y}px;background:${e.color || "#ff4d3d"}">${e.texto}</div>`).join("")}
-<div class="marca">@eleurolisto</div></body></html>`;
+${spec.marca === false ? "" : `<div class="marca">@eleurolisto</div>`}</body></html>`;
 
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--no-sandbox", "--allow-file-access-from-files", "--hide-scrollbars"] });
 const page = await browser.newPage();
