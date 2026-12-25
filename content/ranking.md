@@ -1,6 +1,6 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2026-12-24 21:13 (IG 14 reels + TikTok 10 posts). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2026-12-25 19:01 (alta del reel de la Navidad a plazos). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
 **Cuenta:** IG 2 seguidores · IG último periodo medido: alcance 116, vistas 138, visitas al perfil s/d (clics 0), interacciones 2
 
@@ -64,9 +64,13 @@ Actualizado: 2026-12-24 21:13 (IG 14 reels + TikTok 10 posts). Generado con `pyt
 - Lo que se queda Hacienda: TOTAL medio 46 (n=7 medidos, 0 sin medir) · vistas IG+TT 4267 · comentarios 0 · compartidos 0
 - Polémica: TOTAL medio 49 (n=9 medidos, 0 sin medir) · vistas IG+TT 7459 · comentarios 0 · compartidos 1
 - ¿Cuánto se lleva…?: TOTAL medio 49 (n=5 medidos, 0 sin medir) · vistas IG+TT 2352 · comentarios 4 · compartidos 1
-- ¿X o la bolsa?: TOTAL medio 53 (n=7 medidos, 0 sin medir) · vistas IG+TT 5227 · comentarios 0 · compartidos 1
+- ¿X o la bolsa?: TOTAL medio 53 (n=7 medidos, 1 sin medir) · vistas IG+TT 5227 · comentarios 0 · compartidos 1
 
 - Comentarios totales: 6 · compartidos: 5 · guardados: 16 en 44 vídeos medidos.
+
+## Sin medir (fuera del ranking y de las medias; no son ceros)
+
+- 12-25 19:00 · ¿X o la bolsa? #7: ¿tu Navidad a plazos… o la bolsa? (818 € a una revolving al 22 % → 37 cuotas, 1.101 €, 283 € de intereses, la última en 2030) · ¿X o la bolsa? · R3 ilustración en corte · ElevenLabs Lucía · CTA 1o2
 
 ## Posts de imágenes (carruseles)
 

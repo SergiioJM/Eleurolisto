@@ -51,10 +51,15 @@
  "mezcla": "sonido.py: música y efectos (Mixkit vía video-shotcraft) + voice.wav con amix y loudnorm −14 LUFS (medido −14,5)",
  "brillo": "54x96 gris: 53,3–107,6 (sube despacio con la cámara al sótano), salto máximo 5,89 (fotograma 512)",
  "portada": "portada/portada.jpg (plantilla de la serie: kicker «¿X O LA BOLSA? #7», «Tu Navidad a plazos… 2030» con 2030 en ámbar, «818 € · 30 €/mes · 22 % TAE», etiquetas «La última cuota, en 2030» y «283 € solo de intereses», Listo sorprendido con la tarjeta junto a la hucha y el silo lleno); video_portada.mp4 la lleva en el fotograma 0",
- "estado": "APROBADO el 22-dic ~22:24 («✅», con portada) · aviso de publicación trig_01PPRNEiUfYinDdrYSNxLVjc a las 18:57",
+ "estado": "PUBLICADO 25-dic ~19:00 (con portada, etiqueta de IA)",
  "vidiq": {
   "uploadId_portada": "c033429c-27a4-4327-8255-6f25f0bf7efa",
   "uploadId_sin_portada": "bf38a632-a94b-4ebb-b2b3-87db6cc906b8",
   "commit": "4d80b0556c5656e4f04799d2e8867c5934aa127a"
+ },
+ "publicado": {
+  "instagram": "https://www.instagram.com/reel/DhYXjVJxr8U/",
+  "tiktok": "https://www.tiktok.com/@eleurolisto/video/7723302432373050663",
+  "post_vidiq": "90014551-2981-42ca-8205-8732b122e071"
  }
 }

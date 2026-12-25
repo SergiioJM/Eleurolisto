@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-24 21:13 (IG 14 reels + TikTok 10 posts)",
+ "actualizado": "2026-12-25 19:01 (alta del reel de la Navidad a plazos)",
  "cuenta": {
   "ig_seguidores": 2,
   "ig_5dias": {
@@ -1622,6 +1622,46 @@
     "comp": 0,
     "guard": 0,
     "nota": "publicado 24-dic ~18:59 · medido 24-dic ~21:13"
+   }
+  },
+  {
+   "id": "2026-12-25_1900_navidad_a_plazos",
+   "fecha": "2026-12-25",
+   "hora": "19:00",
+   "tema": "¿X o la bolsa? #7: ¿tu Navidad a plazos… o la bolsa? (818 € a una revolving al 22 % → 37 cuotas, 1.101 €, 283 € de intereses, la última en 2030)",
+   "pilar": "Deudas y bancos + inversión",
+   "look": "R3 ilustración en corte",
+   "voz": "ElevenLabs Lucía",
+   "dur": 33.3,
+   "duracion_exp": "normal",
+   "gancho": "Tu Navidad a plazos… la acabas en 2030",
+   "gancho_exp": "respuesta",
+   "serie": "¿X o la bolsa?",
+   "cta": "1o2",
+   "portada": true,
+   "carpeta": "reels/2026-12-25_1900_navidad_a_plazos",
+   "ig": {
+    "code": "DhYXjVJxr8U",
+    "mediaId": "18133957201891839",
+    "post_vidiq": "90014551-2981-42ca-8205-8732b122e071",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 25-dic ~19:01 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (IG tardó ~3 min en procesar)"
+   },
+   "tt": {
+    "id": "7723302432373050663",
+    "post_vidiq": "90014551-2981-42ca-8205-8732b122e071",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 25-dic ~18:59"
    }
   }
  ],
