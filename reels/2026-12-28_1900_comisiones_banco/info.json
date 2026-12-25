@@ -46,7 +46,7 @@
   "ui-entrance/paper-craft-moves · popup-book-rise (plano 13: las fachadas se levantan desde su base, se pasan y vuelven, escalonadas)"
  ],
  "musica": "«maquina» (estilo NUEVO de music.py: ragtime mecánico de oficina antigua, con tuba, clarinete picado, armonio, tic-tac y máquina de escribir) 116 ppm, seed 1, baja; en menor mientras pagas y en mayor desde la válvula; tres huecos de silencio antes de las cifras clave",
- "mezcla": "sonido.py: audio.mezclar (música + 347 efectos sincronizados: Mixkit vía video-shotcraft y sintéticos nuevos de sfx.py: persiana, timbre, succion y crujido) + voice.wav con amix y loudnorm −14 LUFS; música y efectos −12,8 dB durante cada palabra (máscara AGACHA con timings.json), compresor suave en la voz y +2,5 dB en «vuelven», «bancos», «ellos» y «nada». Voz frente a música+efectos, palabra a palabra: mínimo 11,7 dB, mediana 18,9 dB",
+ "mezcla": "sonido.py: audio.mezclar (música + 347 efectos sincronizados: Mixkit vía video-shotcraft y sintéticos nuevos de sfx.py: persiana, timbre, succion y crujido) + voice.wav con amix y loudnorm −14 LUFS; música y efectos −12,8 dB durante cada palabra (máscara AGACHA con timings.json), compresor suave en la voz y +2,5 dB en «vuelven», «bancos», «ellos» y «nada». Voz frente a música+efectos, palabra a palabra: mínimo 11,7 dB, mediana 18,9 dB · Revisión de la coordinación: la mezcla final transcrita con Scribe sale idéntica al guion, palabra por palabra",
  "brillo": "gris a 54x96 sobre video.mp4: 150,2–170,3 en todo el vídeo, salto máximo entre fotogramas 6,7 (< 8). Se iguala con una ganancia de exposición por fotograma (revelado.js, toolkit/escena3d/tabla.py); la luz no cambia",
  "duracion": 31.2,
  "duracion_exp": "normal",
@@ -116,10 +116,22 @@
   "lufs": -14.4,
   "pico": "-2.8"
  },
- "estado": "pendiente de aprobar",
+ "estado": "ENVIADO a aprobar el 26-dic ~01:00",
  "elevenlabs": {
   "flow_id": "BGNN2UhrNAag6v1fx6xx",
   "generation_id": "cX9PmkgDKpu88eY5uGTg",
   "caracteres": 513
+ },
+ "sha": "dfd37c86c5f1f61ab0ee19e37730f01cdd4d7242",
+ "vidiq": {
+  "con_portada": {
+   "uploadId": "fd5ce042-53ed-402a-90aa-67aa557ed67f"
+  },
+  "sin_portada": {
+   "uploadId": "a8c40af9-9b12-483f-96dd-22a2ffae3e2b"
+  }
+ },
+ "correo": {
+  "threadId": "1a2af9d2efec5dbc"
  }
 }
