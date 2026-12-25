@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-25 19:01 (alta del reel de la Navidad a plazos)",
+ "actualizado": "2026-12-25 21:11 (IG 14 últimos + TikTok 10 últimos)",
  "cuenta": {
   "ig_seguidores": 2,
   "ig_5dias": {
@@ -1576,12 +1576,12 @@
    "tt": {
     "id": "7722560303052999975",
     "post_vidiq": "9c5db153-76a2-49c0-b0ed-6fc840914768",
-    "vistas": 232,
+    "vistas": 233,
     "likes": 3,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 23-dic ~18:59 (isAiGenerated true) · medido 24-dic ~21:13"
+    "nota": "publicado 23-dic ~18:59 (isAiGenerated true) · medido 24-dic ~21:13 · medido 25-dic ~21:11"
    }
   },
   {
@@ -1604,24 +1604,24 @@
     "code": "DhVyzIPiubq",
     "mediaId": "18145600270617022",
     "post_vidiq": "857e92e1-7b41-4047-b0c7-42def75e0fc9",
-    "vistas": 110,
-    "visto": 22.6,
-    "skip": 58.2,
+    "vistas": 119,
+    "visto": 22.4,
+    "skip": 64.4,
     "likes": 0,
     "coment": 0,
     "comp": 0,
     "guard": 1,
-    "nota": "publicado 24-dic ~18:58 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (reserva del 18-dic reenviada el 22-dic) · medido 24-dic ~21:13"
+    "nota": "publicado 24-dic ~18:58 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (reserva del 18-dic reenviada el 22-dic) · medido 24-dic ~21:13 · medido 25-dic ~21:11"
    },
    "tt": {
     "id": "7722931453222243617",
     "post_vidiq": "857e92e1-7b41-4047-b0c7-42def75e0fc9",
-    "vistas": 206,
-    "likes": 2,
+    "vistas": 754,
+    "likes": 11,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 24-dic ~18:59 · medido 24-dic ~21:13"
+    "nota": "publicado 24-dic ~18:59 · medido 24-dic ~21:13 · medido 25-dic ~21:11"
    }
   },
   {
@@ -1644,24 +1644,24 @@
     "code": "DhYXjVJxr8U",
     "mediaId": "18133957201891839",
     "post_vidiq": "90014551-2981-42ca-8205-8732b122e071",
-    "vistas": null,
-    "visto": null,
-    "skip": null,
-    "likes": null,
-    "coment": null,
-    "comp": null,
-    "guard": null,
-    "nota": "publicado 25-dic ~19:01 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (IG tardó ~3 min en procesar)"
+    "vistas": 109,
+    "visto": 16.8,
+    "skip": 57.1,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "publicado 25-dic ~19:01 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (IG tardó ~3 min en procesar) · medido 25-dic ~21:11"
    },
    "tt": {
     "id": "7723302432373050663",
     "post_vidiq": "90014551-2981-42ca-8205-8732b122e071",
-    "vistas": null,
-    "likes": null,
-    "coment": null,
-    "comp": null,
-    "guard": null,
-    "nota": "publicado 25-dic ~18:59"
+    "vistas": 81,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "publicado 25-dic ~18:59 · medido 25-dic ~21:11"
    }
   }
  ],
