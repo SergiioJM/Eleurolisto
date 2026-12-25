@@ -2,7 +2,7 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
-| Carrusel de noticias · «La rebaja de la gasolina sigue en enero… pero 5 céntimos más pequeña» (`noticias/2026-12-22_gasolina_enero/`) | Noticias del 22-dic mañana | 22-dic ~09:0x (chat + aviso) | 31-dic 13:00 | push 22-dic ~09:0x (junto al recordatorio del Gordo) · recordado en la nocturna del 22-dic ~21:50 (push + chat) · recordado en la nocturna del 23-dic (push + chat + correo) · recordado en la nocturna del 24-dic (chat) |
+| Carrusel de noticias · «La rebaja de la gasolina sigue en enero… pero 5 céntimos más pequeña» (`noticias/2026-12-22_gasolina_enero/`) | Noticias del 22-dic mañana | 22-dic ~09:0x (chat + aviso) | 31-dic 13:00 | push 22-dic ~09:0x (junto al recordatorio del Gordo) · recordado en la nocturna del 22-dic ~21:50 (push + chat) · recordado en la nocturna del 23-dic (push + chat + correo) · recordado en la nocturna del 24-dic (chat) · recordado en la pasada de noticias del 25-dic ~08:5x (push; sigue vigente: nota de Hacienda del 21-dic y ya en el BOE) |
 
 Nota 22-dic (nocturna): **caducados** sin publicar — el reel del Gordo del lun 21 (aprobado; el modo automático bloqueó la publicación a las 18:58 y no hubo confirmación antes del sorteo → `content/reserva.md`) y la decisión del IG del reel de la basura del 16-dic (límite 16-dic; desde el 20-dic IG admite la etiqueta de IA en el borrador, así que si Sergio lo pide se puede publicar con etiqueta).
 
