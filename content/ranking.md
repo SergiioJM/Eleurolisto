@@ -1,6 +1,6 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2026-12-25 21:11 (IG 14 últimos + TikTok 10 últimos). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2026-12-26 19:00 (alta del reel del dinero a tu hijo). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
 **Cuenta:** IG 2 seguidores · IG último periodo medido: alcance 116, vistas 138, visitas al perfil s/d (clics 0), interacciones 2
 
@@ -62,12 +62,16 @@ Actualizado: 2026-12-25 21:11 (IG 14 últimos + TikTok 10 últimos). Generado co
 
 **Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
 
-- Lo que se queda Hacienda: TOTAL medio 46 (n=7 medidos, 0 sin medir) · vistas IG+TT 4268 · comentarios 0 · compartidos 0
+- Lo que se queda Hacienda: TOTAL medio 46 (n=7 medidos, 1 sin medir) · vistas IG+TT 4268 · comentarios 0 · compartidos 0
 - Polémica: TOTAL medio 49 (n=9 medidos, 0 sin medir) · vistas IG+TT 7459 · comentarios 0 · compartidos 1
 - ¿Cuánto se lleva…?: TOTAL medio 50 (n=5 medidos, 0 sin medir) · vistas IG+TT 2909 · comentarios 4 · compartidos 1
 - ¿X o la bolsa?: TOTAL medio 51 (n=8 medidos, 0 sin medir) · vistas IG+TT 5417 · comentarios 0 · compartidos 1
 
 - Comentarios totales: 6 · compartidos: 5 · guardados: 16 en 45 vídeos medidos.
+
+## Sin medir (fuera del ranking y de las medias; no son ceros)
+
+- 12-26 19:00 · Lo que se queda Hacienda #8: el dinero que le das a tu hijo (10.000 € → Madrid ≈ 8 € · Barcelona 500 € con notario, 700 € sin él) · Lo que se queda Hacienda · 3D maqueta · ElevenLabs Mateo · CTA 1o2
 
 ## Posts de imágenes (carruseles)
 
