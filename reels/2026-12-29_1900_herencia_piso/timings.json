@@ -1,0 +1,525 @@
+{
+ "total": 29.8667,
+ "voz": "ElevenLabs · Lucía (s4NXWwstm4IwAI2dMQ6M, eleven_v4)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.16,
+   "dur": 3.794,
+   "text": "Heredas un piso de doscientos mil euros. ¿De tu madre… o de tu tía?",
+   "words": [
+    {
+     "w": "Heredas",
+     "start": 0.16,
+     "end": 0.446
+    },
+    {
+     "w": "un",
+     "start": 0.517,
+     "end": 0.624
+    },
+    {
+     "w": "piso",
+     "start": 0.66,
+     "end": 0.874
+    },
+    {
+     "w": "de",
+     "start": 0.946,
+     "end": 0.999
+    },
+    {
+     "w": "doscientos",
+     "start": 1.017,
+     "end": 1.553
+    },
+    {
+     "w": "mil",
+     "start": 1.589,
+     "end": 1.756
+    },
+    {
+     "w": "euros.",
+     "start": 1.803,
+     "end": 2.229
+    },
+    {
+     "w": "¿De",
+     "start": 2.314,
+     "end": 2.446
+    },
+    {
+     "w": "tu",
+     "start": 2.464,
+     "end": 2.571
+    },
+    {
+     "w": "madre…",
+     "start": 2.606,
+     "end": 3.263
+    },
+    {
+     "w": "o",
+     "start": 3.299,
+     "end": 3.334
+    },
+    {
+     "w": "de",
+     "start": 3.406,
+     "end": 3.477
+    },
+    {
+     "w": "tu",
+     "start": 3.549,
+     "end": 3.62
+    },
+    {
+     "w": "tía?",
+     "start": 3.691,
+     "end": 3.954
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 4.155,
+   "dur": 1.677,
+   "text": "Para Hacienda no es lo mismo.",
+   "words": [
+    {
+     "w": "Para",
+     "start": 4.155,
+     "end": 4.297
+    },
+    {
+     "w": "Hacienda",
+     "start": 4.369,
+     "end": 4.869
+    },
+    {
+     "w": "no",
+     "start": 5.012,
+     "end": 5.155
+    },
+    {
+     "w": "es",
+     "start": 5.226,
+     "end": 5.297
+    },
+    {
+     "w": "lo",
+     "start": 5.333,
+     "end": 5.369
+    },
+    {
+     "w": "mismo.",
+     "start": 5.44,
+     "end": 5.832
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 5.931,
+   "dur": 2.648,
+   "text": "En Sevilla, el de tu madre: cero euros.",
+   "words": [
+    {
+     "w": "En",
+     "start": 5.931,
+     "end": 6.002
+    },
+    {
+     "w": "Sevilla,",
+     "start": 6.074,
+     "end": 6.645
+    },
+    {
+     "w": "el",
+     "start": 6.681,
+     "end": 6.717
+    },
+    {
+     "w": "de",
+     "start": 6.788,
+     "end": 6.824
+    },
+    {
+     "w": "tu",
+     "start": 6.86,
+     "end": 6.931
+    },
+    {
+     "w": "madre:",
+     "start": 7.002,
+     "end": 7.8
+    },
+    {
+     "w": "cero",
+     "start": 7.872,
+     "end": 8.014
+    },
+    {
+     "w": "euros.",
+     "start": 8.086,
+     "end": 8.579
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 9.191,
+   "dur": 2.785,
+   "text": "¿El de tu tía? Más de cuarenta y cuatro mil.",
+   "words": [
+    {
+     "w": "¿El",
+     "start": 9.191,
+     "end": 9.262
+    },
+    {
+     "w": "de",
+     "start": 9.298,
+     "end": 9.334
+    },
+    {
+     "w": "tu",
+     "start": 9.405,
+     "end": 9.476
+    },
+    {
+     "w": "tía?",
+     "start": 9.548,
+     "end": 10.198
+    },
+    {
+     "w": "Más",
+     "start": 10.551,
+     "end": 10.693
+    },
+    {
+     "w": "de",
+     "start": 10.765,
+     "end": 10.836
+    },
+    {
+     "w": "cuarenta",
+     "start": 10.908,
+     "end": 11.289
+    },
+    {
+     "w": "y",
+     "start": 11.312,
+     "end": 11.336
+    },
+    {
+     "w": "cuatro",
+     "start": 11.408,
+     "end": 11.551
+    },
+    {
+     "w": "mil.",
+     "start": 11.693,
+     "end": 11.976
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 12.814,
+   "dur": 3.494,
+   "text": "Y se paga con dinero, en seis meses… aunque el piso siga sin vender.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 12.814,
+     "end": 12.952
+    },
+    {
+     "w": "se",
+     "start": 13.023,
+     "end": 13.094
+    },
+    {
+     "w": "paga",
+     "start": 13.166,
+     "end": 13.309
+    },
+    {
+     "w": "con",
+     "start": 13.38,
+     "end": 13.452
+    },
+    {
+     "w": "dinero,",
+     "start": 13.523,
+     "end": 13.952
+    },
+    {
+     "w": "en",
+     "start": 14.024,
+     "end": 14.095
+    },
+    {
+     "w": "seis",
+     "start": 14.167,
+     "end": 14.31
+    },
+    {
+     "w": "meses…",
+     "start": 14.381,
+     "end": 14.869
+    },
+    {
+     "w": "aunque",
+     "start": 14.875,
+     "end": 15.053
+    },
+    {
+     "w": "el",
+     "start": 15.089,
+     "end": 15.125
+    },
+    {
+     "w": "piso",
+     "start": 15.196,
+     "end": 15.411
+    },
+    {
+     "w": "siga",
+     "start": 15.482,
+     "end": 15.696
+    },
+    {
+     "w": "sin",
+     "start": 15.768,
+     "end": 15.839
+    },
+    {
+     "w": "vender.",
+     "start": 15.875,
+     "end": 16.308
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 16.42,
+   "dur": 6.876,
+   "text": "¿Y el de tu hermano? Hoy, igual que el de tu tía. Pero Andalucía acaba de aprobarlo: desde enero, si era su casa, casi nada.",
+   "words": [
+    {
+     "w": "¿Y",
+     "start": 16.42,
+     "end": 16.491
+    },
+    {
+     "w": "el",
+     "start": 16.527,
+     "end": 16.563
+    },
+    {
+     "w": "de",
+     "start": 16.598,
+     "end": 16.634
+    },
+    {
+     "w": "tu",
+     "start": 16.706,
+     "end": 16.741
+    },
+    {
+     "w": "hermano?",
+     "start": 16.777,
+     "end": 17.12
+    },
+    {
+     "w": "Hoy,",
+     "start": 17.264,
+     "end": 17.629
+    },
+    {
+     "w": "igual",
+     "start": 17.736,
+     "end": 17.914
+    },
+    {
+     "w": "que",
+     "start": 17.986,
+     "end": 18.057
+    },
+    {
+     "w": "el",
+     "start": 18.081,
+     "end": 18.105
+    },
+    {
+     "w": "de",
+     "start": 18.129,
+     "end": 18.2
+    },
+    {
+     "w": "tu",
+     "start": 18.236,
+     "end": 18.272
+    },
+    {
+     "w": "tía.",
+     "start": 18.343,
+     "end": 18.645
+    },
+    {
+     "w": "Pero",
+     "start": 18.727,
+     "end": 18.845
+    },
+    {
+     "w": "Andalucía",
+     "start": 18.916,
+     "end": 19.416
+    },
+    {
+     "w": "acaba",
+     "start": 19.487,
+     "end": 19.773
+    },
+    {
+     "w": "de",
+     "start": 19.845,
+     "end": 19.88
+    },
+    {
+     "w": "aprobarlo:",
+     "start": 19.916,
+     "end": 20.54
+    },
+    {
+     "w": "desde",
+     "start": 20.612,
+     "end": 20.755
+    },
+    {
+     "w": "enero,",
+     "start": 20.862,
+     "end": 21.255
+    },
+    {
+     "w": "si",
+     "start": 21.326,
+     "end": 21.397
+    },
+    {
+     "w": "era",
+     "start": 21.469,
+     "end": 21.612
+    },
+    {
+     "w": "su",
+     "start": 21.683,
+     "end": 21.755
+    },
+    {
+     "w": "casa,",
+     "start": 21.79,
+     "end": 22.348
+    },
+    {
+     "w": "casi",
+     "start": 22.415,
+     "end": 22.665
+    },
+    {
+     "w": "nada.",
+     "start": 22.7,
+     "end": 23.296
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 23.653,
+   "dur": 2.607,
+   "text": "¿Justo o injusto? Comenta uno o dos.",
+   "words": [
+    {
+     "w": "¿Justo",
+     "start": 23.653,
+     "end": 24.01
+    },
+    {
+     "w": "o",
+     "start": 24.224,
+     "end": 24.295
+    },
+    {
+     "w": "injusto?",
+     "start": 24.367,
+     "end": 24.84
+    },
+    {
+     "w": "Comenta",
+     "start": 24.99,
+     "end": 25.347
+    },
+    {
+     "w": "uno",
+     "start": 25.418,
+     "end": 25.632
+    },
+    {
+     "w": "o",
+     "start": 25.775,
+     "end": 25.847
+    },
+    {
+     "w": "dos.",
+     "start": 25.918,
+     "end": 26.26
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "start": 26.384,
+   "dur": 2.458,
+   "text": "Y sígueme: el próximo, el salario mínimo.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 26.384,
+     "end": 26.455
+    },
+    {
+     "w": "sígueme:",
+     "start": 26.491,
+     "end": 26.985
+    },
+    {
+     "w": "el",
+     "start": 27.02,
+     "end": 27.056
+    },
+    {
+     "w": "próximo,",
+     "start": 27.128,
+     "end": 27.699
+    },
+    {
+     "w": "el",
+     "start": 27.735,
+     "end": 27.77
+    },
+    {
+     "w": "salario",
+     "start": 27.842,
+     "end": 28.199
+    },
+    {
+     "w": "mínimo.",
+     "start": 28.27,
+     "end": 28.842
+    }
+   ]
+  }
+ ]
+}

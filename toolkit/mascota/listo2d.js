@@ -16,7 +16,7 @@
 //   pegatina = { color: '#fff', grosor: 10 } añade contorno de pegatina a CUALQUIER estilo (ideal sobre vídeo real)
 //   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov)|'brindis' (10-dic)|'asco' (16-dic) con animT = s desde que empieza
 //   dx, dy, sqx, sqy, rot = transformación manual (squash & stretch)
-//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic),'platano' (16-dic),'pistola' (18-dic),'baston' (19-dic),'bola' (21-dic),'tarjeta' (22-dic)]
+//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'uvas' (29-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic),'platano' (16-dic),'pistola' (18-dic),'baston' (19-dic),'bola' (21-dic),'tarjeta' (22-dic)]
 //   modo   = 'vacilon' | 'rico' | 'millonario' | 'arruinado' (atajos de acc). accK = { gafas: 0..1 } anima la entrada.
 //   Listo2D.pixel(ctx, {…, px}) = versión pixel art (R6). En 3D: toolkit/mascota/listo3d.js (toon, plastilina, lowpoly).
 // Identidad (no cambiar en ningún estilo): silueta de bombilla, € verde, ojos grandes, casquillo de rosca, zapatillas verdes.
@@ -78,7 +78,7 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano', 'pistola', 'baston', 'bola', 'tarjeta'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'uvas', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano', 'pistola', 'baston', 'bola', 'tarjeta'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
@@ -308,6 +308,15 @@
       c.restore();
       c.restore();
     }
+    if (ACC.has('uvas')) { // NUEVO 29-dic: racimo de uvas de Nochevieja (genérico); la mano redonda lo sujeta por el rabillo; se mece (movimiento, no luz). accK.uvas = cuántas quedan (1 = las doce)
+      const k = kA('uvas'); c.save(); c.translate(hx + 2, hy + 4); c.rotate(Math.sin(t * 3.1) * 0.09);
+      const LC = LINEA() ? (ST.borde || '#4ADE80') : '#1d3a12';
+      c.lineCap = 'round'; c.strokeStyle = LC; c.lineWidth = 7; c.beginPath(); c.moveTo(0, -22); c.quadraticCurveTo(4, -4, 0, 20); c.stroke();
+      c.beginPath(); c.moveTo(4, 8); c.bezierCurveTo(26, -16, 56, -8, 58, 14); c.bezierCurveTo(44, 12, 40, 28, 24, 26); c.bezierCurveTo(14, 26, 8, 18, 4, 8); c.closePath(); relleno(c, '#22C55E'); contorno(c, LC, 4);
+      const U = [[-30, 34], [0, 30], [30, 36], [-40, 58], [-14, 56], [14, 58], [40, 60], [-26, 82], [2, 82], [28, 84], [-10, 106], [14, 108]], n = Math.round(k * 12);
+      for (let i = 0; i < n; i++) { const [ux, uy] = U[i]; c.beginPath(); c.ellipse(ux, uy, 16, 17, 0, 0, 7); relleno(c, i % 3 ? '#b7e07a' : '#a3d160'); contorno(c, LC, 4); if (!LINEA()) { c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.ellipse(ux - 5, uy - 6, 4, 5, 0.4, 0, 7); c.fill(); } }
+      c.restore();
+    }
     if (ACC.has('mando')) { // NUEVO 19-nov: mando de consola genérico (sin marca), la mano redonda lo sujeta por delante
       const k = kA('mando'); c.save(); c.globalAlpha *= k; c.translate(hx - 6, hy + 22); c.rotate(-0.18 + Math.sin(t * 5) * 0.04); c.scale(0.5 + 0.5 * k, 0.5 + 0.5 * k);
       c.beginPath(); c.moveTo(-64, -22); c.quadraticCurveTo(0, -36, 64, -22); c.quadraticCurveTo(92, -16, 96, 22); c.quadraticCurveTo(98, 50, 74, 50);
@@ -525,6 +534,9 @@
       for (const sx of [-1, 1]) {
         c.strokeStyle = ST.alambre; c.lineWidth = Math.max(8, ST.alambreW); c.lineCap = 'round'; neonGlow(c, true);
         if (ST.alambreW > 10 && ST.borde) { c.strokeStyle = ST.borde; c.lineWidth = ST.alambreW + 3; c.beginPath(); c.moveTo(sx * 15, -50 + bob * 0.5); c.lineTo(sx * 22, -16); c.stroke(); c.strokeStyle = ST.alambre; c.lineWidth = ST.alambreW; }
+        const PI = o.pies && o.pies[sx < 0 ? 0 : 1]; // pies: [[x,y,giro],[x,y,giro]] libres (29-dic): colgarse, correr, sentarse
+        if (PI) { const [fx, fy, fr = 0] = PI; trazar(c, () => { c.beginPath(); c.moveTo(sx * 15, -50 + bob * 0.5); c.quadraticCurveTo((sx * 15 + fx) / 2 + sx * 6, (-50 + fy) / 2 + 4, fx, fy - 8); c.stroke(); });
+          c.save(); c.translate(fx, fy); c.rotate(fr); c.fillStyle = ST.zapa; c.beginPath(); c.roundRect(-22 + sx * 6, -22, 44, 20, 10); c.fill(); if (ST.zapaBorde) { c.strokeStyle = ST.zapaBorde; c.lineWidth = 3; c.stroke(); } c.fillStyle = ST.suela; c.fillRect(-20 + sx * 6, -6, 40, 5); c.restore(); c.shadowBlur = 0; continue; }
         trazar(c, () => { c.beginPath(); c.moveTo(sx * 15, -50 + bob * 0.5); c.lineTo(sx * 22, -16); c.stroke(); });
         c.fillStyle = ST.zapa; c.beginPath(); c.roundRect(sx * 22 - 22 + sx * 6, -22, 44, 20, 10); c.fill();
         if (ST.zapaBorde) { c.strokeStyle = ST.zapaBorde; c.lineWidth = 3; c.stroke(); }
@@ -543,7 +555,7 @@
     if (ST.soloLinea) { c.strokeStyle = ST.borde; c.lineWidth = 2.5; c.stroke(); }
     c.shadowBlur = 0;
     c.translate(0, -48);
-    const P = POSES[pose] || POSES.reposo;
+    const P = o.manos || POSES[pose] || POSES.reposo; // manos: [[x,y],[x,y]] libres (29-dic), en unidades de Listo desde el centro del cristal
     brazo(c, -1, [-90, -50], P[0], t, pose, -1);
     // cristal
     bulbPath(c); c.fillStyle = ST.vidrio; c.fill();
@@ -565,7 +577,12 @@
       c.font = '600 18px DejaVu Sans Mono, monospace'; c.textAlign = 'left'; c.fillText('h=1€', 150, -70); c.restore(); }
     if (ST.reflejo) { c.strokeStyle = ST.reflejo; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.arc(0, -96, 72, Math.PI * 1.12, Math.PI * 1.38); c.stroke(); }
     ojos(c, expr, t, mira);
-    boca(c, expr, t);
+    if (o.carrillos) { // carrillos: 0..1 (29-dic) mofletes llenos (uvas, comer deprisa); mastica con t
+      const k = o.carrillos, m = 1 + 0.08 * Math.sin(t * 22); c.save(); c.translate(0, -92);
+      for (const sx of [-1, 1]) { c.fillStyle = ST.vidrio; c.beginPath(); c.ellipse(sx * 44 * (0.7 + 0.3 * k), 2, 34 * k * (sx > 0 ? m : 2 - m), 28 * k * m, 0, 0, 7); c.fill(); if (ST.mejilla) { c.fillStyle = ST.mejilla; c.beginPath(); c.ellipse(sx * 52, -2, 18 * k, 12 * k, 0, 0, 7); c.fill(); }
+        c.strokeStyle = ST.ojoBorde; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.ellipse(sx * 44 * (0.7 + 0.3 * k), 2, 34 * k * (sx > 0 ? m : 2 - m), 28 * k * m, 0, sx > 0 ? -1.2 : 1.6, sx > 0 ? 1.5 : 4.3); c.stroke(); }
+      c.beginPath(); c.moveTo(-9, 2 + 2 * Math.sin(t * 22)); c.quadraticCurveTo(0, -4, 9, 2 - 2 * Math.sin(t * 22)); c.lineWidth = 6; c.strokeStyle = ST.boca; c.stroke(); c.restore(); }
+    else boca(c, expr, t);
     accCuello(c, t);
     accCabeza(c, t);
     brazo(c, 1, [90, -50], P[1], t, pose, 1);

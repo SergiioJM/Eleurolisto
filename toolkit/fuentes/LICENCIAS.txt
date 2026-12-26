@@ -3,3 +3,5 @@ Fuentes con licencia SIL Open Font License 1.1 (redistribución permitida), desc
 - JetBrains Mono (JetBrains)
 - Archivo Black (Omnibus-Type)
 - Alfa Slab One (JM Solé) — rótulos de cartel antiguo del look R3 v2; en 3D, toolkit/escena3d/letras_slab.js
+- Lilita One (Juan Montoreano) — rotulación de tebeo del look R9 v2 (2D, «el edificio es la página»)
+- Baloo 2 ExtraBold (Ek Type) — cartela de narrador (subtítulos) del look R9 v2

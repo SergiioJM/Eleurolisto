@@ -4,7 +4,8 @@ Uso: python3 music.py SALIDA.wav DURACION_S [bpm] [estilo]
 estilo: 'upbeat' (por defecto), 'chill', 'chip' (chiptune de 8 bits, para el look pixel art R6) o
 'juguete' (26-dic: pizzicato, marimba, piano de juguete y caja china; travieso y de puntillas, para 3D de maqueta) o
 'nochevieja' (27-dic: swing de fiesta con contrabajo que camina, metales con sordina, escobillas, cascabeles y campanitas) o
-'maquina' (28-dic: ragtime mecánico de oficina antigua: tuba, clarinete picado, armonio, máquina de escribir y tic-tac; 4 compases en menor y luego mayor)
+'maquina' (28-dic: ragtime mecánico de oficina antigua: tuba, clarinete picado, armonio, máquina de escribir y tic-tac; 4 compases en menor y luego mayor) o
+'patio' (29-dic: palmas sordas y claras, cajón, guitarra de nailon seca con picados y contrabajo que se escurre; pillo y sureño, sin cadencia andaluza)
 """
 import sys
 import numpy as np
@@ -330,7 +331,69 @@ def render_maquina(duration, bpm=116, seed=1):
     return np.stack([out, np.concatenate([np.zeros(d), (arm + cla + per)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
 
 
+def render_patio(duration, bpm=106, seed=1):
+    """Patio de vecinos: palmas (sordas y claras), cajón, guitarra de nailon muy seca (picado + golpe de acorde apagado) y contrabajo con resbalón. Original.
+    Pillo y del sur sin tópicos: re menor dórico (re-7 · sol7 · sib6 · la7sus) en vez de la cadencia andaluza; el riff se contesta a sí mismo cada dos compases."""
+    from scipy.signal import lfilter
+    rng = np.random.default_rng(seed)
+    beat, n = 60 / bpm, int(duration * SR)
+    gui, bas, pal, caj = np.zeros(n), np.zeros(n), np.zeros(n), np.zeros(n)
+    tr = [0, 2, -2, 3, -3][seed % 5]
+    prog = [([62, 65, 69, 72], 38), ([62, 65, 67, 71], 43), ([62, 65, 67, 70], 46), ([62, 64, 67, 69], 45), ([62, 65, 69, 72], 38), ([59, 62, 65, 67], 43), ([60, 64, 67, 69], 41), ([61, 64, 67, 69], 45)]
+    # riff en semicorcheas (posición, nota): los compases pares preguntan y los impares contestan
+    riff = [[(0, 74), (3, 72), (4, 74), (6, 69), (10, 65), (11, 67), (12, 69)], [(2, 71), (3, 72), (4, 71), (7, 67), (10, 65), (12, 67)], [(0, 70), (3, 69), (4, 70), (6, 74), (10, 72), (11, 70), (12, 67)], [(2, 69), (4, 67), (6, 64), (8, 67), (11, 69), (14, 73)],
+            [(0, 77), (3, 76), (4, 74), (6, 72), (8, 69), (11, 72), (12, 74)], [(2, 71), (4, 74), (5, 71), (7, 67), (10, 71), (12, 74)], [(0, 72), (3, 69), (4, 67), (7, 65), (10, 67), (11, 69), (12, 72)], [(2, 73), (4, 76), (6, 73), (8, 69), (10, 67), (12, 64)]]
+
+    def pon(pista, t0, x, g):
+        i = int(t0 * SR)
+        if 0 <= i < n:
+            m = min(len(x), n - i); pista[i:i + m] += x[:m] * g
+
+    def nailon(f, dur, brillo=0.4, seca=9.0):  # Karplus-Strong con la mano apagando pronto
+        L, N = int(dur * SR), max(2, int(round(SR / f - 0.5))); x = np.zeros(L); r = lp(rng.uniform(-1, 1, N), 700 + 4200 * brillo); p = max(1, int(N * 0.18)); r = r - np.roll(r, p) * 0.7; x[:N] = r
+        a = np.zeros(N + 2); a[0] = 1; a[N] = a[N + 1] = -0.4972; y = lfilter([1.0], a, x); t = np.arange(L) / SR; y = y / (np.max(np.abs(y)) + 1e-9) * np.exp(-t * seca)
+        caja = np.sin(2 * np.pi * 108 * t) * np.exp(-t * 26) * 0.18; return y + caja
+
+    def contrabajo(f, dur, resb=0.0):
+        L = int(dur * SR); t = np.arange(L) / SR; fr = f * (1 - resb * np.exp(-t * 22)); ph = 2 * np.pi * np.cumsum(fr) / SR
+        s = np.sin(ph) + 0.5 * np.sin(2 * ph) * np.exp(-t * 6) + 0.2 * np.sin(3 * ph) * np.exp(-t * 11) + lp(rng.standard_normal(L), 1300) * np.exp(-t * 95) * 0.8
+        return s * np.exp(-t * 4.2) * np.minimum(1, t / 0.004) * np.minimum(1, (dur - t) / 0.03)
+
+    def palma(clara):  # dos o tres manos que casi coinciden
+        L = int(0.14 * SR); x = np.zeros(L)
+        for d in (0, 0.006 + 0.004 * rng.random(), 0.012 + 0.006 * rng.random()):
+            a = int(d * SR); t = np.arange(L - a) / SR; r = rng.standard_normal(L - a); b = (lp(r, 3400) - lp(r, 1100)) if clara else (lp(r, 1500) - lp(r, 420)) * 1.5; x[a:] += b * np.exp(-t * (62 if clara else 48))
+        return x
+
+    def cajon(grave):
+        t = np.arange(int(0.22 * SR)) / SR; r = rng.standard_normal(len(t))
+        return np.sin(2 * np.pi * np.cumsum(58 + 60 * np.exp(-t * 34)) / SR) * np.exp(-t * 17) + lp(r, 500) * np.exp(-t * 60) * 0.3 if grave else (r - lp(r, 1800)) * np.exp(-t * 58) * 0.5 + np.sin(2 * np.pi * 310 * t) * np.exp(-t * 46) * 0.35
+
+    s16 = beat / 4
+    for b in range(int(np.ceil(duration / (4 * beat))) + 1):
+        t0, (ac, ra) = b * 4 * beat, prog[b % 8]
+        for k, q, dr, rs in ((0, 0, 0.8, 0.12), (3, 7, 0.35, 0), (6, 12, 0.35, 0), (8, 0, 0.6, 0), (11, 10 if b % 2 else 7, 0.35, 0), (14, -1 if b % 4 == 3 else 5, 0.3, 0.06)):
+            pon(bas, t0 + k * s16, contrabajo(midi(ra + q + tr - (12 if ra + q > 52 else 0)), dr, rs), 0.55 if k in (0, 8) else 0.4)
+        for k, q in riff[b % 8]:
+            pon(gui, t0 + k * s16 + 0.004 * rng.random(), nailon(midi(q + tr), 0.5, 0.6, 7), 0.62)
+        for k in (4, 12, 14) if b % 2 else (4, 7, 12):  # golpe de acorde apagado (rasgueo de tres dedos)
+            for j, q in enumerate(ac): pon(gui, t0 + k * s16 + j * 0.007, nailon(midi(q + tr), 0.16, 0.4, 24), 0.26)
+        for k in range(16):  # palmas: sordas a contratiempo y claras en 2 y 4
+            if k in (4, 12): pon(pal, t0 + k * s16, palma(True), 0.34)
+            elif k in (2, 6, 7, 10, 14, 15): pon(pal, t0 + k * s16, palma(False), 0.17 if k in (7, 15) else 0.24)
+        for k, gr, v in ((0, 1, 0.75), (3, 0, 0.22), (6, 1, 0.42), (8, 1, 0.6), (11, 0, 0.26), (14, 0, 0.2)): pon(caj, t0 + k * s16, cajon(gr), v)
+        if b % 4 == 3:
+            for i, k in enumerate((12, 13, 14, 15)): pon(pal, t0 + k * s16, palma(i % 2 == 0), 0.3)
+    out = gui * 1.15 + bas * 0.55 + pal * 1.25 + caj * 0.5
+    fi, fo = int(0.01 * SR), int(0.6 * SR); out[:fi] *= np.linspace(0, 1, fi); out[-fo:] *= np.linspace(1, 0, fo)
+    out = np.tanh(out * 1.1); out /= np.max(np.abs(out)) + 1e-9
+    d = int(0.012 * SR)
+    return np.stack([out, np.concatenate([np.zeros(d), (gui + pal)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
+
+
 def render(duration, bpm=100, style="upbeat", seed=1):
+    if style == "patio":
+        return render_patio(duration, bpm, seed)
     if style == "maquina":
         return render_maquina(duration, bpm, seed)
     if style == "nochevieja":

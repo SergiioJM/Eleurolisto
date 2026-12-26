@@ -149,7 +149,36 @@ def crujido(dur=0.22):
     return x / np.max(np.abs(x)) * 0.6
 
 
-SOUNDS = {"persiana": persiana, "timbre": timbre, "succion": succion, "crujido": crujido,  # 28-dic (el banco en corte), originales
+def rasgon(dur=0.55):
+    """Papel gordo que se arranca de un tirón: chasquidos cada vez más juntos sobre ruido que sube, y un latigazo final. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur; r = _rng.standard_normal(n); x = (_lp(r, 5200) - _lp(r, 700 + 0)) * (0.25 + 0.75 * k) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * np.cumsum(38 + 90 * k) / SR)))
+    m = int(0.01 * SR); q = np.arange(m) / SR
+    for i in range(34): a = int(dur * (i / 34) ** 0.7 * SR * 0.96); g = _rng.standard_normal(m); x[a:a + m] += (g - _lp(g, 2000)) * np.exp(-q * 420) * (0.5 + _rng.random())
+    x *= np.minimum(1, t / 0.01) * np.minimum(1, (dur - t) / 0.05); return x / np.max(np.abs(x)) * 0.7
+
+
+def toctoc(dur=0.16):
+    """Nudillo de hierro en una puerta de madera: golpe hueco con resonancia de tablero. Original."""
+    t = np.arange(int(dur * SR)) / SR; r = _rng.standard_normal(len(t)); s = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in ((182, 1.0, 34), (305, 0.7, 42), (497, 0.4, 55), (820, 0.2, 80))) + (r - _lp(r, 1500)) * np.exp(-t * 260) * 0.6
+    return s / np.max(np.abs(s)) * 0.8
+
+
+def lamas(dur=0.4, n=10):
+    """Cartel mecánico de lamas que giran: repique de plástico duro, acelerando y con clac final. Original."""
+    L = int((dur + 0.1) * SR); x = np.zeros(L); m = int(0.03 * SR); q = np.arange(m) / SR
+    for i in range(n + 1):
+        a = int(dur * i / n * SR); r = _rng.standard_normal(m); x[a:a + m] += ((r - _lp(r, 2200)) * np.exp(-q * 190) * 0.8 + np.sin(2 * np.pi * (760 + 60 * (i % 3)) * q) * np.exp(-q * 150) * 0.5) * (1.4 if i == n else 0.6 + 0.4 * (i % 2))
+    return x / np.max(np.abs(x)) * 0.6
+
+
+def silbido(dur=0.8, f0=1900.0, f1=420.0):
+    """Algo que cae del cielo: silbido de dibujos que baja, con aire. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur; f = f0 * (f1 / f0) ** (k ** 1.2) * (1 + 0.012 * np.sin(2 * np.pi * 7 * t)); ph = 2 * np.pi * np.cumsum(f) / SR; r = _rng.standard_normal(n)
+    s = np.sin(ph) + 0.12 * np.sin(2 * ph) + (_lp(r, 2600) - _lp(r, 900)) * 0.5; return s * np.minimum(1, t / 0.03) * np.minimum(1, (dur - t) / 0.03) * 0.4
+
+
+SOUNDS = {"rasgon": rasgon, "toctoc": toctoc, "lamas": lamas, "silbido": silbido,  # 29-dic (la herencia de un piso), originales
+          "persiana": persiana, "timbre": timbre, "succion": succion, "crujido": crujido,  # 28-dic (el banco en corte), originales
           "whoosh": whoosh, "pop": pop, "ding": ding, "tick": tick, "thud": thud,
           # 27-dic (el taxi de Nochevieja), todos originales:
           "campana": campana, "moneda": moneda, "claxon": claxon, "frenazo": frenazo, "matasuegras": matasuegras, "muelle": muelle, "motor": motor}

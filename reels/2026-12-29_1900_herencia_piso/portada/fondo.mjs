@@ -1,0 +1,5 @@
+// fondo.mjs — saca portada/fondo.jpg de escena.html?portada=1
+import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
+const aqui = path.dirname(new URL(import.meta.url).pathname), r = path.join(aqui, ".."), puppeteer = createRequire(path.join(r, "../../toolkit/escena3d/package.json"))("puppeteer-core");
+const b = await puppeteer.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--no-sandbox", "--allow-file-access-from-files", "--disable-web-security"] }), p = await b.newPage(); p.on("pageerror", (e) => console.log(e.message)); await p.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
+await p.evaluateOnNewDocument(`window.TIM = ${fs.readFileSync(path.join(r, "timings.json"), "utf8")};`); await p.goto("file://" + path.join(r, "escena.html?portada=1")); await p.waitForFunction("window.listo === true"); await p.screenshot({ path: path.join(aqui, "fondo.jpg"), type: "jpeg", quality: 95 }); await b.close();
