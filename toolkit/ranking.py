@@ -77,7 +77,8 @@ if SIN:
     L.append("")
 if D.get("posts"):
     L += ["## Posts de imágenes (carruseles)", "", "| Post | Tipo | Vistas IG | Alcance IG | Vistas TikTok |", "|---|---|---|---|---|"]
+    sm = lambda o, k: "—" if (o or {}).get(k) is None else o[k]  # sin medir no es 0
     for p in D["posts"]:
-        L.append(f"| {p['tema']} | {p['tipo']} | {g(p.get('ig'),'vistas')} | {g(p.get('ig'),'alcance')} | {g(p.get('tt'),'vistas')} |")
+        L.append(f"| {p['tema']} | {p['tipo']} | {sm(p.get('ig'),'vistas')} | {sm(p.get('ig'),'alcance')} | {sm(p.get('tt'),'vistas')} |")
 open(os.path.join(R, "content", "ranking.md"), "w").write("\n".join(L) + "\n")
 print("\n".join(L[:len(orden) + 8]))

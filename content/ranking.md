@@ -84,6 +84,7 @@ Actualizado: 2026-12-27 21:11 (nocturna). Generado con `python3 toolkit/ranking.
 | Tu semana: pensiones, euríbor y Black Friday | carrusel agenda | 8 | 2 | 19 |
 | Del pánico al rebote (Wall Street) | carrusel noticia | 10 | 2 | 10 |
 | Pensiones 2027 +3,5 % | carrusel noticia | 21 | 2 | 4 |
-| Fed sube los tipos (4–4,25 %) | carrusel noticia | 0 | 0 | 556 |
+| Fed sube los tipos (4–4,25 %) | carrusel noticia | — | — | 556 |
 | BCE: este jueves sube los tipos (previa) | carrusel noticia | 5 | 2 | 268 |
 | BCE: confirmado, sube los tipos al 2,75 % | carrusel noticia | 11 | 2 | 769 |
+| Gasolina en enero: la rebaja baja de 20 a 15 céntimos | carrusel noticia | — | — | — |

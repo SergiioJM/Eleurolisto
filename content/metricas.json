@@ -1961,6 +1961,31 @@
     "guard": 0,
     "nota": "medido 27-dic"
    }
+  },
+  {
+   "tema": "Gasolina en enero: la rebaja baja de 20 a 15 céntimos",
+   "tipo": "carrusel noticia",
+   "fecha": "2026-12-27",
+   "ig": {
+    "code": "DheCQREliIh",
+    "mediaId": "18005579037009494",
+    "vistas": null,
+    "alcance": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 27-dic ~23:49"
+   },
+   "tt": {
+    "id": "7724119080466124054",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 27-dic ~23:49"
+   }
   }
  ],
  "_nota_series": "Desde el reenfoque del 30-nov cada vídeo lleva \"serie\": «¿Cuánto se lleva…?», «¿X o la bolsa?», «Lo que se queda Hacienda» o «Polémica» (los anteriores se han etiquetado a posteriori cuando encajaban). Y \"cta\": \"1o2\" o \"palabra\" para el experimento de comentarios."
