@@ -1,6 +1,6 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2026-12-27 11:16 (revisión semanal: IG 25 reels + IG todo 10 posts + cuenta 7 días + TikTok 10 posts). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2026-12-27 19:01 (alta del reel del taxi de Nochevieja). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
 **Cuenta:** IG 1 seguidores · TikTok 7 seguidores · IG último periodo medido: alcance 436, vistas 478, visitas al perfil s/d (clics 0), interacciones 2
 
@@ -65,10 +65,14 @@ Actualizado: 2026-12-27 11:16 (revisión semanal: IG 25 reels + IG todo 10 posts
 
 - Lo que se queda Hacienda: TOTAL medio 47 (n=8 medidos, 0 sin medir) · vistas IG+TT 4642 · comentarios 0 · compartidos 0
 - Polémica: TOTAL medio 49 (n=9 medidos, 0 sin medir) · vistas IG+TT 7459 · comentarios 0 · compartidos 1
-- ¿Cuánto se lleva…?: TOTAL medio 50 (n=5 medidos, 0 sin medir) · vistas IG+TT 2911 · comentarios 4 · compartidos 2
+- ¿Cuánto se lleva…?: TOTAL medio 50 (n=5 medidos, 1 sin medir) · vistas IG+TT 2911 · comentarios 4 · compartidos 2
 - ¿X o la bolsa?: TOTAL medio 52 (n=8 medidos, 0 sin medir) · vistas IG+TT 5581 · comentarios 0 · compartidos 1
 
 - Comentarios totales: 6 · compartidos: 6 · guardados: 16 en 46 vídeos medidos.
+
+## Sin medir (fuera del ranking y de las medias; no son ceros)
+
+- 12-27 19:00 · ¿Cuánto se lleva…? #6: el taxi de tu Nochevieja (23 € → le quedan ≈ 12 €; noche normal 16 € → 5,66 €; licencia casi 200.000 €) · ¿Cuánto se lleva…? · 3D ciudad de Nochevieja · ElevenLabs Juanjo · CTA 1o2
 
 ## Posts de imágenes (carruseles)
 

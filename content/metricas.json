@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-27 11:16 (revisión semanal: IG 25 reels + IG todo 10 posts + cuenta 7 días + TikTok 10 posts)",
+ "actualizado": "2026-12-27 19:01 (alta del reel del taxi de Nochevieja)",
  "cuenta": {
   "ig_seguidores": 1,
   "ig_5dias": {
@@ -1716,6 +1716,49 @@
     "comp": 0,
     "guard": 0,
     "nota": "publicado 26-dic ~18:59 (isAiGenerated true) · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal)"
+   }
+  },
+  {
+   "id": "2026-12-27_1900_taxi_nochevieja",
+   "fecha": "2026-12-27",
+   "hora": "19:00",
+   "tema": "¿Cuánto se lleva…? #6: el taxi de tu Nochevieja (23 € → le quedan ≈ 12 €; noche normal 16 € → 5,66 €; licencia casi 200.000 €)",
+   "pilar": "Economía del día a día",
+   "look": "3D ciudad de Nochevieja",
+   "voz": "ElevenLabs Juanjo",
+   "dur": 28.6,
+   "duracion_exp": "normal",
+   "gancho": "Tu taxi en Nochevieja: 23 €. El taxista, ¿20 € o 12 €?",
+   "gancho_exp": "pregunta",
+   "serie": "¿Cuánto se lleva…?",
+   "cta": "1o2",
+   "portada": true,
+   "produccion": "v2",
+   "carpeta": "reels/2026-12-27_1900_taxi_nochevieja",
+   "ig": {
+    "code": "DhdhHrbtVTl",
+    "mediaId": "18126283717959238",
+    "post_vidiq": "01085630-f52a-499b-b317-e7fef390c2c6",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 27-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA",
+    "seg_vistos": null,
+    "alcance": null
+   },
+   "tt": {
+    "id": "7724044621164088609",
+    "post_vidiq": "01085630-f52a-499b-b317-e7fef390c2c6",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 27-dic ~19:00 (isAiGenerated true)"
    }
   }
  ],
