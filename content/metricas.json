@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-27 19:01 (alta del reel del taxi de Nochevieja)",
+ "actualizado": "2026-12-27 21:11 (nocturna)",
  "cuenta": {
   "ig_seguidores": 1,
   "ig_5dias": {
@@ -1653,14 +1653,14 @@
     "code": "DhYXjVJxr8U",
     "mediaId": "18133957201891839",
     "post_vidiq": "90014551-2981-42ca-8205-8732b122e071",
-    "vistas": 111,
+    "vistas": 112,
     "visto": 17.7,
-    "skip": 57.5,
+    "skip": 57.0,
     "likes": 0,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 25-dic ~19:01 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (IG tardó ~3 min en procesar) · medido 25-dic ~21:11 · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal)",
+    "nota": "publicado 25-dic ~19:01 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (IG tardó ~3 min en procesar) · medido 25-dic ~21:11 · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal) · medido 27-dic ~21:11",
     "seg_vistos": 5.8,
     "alcance": 107
    },
@@ -1672,7 +1672,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 25-dic ~18:59 · medido 25-dic ~21:11 · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal)"
+    "nota": "publicado 25-dic ~18:59 · medido 25-dic ~21:11 · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal) · medido 27-dic ~21:11"
    }
   },
   {
@@ -1696,14 +1696,14 @@
     "code": "Dha8WwnzkiU",
     "mediaId": "18583315378076475",
     "post_vidiq": "6d76c2e4-11ca-4f9c-8f28-ca9be33574ba",
-    "vistas": 119,
+    "vistas": 120,
     "visto": 34.6,
-    "skip": 44.8,
+    "skip": 44.3,
     "likes": 0,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 26-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal)",
+    "nota": "publicado 26-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal) · medido 27-dic ~21:11",
     "seg_vistos": 10.0,
     "alcance": 104
    },
@@ -1715,7 +1715,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 26-dic ~18:59 (isAiGenerated true) · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal)"
+    "nota": "publicado 26-dic ~18:59 (isAiGenerated true) · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal) · medido 27-dic ~21:11"
    }
   },
   {
@@ -1739,26 +1739,26 @@
     "code": "DhdhHrbtVTl",
     "mediaId": "18126283717959238",
     "post_vidiq": "01085630-f52a-499b-b317-e7fef390c2c6",
-    "vistas": null,
-    "visto": null,
-    "skip": null,
-    "likes": null,
-    "coment": null,
-    "comp": null,
-    "guard": null,
-    "nota": "publicado 27-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA",
-    "seg_vistos": null,
+    "vistas": 189,
+    "visto": 33.6,
+    "skip": 50.0,
+    "likes": 1,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "publicado 27-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 27-dic ~21:11",
+    "seg_vistos": 9.4,
     "alcance": null
    },
    "tt": {
     "id": "7724044621164088609",
     "post_vidiq": "01085630-f52a-499b-b317-e7fef390c2c6",
-    "vistas": null,
-    "likes": null,
-    "coment": null,
-    "comp": null,
-    "guard": null,
-    "nota": "publicado 27-dic ~19:00 (isAiGenerated true)"
+    "vistas": 124,
+    "likes": 6,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "publicado 27-dic ~19:00 (isAiGenerated true) · medido 27-dic ~21:11"
    }
   }
  ],

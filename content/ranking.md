@@ -1,6 +1,6 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2026-12-27 19:01 (alta del reel del taxi de Nochevieja). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2026-12-27 21:11 (nocturna). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
 **Cuenta:** IG 1 seguidores · TikTok 7 seguidores · IG último periodo medido: alcance 436, vistas 478, visitas al perfil s/d (clics 0), interacciones 2
 
@@ -24,55 +24,52 @@ Actualizado: 2026-12-27 19:01 (alta del reel del taxi de Nochevieja). Generado c
 | 16 | 11-22 20:30 | ¿Comprar o alquilar e invertir? (polémica) | R1 monigotes | ElevenLabs Lucía | Alquilar ya se come el 39 %… comprar, el 29 %. ¿Entonces compro? | 134+697 | 48 | 31 | 89 | 32 | **54** |
 | 17 | 12-12 19:00 | ¿X o la bolsa? #4: ¿pagas el gimnasio… y no vas? (35 €/mes → 17,50 € por entreno → 10 años 4.200 € o ≈ 6.000 € en un índice mundial) | R3 ilustración en corte | local v1 | ¿Pagas el gimnasio… y no vas? | 138+524 | 51 | 32 | 86 | 16 | **52** |
 | 18 | 11-23 13:30 | El Gordo no son 400.000 € (Lotería, parte 1) | R9 cómic | ElevenLabs Juanjo | El Gordo no son 400.000 € | 141+0 | 47 | 42 | 65 | 53 | **52** |
-| 19 | 11-19 13:30 | ¿Cuánto efectivo puedes guardar en casa? | R6 pixel art | local k_santa | ¿Cuánto dinero en efectivo puedes guardar en casa? | 163+13 | 55 | 41 | 68 | 26 | **52** |
-| 20 | 11-18 20:30 | Subida de sueldo: ahorra la mitad | Tipografía cinética v2 | Javier | Si te suben 150 €, ahorra al menos la mitad | 168+19 | 45 | 45 | 69 | 40 | **51** |
-| 21 | 11-18 13:30 | Bizum por error | Interfaz de móvil 2D | local v1 | Bizum por error: para recibir dinero no tienes que aceptar nada | 122+0 | 33 | 27 | 64 | 98 | **51** |
-| 22 | 12-26 19:00 | Lo que se queda Hacienda #8: el dinero que le das a tu hijo (10.000 € → Madrid ≈ 8 € · Barcelona 500 € con notario, 700 € sin él) | 3D maqueta | ElevenLabs Mateo | Le das 10.000 € a tu hijo. ¿Hacienda: 8 € o 500 €? | 119+251 | 55 | 35 | 78 | 4 | **50** |
-| 23 | 11-26 19:00 | Plan de pensiones parte 2: ¿plan o fondo indexado? (polémica) | R5 3D plastilina | ElevenLabs Mateo | 1.500 € al año: ¿plan de pensiones o fondo indexado? | 119+677 | 49 | 28 | 88 | 6 | **50** |
-| 24 | 12-11 19:00 | ¿Cuánto se lleva…? #3: el cine y tu entrada (7 € → 3,37 € a la sala; palomitas ×10) | R11 plano técnico | local k_santa | ¿Cuánto se lleva el cine de tu entrada? Pagas 7,00 € | 117+555 | 48 | 31 | 86 | 7 | **50** |
-| 25 | 12-06 19:00 | ¿Cuánto se lleva…? #2: el castañero | R11 plano técnico | local v1 | ¿Cuánto se lleva el castañero? | 144+— | 59 | 37 | 66 | 10 | **49** |
-| 26 | 12-24 19:00 | ¿Cuánto se lleva…? #5: la gasolinera de tu lleno (71,95 € → carburante 30,83 · Hacienda 26,12 · gasolinera y distribuidor ≈ 15) | R11 plano técnico | local v1 | ¿Cuánto se lleva la gasolinera de tu lleno? | 119+756 | 36 | 22 | 90 | 34 | **49** |
-| 27 | 12-14 19:00 | Polémica #4: ¿amortizar hipoteca o invertir? (10.000 €: amortizar al 4,06 % ≈ 14.894 € vs invertir al 7 % ≈ 17.760 € tras impuestos; euríbor nov 3,314 %) | Terminal de bolsa | local v1 | Tienes 10.000 € ahorrados: ¿hipoteca o bolsa? | 115+1700 | 40 | 20 | 99 | 7 | **49** |
-| 28 | 12-04 19:00 | Polémica #1: FIRE y la regla del 4 % | Terminal de bolsa | local v1 | ¿Dejar de trabajar con 500.000 €? | 145+— | 58 | 34 | 66 | 10 | **48** |
-| 29 | 12-13 19:00 | Lo que se queda Hacienda #4: el bote de la tele (1.000.000 € → retención 19 % → 810.000 → 244.318 más en la renta → 434.318, 43 %, en Madrid) | R9 cómic | local k_santa | ¿Cuánto se queda Hacienda del bote de la tele? | 120+699 | 45 | 25 | 89 | 4 | **48** |
-| 30 | 12-20 19:00 | Lo que se queda Hacienda #6: tu sueldo (25.000 € brutos → la empresa paga ≈ 33.000 € → te llegan 19.853 €; de cada 100 €: 60 tú · 29 Seguridad Social · 11 Hacienda) | R9 cómic | local v1 | Tu empresa paga 33.000 € por ti… ¿cuánto te llega? | 115+767 | 44 | 14 | 90 | 10 | **47** |
-| 31 | 12-10 19:00 | Polémica #3: ¿Bitcoin, burbuja u oro digital? (−62 % desde su máximo) | Terminal + Listo neón | local v1 | Bitcoin desde su máximo −62 % (126.080 $ → 47.300 $): ¿burbuja u oro digital? | 116+530 | 44 | 25 | 86 | 5 | **47** |
-| 32 | 12-08 19:00 | Lo que se queda Hacienda #3: tu cesta de Navidad | R9 cómic | local v1 | ¿Cuánto se queda Hacienda de tu cesta de Navidad? | 119+120 | 38 | 27 | 72 | 38 | **46** |
-| 33 | 12-15 19:00 | ¿Cuánto se lleva…? #4: el artista de tu canción (1 millón de escuchas → ≈ 3.000 € → ≈ 450 € para el artista) | R11 plano técnico | local k_santa | 1 MILLÓN DE ESCUCHAS = 450 € PARA EL ARTISTA | 17+248 | 44 | 28 | 74 | 17 | **46** |
-| 34 | 12-23 19:00 | Lo que se queda Hacienda #7: tu factura de la luz (91,09 € → 19,43 € a Hacienda; impuesto sobre impuesto; primavera 7,56 €) | R9 cómic | ElevenLabs Carmen | Tu factura de la luz: 91 €. ¿Cuánto es Hacienda? | 7+234 | 50 | 9 | 73 | 25 | **45** |
-| 35 | 11-16 13:30 | Gastos hormiga: café de 2 € | 2D reelkit | Javier | Gastos hormiga: un café de 2 € al día son 730 € al año | 125+5 | 28 | 39 | 64 | 46 | **44** |
-| 36 | 11-21 13:30 | ¿Hacienda ve tus criptos? | R2 llamadas entrantes (3D toon) | local k_santa | ¿Crees que si no pasas tus criptos a euros, Hacienda no se entera? | 126+40 | 42 | 28 | 68 | 18 | **43** |
-| 37 | 12-25 19:00 | ¿X o la bolsa? #7: ¿tu Navidad a plazos… o la bolsa? (818 € a una revolving al 22 % → 37 cuotas, 1.101 €, 283 € de intereses, la última en 2030) | R3 ilustración en corte | ElevenLabs Lucía | Tu Navidad a plazos… la acabas en 2030 | 111+243 | 42 | 18 | 78 | 4 | **42** |
-| 38 | 11-30 19:00 | Cyber Monday: ¿el móvil o la bolsa? (parte 2 de la tele) | R12 vaporwave | ElevenLabs Carmen | ¿El móvil del Cyber Monday de 2016… o 2.000 € hoy? | 119+— | 46 | 25 | 63 | 13 | **42** |
-| 39 | 12-16 19:00 | ¿X o la bolsa? #5: ¿cuánto dinero tiras a la basura? (24 kg/persona → 280 €/año casa de 4 → 2.800 € en 10 años; Letras 3,07 % ≈ 3.200 €; inflación ≈ 4 %) | R3 ilustración en corte | local v1 | ¿Cuánto dinero tiras a la basura? | —+244 | 50 | 0 | 73 | 12 | **41** |
-| 40 | 12-22 19:00 | Polémica #5: plan de pensiones parte 3, ¿de golpe o poco a poco? (40.000 € de golpe → 14.216 € a Hacienda; en 5 años → 12.000 €) | Terminal de bolsa | local k_santa | Sacas 40.000 € del plan de golpe… y Hacienda se queda 14.216 € | 121+238 | 40 | 16 | 78 | 4 | **41** |
-| 41 | 12-02 19:00 | Lo que se queda Hacienda #1: Wallapop | R9 cómic | local v1 | ¿Cuánto se queda Hacienda de lo que vendes en Wallapop? | 135+— | 40 | 28 | 65 | 11 | **41** |
-| 42 | 11-20 13:30 | ¿Te piden pagar para sacar tu dinero? (estafa) | R4 móviles en abanico | local v1 | ¿Te piden pagar para sacar tu dinero? | 101+5 | 37 | 21 | 62 | 28 | **40** |
-| 43 | 12-01 19:00 | Pagar a plazos: ¿1.000 € o 1.500 €? (revolving, cuota mínima) | R1 monigotes | local k_santa | Tus regalos: ¿1.000 € o 1.500 €? | 115+— | 43 | 16 | 63 | 13 | **39** |
-| 44 | 11-25 19:00 | Black Friday: ese −40 % puede ser mentira (3 trampas) | R10 papel recortado | local v1 | Ese −40 % del Black Friday… puede ser mentira | 115+4 | 35 | 27 | 63 | 13 | **38** |
-| 45 | 12-07 19:00 | Polémica #2: trading con apalancamiento | Terminal de bolsa | local k_santa | Más de 7 de cada 10 pierden dinero con esto | 82+— | 36 | 16 | 58 | 18 | **36** |
-| 46 | 12-05 19:00 | Lo que se queda Hacienda #2: tu lleno de gasolina | R9 cómic | local k_santa | ¿Cuánto se queda Hacienda de tu lleno de gasolina? | 119+— | 34 | 19 | 63 | 0 | **35** |
+| 19 | 12-27 19:00 | ¿Cuánto se lleva…? #6: el taxi de tu Nochevieja (23 € → le quedan ≈ 12 €; noche normal 16 € → 5,66 €; licencia casi 200.000 €) | 3D ciudad de Nochevieja | ElevenLabs Juanjo | Tu taxi en Nochevieja: 23 €. El taxista, ¿20 € o 12 €? | 189+124 | 50 | 34 | 76 | 34 | **52** |
+| 20 | 11-19 13:30 | ¿Cuánto efectivo puedes guardar en casa? | R6 pixel art | local k_santa | ¿Cuánto dinero en efectivo puedes guardar en casa? | 163+13 | 55 | 41 | 68 | 26 | **52** |
+| 21 | 11-18 20:30 | Subida de sueldo: ahorra la mitad | Tipografía cinética v2 | Javier | Si te suben 150 €, ahorra al menos la mitad | 168+19 | 45 | 45 | 69 | 40 | **51** |
+| 22 | 11-18 13:30 | Bizum por error | Interfaz de móvil 2D | local v1 | Bizum por error: para recibir dinero no tienes que aceptar nada | 122+0 | 33 | 27 | 64 | 98 | **51** |
+| 23 | 12-26 19:00 | Lo que se queda Hacienda #8: el dinero que le das a tu hijo (10.000 € → Madrid ≈ 8 € · Barcelona 500 € con notario, 700 € sin él) | 3D maqueta | ElevenLabs Mateo | Le das 10.000 € a tu hijo. ¿Hacienda: 8 € o 500 €? | 120+251 | 56 | 35 | 78 | 4 | **50** |
+| 24 | 11-26 19:00 | Plan de pensiones parte 2: ¿plan o fondo indexado? (polémica) | R5 3D plastilina | ElevenLabs Mateo | 1.500 € al año: ¿plan de pensiones o fondo indexado? | 119+677 | 49 | 28 | 88 | 6 | **50** |
+| 25 | 12-11 19:00 | ¿Cuánto se lleva…? #3: el cine y tu entrada (7 € → 3,37 € a la sala; palomitas ×10) | R11 plano técnico | local k_santa | ¿Cuánto se lleva el cine de tu entrada? Pagas 7,00 € | 117+555 | 48 | 31 | 86 | 7 | **50** |
+| 26 | 12-06 19:00 | ¿Cuánto se lleva…? #2: el castañero | R11 plano técnico | local v1 | ¿Cuánto se lleva el castañero? | 144+— | 59 | 37 | 66 | 10 | **49** |
+| 27 | 12-24 19:00 | ¿Cuánto se lleva…? #5: la gasolinera de tu lleno (71,95 € → carburante 30,83 · Hacienda 26,12 · gasolinera y distribuidor ≈ 15) | R11 plano técnico | local v1 | ¿Cuánto se lleva la gasolinera de tu lleno? | 119+756 | 36 | 22 | 90 | 34 | **49** |
+| 28 | 12-14 19:00 | Polémica #4: ¿amortizar hipoteca o invertir? (10.000 €: amortizar al 4,06 % ≈ 14.894 € vs invertir al 7 % ≈ 17.760 € tras impuestos; euríbor nov 3,314 %) | Terminal de bolsa | local v1 | Tienes 10.000 € ahorrados: ¿hipoteca o bolsa? | 115+1700 | 40 | 20 | 99 | 7 | **49** |
+| 29 | 12-04 19:00 | Polémica #1: FIRE y la regla del 4 % | Terminal de bolsa | local v1 | ¿Dejar de trabajar con 500.000 €? | 145+— | 58 | 34 | 66 | 10 | **48** |
+| 30 | 12-13 19:00 | Lo que se queda Hacienda #4: el bote de la tele (1.000.000 € → retención 19 % → 810.000 → 244.318 más en la renta → 434.318, 43 %, en Madrid) | R9 cómic | local k_santa | ¿Cuánto se queda Hacienda del bote de la tele? | 120+699 | 45 | 25 | 89 | 4 | **48** |
+| 31 | 12-20 19:00 | Lo que se queda Hacienda #6: tu sueldo (25.000 € brutos → la empresa paga ≈ 33.000 € → te llegan 19.853 €; de cada 100 €: 60 tú · 29 Seguridad Social · 11 Hacienda) | R9 cómic | local v1 | Tu empresa paga 33.000 € por ti… ¿cuánto te llega? | 115+767 | 44 | 14 | 90 | 10 | **47** |
+| 32 | 12-10 19:00 | Polémica #3: ¿Bitcoin, burbuja u oro digital? (−62 % desde su máximo) | Terminal + Listo neón | local v1 | Bitcoin desde su máximo −62 % (126.080 $ → 47.300 $): ¿burbuja u oro digital? | 116+530 | 44 | 25 | 86 | 5 | **47** |
+| 33 | 12-08 19:00 | Lo que se queda Hacienda #3: tu cesta de Navidad | R9 cómic | local v1 | ¿Cuánto se queda Hacienda de tu cesta de Navidad? | 119+120 | 38 | 27 | 72 | 38 | **46** |
+| 34 | 12-15 19:00 | ¿Cuánto se lleva…? #4: el artista de tu canción (1 millón de escuchas → ≈ 3.000 € → ≈ 450 € para el artista) | R11 plano técnico | local k_santa | 1 MILLÓN DE ESCUCHAS = 450 € PARA EL ARTISTA | 17+248 | 44 | 28 | 74 | 17 | **46** |
+| 35 | 12-23 19:00 | Lo que se queda Hacienda #7: tu factura de la luz (91,09 € → 19,43 € a Hacienda; impuesto sobre impuesto; primavera 7,56 €) | R9 cómic | ElevenLabs Carmen | Tu factura de la luz: 91 €. ¿Cuánto es Hacienda? | 7+234 | 50 | 9 | 73 | 25 | **45** |
+| 36 | 11-16 13:30 | Gastos hormiga: café de 2 € | 2D reelkit | Javier | Gastos hormiga: un café de 2 € al día son 730 € al año | 125+5 | 28 | 39 | 64 | 46 | **44** |
+| 37 | 11-21 13:30 | ¿Hacienda ve tus criptos? | R2 llamadas entrantes (3D toon) | local k_santa | ¿Crees que si no pasas tus criptos a euros, Hacienda no se entera? | 126+40 | 42 | 28 | 68 | 18 | **43** |
+| 38 | 12-25 19:00 | ¿X o la bolsa? #7: ¿tu Navidad a plazos… o la bolsa? (818 € a una revolving al 22 % → 37 cuotas, 1.101 €, 283 € de intereses, la última en 2030) | R3 ilustración en corte | ElevenLabs Lucía | Tu Navidad a plazos… la acabas en 2030 | 112+243 | 43 | 18 | 78 | 4 | **43** |
+| 39 | 11-30 19:00 | Cyber Monday: ¿el móvil o la bolsa? (parte 2 de la tele) | R12 vaporwave | ElevenLabs Carmen | ¿El móvil del Cyber Monday de 2016… o 2.000 € hoy? | 119+— | 46 | 25 | 63 | 13 | **42** |
+| 40 | 12-16 19:00 | ¿X o la bolsa? #5: ¿cuánto dinero tiras a la basura? (24 kg/persona → 280 €/año casa de 4 → 2.800 € en 10 años; Letras 3,07 % ≈ 3.200 €; inflación ≈ 4 %) | R3 ilustración en corte | local v1 | ¿Cuánto dinero tiras a la basura? | —+244 | 50 | 0 | 73 | 12 | **41** |
+| 41 | 12-22 19:00 | Polémica #5: plan de pensiones parte 3, ¿de golpe o poco a poco? (40.000 € de golpe → 14.216 € a Hacienda; en 5 años → 12.000 €) | Terminal de bolsa | local k_santa | Sacas 40.000 € del plan de golpe… y Hacienda se queda 14.216 € | 121+238 | 40 | 16 | 78 | 4 | **41** |
+| 42 | 12-02 19:00 | Lo que se queda Hacienda #1: Wallapop | R9 cómic | local v1 | ¿Cuánto se queda Hacienda de lo que vendes en Wallapop? | 135+— | 40 | 28 | 65 | 11 | **41** |
+| 43 | 11-20 13:30 | ¿Te piden pagar para sacar tu dinero? (estafa) | R4 móviles en abanico | local v1 | ¿Te piden pagar para sacar tu dinero? | 101+5 | 37 | 21 | 62 | 28 | **40** |
+| 44 | 12-01 19:00 | Pagar a plazos: ¿1.000 € o 1.500 €? (revolving, cuota mínima) | R1 monigotes | local k_santa | Tus regalos: ¿1.000 € o 1.500 €? | 115+— | 43 | 16 | 63 | 13 | **39** |
+| 45 | 11-25 19:00 | Black Friday: ese −40 % puede ser mentira (3 trampas) | R10 papel recortado | local v1 | Ese −40 % del Black Friday… puede ser mentira | 115+4 | 35 | 27 | 63 | 13 | **38** |
+| 46 | 12-07 19:00 | Polémica #2: trading con apalancamiento | Terminal de bolsa | local k_santa | Más de 7 de cada 10 pierden dinero con esto | 82+— | 36 | 16 | 58 | 18 | **36** |
+| 47 | 12-05 19:00 | Lo que se queda Hacienda #2: tu lleno de gasolina | R9 cómic | local k_santa | ¿Cuánto se queda Hacienda de tu lleno de gasolina? | 119+— | 34 | 19 | 63 | 0 | **35** |
 
 ## Comparativas automáticas (media de la puntuación TOTAL)
 
-- **Voz premium (Javier/ElevenLabs) vs local:** premium: 55 (n=22) · local: 46 (n=24)
-- **3D vs 2D:** 3D: 54 (n=7) · 2D/otros: 49 (n=39)
-- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 50 (n=29) · afirmación: 51 (n=17)
-- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 50 (n=42)
-- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 49 (n=32)
+- **Voz premium (Javier/ElevenLabs) vs local:** premium: 55 (n=23) · local: 46 (n=24)
+- **3D vs 2D:** 3D: 54 (n=8) · 2D/otros: 49 (n=39)
+- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 50 (n=30) · afirmación: 51 (n=17)
+- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 50 (n=43)
+- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 49 (n=33)
 
 **Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
 
-- Lo que se queda Hacienda: TOTAL medio 47 (n=8 medidos, 0 sin medir) · vistas IG+TT 4642 · comentarios 0 · compartidos 0
+- Lo que se queda Hacienda: TOTAL medio 47 (n=8 medidos, 0 sin medir) · vistas IG+TT 4643 · comentarios 0 · compartidos 0
 - Polémica: TOTAL medio 49 (n=9 medidos, 0 sin medir) · vistas IG+TT 7459 · comentarios 0 · compartidos 1
-- ¿Cuánto se lleva…?: TOTAL medio 50 (n=5 medidos, 1 sin medir) · vistas IG+TT 2911 · comentarios 4 · compartidos 2
-- ¿X o la bolsa?: TOTAL medio 52 (n=8 medidos, 0 sin medir) · vistas IG+TT 5581 · comentarios 0 · compartidos 1
+- ¿Cuánto se lleva…?: TOTAL medio 50 (n=6 medidos, 0 sin medir) · vistas IG+TT 3224 · comentarios 4 · compartidos 2
+- ¿X o la bolsa?: TOTAL medio 52 (n=8 medidos, 0 sin medir) · vistas IG+TT 5582 · comentarios 0 · compartidos 1
 
-- Comentarios totales: 6 · compartidos: 6 · guardados: 16 en 46 vídeos medidos.
-
-## Sin medir (fuera del ranking y de las medias; no son ceros)
-
-- 12-27 19:00 · ¿Cuánto se lleva…? #6: el taxi de tu Nochevieja (23 € → le quedan ≈ 12 €; noche normal 16 € → 5,66 €; licencia casi 200.000 €) · ¿Cuánto se lleva…? · 3D ciudad de Nochevieja · ElevenLabs Juanjo · CTA 1o2
+- Comentarios totales: 6 · compartidos: 6 · guardados: 16 en 47 vídeos medidos.
 
 ## Posts de imágenes (carruseles)
 
