@@ -1,8 +1,8 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2026-12-26 21:11 (nocturna: IG 14 reels + TikTok 10 posts). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2026-12-27 11:16 (revisión semanal: IG 25 reels + IG todo 10 posts + cuenta 7 días + TikTok 10 posts). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
-**Cuenta:** IG 2 seguidores · IG último periodo medido: alcance 116, vistas 138, visitas al perfil s/d (clics 0), interacciones 2
+**Cuenta:** IG 1 seguidores · TikTok 7 seguidores · IG último periodo medido: alcance 436, vistas 478, visitas al perfil s/d (clics 0), interacciones 2
 
 | # | Fecha | Tema | Look | Voz | Gancho (0–3 s) | Vistas IG+TT | GANCHO | RETENC. | ALCANCE | INTERAC. | **TOTAL** |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -27,15 +27,15 @@ Actualizado: 2026-12-26 21:11 (nocturna: IG 14 reels + TikTok 10 posts). Generad
 | 19 | 11-19 13:30 | ¿Cuánto efectivo puedes guardar en casa? | R6 pixel art | local k_santa | ¿Cuánto dinero en efectivo puedes guardar en casa? | 163+13 | 55 | 41 | 68 | 26 | **52** |
 | 20 | 11-18 20:30 | Subida de sueldo: ahorra la mitad | Tipografía cinética v2 | Javier | Si te suben 150 €, ahorra al menos la mitad | 168+19 | 45 | 45 | 69 | 40 | **51** |
 | 21 | 11-18 13:30 | Bizum por error | Interfaz de móvil 2D | local v1 | Bizum por error: para recibir dinero no tienes que aceptar nada | 122+0 | 33 | 27 | 64 | 98 | **51** |
-| 22 | 11-26 19:00 | Plan de pensiones parte 2: ¿plan o fondo indexado? (polémica) | R5 3D plastilina | ElevenLabs Mateo | 1.500 € al año: ¿plan de pensiones o fondo indexado? | 119+677 | 49 | 28 | 88 | 6 | **50** |
-| 23 | 12-11 19:00 | ¿Cuánto se lleva…? #3: el cine y tu entrada (7 € → 3,37 € a la sala; palomitas ×10) | R11 plano técnico | local k_santa | ¿Cuánto se lleva el cine de tu entrada? Pagas 7,00 € | 117+555 | 48 | 31 | 86 | 7 | **50** |
-| 24 | 12-06 19:00 | ¿Cuánto se lleva…? #2: el castañero | R11 plano técnico | local v1 | ¿Cuánto se lleva el castañero? | 144+— | 59 | 37 | 66 | 10 | **49** |
-| 25 | 12-14 19:00 | Polémica #4: ¿amortizar hipoteca o invertir? (10.000 €: amortizar al 4,06 % ≈ 14.894 € vs invertir al 7 % ≈ 17.760 € tras impuestos; euríbor nov 3,314 %) | Terminal de bolsa | local v1 | Tienes 10.000 € ahorrados: ¿hipoteca o bolsa? | 115+1700 | 40 | 20 | 99 | 7 | **49** |
-| 26 | 12-04 19:00 | Polémica #1: FIRE y la regla del 4 % | Terminal de bolsa | local v1 | ¿Dejar de trabajar con 500.000 €? | 145+— | 58 | 34 | 66 | 10 | **48** |
-| 27 | 12-13 19:00 | Lo que se queda Hacienda #4: el bote de la tele (1.000.000 € → retención 19 % → 810.000 → 244.318 más en la renta → 434.318, 43 %, en Madrid) | R9 cómic | local k_santa | ¿Cuánto se queda Hacienda del bote de la tele? | 120+699 | 45 | 25 | 89 | 4 | **48** |
-| 28 | 12-24 19:00 | ¿Cuánto se lleva…? #5: la gasolinera de tu lleno (71,95 € → carburante 30,83 · Hacienda 26,12 · gasolinera y distribuidor ≈ 15) | R11 plano técnico | local v1 | ¿Cuánto se lleva la gasolinera de tu lleno? | 119+756 | 36 | 22 | 90 | 26 | **48** |
-| 29 | 12-26 19:00 | Lo que se queda Hacienda #8: el dinero que le das a tu hijo (10.000 € → Madrid ≈ 8 € · Barcelona 500 € con notario, 700 € sin él) | 3D maqueta | ElevenLabs Mateo | Le das 10.000 € a tu hijo. ¿Hacienda: 8 € o 500 €? | 119+81 | 55 | 35 | 70 | 0 | **47** |
-| 30 | 12-20 19:00 | Lo que se queda Hacienda #6: tu sueldo (25.000 € brutos → la empresa paga ≈ 33.000 € → te llegan 19.853 €; de cada 100 €: 60 tú · 29 Seguridad Social · 11 Hacienda) | R9 cómic | local v1 | Tu empresa paga 33.000 € por ti… ¿cuánto te llega? | 115+765 | 44 | 14 | 90 | 10 | **47** |
+| 22 | 12-26 19:00 | Lo que se queda Hacienda #8: el dinero que le das a tu hijo (10.000 € → Madrid ≈ 8 € · Barcelona 500 € con notario, 700 € sin él) | 3D maqueta | ElevenLabs Mateo | Le das 10.000 € a tu hijo. ¿Hacienda: 8 € o 500 €? | 119+251 | 55 | 35 | 78 | 4 | **50** |
+| 23 | 11-26 19:00 | Plan de pensiones parte 2: ¿plan o fondo indexado? (polémica) | R5 3D plastilina | ElevenLabs Mateo | 1.500 € al año: ¿plan de pensiones o fondo indexado? | 119+677 | 49 | 28 | 88 | 6 | **50** |
+| 24 | 12-11 19:00 | ¿Cuánto se lleva…? #3: el cine y tu entrada (7 € → 3,37 € a la sala; palomitas ×10) | R11 plano técnico | local k_santa | ¿Cuánto se lleva el cine de tu entrada? Pagas 7,00 € | 117+555 | 48 | 31 | 86 | 7 | **50** |
+| 25 | 12-06 19:00 | ¿Cuánto se lleva…? #2: el castañero | R11 plano técnico | local v1 | ¿Cuánto se lleva el castañero? | 144+— | 59 | 37 | 66 | 10 | **49** |
+| 26 | 12-24 19:00 | ¿Cuánto se lleva…? #5: la gasolinera de tu lleno (71,95 € → carburante 30,83 · Hacienda 26,12 · gasolinera y distribuidor ≈ 15) | R11 plano técnico | local v1 | ¿Cuánto se lleva la gasolinera de tu lleno? | 119+756 | 36 | 22 | 90 | 34 | **49** |
+| 27 | 12-14 19:00 | Polémica #4: ¿amortizar hipoteca o invertir? (10.000 €: amortizar al 4,06 % ≈ 14.894 € vs invertir al 7 % ≈ 17.760 € tras impuestos; euríbor nov 3,314 %) | Terminal de bolsa | local v1 | Tienes 10.000 € ahorrados: ¿hipoteca o bolsa? | 115+1700 | 40 | 20 | 99 | 7 | **49** |
+| 28 | 12-04 19:00 | Polémica #1: FIRE y la regla del 4 % | Terminal de bolsa | local v1 | ¿Dejar de trabajar con 500.000 €? | 145+— | 58 | 34 | 66 | 10 | **48** |
+| 29 | 12-13 19:00 | Lo que se queda Hacienda #4: el bote de la tele (1.000.000 € → retención 19 % → 810.000 → 244.318 más en la renta → 434.318, 43 %, en Madrid) | R9 cómic | local k_santa | ¿Cuánto se queda Hacienda del bote de la tele? | 120+699 | 45 | 25 | 89 | 4 | **48** |
+| 30 | 12-20 19:00 | Lo que se queda Hacienda #6: tu sueldo (25.000 € brutos → la empresa paga ≈ 33.000 € → te llegan 19.853 €; de cada 100 €: 60 tú · 29 Seguridad Social · 11 Hacienda) | R9 cómic | local v1 | Tu empresa paga 33.000 € por ti… ¿cuánto te llega? | 115+767 | 44 | 14 | 90 | 10 | **47** |
 | 31 | 12-10 19:00 | Polémica #3: ¿Bitcoin, burbuja u oro digital? (−62 % desde su máximo) | Terminal + Listo neón | local v1 | Bitcoin desde su máximo −62 % (126.080 $ → 47.300 $): ¿burbuja u oro digital? | 116+530 | 44 | 25 | 86 | 5 | **47** |
 | 32 | 12-08 19:00 | Lo que se queda Hacienda #3: tu cesta de Navidad | R9 cómic | local v1 | ¿Cuánto se queda Hacienda de tu cesta de Navidad? | 119+120 | 38 | 27 | 72 | 38 | **46** |
 | 33 | 12-15 19:00 | ¿Cuánto se lleva…? #4: el artista de tu canción (1 millón de escuchas → ≈ 3.000 € → ≈ 450 € para el artista) | R11 plano técnico | local k_santa | 1 MILLÓN DE ESCUCHAS = 450 € PARA EL ARTISTA | 17+248 | 44 | 28 | 74 | 17 | **46** |
@@ -57,18 +57,18 @@ Actualizado: 2026-12-26 21:11 (nocturna: IG 14 reels + TikTok 10 posts). Generad
 
 - **Voz premium (Javier/ElevenLabs) vs local:** premium: 55 (n=22) · local: 46 (n=24)
 - **3D vs 2D:** 3D: 54 (n=7) · 2D/otros: 49 (n=39)
-- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 49 (n=29) · afirmación: 51 (n=17)
+- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 50 (n=29) · afirmación: 51 (n=17)
 - **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 50 (n=42)
 - **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 49 (n=32)
 
 **Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
 
-- Lo que se queda Hacienda: TOTAL medio 46 (n=8 medidos, 0 sin medir) · vistas IG+TT 4470 · comentarios 0 · compartidos 0
+- Lo que se queda Hacienda: TOTAL medio 47 (n=8 medidos, 0 sin medir) · vistas IG+TT 4642 · comentarios 0 · compartidos 0
 - Polémica: TOTAL medio 49 (n=9 medidos, 0 sin medir) · vistas IG+TT 7459 · comentarios 0 · compartidos 1
-- ¿Cuánto se lleva…?: TOTAL medio 50 (n=5 medidos, 0 sin medir) · vistas IG+TT 2911 · comentarios 4 · compartidos 1
+- ¿Cuánto se lleva…?: TOTAL medio 50 (n=5 medidos, 0 sin medir) · vistas IG+TT 2911 · comentarios 4 · compartidos 2
 - ¿X o la bolsa?: TOTAL medio 52 (n=8 medidos, 0 sin medir) · vistas IG+TT 5581 · comentarios 0 · compartidos 1
 
-- Comentarios totales: 6 · compartidos: 5 · guardados: 16 en 46 vídeos medidos.
+- Comentarios totales: 6 · compartidos: 6 · guardados: 16 en 46 vídeos medidos.
 
 ## Posts de imágenes (carruseles)
 
@@ -84,5 +84,5 @@ Actualizado: 2026-12-26 21:11 (nocturna: IG 14 reels + TikTok 10 posts). Generad
 | Del pánico al rebote (Wall Street) | carrusel noticia | 10 | 2 | 10 |
 | Pensiones 2027 +3,5 % | carrusel noticia | 21 | 2 | 4 |
 | Fed sube los tipos (4–4,25 %) | carrusel noticia | 0 | 0 | 556 |
-| BCE: este jueves sube los tipos (previa) | carrusel noticia | 0 | 0 | 268 |
-| BCE: confirmado, sube los tipos al 2,75 % | carrusel noticia | 0 | 0 | 769 |
+| BCE: este jueves sube los tipos (previa) | carrusel noticia | 5 | 2 | 268 |
+| BCE: confirmado, sube los tipos al 2,75 % | carrusel noticia | 11 | 2 | 769 |

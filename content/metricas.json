@@ -1,31 +1,15 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-26 21:11 (nocturna: IG 14 reels + TikTok 10 posts)",
+ "actualizado": "2026-12-27 11:16 (revisión semanal: IG 25 reels + IG todo 10 posts + cuenta 7 días + TikTok 10 posts)",
  "cuenta": {
-  "ig_seguidores": 2,
+  "ig_seguidores": 1,
   "ig_5dias": {
-   "alcance": 116,
-   "vistas": 138,
+   "alcance": 436,
+   "vistas": 478,
    "visitas_perfil": "s/d (clics 0)",
-   "cuentas_que_interactuan": 1,
-   "interacciones": 2,
-   "likes": 2,
-   "comentarios": 0,
-   "compartidos": 0,
-   "guardados": 0,
-   "seguidores_ganados": "0 (2 → 2; followersGained null en la API)",
-   "alcance_diario": {
-    "13-dic": 102,
-    "14-dic": 14,
-    "15-dic": 5,
-    "16-dic": 1,
-    "17-dic": 0,
-    "18-dic": 0,
-    "19-dic": 0
-   },
-   "nota": "sin reel nuevo en IG desde el 15-dic (16 solo TikTok; 17, 18 y 19 sin aprobar)"
+   "interacciones": 2
   },
-  "tt_seguidores": null,
+  "tt_seguidores": 7,
   "ig_14dias": {
    "alcance": 116,
    "vistas": 138,
@@ -98,6 +82,21 @@
     "19-dic": 0
    },
    "nota": "sin reel nuevo en IG desde el 15-dic (16 solo TikTok; 17, 18 y 19 sin aprobar)"
+  },
+  "ig_7dias_21_27dic": {
+   "vistas": 478,
+   "alcance": 436,
+   "likes": 1,
+   "comentarios": 0,
+   "compartidos": 0,
+   "guardados": 1,
+   "interacciones": 2,
+   "clics": 0
+  },
+  "tt_27dic": {
+   "seguidores": 7,
+   "likes_totales": 299,
+   "videos": 59
   }
  },
  "videos": [
@@ -750,7 +749,7 @@
     "coment": 0,
     "comp": 1,
     "guard": 1,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics)",
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 27-dic ~11:16 (revisión semanal)",
     "seg_vistos": 9.6
    },
    "tt": {
@@ -784,7 +783,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics)",
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 27-dic ~11:16 (revisión semanal)",
     "seg_vistos": 12.2
    },
    "tt": {
@@ -819,7 +818,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics)",
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 27-dic ~11:16 (revisión semanal)",
     "seg_vistos": 18.9
    },
    "tt": {
@@ -847,7 +846,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics)",
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 27-dic ~11:16 (revisión semanal)",
     "seg_vistos": 7.5
    },
    "tt": {
@@ -877,14 +876,14 @@
     "code": "DgakfKDSpZd",
     "mediaId": "18229721524340088",
     "vistas": 115,
-    "visto": 16.2,
+    "visto": 16.1,
     "skip": 56.7,
     "likes": 1,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics)",
-    "seg_vistos": 5.2
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 27-dic ~11:16 (revisión semanal)",
+    "seg_vistos": 5.1
    },
    "tt": {
     "id": "7714396549811326247",
@@ -915,13 +914,13 @@
     "code": "DgdJSy5heWn",
     "mediaId": "18134050561876599",
     "vistas": 135,
-    "visto": 27.7,
+    "visto": 27.5,
     "skip": 60,
     "likes": 1,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics)",
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 27-dic ~11:16 (revisión semanal)",
     "seg_vistos": 8.0
    },
    "tt": {
@@ -958,7 +957,7 @@
     "coment": 4,
     "comp": 1,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics)",
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 27-dic ~11:16 (revisión semanal)",
     "seg_vistos": 9.9
    },
    "tt": {
@@ -995,7 +994,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics)",
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 27-dic ~11:16 (revisión semanal)",
     "seg_vistos": 10.8
    },
    "tt": {
@@ -1027,12 +1026,12 @@
     "mediaId": "18103866203436540",
     "vistas": 119,
     "visto": 19.3,
-    "skip": 66.0,
+    "skip": 66,
     "likes": 0,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics)",
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 27-dic ~11:16 (revisión semanal)",
     "seg_vistos": 6.2
    },
    "tt": {
@@ -1069,7 +1068,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13",
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)",
     "seg_vistos": 11.4
    },
    "tt": {
@@ -1106,7 +1105,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13",
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)",
     "seg_vistos": 4.5
    },
    "tt": {
@@ -1145,7 +1144,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 1,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13",
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)",
     "seg_vistos": 5.4
    },
    "tt": {
@@ -1183,7 +1182,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13",
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)",
     "seg_vistos": 9.5
    },
    "tt": {
@@ -1221,8 +1220,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13",
-    "seg_vistos": 7.3
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)",
+    "seg_vistos": 7.2
    },
    "tt": {
     "id": "7717736235661298983",
@@ -1259,8 +1258,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13",
-    "seg_vistos": 6.9
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)",
+    "seg_vistos": 6.8
    },
    "tt": {
     "id": "7718107295615438119",
@@ -1297,7 +1296,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13",
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)",
     "seg_vistos": 6.8
    },
    "tt": {
@@ -1335,8 +1334,8 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13",
-    "seg_vistos": 7.7
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)",
+    "seg_vistos": 7.6
    },
    "tt": {
     "id": "7718849483534060833",
@@ -1373,8 +1372,9 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13",
-    "seg_vistos": 6.1
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)",
+    "seg_vistos": 6.0,
+    "alcance": 104
    },
    "tt": {
     "id": "7719220499003231521",
@@ -1413,8 +1413,9 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13",
-    "seg_vistos": 7.6
+    "nota": "medido 20-dic 11:2x (vidiq_instagram_my_post_analytics) · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)",
+    "seg_vistos": 7.3,
+    "alcance": 16
    },
    "tt": {
     "id": "7719591602657791271",
@@ -1462,7 +1463,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos) · medido 24-dic ~21:13"
+    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos) · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)"
    }
   },
   {
@@ -1491,17 +1492,19 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 20-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (isAiGenerated ya existe en el destino INSTAGRAM) · medido 24-dic ~21:13"
+    "nota": "publicado 20-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (isAiGenerated ya existe en el destino INSTAGRAM) · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)",
+    "seg_vistos": 4.1,
+    "alcance": 108
    },
    "tt": {
     "id": "7721447052768464161",
     "post_vidiq": "24da029a-9c4c-4738-9e9d-c110457e593f",
-    "vistas": 765,
+    "vistas": 767,
     "likes": 5,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos) · medido 24-dic ~21:13"
+    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos) · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)"
    }
   },
   {
@@ -1531,7 +1534,9 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 22-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (reserva del 19-dic reenviada) · medido 24-dic ~21:13"
+    "nota": "publicado 22-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (reserva del 19-dic reenviada) · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)",
+    "seg_vistos": 5.0,
+    "alcance": 109
    },
    "tt": {
     "id": "7722189214770679079",
@@ -1541,7 +1546,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos) · ~2 h tras publicar · medido 24-dic ~21:13"
+    "nota": "medido 22-dic ~21:15 (vidiq_tiktok_profile_videos) · ~2 h tras publicar · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)"
    }
   },
   {
@@ -1571,7 +1576,9 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 23-dic ~18:58 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 24-dic ~21:13"
+    "nota": "publicado 23-dic ~18:58 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 24-dic ~21:13 · medido 27-dic ~11:16 (revisión semanal)",
+    "seg_vistos": 2.8,
+    "alcance": 6
    },
    "tt": {
     "id": "7722560303052999975",
@@ -1581,7 +1588,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 23-dic ~18:59 (isAiGenerated true) · medido 24-dic ~21:13 · medido 25-dic ~21:11"
+    "nota": "publicado 23-dic ~18:59 (isAiGenerated true) · medido 24-dic ~21:13 · medido 25-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal)"
    }
   },
   {
@@ -1611,7 +1618,9 @@
     "coment": 0,
     "comp": 0,
     "guard": 1,
-    "nota": "publicado 24-dic ~18:58 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (reserva del 18-dic reenviada el 22-dic) · medido 24-dic ~21:13 · medido 25-dic ~21:11 · medido 26-dic ~21:11"
+    "nota": "publicado 24-dic ~18:58 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (reserva del 18-dic reenviada el 22-dic) · medido 24-dic ~21:13 · medido 25-dic ~21:11 · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal)",
+    "seg_vistos": 6.0,
+    "alcance": 104
    },
    "tt": {
     "id": "7722931453222243617",
@@ -1619,9 +1628,9 @@
     "vistas": 756,
     "likes": 11,
     "coment": 0,
-    "comp": 0,
+    "comp": 1,
     "guard": 0,
-    "nota": "publicado 24-dic ~18:59 · medido 24-dic ~21:13 · medido 25-dic ~21:11 · medido 26-dic ~21:11"
+    "nota": "publicado 24-dic ~18:59 · medido 24-dic ~21:13 · medido 25-dic ~21:11 · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal)"
    }
   },
   {
@@ -1651,7 +1660,9 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 25-dic ~19:01 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (IG tardó ~3 min en procesar) · medido 25-dic ~21:11 · medido 26-dic ~21:11"
+    "nota": "publicado 25-dic ~19:01 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (IG tardó ~3 min en procesar) · medido 25-dic ~21:11 · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal)",
+    "seg_vistos": 5.8,
+    "alcance": 107
    },
    "tt": {
     "id": "7723302432373050663",
@@ -1661,7 +1672,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 25-dic ~18:59 · medido 25-dic ~21:11 · medido 26-dic ~21:11"
+    "nota": "publicado 25-dic ~18:59 · medido 25-dic ~21:11 · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal)"
    }
   },
   {
@@ -1692,17 +1703,19 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 26-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 26-dic ~21:11"
+    "nota": "publicado 26-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal)",
+    "seg_vistos": 10.0,
+    "alcance": 104
    },
    "tt": {
     "id": "7723673599617404193",
     "post_vidiq": "6d76c2e4-11ca-4f9c-8f28-ca9be33574ba",
-    "vistas": 81,
-    "likes": 0,
+    "vistas": 251,
+    "likes": 1,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 26-dic ~18:59 (isAiGenerated true) · medido 26-dic ~21:11"
+    "nota": "publicado 26-dic ~18:59 (isAiGenerated true) · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal)"
    }
   }
  ],
@@ -1863,10 +1876,14 @@
    "tipo": "carrusel noticia",
    "fecha": "2026-12-16",
    "ig": {
-    "vistas": null,
-    "alcance": null,
-    "likes": null,
-    "nota": "IG sin medir (5 créditos con mediaType all); salió según Sergio"
+    "mediaId": "17946176304403112",
+    "vistas": 5,
+    "alcance": 2,
+    "likes": 1,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "medido 27-dic (mediaType all)"
    },
    "tt": {
     "id": "7719807944073973014",
@@ -1875,7 +1892,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 23-dic"
+    "nota": "medido 27-dic"
    }
   },
   {
@@ -1883,10 +1900,14 @@
    "tipo": "carrusel noticia",
    "fecha": "2026-12-21",
    "ig": {
-    "vistas": null,
-    "alcance": null,
-    "likes": null,
-    "nota": "IG sin medir (mediaType all, 5 créditos)"
+    "mediaId": "18115430315523595",
+    "vistas": 11,
+    "alcance": 2,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "medido 27-dic (mediaType all)"
    },
    "tt": {
     "id": "7721544174855654678",
@@ -1895,7 +1916,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "medido 23-dic"
+    "nota": "medido 27-dic"
    }
   }
  ],
