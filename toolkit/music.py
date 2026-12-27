@@ -5,7 +5,8 @@ estilo: 'upbeat' (por defecto), 'chill', 'chip' (chiptune de 8 bits, para el loo
 'juguete' (26-dic: pizzicato, marimba, piano de juguete y caja china; travieso y de puntillas, para 3D de maqueta) o
 'nochevieja' (27-dic: swing de fiesta con contrabajo que camina, metales con sordina, escobillas, cascabeles y campanitas) o
 'maquina' (28-dic: ragtime mecánico de oficina antigua: tuba, clarinete picado, armonio, máquina de escribir y tic-tac; 4 compases en menor y luego mayor) o
-'patio' (29-dic: palmas sordas y claras, cajón, guitarra de nailon seca con picados y contrabajo que se escurre; pillo y sureño, sin cadencia andaluza)
+'patio' (29-dic: palmas sordas y claras, cajón, guitarra de nailon seca con picados y contrabajo que se escurre; pillo y sureño, sin cadencia andaluza) o
+'globo' (30-dic: pizzicatos a contratiempo, contrabajo de puntillas, clarinete que pregunta y se calla, escobillas y caja china; juguetón, de tensión que se hincha)
 """
 import sys
 import numpy as np
@@ -391,7 +392,56 @@ def render_patio(duration, bpm=106, seed=1):
     return np.stack([out, np.concatenate([np.zeros(d), (gui + pal)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
 
 
+def render_globo(duration, bpm=114, seed=1):
+    """Globo que sube y puede reventar: pizzicatos a contratiempo, contrabajo de puntillas, clarinete que pregunta y se calla, escobillas y una caja china. Original.
+    Do menor con blues (do-6 · la♭7 · re semidisminuido · sol7♭9), corcheas con swing; cada dos compases el clarinete deja la frase colgando."""
+    from scipy.signal import lfilter
+    rng = np.random.default_rng(seed); beat, n = 60 / bpm, int(duration * SR); piz, cla, bas, esc = np.zeros(n), np.zeros(n), np.zeros(n), np.zeros(n); tr = [0, 2, -2, 3, -3][seed % 5]
+    prog = [([60, 63, 67, 69], 36, 43), ([60, 63, 66, 68], 44, 39), ([60, 62, 65, 68], 38, 44), ([59, 62, 65, 68], 43, 38), ([60, 63, 67, 69], 36, 43), ([58, 61, 64, 67], 40, 36), ([60, 63, 65, 68], 41, 36), ([59, 62, 65, 68], 43, 47)]
+    # clarinete: (corchea con swing, nota, duración en negras); None = se queda callado y deja sitio a la voz
+    mel = [[(1, 67, .45), (2, 72, .4), (3, 70, .3), (4, 71, 1.3)], [(5, 68, .3), (6, 67, .3), (7, 63, .8)], [(1, 65, .4), (2, 68, .4), (3, 72, .3), (4, 70, .9)], [(3, 71, .3), (4, 68, .3), (5, 65, .3), (6, 62, 1.0)],
+           [(0, 63, .3), (1, 67, .3), (2, 69, .3), (3, 75, 1.2)], [(4, 73, .4), (5, 70, .3), (6, 67, .3), (7, 64, .7)], [(1, 65, .3), (2, 68, .3), (3, 72, .3), (5, 77, .8)], [(2, 74, .3), (3, 71, .3), (4, 68, .3), (6, 67, .9)]]
+
+    def pon(pista, t0, x, g):
+        i = int(t0 * SR)
+        if 0 <= i < n: m = min(len(x), n - i); pista[i:i + m] += x[:m] * g
+
+    def pizz(f, dur=0.34, brillo=0.5):  # cuerda pulsada con la yema: Karplus-Strong muy seca y caja de violín
+        L, N = int(dur * SR), max(2, int(round(SR / f - 0.5))); x = np.zeros(L); r = lp(rng.uniform(-1, 1, N), 900 + 3600 * brillo); x[:N] = r - r.mean(); a = np.zeros(N + 2); a[0] = 1; a[N] = a[N + 1] = -0.4955; y = lfilter([1.0], a, x)
+        t = np.arange(L) / SR; y = y / (np.max(np.abs(y)) + 1e-9) * np.exp(-t * 13); return (y + np.sin(2 * np.pi * 290 * t) * np.exp(-t * 42) * 0.16) * np.minimum(1, (dur - t) / 0.02)
+
+    def clarinete(f, dur):  # armónicos impares, soplo y ataque redondo
+        L = int(dur * SR); t = np.arange(L) / SR; ph = 2 * np.pi * np.cumsum(f * (1 + 0.004 * np.sin(2 * np.pi * 5.1 * t) * np.minimum(1, t / 0.25) - 0.02 * np.exp(-t * 40))) / SR
+        s = np.sin(ph) + 0.42 * np.sin(3 * ph) + 0.16 * np.sin(5 * ph) + 0.07 * np.sin(7 * ph) + 0.05 * np.sin(2 * ph) + lp(rng.standard_normal(L), 2200) * 0.03; return s * np.minimum(1, t / 0.035) * np.minimum(1, (dur - t) / 0.07) * (0.85 + 0.15 * np.exp(-t * 5))
+
+    def contrabajo(f, dur):
+        L = int(dur * SR); t = np.arange(L) / SR; ph = 2 * np.pi * np.cumsum(f * (1 + 0.05 * np.exp(-t * 45))) / SR
+        return (np.sin(ph) + 0.5 * np.sin(2 * ph) * np.exp(-t * 7) + 0.2 * np.sin(3 * ph) * np.exp(-t * 12) + lp(rng.standard_normal(L), 1100) * np.exp(-t * 90) * 0.7) * np.exp(-t * 4.6) * np.minimum(1, t / 0.005) * np.minimum(1, (dur - t) / 0.03)
+
+    def escobilla(dur, fuerte):
+        L = int(dur * SR); t = np.arange(L) / SR; r = rng.standard_normal(L); return (lp(r, 7000) - lp(r, 2400)) * (np.exp(-t * 34) if fuerte else np.sin(np.pi * t / dur) ** 1.5 * 0.4)
+
+    def chinita(f):
+        t = np.arange(int(0.09 * SR)) / SR; return (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 1.51 * t)) * np.exp(-t * 62)
+
+    sw = lambda q: (q // 2) * beat + (0.64 * beat if q % 2 else 0)  # corchea q con swing
+    for b in range(int(np.ceil(duration / (4 * beat))) + 1):
+        t0, (ac, r1, r2) = b * 4 * beat, prog[b % 8]
+        for q, m, d in ((0, r1, .75), (4, r2, .6), (7, r2 + 1 if b % 2 else r1 + 11 if r1 < 40 else r1 - 1, .3)): pon(bas, t0 + sw(q), contrabajo(midi(m + tr), d), 0.62 if q == 0 else 0.46)
+        for q in (1, 3, 5, 7) if b % 4 != 3 else (1, 3, 5):  # pizzicatos a contratiempo: acorde en dos golpes de mano
+            for j, m in enumerate(ac[::-1] if q in (3, 7) else ac): pon(piz, t0 + sw(q) + j * 0.004, pizz(midi(m + tr), 0.26, 0.35), 0.17)
+        for q, m in ((0, ac[0] + 12), (2, ac[1] + 12), (4, ac[2] + 12), (6, ac[3] + 12)) if b % 2 == 0 else ((0, ac[3] + 12), (2, ac[2] + 12), (6, ac[1] + 12)): pon(piz, t0 + sw(q), pizz(midi(m + tr), 0.32, 0.7), 0.3)
+        for q, m, d in mel[b % 8]: pon(cla, t0 + sw(q) + 0.012, clarinete(midi(m + tr), d * beat), 0.3)
+        for k in range(4): pon(esc, t0 + k * beat, escobilla(beat * 0.95, False), 0.35); pon(esc, t0 + k * beat + 0.64 * beat, escobilla(0.1, True), 0.16)
+        for k in (1, 3): pon(esc, t0 + k * beat, escobilla(0.16, True), 0.5)
+        for q, f in ((2, 1180), (5, 880), (7, 1180)) if b % 2 else ((3, 880), (6, 1180)): pon(esc, t0 + sw(q), chinita(f), 0.13)
+    out = piz * 1.0 + cla * 0.52 + bas * 0.6 + esc * 0.55; fi, fo = int(0.01 * SR), int(0.6 * SR); out[:fi] *= np.linspace(0, 1, fi); out[-fo:] *= np.linspace(1, 0, fo)
+    out = np.tanh(out * 1.15); out /= np.max(np.abs(out)) + 1e-9; d = int(0.013 * SR); return np.stack([out, np.concatenate([np.zeros(d), (piz + cla * 0.4)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
+
+
 def render(duration, bpm=100, style="upbeat", seed=1):
+    if style == "globo":
+        return render_globo(duration, bpm, seed)
     if style == "patio":
         return render_patio(duration, bpm, seed)
     if style == "maquina":

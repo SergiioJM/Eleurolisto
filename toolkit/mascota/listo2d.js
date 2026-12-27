@@ -12,11 +12,11 @@
 //            'boceto'   (dibujado a mano / libreta: trazo de lápiz que tiembla a 8 fps, rotulador verde)
 //            'neon'     (terminal de bolsa / datos: solo contornos de neón verde)
 //            'tropical' (R8 neón tropical / mundo abierto al atardecer: contorno grueso de cómic, reflejo rosa)
-//   estilo += 'comic' (contorno grueso + trama), 'papel' (recortable con sombra), 'plano_tecnico' (líneas de plano), 'vaporwave'
+//   estilo += 'comic' (contorno grueso + trama), 'papel' (recortable con sombra), 'plano_tecnico' (líneas de plano), 'vaporwave', 'cianotipo' (30-dic: color sobre plano azul, contorno marino con filo de tiza)
 //   pegatina = { color: '#fff', grosor: 10 } añade contorno de pegatina a CUALQUIER estilo (ideal sobre vídeo real)
 //   anim   = 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma'|'mirarAtras'|'sellazo' (23-nov)|'brindis' (10-dic)|'asco' (16-dic) con animT = s desde que empieza
 //   dx, dy, sqx, sqy, rot = transformación manual (squash & stretch)
-//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'uvas' (29-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic),'platano' (16-dic),'pistola' (18-dic),'baston' (19-dic),'bola' (21-dic),'tarjeta' (22-dic)]
+//   acc    = ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','decimo' (22-nov),'bolsa' (23-nov),'gorroRoto','parche','bufandaRota','bolsillos','mosca','gorroLana' (6-dic),'cucurucho' (6-dic),'lingote' (7-dic),'regalo' (9-dic),'cotillon' y 'matasuegras' (30-dic),'uvas' (29-dic),'copa' (10-dic),'palomitas' (11-dic),'mancuerna' (12-dic),'llave' (14-dic),'auriculares' (15-dic),'platano' (16-dic),'pistola' (18-dic),'baston' (19-dic),'bola' (21-dic),'tarjeta' (22-dic)]
 //   modo   = 'vacilon' | 'rico' | 'millonario' | 'arruinado' (atajos de acc). accK = { gafas: 0..1 } anima la entrada.
 //   Listo2D.pixel(ctx, {…, px}) = versión pixel art (R6). En 3D: toolkit/mascota/listo3d.js (toon, plastilina, lowpoly).
 // Identidad (no cambiar en ningún estilo): silueta de bombilla, € verde, ojos grandes, casquillo de rosca, zapatillas verdes.
@@ -61,6 +61,10 @@
     vaporwave: { halo: '255,113,206', vidrio: 'rgba(255,170,230,0.28)', sombra: null, borde: '#fdf4ff', bordeW: 6, brilloInt: true, euro: '#5ef2ff', euroCore: '#f0feff', euroGlow: 1.2,
       soportes: 'rgba(240,254,255,.8)', mejilla: 'rgba(255,113,206,0.5)', reflejo: 'rgba(255,255,255,0.85)', alambre: '#fdf4ff', mano: '#fdf4ff', manoBorde: '#a855f7',
       rosca1: '#e9d5ff', rosca2: '#a78bfa', zapa: '#22C55E', zapaBorde: '#7e22ce' },
+    // R11 v2 «el plano que cobra vida» (30-dic): color de gouache sobre el cianotipo; contorno azul marino con filo de tiza por fuera (cola), sombra rayada a lápiz y brazos de tiza
+    cianotipo: { halo: null, vidrio: '#b4f7cf', sombra: '#6fe0a4', borde: '#061433', bordeW: 7, brilloInt: false, euro: '#12b85c', euroCore: '#eafff1', euroW: 15, euroGlow: 0, euroBorde: '#063b2a',
+      soportes: 'rgba(6,59,42,.55)', ojoBorde: '#061433', pupila: '#061433', boca: '#061433', mejilla: 'rgba(255,110,120,.5)', reflejo: 'rgba(255,255,255,.92)', alambre: '#eaf5ff', alambreW: 11, mano: '#ffffff', manoBorde: '#061433',
+      rosca1: '#e6edf6', rosca2: '#9db2cc', punta: '#061433', zapa: '#22d26b', zapaBorde: '#061433', cola: 5, rayas: true },
     // R8 neón tropical / mundo abierto (ambientación de atardecer en una ciudad costera, estilo arte de videojuego):
     // contorno grueso casi negro tipo cómic, cristal con reflejo rosa del atardecer y luz de borde cálida.
     tropical: { halo: '255,120,190', vidrio: 'rgba(255,196,224,0.24)', sombra: null, borde: '#160a22', bordeW: 8, brilloInt: true, euro: '#4ADE80', euroCore: '#ECFFF3', euroGlow: 1.1,
@@ -78,7 +82,7 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'uvas', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano', 'pistola', 'baston', 'bola', 'tarjeta'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'uvas', 'cotillon', 'matasuegras', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano', 'pistola', 'baston', 'bola', 'tarjeta'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
@@ -108,6 +112,16 @@
       c.strokeStyle = LINEA() ? ST.borde : '#cbd5e1'; c.lineWidth = 3; for (let x = -70; x <= 70; x += 14) { c.beginPath(); c.moveTo(x, -171); c.lineTo(x, -151); c.stroke(); }
       const px = Math.sin(t * 3.1) * 6; c.beginPath(); c.arc(px, -268, 20, 0, 7); relleno(c, '#f8fafc'); contorno(c, '#64748b');
       c.restore(); }
+    if (ACC.has('cotillon')) { // NUEVO 30-dic: gorrito de fiesta de cono con pompón (Nochevieja, cumpleaños); cae desde arriba con accK y se bambolea
+      const k = kA('cotillon'); c.save(); c.globalAlpha *= Math.min(1, k * 3); c.translate(16, -176 - (1 - k) * 90); c.rotate(0.17 + Math.sin(t * 3.4) * 0.035);
+      const LC = LINEA() ? (ST.borde || '#4ADE80') : '#061433', cono = () => { c.beginPath(); c.moveTo(-54, 6); c.quadraticCurveTo(-24, -60, 0, -128); c.quadraticCurveTo(24, -60, 54, 6); c.quadraticCurveTo(0, 26, -54, 6); c.closePath(); };
+      if (ST.cola) { c.strokeStyle = '#eaf5ff'; c.lineWidth = 6 + ST.cola * 2; c.lineJoin = 'round'; cono(); c.stroke(); c.beginPath(); c.arc(0, -132, 17, 0, 7); c.stroke(); }
+      cono(); relleno(c, '#ff4d3d'); if (!LINEA()) { c.save(); cono(); c.clip(); c.fillStyle = '#ffc531'; for (let i = -1; i < 4; i++) { c.beginPath(); c.moveTo(-70, -10 - i * 44); c.quadraticCurveTo(0, 14 - i * 44, 70, -26 - i * 44); c.lineTo(70, -46 - i * 44); c.quadraticCurveTo(0, -8 - i * 44, -70, -30 - i * 44); c.closePath(); c.fill(); } c.fillStyle = 'rgba(60,4,48,.22)'; c.beginPath(); c.moveTo(8, -140); c.lineTo(70, 30); c.lineTo(20, 30); c.closePath(); c.fill(); c.restore(); }
+      cono(); contorno(c, LC, 6); c.beginPath(); c.arc(0, -132, 17, 0, 7); relleno(c, '#ffffff'); contorno(c, LC, 5); c.restore(); }
+    if (ACC.has('matasuegras')) { // NUEVO 30-dic: matasuegras; accK.matasuegras = cuánto está desenrollado (0 = caracol, 1 = estirado)
+      const k = kA('matasuegras'), LC = LINEA() ? (ST.borde || '#4ADE80') : '#061433', L = 150 * k; c.save(); c.translate(6, -92); c.rotate(-0.06 + 0.03 * Math.sin(t * 30) * k); c.lineCap = 'butt';
+      c.beginPath(); c.roundRect(0, -7, 26, 14, 4); relleno(c, '#ffffff'); contorno(c, LC, 4); const tubo = () => { c.beginPath(); c.moveTo(24, 0); c.lineTo(24 + L, 0); }; if (L > 2) { c.strokeStyle = LC; c.lineWidth = 27; tubo(); c.stroke(); if (!LINEA()) { c.strokeStyle = '#ffc531'; c.lineWidth = 18; tubo(); c.stroke(); c.strokeStyle = '#ff4d3d'; c.setLineDash([11, 13]); tubo(); c.stroke(); c.setLineDash([]); } }
+      const r = 22 * (1 - 0.62 * k); c.beginPath(); c.arc(24 + L, r - 9, r, 0, 7); relleno(c, '#ffc531'); contorno(c, LC, 5); c.beginPath(); c.arc(24 + L, r - 9, r * 0.45, 0, 7); contorno(c, LC, 3); c.restore(); }
     if (ACC.has('gorroRoto')) { const k = kA('gorroRoto'); c.save(); c.globalAlpha *= k; c.translate(0, -(1 - k) * 60);
       c.beginPath(); c.moveTo(-74, -160); c.bezierCurveTo(-80, -262, 80, -262, 74, -160); c.closePath(); relleno(c, '#7a6a58'); contorno(c);
       if (!LINEA()) { c.fillStyle = '#5b4d3f'; c.beginPath(); c.ellipse(-30, -196, 9, 6, 0.3, 0, 7); c.fill(); c.beginPath(); c.ellipse(34, -184, 7, 5, -0.2, 0, 7); c.fill();
@@ -148,7 +162,7 @@
   }
   function accCuello(c, t) { // collar, pajarita, bufanda y bolsillos (encima del casquillo)
     if (ACC.has('bolsillos')) { const k = kA('bolsillos'); c.save(); c.globalAlpha *= k;
-      for (const sx of [-1, 1]) { c.save(); c.translate(sx * 44, 58); c.rotate(sx * 0.35 + Math.sin(t * 3 + sx) * 0.06); c.beginPath(); c.moveTo(-12, 0); c.lineTo(12, 0); c.quadraticCurveTo(14, 30, 0, 36); c.quadraticCurveTo(-14, 30, -12, 0); c.closePath(); relleno(c, '#f8fafc'); contorno(c, '#94a3b8', 2.5); c.restore(); }
+      for (const sx of [-1, 1]) { c.save(); c.translate(sx * 44, 58); c.rotate(sx * 0.35 + Math.sin(t * 3 + sx) * 0.06); if (ST.cola) c.scale(1.7, 1.55); c.beginPath(); c.moveTo(-12, 0); c.lineTo(12, 0); c.quadraticCurveTo(14, 30, 0, 36); c.quadraticCurveTo(-14, 30, -12, 0); c.closePath(); relleno(c, '#f8fafc'); contorno(c, '#94a3b8', 2.5); c.restore(); }
       c.restore(); }
     if (ACC.has('bufandaRota')) { const k = kA('bufandaRota'); c.save(); c.globalAlpha *= k;
       c.beginPath(); c.roundRect(-46, 30, 92, 24, 10); relleno(c, '#9f2d2d'); contorno(c, '#4a1414');
@@ -407,6 +421,7 @@
     c.lineCap = 'round'; c.lineJoin = 'round';
     const trazo = () => { c.beginPath(); c.arc(4, 0, 32, Math.PI * 0.27, Math.PI * 1.73); c.moveTo(-42, -9); c.lineTo(12, -9); c.moveTo(-42, 9); c.lineTo(8, 9); c.stroke(); };
     if (ST.euroGlow) { c.shadowColor = `rgba(34,197,94,${0.9 * clamp(glow * ST.euroGlow, 0, 1.5)})`; c.shadowBlur = 26 * glow * ST.euroGlow; }
+    if (ST.euroBorde) { c.strokeStyle = ST.euroBorde; c.lineWidth = ST.euroW + 8; trazo(); }
     c.strokeStyle = ST.euro; c.lineWidth = ST.euroW; trazar(c, trazo);
     c.shadowBlur = 0;
     if (ST.euroCore) { c.strokeStyle = ST.euroCore; c.lineWidth = 4; trazo(); }
@@ -529,6 +544,8 @@
       g.addColorStop(0, `rgba(${ST.halo},${0.32 * glow})`); g.addColorStop(1, `rgba(${ST.halo},0)`);
       c.fillStyle = g; c.beginPath(); c.arc(0, -210, 230, 0, 7); c.fill();
     }
+    if (ST.cola) { c.save(); c.strokeStyle = '#eaf5ff'; c.lineJoin = 'round'; c.lineWidth = ST.bordeW + ST.cola * 2; c.translate(0, -126 + bob); bulbPath(c); c.stroke(); c.lineWidth = 4 + ST.cola * 2; c.beginPath(); c.roundRect(-36, 40, 72, 46, 6); c.stroke();
+      c.translate(0, 126 - bob); if (!sinPiernas) for (const sx of [-1, 1]) { const q = o.pies && o.pies[sx < 0 ? 0 : 1], [fx, fy, fr] = q ? [q[0], q[1], q[2] || 0] : [sx * 22, 0, 0]; c.save(); c.translate(fx, fy); c.rotate(fr); c.beginPath(); c.roundRect(-22 + sx * 6, -22, 44, 21, 10); c.stroke(); c.restore(); } c.restore(); }
     if (ST.sombraSuelo) { c.fillStyle = ST.sombraSuelo; c.beginPath(); c.ellipse(0, -2, 70, 12, 0, 0, 7); c.fill(); }
     if (!sinPiernas) {
       for (const sx of [-1, 1]) {
@@ -567,6 +584,7 @@
       c.fillStyle = gi; c.fillRect(-120, -200, 240, 260);
     }
     if (ST.textura) textura(c);
+    if (ST.rayas) { c.save(); c.strokeStyle = 'rgba(6,90,62,.42)'; c.lineCap = 'round'; for (let i = 0; i < 15; i++) { const q = -176 + i * 15, L = 26 + 16 * Math.abs(Math.sin(i * 2.3)); c.lineWidth = 3 + (i % 3) * 0.8; c.beginPath(); c.moveTo(98, q); c.lineTo(98 - L, q + L * 0.86); c.stroke(); } c.restore(); }
     if (ST.trama) { c.save(); c.fillStyle = 'rgba(17,17,17,0.16)'; for (let yy = -190; yy < 50; yy += 12) for (let xx = -100 + ((yy / 12) % 2) * 6; xx < 100; xx += 12) { const r = 1.2 + 2.2 * Math.max(0, (xx + yy * 0.3) / 140); c.beginPath(); c.arc(xx, yy, r, 0, 7); c.fill(); } c.restore(); }
     euro(c, glow);
     c.restore();

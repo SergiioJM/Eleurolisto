@@ -7,6 +7,7 @@
 //   ojos   = { ceja: [izq, dcha] (rad, + = enfado), mira: [x, y] (−1…1), parpado: [izq, dcha] (0 abierto … 1 cerrado), gira: rad (los tornillos dan vueltas) }
 //   placa  = { t: "HACIENDA", t2: "SOLO DINERO", k: 0…1 } (la placa gira como un cartel de feria de t a t2)
 //   cable  = [x, y] punto de donde cuelga, en las coordenadas del ctx (se dibuja solo); null = sin cable
+//   cola   = px de filo claro por fuera (30-dic, look R11 v2); placa.fuente/peso/px cambian la letra de la placa
 //   dentro = función(ctx) que pinta lo que lleva agarrado, entre el dedo de atrás y los de delante (origen en la bisagra)
 import { Pieza, elipse, caja, mueve, rotulo, TINTA, clamp, lerp, PLUMA } from "./tinta2d.js";
 
@@ -50,6 +51,9 @@ export function garra(X, o = {}) {
   X.save(); X.translate(x, y); X.rotate(rot); X.scale(s * (1 + sq * 0.6), s * (1 - sq));
   if (o.cable) { const m = new DOMMatrix().translate(x, y).rotate(rot * 180 / Math.PI).scale(s * (1 + sq * 0.6), s * (1 - sq)).inverse(), p = m.transformPoint(new DOMPoint(o.cable[0], o.cable[1])); cable(X, p.x, p.y, 0, -220); }
   const abre = lerp(-0.06, 0.95, ab);
+  if (o.cola) { // filo claro por fuera (30-dic): repite las siluetas en grueso por detrás para despegarla de un fondo oscuro
+    const f = (p, x = 0, y = 0, r = 0, a = 1, b = 1) => { X.save(); X.translate(x, y); if (r) X.rotate(r); X.scale(a, b); X.stroke(p.silueta); X.restore(); }; X.strokeStyle = o.colaC || "#eaf5ff"; X.lineWidth = o.cola + 9 * PLUMA.k; X.lineJoin = "round";
+    f(dedoC, 0, -4, dedos[1], lerp(0.72, 1, 1 - ab * 0.6), lerp(1, 0.8, ab)); for (const sg of [-1, 1]) f(sg < 0 ? dedoI : dedoD, sg * 48, -14, sg * (-abre * 0.72 + dedos[sg < 0 ? 0 : 2])); f(cupula); f(buje); X.beginPath(); for (const sg of [-1, 1]) { X.moveTo(sg * 46 + 37, -196); X.arc(sg * 46, -196, 37, 0, 7); } X.stroke(); X.save(); X.translate(0, -84); X.stroke(placaP.silueta); X.restore(); }
   dedoC.dibuja(X, 0, -4, dedos[1], lerp(0.72, 1, 1 - ab * 0.6), lerp(1, 0.8, ab));
   if (dentro) dentro(X);
   for (const sg of [-1, 1]) (sg < 0 ? dedoI : dedoD).dibuja(X, sg * 48, -14, sg * (-abre * 0.72 + dedos[sg < 0 ? 0 : 2]));
@@ -59,7 +63,7 @@ export function garra(X, o = {}) {
     if (pa[i] > 0.01) { X.save(); X.beginPath(); X.arc(0, 0, 41, 0, 7); X.clip(); X.rotate(sg * -ceja[i] * 0.8); parpado.dibuja(X, 0, lerp(-46, 26, pa[i])); X.restore(); X.beginPath(); X.arc(0, 0, 37, 0, 7); X.strokeStyle = TINTA; X.lineWidth = 6 * PLUMA.k; X.stroke(); }
     X.restore(); });
   const k = clamp(placa.k || 0), c = Math.cos(k * Math.PI), tx = c >= 0 ? placa.t || "HACIENDA" : placa.t2 || ""; // gira sobre el eje horizontal
-  X.save(); X.translate(0, -84); X.scale(1, Math.max(0.06, Math.abs(c))); placaP.dibuja(X); rotulo(X, tx, 0, 2, 54, { c: c >= 0 ? "#fff" : "#ffd23f", ancho: 250, sep: 1 }); X.restore();
+  X.save(); X.translate(0, -84); X.scale(1, Math.max(0.06, Math.abs(c))); placaP.dibuja(X); rotulo(X, tx, 0, 2, placa.px || 54, { c: c >= 0 ? "#fff" : "#ffd23f", ancho: 250, sep: 1, ...(placa.fuente ? { fuente: placa.fuente, peso: placa.peso || 900 } : {}) }); X.restore();
   X.restore();
 }
 /** punta de un dedo (0 izq · 1 centro · 2 dcha) en las coordenadas del ctx, para colgarle cosas. Mismos parámetros que garra() */

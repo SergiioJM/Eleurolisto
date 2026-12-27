@@ -13,9 +13,11 @@
 //    TRAMA.esc = tamaño del punto en unidades de mundo (ponlo por plano: ≈ 11 / zoom y NO lo cambies durante el plano, o los puntos hierven).
 //  · Todo es determinista (sin Math.random): el mismo dibujo en cada fotograma.
 //  · cada Pieza guarda su silueta: `p.sombraPared(ctx, dx, dy)` la proyecta sobre la pared.
-// Formas: cadena SVG (M L H V C Q Z, mayúsculas o minúsculas), elipse(cx,cy,rx,ry,rot), caja(x,y,w,h,r) o lista de puntos poli([[x,y]…], cerrado).
+// Formas: cadena SVG (M L H V C Q T Z, mayúsculas o minúsculas), elipse(cx,cy,rx,ry,rot), caja(x,y,w,h,r) o lista de puntos poli([[x,y]…], cerrado).
 
-export const TINTA = "#1d1230", SOMBRA = "rgba(38,12,62,.23)", REG = { x: 1.6, y: 1.2 }, PLUMA = { k: 1 }, TRAMA = { esc: 11 };
+// Otros looks (30-dic): PLUMA.c = color que sustituye a la tinta por defecto en TODO lo dibujado con ella (p. ej. azul marino); TRAMA.tipo = "rayas" cambia los
+// puntos por rayado de tiza/lápiz; REG.x = REG.y = 0 quita el fuera de registro. Sin tocarlos, todo sale como siempre (cómic).
+export const TINTA = "#1d1230", SOMBRA = "rgba(38,12,62,.23)", REG = { x: 1.6, y: 1.2 }, PLUMA = { k: 1, c: null }, TRAMA = { esc: 11, tipo: "puntos" };
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
 export const prog = (t, a, d) => clamp((t - a) / d);
 export const suave = (k) => k * k * (3 - 2 * k), eout = (k, p = 3) => 1 - Math.pow(1 - clamp(k), p), ein = (k, p = 3) => Math.pow(clamp(k), p);
@@ -35,7 +37,7 @@ const seg = (a, b) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math
 const cub = (a, b, c, d) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.hypot(c[0] - b[0], c[1] - b[1]) + Math.hypot(d[0] - c[0], d[1] - c[1]), n = Math.max(5, Math.min(48, Math.round(L / 9))), r = [];
   for (let i = 0; i <= n; i++) { const t = i / n, s = 1 - t, A = s * s * s, B = 3 * s * s * t, C = 3 * s * t * t, D = t * t * t; r.push([A * a[0] + B * b[0] + C * c[0] + D * d[0], A * a[1] + B * b[1] + C * c[1] + D * d[1]]); } return r; };
 export function camino(d) {
-  const T = d.match(/[a-zA-Z]|-?\d*\.?\d+(?:e-?\d+)?/g), out = []; let i = 0, c = null, p = [0, 0], ini = [0, 0], cmd = "M";
+  const T = d.match(/[a-zA-Z]|-?\d*\.?\d+(?:e-?\d+)?/g), out = []; let i = 0, c = null, p = [0, 0], ini = [0, 0], cmd = "M", qa = null;
   const num = () => +T[i++], punto = (rel) => { const x = num(), y = num(); return rel ? [p[0] + x, p[1] + y] : [x, y]; };
   while (i < T.length) {
     if (/[a-zA-Z]/.test(T[i])) cmd = T[i++]; const r = cmd === cmd.toLowerCase(), C = cmd.toUpperCase();
@@ -44,7 +46,7 @@ export function camino(d) {
     else if (C === "H") { const x = num(), q = [r ? p[0] + x : x, p[1]]; c.tramos.push(seg(p, q)); p = q; }
     else if (C === "V") { const y = num(), q = [p[0], r ? p[1] + y : y]; c.tramos.push(seg(p, q)); p = q; }
     else if (C === "C") { const a = punto(r), b = punto(r), q = punto(r); c.tramos.push(cub(p, a, b, q)); p = q; }
-    else if (C === "Q") { const a = punto(r), q = punto(r); c.tramos.push(cub(p, [lerp(p[0], a[0], 2 / 3), lerp(p[1], a[1], 2 / 3)], [lerp(q[0], a[0], 2 / 3), lerp(q[1], a[1], 2 / 3)], q)); p = q; }
+    else if (C === "Q" || C === "T") { const a = C === "T" ? [2 * p[0] - (qa || p)[0], 2 * p[1] - (qa || p)[1]] : punto(r), q = punto(r); qa = a; c.tramos.push(cub(p, [lerp(p[0], a[0], 2 / 3), lerp(p[1], a[1], 2 / 3)], [lerp(q[0], a[0], 2 / 3), lerp(q[1], a[1], 2 / 3)], q)); p = q; }
     else if (C === "Z") { if (Math.hypot(p[0] - ini[0], p[1] - ini[1]) > 0.5) c.tramos.push(seg(p, ini)); c.cerrado = true; p = ini; }
     else throw new Error("camino: orden no admitida " + cmd);
   }
@@ -107,9 +109,15 @@ const caja2 = (cs) => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const k o
 
 // ---------- trama de puntos ----------
 const _tr = {}; const R_TRAMA = [0, 2.6, 3.7, 4.9, 6.2];
+const G_RAYA = [0, 2.0, 2.9, 4.0, 5.4];
 export function patronTrama(X, nivel = 2, color = TINTA) {
-  const k = nivel + color; if (!_tr[k]) { const c = document.createElement("canvas"); c.width = c.height = 32; const g = c.getContext("2d"); g.fillStyle = color; for (const [x, y] of [[8, 8], [24, 24]]) { g.beginPath(); g.arc(x, y, R_TRAMA[nivel], 0, 7); g.fill(); } _tr[k] = X.createPattern(c, "repeat"); }
-  const e = TRAMA.esc / 16; _tr[k].setTransform(new DOMMatrix([e, 0, 0, e, 0, 0])); return _tr[k];
+  if (color === TINTA && PLUMA.c) color = PLUMA.c; const ray = TRAMA.tipo === "rayas", k = (ray ? "r" : "") + nivel + color;
+  if (!_tr[k] && ray) { // rayado a mano: dos diagonales por baldosa, con grosor que respira y mella de tiza (la baldosa casa por los cuatro lados)
+    const n = 64, c = document.createElement("canvas"); c.width = c.height = n; const g = c.getContext("2d"); g.strokeStyle = color; g.lineCap = "round"; const e = [-1, 0, 1];
+    for (const [q, m] of [[0, 1], [32, 0.82]]) for (let i = 0; i < 8; i++) { const a = i / 8 * n, b = (i + 1.25) / 8 * n; g.lineWidth = G_RAYA[nivel] * m * (0.78 + 0.44 * azar(i * 7.3 + q)); for (const u of e) for (const v of e) { g.beginPath(); g.moveTo(a + q + u * n, n - a + v * n); g.lineTo(b + q + u * n, n - b + v * n); g.stroke(); } }
+    _tr[k] = X.createPattern(c, "repeat"); }
+  if (!_tr[k]) { const c = document.createElement("canvas"); c.width = c.height = 32; const g = c.getContext("2d"); g.fillStyle = color; for (const [x, y] of [[8, 8], [24, 24]]) { g.beginPath(); g.arc(x, y, R_TRAMA[nivel], 0, 7); g.fill(); } _tr[k] = X.createPattern(c, "repeat"); }
+  const e = TRAMA.esc / 16 * (ray ? 0.62 : 1); _tr[k].setTransform(new DOMMatrix([e, 0, 0, e, 0, 0])); return _tr[k];
 }
 
 let _semilla = 1;
@@ -153,7 +161,7 @@ export class Pieza {
     if (!this.fuera(X)) for (const o of this.ops) {
       if (o.a != null) X.globalAlpha *= o.a;
       if (o.k === "f") { X.fillStyle = o.c; X.fill(o.P, o.eo ? "evenodd" : "nonzero"); }
-      else if (o.k === "i") { const k = PLUMA.k; let p = o.m.get(k); if (!p) { p = new Path2D(); for (const c of o.cs) { const solo = c.tramos.length === 1; for (const t of c.tramos) poliTinta(p, t, o.w * k, c.cerrado, !solo, o.afila ?? (c.cerrado ? 0.62 : 0.15), o.plano); } o.m.set(k, p); } X.fillStyle = o.c; X.fill(p); }
+      else if (o.k === "i") { const k = PLUMA.k; let p = o.m.get(k); if (!p) { p = new Path2D(); for (const c of o.cs) { const solo = c.tramos.length === 1; for (const t of c.tramos) poliTinta(p, t, o.w * k, c.cerrado, !solo, o.afila ?? (c.cerrado ? 0.62 : 0.15), o.plano); } o.m.set(k, p); } X.fillStyle = o.c === TINTA && PLUMA.c ? PLUMA.c : o.c; X.fill(p); }
       else if (o.k === "t") { X.fillStyle = patronTrama(X, o.n, o.c || TINTA); X.fill(o.P, "evenodd"); }
       else if (o.k === "clip") { X.save(); X.clip(o.P); }
       else if (o.k === "fin") X.restore();
@@ -165,13 +173,16 @@ export class Pieza {
   }
 }
 
+/** polígono (Path2D) de una orden de tinta de Pieza.ops ({k:"i"}) con el grosor de PLUMA.k: para rasterizarla aparte (planovivo.js) */
+export function polTinta(o) { const k = PLUMA.k; let p = o.m.get(k); if (!p) { p = new Path2D(); for (const c of o.cs) { const solo = c.tramos.length === 1; for (const t of c.tramos) poliTinta(p, t, o.w * k, c.cerrado, !solo, o.afila ?? (c.cerrado ? 0.62 : 0.15), o.plano); } o.m.set(k, p); } return p; }
+
 // ---------- rotulación ----------
 export const FUENTE = "'Lilita One'", FUENTE2 = "'Baloo 2'";
 /** rótulo de tebeo. o: { c, borde, bw, fondo:{dx,dy,c} (extrusión maciza), al:'center', fuente, sep (letra a letra), baile (altura alterna), ancho (máx.), rot } */
 export function rotulo(X, s, x, y, px, o = {}) {
-  const { c = "#fff", borde = TINTA, bw = 0, fondo = null, al = "center", fuente = FUENTE, sep = 0, rot = 0, ancho = 0, sx = 1, sy = 1, baile = 0 } = o;
-  X.save(); X.translate(x, y); if (rot) X.rotate(rot); if (sx !== 1 || sy !== 1) X.scale(sx, sy); X.textBaseline = "alphabetic"; X.lineJoin = "round"; X.letterSpacing = sep + "px"; X.font = `${fuente === FUENTE2 ? 800 : 400} ${px}px ${fuente}`;
-  let w = X.measureText(s).width; if (ancho && w > ancho) { px *= ancho / w; X.font = `${fuente === FUENTE2 ? 800 : 400} ${px}px ${fuente}`; w = X.measureText(s).width; }
+  const { c = "#fff", borde = PLUMA.c || TINTA, bw = 0, fondo = null, al = "center", fuente = FUENTE, peso = fuente === FUENTE2 ? 800 : 400, sep = 0, rot = 0, ancho = 0, sx = 1, sy = 1, baile = 0 } = o;
+  X.save(); X.translate(x, y); if (rot) X.rotate(rot); if (sx !== 1 || sy !== 1) X.scale(sx, sy); X.textBaseline = "alphabetic"; X.lineJoin = "round"; X.letterSpacing = sep + "px"; X.font = `${peso} ${px}px ${fuente}`;
+  let w = X.measureText(s).width; if (ancho && w > ancho) { px *= ancho / w; X.font = `${peso} ${px}px ${fuente}`; w = X.measureText(s).width; }
   const x0 = al === "center" ? -w / 2 + sep / 2 : al === "right" ? -w : 0, by = px * 0.35; X.textAlign = "left";
   const pinta = (fn) => { if (!baile) return fn(s, x0, by); let q = x0; [...s].forEach((ch, i) => { const cw = X.measureText(ch).width; X.save(); X.translate(q + cw / 2, by + (i % 2 ? -1 : 1) * baile * px * 0.5); X.rotate((i % 2 ? 1 : -1) * baile * 0.5); fn(ch, -cw / 2, 0); X.restore(); q += cw; }); };
   if (fondo) { const n = Math.max(1, Math.ceil(Math.hypot(fondo.dx, fondo.dy) / 5)); if (bw) { X.strokeStyle = borde; X.lineWidth = bw; for (let i = n; i >= 1; i--) { X.save(); X.translate(fondo.dx * i / n, fondo.dy * i / n); pinta((a, b, d) => X.strokeText(a, b, d)); X.restore(); } }
@@ -179,7 +190,7 @@ export function rotulo(X, s, x, y, px, o = {}) {
   if (bw) { X.strokeStyle = borde; X.lineWidth = bw; pinta((a, b, d) => X.strokeText(a, b, d)); }
   X.fillStyle = c; pinta((a, b, d) => X.fillText(a, b, d)); X.restore(); return w;
 }
-export const mide = (X, s, px, fuente = FUENTE) => { X.save(); X.font = `${fuente === FUENTE2 ? 800 : 400} ${px}px ${fuente}`; const w = X.measureText(s).width; X.restore(); return w; };
+export const mide = (X, s, px, fuente = FUENTE, peso = fuente === FUENTE2 ? 800 : 400) => { X.save(); X.font = `${peso} ${px}px ${fuente}`; const w = X.measureText(s).width; X.restore(); return w; };
 
 // ---------- cámara y submuestras ----------
 export const camaraA = (X, c, W = 1080, H = 1920) => { const k = X.canvas.width / W; X.setTransform(k, 0, 0, k, 0, 0); X.translate(W / 2, H / 2); if (c.r) X.rotate(c.r); X.scale(c.z, c.z); X.translate(-c.x, -c.y); };

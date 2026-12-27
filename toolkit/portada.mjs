@@ -4,6 +4,7 @@
 //   {"fondo": "frame.jpg", "salida": "portada.jpg", "kicker": "GASTOS HORMIGA",
 //    "titulo": "2 € al día = <em>7.300 €</em>", "sub": "en 10 años", "posicion": "abajo"|"centro"}
 //
+//   Opcional: "sombra": fondo CSS propio para el velo (p. ej. un degradado más corto si la cifra va pintada en el dibujo).
 //   Opcional: "marca": false quita @eleurolisto; "marcaTop" (px) y "marcaColor" lo mueven si cae encima de algo del fondo.
 //
 // El texto va dentro de la zona que se ve en la cuadrícula del perfil (recorte 3:4, y 240–1680).
@@ -25,7 +26,7 @@ const abajo = pos === "abajo", arriba = pos === "arriba";
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b1022}
 .bg{position:absolute;inset:0;background:url('${fondo}') center/cover}
-.sh{position:absolute;inset:0;background:${abajo
+.sh{position:absolute;inset:0;background:${spec.sombra ? spec.sombra : abajo
   ? "linear-gradient(180deg,rgba(6,8,18,0) 35%,rgba(6,8,18,.82) 62%,rgba(6,8,18,.9) 100%)"
   : arriba ? "linear-gradient(180deg,rgba(6,8,18,.9) 0%,rgba(6,8,18,.8) 30%,rgba(6,8,18,0) 50%)"
   : "radial-gradient(ellipse 85% 42% at 50% 50%,rgba(6,8,18,.82),rgba(6,8,18,.2) 80%)"}}

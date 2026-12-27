@@ -177,7 +177,71 @@ def silbido(dur=0.8, f0=1900.0, f1=420.0):
     s = np.sin(ph) + 0.12 * np.sin(2 * ph) + (_lp(r, 2600) - _lp(r, 900)) * 0.5; return s * np.minimum(1, t / 0.03) * np.minimum(1, (dur - t) / 0.03) * 0.4
 
 
-SOUNDS = {"rasgon": rasgon, "toctoc": toctoc, "lamas": lamas, "silbido": silbido,  # 29-dic (la herencia de un piso), originales
+def inflar(dur=0.9):
+    """Globo que se infla: soplido que se va cerrando y goma que sube de tono al tensarse. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur; r = _rng.standard_normal(n); a = (_lp(r, 2600) - _lp(r, 500)) * (1 - 0.35 * k)
+    f = 170 + 330 * k ** 1.6; ph = np.cumsum(f) / SR; g = np.sign(np.sin(2 * np.pi * ph)) * (0.5 + 0.5 * np.sin(2 * np.pi * 31 * t)) * k ** 2; g = _lp(g, 1500) - _lp(g, 300)
+    x = (a * 0.8 + g * 0.55) * np.minimum(1, t / 0.05) * np.minimum(1, (dur - t) / 0.06); return x / np.max(np.abs(x)) * 0.6
+
+
+def goma(dur=0.6, f0=420.0, f1=980.0):
+    """Goma o tela tensa que chirría al estirarse: pegotes y resbalones con el tono subiendo a tirones. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur; esc = np.floor(k * 9) / 9 * 0.6 + k * 0.4; f = f0 * (f1 / f0) ** esc * (1 + 0.03 * np.sin(2 * np.pi * 47 * t)); ph = np.cumsum(f) / SR
+    s = 2 * (ph % 1) - 1; s = _lp(s, 3400) - _lp(s, 520); e = 0.35 + 0.65 * np.abs(np.sin(np.pi * k * 9)) ** 0.6; x = s * e * np.minimum(1, t / 0.02) * np.minimum(1, (dur - t) / 0.04); return x / np.max(np.abs(x)) * 0.42
+
+
+def pellizco(dur=0.32):
+    """«¡Ñac!»: dos chasquidos metálicos pegados y la tela que vuelve de golpe. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; x = np.zeros(n)
+    for d, f, g in ((0, 2300, 1.0), (0.034, 1750, 0.8)):
+        a = int(d * SR); q = t[:n - a]; r = _rng.standard_normal(n - a); x[a:] += ((r - _lp(r, 2600)) * np.exp(-q * 210) + np.sin(2 * np.pi * f * q) * np.exp(-q * 90) * 0.5) * g
+    a = int(0.05 * SR); q = t[:n - a]; x[a:] += np.sin(2 * np.pi * np.cumsum(180 + 460 * np.exp(-q * 26)) / SR) * np.exp(-q * 17) * 0.75; return x / np.max(np.abs(x)) * 0.75
+
+
+def mordisco(dur=0.42):
+    """Bocado gordo: dientes que cierran (clac), crujido y masa. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; r = _rng.standard_normal(n); x = np.sin(2 * np.pi * np.cumsum(70 + 150 * np.exp(-t * 40)) / SR) * np.exp(-t * 16) * 1.1 + (r - _lp(r, 1800)) * np.exp(-t * 130) * 0.9 + np.sin(2 * np.pi * 940 * t) * np.exp(-t * 75) * 0.5
+    m = int(0.02 * SR); q = np.arange(m) / SR
+    for i in range(20): a = int((0.012 + 0.2 * _rng.random() ** 1.5) * SR); g = _rng.standard_normal(m); x[a:a + m] += (_lp(g, 4200) - _lp(g, 600)) * np.exp(-q * 230) * _rng.uniform(0.3, 1.0)
+    return x / np.max(np.abs(x)) * 0.8
+
+
+def fichar(dur=0.5):
+    """Reloj de fichar de los de antes: palanca (clac), mazo (clonc) y campanita corta. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; x = np.zeros(n)
+    for d, fs, am, g in ((0.0, (640, 1420), 80, 0.6), (0.085, (150, 236, 520), 30, 1.0)):
+        a = int(d * SR); q = t[:n - a]; r = _rng.standard_normal(n - a); x[a:] += (sum(np.sin(2 * np.pi * f * q) * np.exp(-q * am * (1 + 0.3 * i)) for i, f in enumerate(fs)) + (r - _lp(r, 1700)) * np.exp(-q * 170) * 0.9) * g
+    a = int(0.12 * SR); q = t[:n - a]; x[a:] += (np.sin(2 * np.pi * 2730 * q) + 0.4 * np.sin(2 * np.pi * 5480 * q)) * np.exp(-q * 13) * 0.32; return x / np.max(np.abs(x)) * 0.75
+
+
+def reventon(dur=0.7):
+    """Globo enorme que revienta: estallido seco, aire que sale de golpe y jirones de tela. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; r = _rng.standard_normal(n); x = r * np.exp(-t * 95) * 1.3 + np.sin(2 * np.pi * np.cumsum(44 + 170 * np.exp(-t * 34)) / SR) * np.exp(-t * 10) + (_lp(r, 1500) - _lp(r, 180)) * np.exp(-t * 9) * 0.55
+    al = (r - _lp(r, 1200)) * (np.sin(2 * np.pi * 26 * t) > 0) * np.exp(-t * 7) * np.minimum(1, t / 0.08) * 0.22; x += al; return x / np.max(np.abs(x)) * 0.85
+
+
+def soplido(dur=0.6):
+    """Escape de aire por un roto: «pssss» que tiembla y se apaga. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; r = _rng.standard_normal(n); x = (_lp(r, 7000) - _lp(r, 2300)) * (0.8 + 0.2 * np.sin(2 * np.pi * 19 * t)) * np.minimum(1, t / 0.02) * (1 - t / dur) ** 1.3; return x / np.max(np.abs(x)) * 0.4
+
+
+def avalancha(dur=1.0, n_mon=70):
+    """Avalancha de monedas que se amontonan: tintineos cada vez más apagados sobre un derrumbe suave. Original."""
+    L = int((dur + 0.35) * SR); x = np.zeros(L)
+    for i in range(n_mon):
+        a = int(dur * _rng.random() ** 0.9 * SR); m = min(L - a, int(0.16 * SR)); q = np.arange(m) / SR; f = _rng.uniform(2600, 5600); k = 1 - 0.55 * a / (dur * SR)
+        x[a:a + m] += (np.sin(2 * np.pi * f * q) + 0.6 * np.sin(2 * np.pi * f * 1.51 * q)) * np.exp(-q * _rng.uniform(36, 80)) * _rng.uniform(0.25, 1.0) * k
+    t = np.arange(L) / SR; r = _rng.standard_normal(L); x += (_lp(r, 900) - _lp(r, 160)) * np.minimum(1, t / 0.08) * np.clip((dur + 0.2 - t) / 0.4, 0, 1) * 1.1; return x / np.max(np.abs(x)) * 0.7
+
+
+def latigo(dur=0.34):
+    """Cuerda que se suelta y restalla: silbido corto y chasquido. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur; r = _rng.standard_normal(n); f = 700 + 2600 * np.sin(np.pi * np.minimum(1, k * 1.5)); s = (_lp(r, 5200) - _lp(r, 900)) * np.sin(np.pi * np.minimum(1, k * 1.5)) ** 2 * 0.6 + np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * np.minimum(1, k * 1.5)) ** 3 * 0.12
+    a = int(0.62 * n); q = t[:n - a]; g = _rng.standard_normal(n - a); s[a:] += (g - _lp(g, 2400)) * np.exp(-q * 160) * 1.1; return s / np.max(np.abs(s)) * 0.6
+
+
+SOUNDS = {"inflar": inflar, "goma": goma, "pellizco": pellizco, "mordisco": mordisco, "fichar": fichar, "reventon": reventon, "soplido": soplido, "avalancha": avalancha, "latigo": latigo,  # 30-dic (el conductor de la app), originales
+          "rasgon": rasgon, "toctoc": toctoc, "lamas": lamas, "silbido": silbido,  # 29-dic (la herencia de un piso), originales
           "persiana": persiana, "timbre": timbre, "succion": succion, "crujido": crujido,  # 28-dic (el banco en corte), originales
           "whoosh": whoosh, "pop": pop, "ding": ding, "tick": tick, "thud": thud,
           # 27-dic (el taxi de Nochevieja), todos originales:
