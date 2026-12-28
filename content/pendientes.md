@@ -2,7 +2,7 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
-| (nada pendiente) | | | | |
+| Carrusel «El 1 de enero cambia tu bolsillo: 6 cosas que te tocan» (`noticias/2026-12-28_cambia_1_enero/`) | Noticias del 28-dic mañana | 28-dic ~09:1x | 31-dic 20:00 | — |
 
 Nota 22-dic (nocturna): **caducados** sin publicar — el reel del Gordo del lun 21 (aprobado; el modo automático bloqueó la publicación a las 18:58 y no hubo confirmación antes del sorteo → `content/reserva.md`) y la decisión del IG del reel de la basura del 16-dic (límite 16-dic; desde el 20-dic IG admite la etiqueta de IA en el borrador, así que si Sergio lo pide se puede publicar con etiqueta).
 

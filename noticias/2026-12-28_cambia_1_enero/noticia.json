@@ -1,0 +1,78 @@
+{
+ "fecha": "28 dic 2026",
+ "fuente": "BOE y Gobierno vía Qué!, Demócrata, Roams, Infobae y La Moncloa",
+ "etiqueta": "NOTICIA FLASH · 1 DE ENERO",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titular": "El 1 de enero cambia tu bolsillo: <em>6&nbsp;cosas</em> que te tocan",
+   "bajada": "Salario mínimo, pensiones, nómina, jubilación, gasolina y transporte. Con cifras y sin letra pequeña."
+  },
+  {
+   "tipo": "cifra",
+   "etiqueta": "1 · SALARIO MÍNIMO",
+   "cifra": "1.286&nbsp;€",
+   "cifraTam": 190,
+   "texto": "brutos al mes en 14 pagas desde el 1 de enero (en 2026, 1.221&nbsp;€)",
+   "nota": "<em>+65&nbsp;€ al mes</em> (+5,3&nbsp;%): 18.004&nbsp;€ al año. Si te lo pagan en 12 pagas, 1.500,33&nbsp;€ al mes."
+  },
+  {
+   "tipo": "vs",
+   "etiqueta": "2 · PENSIONES +3,5&nbsp;%",
+   "titulo": "Una pensión de 1.000&nbsp;€: 2026 vs 2027",
+   "izq": {
+    "lab": "2026",
+    "icono": "🧓",
+    "nombre": "Cobras",
+    "cifra": "1.000&nbsp;€",
+    "texto": "al mes (ejemplo)",
+    "color": "ambar"
+   },
+   "der": {
+    "lab": "2027",
+    "icono": "🧓",
+    "nombre": "Cobrarás",
+    "cifra": "1.035&nbsp;€",
+    "texto": "al mes, antes de impuestos",
+    "color": "verde"
+   },
+   "nota": "La pensión media de jubilación gana unos <em>774&nbsp;€ al año</em>. Mínimas y no contributivas: entre +8,8&nbsp;% y +14,2&nbsp;%; ingreso mínimo vital, +14,1&nbsp;%."
+  },
+  {
+   "tipo": "mito",
+   "etiqueta": "MITO VS REALIDAD",
+   "mito": "Me suben el salario mínimo, así que ahora me tocará pagar IRPF",
+   "realidad": "Por regla general, quien cobra el SMI <em>no tendrá retención</em>: hay una deducción de hasta <em>1.033,58&nbsp;€ al año</em> para sueldos de hasta 18.004&nbsp;€.",
+   "nota": "La deducción se va reduciendo hasta los 23.171,89&nbsp;€ de sueldo y exige no tener otras rentas de más de 6.500&nbsp;€ al año."
+  },
+  {
+   "tipo": "puntos",
+   "etiqueta": "3 Y 4 · NÓMINA Y JUBILACIÓN",
+   "titulo": "Dos cambios que casi nadie mira",
+   "puntos": [
+    "<em>Cotización por pensiones (MEI)</em>: tu parte pasa del 0,15&nbsp;% al 0,17&nbsp;%. Con 2.000&nbsp;€ de base, de 3,00&nbsp;€ a <em>3,40&nbsp;€ al mes</em>",
+    "<em>Edad de jubilación</em>: 67 años, o 65 si llevas al menos 38 años y 6 meses cotizados (en 2026, 66 años y 10 meses)"
+   ]
+  },
+  {
+   "tipo": "puntos",
+   "etiqueta": "5 Y 6 · AL MOVERTE",
+   "titulo": "Gasolina y transporte",
+   "puntos": [
+    "<em>Gasolina</em>: la rebaja baja de 20 a 15 cént./l, unos <em>3&nbsp;€ más por depósito</em> de 50 litros. El diésel sigue con 20 cént./l hasta el 31 de enero",
+    "<em>Cercanías y Rodalies</em>: el abono mensual sigue a <em>20&nbsp;€</em> (10&nbsp;€ para jóvenes y gratis para niños)"
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "etiqueta": "QUÉ SIGNIFICA PARA TI",
+   "titulo": "Qué mirar en enero",
+   "puntos": [
+    "¿Cobras el <em>SMI</em>? En tu nómina de enero, 1.286&nbsp;€ brutos y, por regla general, sin retención de IRPF",
+    "¿Eres <em>pensionista</em>? La subida llega con la pensión de enero, que se cobra a final de mes",
+    "¿Coche de <em>gasolina</em>? Si vas a llenar igual, mejor antes del 31-dic"
+   ],
+   "cta": "Mándaselo a quien no lo sabe 📅"
+  }
+ ]
+}
