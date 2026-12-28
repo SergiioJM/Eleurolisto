@@ -2,7 +2,8 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
-| Carrusel «El 1 de enero cambia tu bolsillo: 6 cosas que te tocan» (`noticias/2026-12-28_cambia_1_enero/`) | Noticias del 28-dic mañana | 28-dic ~09:1x | 31-dic 20:00 | — |
+| Carrusel «El 1 de enero cambia tu bolsillo: 6 cosas que te tocan» (`noticias/2026-12-28_cambia_1_enero/`) | Noticias del 28-dic mañana | 28-dic ~09:1x | 31-dic 20:00 | 29-dic ~00:45 (nocturna, push) |
+| **Reel jue 31-dic 19:00 · «Polémica» #6: 10.000 € en bolsa, ¿vendes o aguantas?** (`reels/2026-12-31_1900_vendes_o_aguantas/`; uploadId con portada fd423f70-8634-4982-aa6e-2386128ce93d · sin portada 011639f4-8ec2-481a-97f8-1bbb89aa0163) | Reels nocturnos del 28-dic | 29-dic ~00:45 | 31-dic 19:00 (tardía, hasta las 22:00) | — |
 
 Nota 22-dic (nocturna): **caducados** sin publicar — el reel del Gordo del lun 21 (aprobado; el modo automático bloqueó la publicación a las 18:58 y no hubo confirmación antes del sorteo → `content/reserva.md`) y la decisión del IG del reel de la basura del 16-dic (límite 16-dic; desde el 20-dic IG admite la etiqueta de IA en el borrador, así que si Sergio lo pide se puede publicar con etiqueta).
 

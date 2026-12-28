@@ -112,10 +112,23 @@
   "lufs": -14.3,
   "pico": "-2.8"
  },
- "estado": "pendiente de aprobación",
+ "estado": "ENVIADO a aprobar el 29-dic ~00:45",
  "elevenlabs": {
   "flow_id": "SIfCUjysQcr4ASTF4HgN",
   "generation_id": "sEgVUNIDBksqHL3aeuK9",
   "caracteres": 507
- }
+ },
+ "sha": "04fd0deaf1ab4d6942f8ccabb8ae3dad0bf52783",
+ "vidiq": {
+  "con_portada": {
+   "uploadId": "fd423f70-8634-4982-aa6e-2386128ce93d"
+  },
+  "sin_portada": {
+   "uploadId": "011639f4-8ec2-481a-97f8-1bbb89aa0163"
+  }
+ },
+ "correo": {
+  "threadId": "1a2befa674144844"
+ },
+ "revision": "Mezcla final transcrita con Whisper en local: coincide con el guion. Cortes y plano estrella mirados fotograma a fotograma."
 }
