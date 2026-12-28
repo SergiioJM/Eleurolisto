@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-27 21:11 (nocturna)",
+ "actualizado": "2026-12-28 19:01 (alta del reel de las comisiones del banco)",
  "cuenta": {
   "ig_seguidores": 1,
   "ig_5dias": {
@@ -1759,6 +1759,47 @@
     "comp": 0,
     "guard": 0,
     "nota": "publicado 27-dic ~19:00 (isAiGenerated true) · medido 27-dic ~21:11"
+   }
+  },
+  {
+   "id": "2026-12-28_1900_comisiones_banco",
+   "fecha": "2026-12-28",
+   "hora": "19:00",
+   "tema": "¿X o la bolsa? #8: ¿las comisiones de tu banco… o la bolsa? (hasta 240 €/año → 2.400 € en 10 años; 20 €/mes en el índice español con dividendos 2016–2025 ≈ 5.400 €; casi 4 de cada 10 € del índice son bancos)",
+   "pilar": "Deudas y bancos + inversión",
+   "look": "3D lámina de tinta (R3 v2)",
+   "voz": "ElevenLabs Carmen",
+   "dur": 31.2,
+   "duracion_exp": "normal",
+   "gancho": "Tu banco te cobra hasta 240 € al año. ¿Pagas… o cobras?",
+   "gancho_exp": "pregunta",
+   "serie": "¿X o la bolsa?",
+   "cta": "1o2",
+   "portada": true,
+   "produccion": "v2",
+   "carpeta": "reels/2026-12-28_1900_comisiones_banco",
+   "ig": {
+    "code": "DhgF-wdBjKH",
+    "mediaId": "18080296634775990",
+    "post_vidiq": "72ea63a5-7d82-4e4d-a64f-e2af416275b5",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 28-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA"
+   },
+   "tt": {
+    "id": "7724415751930645793",
+    "post_vidiq": "72ea63a5-7d82-4e4d-a64f-e2af416275b5",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 28-dic ~19:00 (isAiGenerated true)"
    }
   }
  ],

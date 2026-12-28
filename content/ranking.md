@@ -1,6 +1,6 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2026-12-27 21:11 (nocturna). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2026-12-28 19:01 (alta del reel de las comisiones del banco). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
 **Cuenta:** IG 1 seguidores · TikTok 7 seguidores · IG último periodo medido: alcance 436, vistas 478, visitas al perfil s/d (clics 0), interacciones 2
 
@@ -67,9 +67,13 @@ Actualizado: 2026-12-27 21:11 (nocturna). Generado con `python3 toolkit/ranking.
 - Lo que se queda Hacienda: TOTAL medio 47 (n=8 medidos, 0 sin medir) · vistas IG+TT 4643 · comentarios 0 · compartidos 0
 - Polémica: TOTAL medio 49 (n=9 medidos, 0 sin medir) · vistas IG+TT 7459 · comentarios 0 · compartidos 1
 - ¿Cuánto se lleva…?: TOTAL medio 50 (n=6 medidos, 0 sin medir) · vistas IG+TT 3224 · comentarios 4 · compartidos 2
-- ¿X o la bolsa?: TOTAL medio 52 (n=8 medidos, 0 sin medir) · vistas IG+TT 5582 · comentarios 0 · compartidos 1
+- ¿X o la bolsa?: TOTAL medio 52 (n=8 medidos, 1 sin medir) · vistas IG+TT 5582 · comentarios 0 · compartidos 1
 
 - Comentarios totales: 6 · compartidos: 6 · guardados: 16 en 47 vídeos medidos.
+
+## Sin medir (fuera del ranking y de las medias; no son ceros)
+
+- 12-28 19:00 · ¿X o la bolsa? #8: ¿las comisiones de tu banco… o la bolsa? (hasta 240 €/año → 2.400 € en 10 años; 20 €/mes en el índice español con dividendos 2016–2025 ≈ 5.400 €; casi 4 de cada 10 € del índice son bancos) · ¿X o la bolsa? · 3D lámina de tinta (R3 v2) · ElevenLabs Carmen · CTA 1o2
 
 ## Posts de imágenes (carruseles)
 

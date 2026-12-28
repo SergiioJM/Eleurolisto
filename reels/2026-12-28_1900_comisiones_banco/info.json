@@ -116,7 +116,7 @@
   "lufs": -14.4,
   "pico": "-2.8"
  },
- "estado": "APROBADO el 26-dic ~00:52 («✅», tomado como CON portada) · aviso trig_015edGbqZkdJa6bAePwK27d4 (28-dic 18:57)",
+ "estado": "PUBLICADO el 28-dic ~19:00 (con portada)",
  "elevenlabs": {
   "flow_id": "BGNN2UhrNAag6v1fx6xx",
   "generation_id": "cX9PmkgDKpu88eY5uGTg",
@@ -133,5 +133,10 @@
  },
  "correo": {
   "threadId": "1a2af9d2efec5dbc"
+ },
+ "publicado": {
+  "instagram": "https://www.instagram.com/reel/DhgF-wdBjKH/",
+  "tiktok": "https://www.tiktok.com/@eleurolisto/video/7724415751930645793",
+  "post_vidiq": "72ea63a5-7d82-4e4d-a64f-e2af416275b5"
  }
 }
