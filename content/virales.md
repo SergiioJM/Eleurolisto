@@ -3,6 +3,13 @@
 Investigación semanal con vidIQ (`vidiq_instagram_tiktok_outlier_search`, 5 créditos). Aquí se guardan los patrones, no se copian vídeos:
 cada recreación usa guion, cifras, diseño y voz propios de El Euro Listo.
 
+## 28-dic-2026 (lunes; bolsa y caídas, España, 14 → 28-dic; 5 créditos)
+- **@laplataconhistoriaa** (IG, **5,7 M** · 4,8×) y **@rikiruizz** (IG, 480 K · **184×** · 15,8 K seguidores): «La bolsa, explicada como si tuvieras 2 años» → personaje animado sobre bloques de colores, metáfora física y subtítulos dinámicos. **Edición**: muñeco 3D/2D simpático + decorado de juguete + una idea por plano; es nuestro terreno (Listo). Idea para enero: «Los fondos indexados, explicados como si tuvieras 5 años», sin nombrar valores.
+- **@baijavier** (TT, 91 K · 20,5×): «El peor enemigo del inversor» (no hacer nada suele ganar) → justo el debate vender/aguantar; nosotros enseñamos también cuando aguantar costó 18 años.
+- **@d8p500** (IG, 122 K · 40×) «qué haría con 328.000 €» y **@lawtips** (TT, 482 K · 49×) «2 € al día → 330.000 €»: cifra concreta + plan. **@luchonerbutti** (IG, 54 K · 48×) y @lawtips (315 K), el dinero de un político: fuera de línea.
+- **@nachoibeno** (IG, 200 K · 5,8×): pensión 2027 con 37 años cotizados → lo que cambia el 1 de enero tira (el SMI del vie 1 va bien).
+- **Aplicado**: «Polémica» #6 (jue 31): «10.000 € en bolsa: ¿vendes o aguantas?» como montaña rusa de juguete.
+
 ## 24-dic-2026 (jueves; España, 10 → 24-dic; 5 créditos)
 - **@noticias_explicadas** (IG, 89,7 K · 14,6× su mediana): «¿Por qué el próximo Gobierno hereda un agujero de 20.000 millones?» → 3D sencillo: monedas de euro que caen por un agujero rojo delante de un edificio; ritmo rápido, subtítulos dinámicos, música que rebota. **Edición**: una metáfora física en el segundo 0 y todo el vídeo cuelga de ella.
 - **@suenaencocoteo** (TT, 51,7 K · 40× · 412 seguidores): «si hace 10.000 € al mes, ¿cuánto le queda de verdad?» → es nuestro «¿Cuánto se lleva…?» con una cifra redonda.
