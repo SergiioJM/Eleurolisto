@@ -6,7 +6,8 @@ estilo: 'upbeat' (por defecto), 'chill', 'chip' (chiptune de 8 bits, para el loo
 'nochevieja' (27-dic: swing de fiesta con contrabajo que camina, metales con sordina, escobillas, cascabeles y campanitas) o
 'maquina' (28-dic: ragtime mecánico de oficina antigua: tuba, clarinete picado, armonio, máquina de escribir y tic-tac; 4 compases en menor y luego mayor) o
 'patio' (29-dic: palmas sordas y claras, cajón, guitarra de nailon seca con picados y contrabajo que se escurre; pillo y sureño, sin cadencia andaluza) o
-'globo' (30-dic: pizzicatos a contratiempo, contrabajo de puntillas, clarinete que pregunta y se calla, escobillas y caja china; juguetón, de tensión que se hincha)
+'globo' (30-dic: pizzicatos a contratiempo, contrabajo de puntillas, clarinete que pregunta y se calla, escobillas y caja china; juguetón, de tensión que se hincha) o
+'feria' (31-dic: vals de carrusel: órgano de vapor con aire y trémolo, tuba «um-pa-pa», caja con escobilla, triángulo y campanillas; 12 compases en mayor y 6 en menor, cromáticos y de vértigo)
 """
 import sys
 import numpy as np
@@ -439,7 +440,53 @@ def render_globo(duration, bpm=114, seed=1):
     out = np.tanh(out * 1.15); out /= np.max(np.abs(out)) + 1e-9; d = int(0.013 * SR); return np.stack([out, np.concatenate([np.zeros(d), (piz + cla * 0.4)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
 
 
+def render_feria(duration, bpm=162, seed=1):
+    """Vals de feria: tuba en el 1, órgano de vapor (calíope) a contratiempo y con la melodía, caja, triángulo y campanillas. Ciclo de 18 compases: 12 en mayor (alegre) + 6 en menor (vértigo). Original."""
+    rng = np.random.default_rng(seed); beat, n = 60 / bpm, int(duration * SR); bar = 3 * beat; tuba, org, mel, cam, per = (np.zeros(n) for _ in range(5)); tr = [0, 2, -2, 3, -3][seed % 5]
+    # mayor: I I V7 V7 · V7 V7 I I · I7 IV iv/I V7      menor (relativo): i VII6 VI V · cromática descendente
+    prog = [(48, [64, 67, 72]), (43, [64, 67, 72]), (43, [62, 65, 71]), (47, [62, 67, 71]), (43, [62, 65, 71]), (50, [62, 65, 71]), (48, [64, 67, 72]), (52, [64, 67, 72]), (48, [64, 67, 70]), (41, [65, 69, 72]), (44, [65, 68, 72]), (43, [62, 65, 71]),
+            (45, [64, 69, 72]), (44, [64, 68, 71]), (43, [64, 67, 72]), (42, [63, 66, 69]), (41, [65, 69, 72]), (40, [62, 68, 71])]
+    M = [[(0, 79, 1), (1, 76, 0.5), (1.5, 79, 0.5), (2, 84, 1)], [(0, 83, 0.5), (0.5, 84, 0.5), (1, 79, 2)], [(0, 77, 1), (1, 74, 0.5), (1.5, 77, 0.5), (2, 83, 1)], [(0, 81, 0.5), (0.5, 79, 0.5), (1, 77, 2)], [(0, 74, 1), (1, 77, 1), (2, 81, 1)], [(0, 79, 0.5), (0.5, 78, 0.5), (1, 79, 1), (2, 71, 1)], [(0, 72, 1), (1, 76, 1), (2, 79, 1)], [(0, 84, 2)],
+         [(0, 82, 1), (1, 79, 0.5), (1.5, 76, 0.5), (2, 72, 1)], [(0, 81, 1), (1, 77, 0.5), (1.5, 81, 0.5), (2, 84, 1)], [(0, 80, 1), (1, 77, 1), (2, 72, 1)], [(0, 74, 0.5), (0.5, 76, 0.5), (1, 77, 0.5), (1.5, 79, 0.5), (2, 71, 1)],
+         [(0, 81, 0.5), (0.5, 80, 0.5), (1, 81, 0.5), (1.5, 76, 0.5), (2, 72, 1)], [(0, 80, 0.5), (0.5, 79, 0.5), (1, 80, 0.5), (1.5, 76, 0.5), (2, 71, 1)], [(0, 79, 0.5), (0.5, 78, 0.5), (1, 79, 0.5), (1.5, 76, 0.5), (2, 72, 1)], [(0, 78, 0.5), (0.5, 77, 0.5), (1, 78, 0.5), (1.5, 75, 0.5), (2, 72, 1)], [(0, 77, 0.5), (0.5, 81, 0.5), (1, 84, 0.5), (1.5, 81, 0.5), (2, 77, 1)], [(0, 76, 0.5), (0.5, 80, 0.5), (1, 83, 0.5), (1.5, 80, 0.5), (2, 86, 1)]]
+
+    def pon(pista, t0, x, g):
+        i = int(t0 * SR)
+        if 0 <= i < n: m = min(len(x), n - i); pista[i:i + m] += x[:m] * g
+
+    def silbato(f, dur):  # tubo de vapor: casi seno, con aire, un golpe de presión al abrir y trémolo
+        L = int(dur * SR); t = np.arange(L) / SR; v = f * (1 - 0.035 * np.exp(-t * 55) + 0.0045 * np.sin(2 * np.pi * 6.3 * t + f)); ph = 2 * np.pi * np.cumsum(v) / SR; r = rng.standard_normal(L)
+        s = np.sin(ph) + 0.26 * np.sin(2 * ph) + 0.13 * np.sin(3 * ph) + 0.05 * np.sin(5 * ph); a = _banda(r, f * 0.85, f * 2.2) * (0.35 + 1.1 * np.exp(-t * 30))
+        return (s + a) * np.minimum(1, t / 0.012) * np.minimum(1, np.maximum(0, dur - t) / 0.035) * (0.92 + 0.08 * np.sin(2 * np.pi * 6.3 * t))
+
+    def _banda(x, a, b): return lp(x, min(b, 9000)) - lp(x, a)
+
+    def bajo(f, dur):  # tuba de juguete
+        L = int(dur * SR); t = np.arange(L) / SR; ph = 2 * np.pi * np.cumsum(f * (1 + 0.05 * np.exp(-t * 45))) / SR; s = np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph) + 0.14 * np.sin(4 * ph)
+        return np.tanh(s * 1.2) * np.minimum(1, t / 0.016) * np.exp(-t * 4.2) * np.minimum(1, np.maximum(0, dur - t) / 0.04)
+
+    def lam(f, dur=0.8):
+        t = np.arange(int(dur * SR)) / SR; return (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 2.76 * f * t) * np.exp(-t * 16)) * np.exp(-t * 6.5)
+
+    for b in range(int(np.ceil(duration / bar)) + 1):
+        t0, k = b * bar, b % 18; ra, ac = prog[k]; menor = k >= 12
+        pon(tuba, t0, bajo(midi(ra - 12 + tr), beat * 1.25), 0.62); pon(tuba, t0, bajo(midi(ra + tr), beat * 0.9), 0.2)
+        for g in (1, 2):
+            for j, q in enumerate(ac): pon(org, t0 + g * beat, silbato(midi(q + tr), beat * 0.42), 0.085)
+        for g, q, d in M[k]:
+            pon(mel, t0 + g * beat, silbato(midi(q + tr), d * beat * 0.86), 0.145 if not menor else 0.12)
+            if g in (0, 2) and not menor or menor and g == 0: pon(cam, t0 + g * beat, lam(midi(q + 12 + tr)), 0.10)
+        for g, v in ((0, 0.05), (1, 0.15), (2, 0.13), *(((2.5, 0.08),) if k % 4 == 3 or menor else ())):  # caja con escobilla
+            r = rng.standard_normal(int(0.12 * SR)); tt = np.arange(len(r)) / SR; pon(per, t0 + g * beat, (r - lp(r, 2100)) * np.exp(-tt * 38) * np.minimum(1, tt / 0.004), v)
+        tk = np.arange(int(0.2 * SR)) / SR; pon(per, t0, np.sin(2 * np.pi * np.cumsum(48 + 46 * np.exp(-tk * 40)) / SR) * np.exp(-tk * 15), 0.34)
+        if k % 2 == 0: tt = np.arange(int(0.5 * SR)) / SR; pon(per, t0 + 2 * beat, sum(np.sin(2 * np.pi * f * tt) for f in (4650, 7310, 9120)) / 3 * np.exp(-tt * 9), 0.05)
+    out = tuba * 0.9 + org + mel + cam + per; fi, fo = int(0.02 * SR), int(0.8 * SR); out[:fi] *= np.linspace(0, 1, fi); out[-fo:] *= np.linspace(1, 0, fo); out = np.tanh(out * 1.15); out /= np.max(np.abs(out)) + 1e-9
+    d = int(0.011 * SR); return np.stack([out, np.concatenate([np.zeros(d), (org + mel + cam + per)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
+
+
 def render(duration, bpm=100, style="upbeat", seed=1):
+    if style == "feria":
+        return render_feria(duration, bpm, seed)
     if style == "globo":
         return render_globo(duration, bpm, seed)
     if style == "patio":

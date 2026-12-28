@@ -239,8 +239,43 @@ def latigo(dur=0.34):
     n = int(dur * SR); t = np.arange(n) / SR; k = t / dur; r = _rng.standard_normal(n); f = 700 + 2600 * np.sin(np.pi * np.minimum(1, k * 1.5)); s = (_lp(r, 5200) - _lp(r, 900)) * np.sin(np.pi * np.minimum(1, k * 1.5)) ** 2 * 0.6 + np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * np.minimum(1, k * 1.5)) ** 3 * 0.12
     a = int(0.62 * n); q = t[:n - a]; g = _rng.standard_normal(n - a); s[a:] += (g - _lp(g, 2400)) * np.exp(-q * 160) * 1.1; return s / np.max(np.abs(s)) * 0.6
 
+def traca(dur=0.13):
+    """Un «clac» de la cadena de una montaña rusa: trinquete de hierro que cae en su diente, con el armazón de madera detrás. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; r = _rng.standard_normal(n); s = np.zeros(n)
+    for f, a, d in ((1180, 0.7, 70), (2310, 0.5, 95), (3640, 0.35, 130), (410, 0.8, 42), (172, 0.9, 30)): s += a * np.sin(2 * np.pi * f * t + f) * np.exp(-t * d)
+    s += (r - _lp(r, 1800)) * np.exp(-t * 260) * 1.4; q = int(0.028 * SR); s[q:] += 0.42 * np.sin(2 * np.pi * 1560 * t[:-q]) * np.exp(-t[:-q] * 110)
+    return s / np.max(np.abs(s)) * 0.6
 
-SOUNDS = {"inflar": inflar, "goma": goma, "pellizco": pellizco, "mordisco": mordisco, "fichar": fichar, "reventon": reventon, "soplido": soplido, "avalancha": avalancha, "latigo": latigo,  # 30-dic (el conductor de la app), originales
+
+def ventolera(dur=1.5):
+    """Viento en la cara al caer: ruido que se abre y sube con la velocidad, a ráfagas, y se corta al llegar abajo. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur; r = _rng.standard_normal(n); a, b, c = _lp(_lp(r, 420), 420) * 3.2, _lp(r, 1500) - _lp(r, 350), _lp(r, 6500) - _lp(r, 1900)
+    s = a * (0.5 + 0.3 * k) + b * k * 0.9 + c * k ** 2 * 0.62; g = 1 + 0.28 * np.sin(2 * np.pi * (3 + 5 * k) * t + 1) + 0.14 * np.sin(2 * np.pi * 13 * t)
+    s *= g * np.minimum(1, k * 5) * np.minimum(1, (1 - k) / 0.12); return s / np.max(np.abs(s)) * 0.6
+
+
+def railes(dur=1.3):
+    """Ruedas de acero lanzadas por la vía: rodar ronco con las juntas (tacatá) que se aceleran. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur; r = _rng.standard_normal(n); f = 70 + 60 * np.sin(np.pi * k); ph = 2 * np.pi * np.cumsum(f) / SR
+    s = _lp(r, 260) * 3.0 + (_lp(r, 2400) - _lp(r, 700)) * 0.55 + 0.35 * np.sin(ph) + 0.2 * np.sin(2.02 * ph); j = np.cumsum(9 + 12 * np.sin(np.pi * k)) / SR; s *= 0.55 + 0.75 * np.exp(-(j % 1) * 7) + 0.35 * np.exp(-((j + 0.72) % 1) * 9)
+    s *= np.sin(np.pi * np.minimum(1, k * 1.02)) ** 0.7; return s / np.max(np.abs(s)) * 0.6
+
+
+def frenovia(dur=0.7):
+    """Freno de vagoneta: zapatas de hierro que chirrían y bajan, y el soplido del aire al parar. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur; r = _rng.standard_normal(n); f = 2100 - 700 * k + 18 * np.sin(2 * np.pi * 43 * t); ph = 2 * np.pi * np.cumsum(f) / SR
+    s = (np.sin(ph) + 0.5 * np.sin(1.49 * ph) + 0.3 * np.sin(2.31 * ph)) * (0.7 + 0.5 * _lp(r, 90) * 6) * np.minimum(1, t / 0.02) * np.clip(1 - k * 1.7, 0, 1) ** 0.8 * 0.55
+    s += (r - _lp(r, 2600)) * np.clip((k - 0.45) * 8, 0, 1) * np.clip((1 - k) / 0.45, 0, 1) ** 1.6 * 0.5 + _lp(r, 300) * np.exp(-k * 5) * 1.2; return s / np.max(np.abs(s)) * 0.55
+
+
+def gong_feria(dur=1.0):
+    """Campana de la torre de fuerza, tocada flojo: metal sordo y corto. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; s = sum(a * np.sin(2 * np.pi * 620 * q * t + q) * np.exp(-t * d) for q, a, d in ((1, 1, 6), (1.62, 0.6, 9), (2.41, 0.45, 13), (3.7, 0.3, 20), (0.5, 0.4, 5))); s[:30] *= np.linspace(0, 1, 30); return s / np.max(np.abs(s)) * 0.6
+
+
+SOUNDS = {"traca": traca, "ventolera": ventolera, "railes": railes, "frenovia": frenovia, "gong_feria": gong_feria,  # 31-dic (montaña rusa), originales
+          **{f"campana{i + 1}": (lambda f=f: campana(1.4, f) * np.linspace(1, 0, int(1.4 * SR)) ** 1.5) for i, f in enumerate((392.0, 440.0, 493.9, 523.3, 587.3, 659.3))},  # campanadas cortas, de grave a aguda: para muchas seguidas
+          "inflar": inflar, "goma": goma, "pellizco": pellizco, "mordisco": mordisco, "fichar": fichar, "reventon": reventon, "soplido": soplido, "avalancha": avalancha, "latigo": latigo,  # 30-dic (el conductor de la app), originales
           "rasgon": rasgon, "toctoc": toctoc, "lamas": lamas, "silbido": silbido,  # 29-dic (la herencia de un piso), originales
           "persiana": persiana, "timbre": timbre, "succion": succion, "crujido": crujido,  # 28-dic (el banco en corte), originales
           "whoosh": whoosh, "pop": pop, "ding": ding, "tick": tick, "thud": thud,

@@ -1,0 +1,520 @@
+{
+ "total": 30.882,
+ "voz": "ElevenLabs · Mateo (gpMzl7dbkfC9dIxAqQZT, eleven_v4)",
+ "tempo": 1.18,
+ "pausa": [
+  16.217,
+  17.517
+ ],
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.12,
+   "dur": 3.888,
+   "text": "Tienes diez mil euros en bolsa… y se desploma. ¿Vendes, o aguantas?",
+   "words": [
+    {
+     "w": "Tienes",
+     "start": 0.12,
+     "end": 0.391
+    },
+    {
+     "w": "diez",
+     "start": 0.459,
+     "end": 0.662
+    },
+    {
+     "w": "mil",
+     "start": 0.73,
+     "end": 0.866
+    },
+    {
+     "w": "euros",
+     "start": 0.934,
+     "end": 1.137
+    },
+    {
+     "w": "en",
+     "start": 1.205,
+     "end": 1.273
+    },
+    {
+     "w": "bolsa…",
+     "start": 1.306,
+     "end": 1.768
+    },
+    {
+     "w": "y",
+     "start": 1.835,
+     "end": 1.971
+    },
+    {
+     "w": "se",
+     "start": 2.039,
+     "end": 2.107
+    },
+    {
+     "w": "desploma.",
+     "start": 2.174,
+     "end": 2.649
+    },
+    {
+     "w": "¿Vendes,",
+     "start": 2.788,
+     "end": 3.297
+    },
+    {
+     "w": "o",
+     "start": 3.398,
+     "end": 3.432
+    },
+    {
+     "w": "aguantas?",
+     "start": 3.466,
+     "end": 4.008
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 4.133,
+   "dur": 2.192,
+   "text": "Pasó este año, en solo tres semanas.",
+   "words": [
+    {
+     "w": "Pasó",
+     "start": 4.133,
+     "end": 4.336
+    },
+    {
+     "w": "este",
+     "start": 4.438,
+     "end": 4.54
+    },
+    {
+     "w": "año,",
+     "start": 4.607,
+     "end": 5.014
+    },
+    {
+     "w": "en",
+     "start": 5.082,
+     "end": 5.15
+    },
+    {
+     "w": "solo",
+     "start": 5.217,
+     "end": 5.421
+    },
+    {
+     "w": "tres",
+     "start": 5.556,
+     "end": 5.692
+    },
+    {
+     "w": "semanas.",
+     "start": 5.76,
+     "end": 6.325
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 6.371,
+   "dur": 4.913,
+   "text": "Quien vendió, perdió casi mil euros. Quien aguantó, ya lo ha recuperado todo… y algo más.",
+   "words": [
+    {
+     "w": "Quien",
+     "start": 6.371,
+     "end": 6.507
+    },
+    {
+     "w": "vendió,",
+     "start": 6.575,
+     "end": 6.982
+    },
+    {
+     "w": "perdió",
+     "start": 7.049,
+     "end": 7.321
+    },
+    {
+     "w": "casi",
+     "start": 7.456,
+     "end": 7.727
+    },
+    {
+     "w": "mil",
+     "start": 7.863,
+     "end": 7.998
+    },
+    {
+     "w": "euros.",
+     "start": 8.066,
+     "end": 8.54
+    },
+    {
+     "w": "Quien",
+     "start": 8.574,
+     "end": 8.676
+    },
+    {
+     "w": "aguantó,",
+     "start": 8.744,
+     "end": 9.286
+    },
+    {
+     "w": "ya",
+     "start": 9.354,
+     "end": 9.422
+    },
+    {
+     "w": "lo",
+     "start": 9.49,
+     "end": 9.557
+    },
+    {
+     "w": "ha",
+     "start": 9.591,
+     "end": 9.625
+    },
+    {
+     "w": "recuperado",
+     "start": 9.693,
+     "end": 10.032
+    },
+    {
+     "w": "todo…",
+     "start": 10.1,
+     "end": 10.501
+    },
+    {
+     "w": "y",
+     "start": 10.569,
+     "end": 10.636
+    },
+    {
+     "w": "algo",
+     "start": 10.772,
+     "end": 10.908
+    },
+    {
+     "w": "más.",
+     "start": 10.975,
+     "end": 11.284
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 11.312,
+   "dur": 2.361,
+   "text": "¿Entonces, aguantar siempre gana? ¡Ojo!",
+   "words": [
+    {
+     "w": "¿Entonces,",
+     "start": 11.312,
+     "end": 11.956
+    },
+    {
+     "w": "aguantar",
+     "start": 12.057,
+     "end": 12.464
+    },
+    {
+     "w": "siempre",
+     "start": 12.532,
+     "end": 12.871
+    },
+    {
+     "w": "gana?",
+     "start": 12.905,
+     "end": 13.267
+    },
+    {
+     "w": "¡Ojo!",
+     "start": 13.334,
+     "end": 13.673
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 13.811,
+   "dur": 6.288,
+   "text": "Quien se subió en lo más alto de dos mil siete… esperó ¡dieciocho Nocheviejas! para recuperar lo suyo.",
+   "words": [
+    {
+     "w": "Quien",
+     "start": 13.811,
+     "end": 13.946
+    },
+    {
+     "w": "se",
+     "start": 14.014,
+     "end": 14.082
+    },
+    {
+     "w": "subió",
+     "start": 14.15,
+     "end": 14.285
+    },
+    {
+     "w": "en",
+     "start": 14.319,
+     "end": 14.353
+    },
+    {
+     "w": "lo",
+     "start": 14.421,
+     "end": 14.455
+    },
+    {
+     "w": "más",
+     "start": 14.489,
+     "end": 14.624
+    },
+    {
+     "w": "alto",
+     "start": 14.726,
+     "end": 14.828
+    },
+    {
+     "w": "de",
+     "start": 14.896,
+     "end": 14.963
+    },
+    {
+     "w": "dos",
+     "start": 15.031,
+     "end": 15.099
+    },
+    {
+     "w": "mil",
+     "start": 15.167,
+     "end": 15.234
+    },
+    {
+     "w": "siete…",
+     "start": 15.302,
+     "end": 15.777
+    },
+    {
+     "w": "esperó",
+     "start": 15.946,
+     "end": 16.184
+    },
+    {
+     "w": "¡dieciocho",
+     "start": 17.619,
+     "end": 18.229
+    },
+    {
+     "w": "Nocheviejas!",
+     "start": 18.297,
+     "end": 18.907
+    },
+    {
+     "w": "para",
+     "start": 18.975,
+     "end": 19.043
+    },
+    {
+     "w": "recuperar",
+     "start": 19.111,
+     "end": 19.518
+    },
+    {
+     "w": "lo",
+     "start": 19.551,
+     "end": 19.585
+    },
+    {
+     "w": "suyo.",
+     "start": 19.653,
+     "end": 20.099
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 20.133,
+   "dur": 3.422,
+   "text": "La clave no es ser valiente: es cuándo vas a necesitar ese dinero.",
+   "words": [
+    {
+     "w": "La",
+     "start": 20.133,
+     "end": 20.167
+    },
+    {
+     "w": "clave",
+     "start": 20.235,
+     "end": 20.438
+    },
+    {
+     "w": "no",
+     "start": 20.574,
+     "end": 20.709
+    },
+    {
+     "w": "es",
+     "start": 20.777,
+     "end": 20.845
+    },
+    {
+     "w": "ser",
+     "start": 20.913,
+     "end": 21.048
+    },
+    {
+     "w": "valiente:",
+     "start": 21.116,
+     "end": 21.653
+    },
+    {
+     "w": "es",
+     "start": 21.721,
+     "end": 21.789
+    },
+    {
+     "w": "cuándo",
+     "start": 21.924,
+     "end": 22.263
+    },
+    {
+     "w": "vas",
+     "start": 22.331,
+     "end": 22.399
+    },
+    {
+     "w": "a",
+     "start": 22.467,
+     "end": 22.49
+    },
+    {
+     "w": "necesitar",
+     "start": 22.512,
+     "end": 22.941
+    },
+    {
+     "w": "ese",
+     "start": 23.043,
+     "end": 23.145
+    },
+    {
+     "w": "dinero.",
+     "start": 23.213,
+     "end": 23.555
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 23.58,
+   "dur": 3.458,
+   "text": "¿Tú qué haces? Comenta uno si vendes, dos si aguantas.",
+   "words": [
+    {
+     "w": "¿Tú",
+     "start": 23.58,
+     "end": 23.682
+    },
+    {
+     "w": "qué",
+     "start": 23.716,
+     "end": 23.851
+    },
+    {
+     "w": "haces?",
+     "start": 23.885,
+     "end": 24.292
+    },
+    {
+     "w": "Comenta",
+     "start": 24.394,
+     "end": 24.733
+    },
+    {
+     "w": "uno",
+     "start": 24.868,
+     "end": 25.072
+    },
+    {
+     "w": "si",
+     "start": 25.207,
+     "end": 25.275
+    },
+    {
+     "w": "vendes,",
+     "start": 25.309,
+     "end": 25.885
+    },
+    {
+     "w": "dos",
+     "start": 25.953,
+     "end": 26.156
+    },
+    {
+     "w": "si",
+     "start": 26.292,
+     "end": 26.36
+    },
+    {
+     "w": "aguantas.",
+     "start": 26.427,
+     "end": 27.038
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "start": 27.072,
+   "dur": 2.881,
+   "text": "Y sígueme: el próximo, el nuevo salario mínimo.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 27.072,
+     "end": 27.105
+    },
+    {
+     "w": "sígueme:",
+     "start": 27.173,
+     "end": 27.716
+    },
+    {
+     "w": "el",
+     "start": 27.749,
+     "end": 27.783
+    },
+    {
+     "w": "próximo,",
+     "start": 27.851,
+     "end": 28.461
+    },
+    {
+     "w": "el",
+     "start": 28.529,
+     "end": 28.597
+    },
+    {
+     "w": "nuevo",
+     "start": 28.665,
+     "end": 28.936
+    },
+    {
+     "w": "salario",
+     "start": 29.004,
+     "end": 29.343
+    },
+    {
+     "w": "mínimo.",
+     "start": 29.411,
+     "end": 29.953
+    }
+   ]
+  }
+ ]
+}

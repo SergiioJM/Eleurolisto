@@ -1,0 +1,30 @@
+<!doctype html><!-- hoja de piezas de feria (31-dic): node toolkit/escena3d/motor.mjs toolkit/escena3d/feria/prueba.html --stills 0,1,2,3,4,5,6,7,8,9 --out /tmp/pz --><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"../../../toolkit/escena3d/node_modules/three/build/three.module.js","three/addons/":"../../../toolkit/escena3d/node_modules/three/examples/jsm/","lib3d":"../../../toolkit/escena3d/lib3d.js","letras3d":"../../../toolkit/escena3d/letras3d.js","letras_slab":"../../../toolkit/escena3d/letras_slab.js","cine_noche":"../../../toolkit/escena3d/cine_noche.js","feria/":"../../../toolkit/escena3d/feria/","listo3d":"../../../toolkit/mascota/listo3d.js"}}</script>
+<style>
+@font-face{font-family:'Alfa Slab One';src:url(../../../toolkit/fuentes/alfa-slab-one-latin-ext-400-normal.woff2);unicode-range:U+100-24F,U+1E00-1EFF}
+@font-face{font-family:'Alfa Slab One';src:url(../../../toolkit/fuentes/alfa-slab-one-latin-400-normal.woff2);unicode-range:U+20-7E,U+A0-FF,U+2013-2026,U+20AC}
+@font-face{font-family:'Alfa Slab One';src:url(../../../toolkit/fuentes/alfa-slab-one-extra-400-normal.woff2);unicode-range:U+2212,U+2248,U+2260}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#24378f}canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}</style></head><body>
+<script type="module">
+import * as THREE from "three"; await Promise.all(["400 40px 'Archivo Black'", "400 40px 'Alfa Slab One'", "800 40px Inter"].map((f) => document.fonts.load(f, "€ÚÍ−≈¿Ñ")));
+const K = await import("feria/ciudad.js"), F = await import("feria/feria.js"), { crearVia, cadena } = await import("feria/via3d.js"), { crearVagoneta } = await import("feria/vagoneta.js"), { crearCineNoche } = await import("cine_noche"), { crearListo } = await import("listo3d");
+const E = window.devicePixelRatio || 1, C = crearCineNoche(Math.round(1080 * E), Math.round(1920 * E)); document.body.prepend(C.r.domElement); const { esc, cam } = C; cam.far = 460; esc.fog = new THREE.Fog(0x7f95f7, 34, 210); const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const sky = K.cielo(); esc.add(sky); K.texSuelo.repeat.set(66, 66); K.texHumedo.repeat.set(26, 26); const suelo = new THREE.Mesh(new THREE.PlaneGeometry(420, 420), C.mojado(new THREE.MeshStandardMaterial({ map: K.texSuelo, roughnessMap: K.texHumedo, roughness: 1 }), { fuerza: 0.78, rugoso: 1.5 })); suelo.rotation.x = -Math.PI / 2; suelo.receiveShadow = true; esc.add(C.suelo(suelo));
+const P = K.plaza(C); esc.add(P); P.scale.setScalar(1.5);
+const LI = crearListo({ estilo: "toon", escala: 1 }); esc.add(LI.root); LI.vidrio.material.opacity = 0.55; LI.vidrio.material.color.setHex(0xc4f7d9);
+const VI = crearVia({ vertices: [[-14, 5], [-4.5, 14], [-0.6, 2.5], [2.6, 4.7], [16, 26], [18.5, 23.8]], radio: 1.25 }); esc.add(VI.g); const VG = crearVagoneta(); esc.add(VG.root);
+const it = { arco: F.arco("2007", 0.6, 0), cas: F.caseta(0), carpa: F.carpa(1), glo: F.globos(8), p1: F.pulsador({ num: "1", txt: "VENDES", color: 0xe8323c, oscuro: "#a51420" }), p2: F.pulsador({ num: "2", txt: "AGUANTAS", color: 0x22b45a, oscuro: "#0f6e36" }), ma: F.martillo(), me: F.maquinaEntradas(), di: F.dianaTiro(), te: F.teatrillo({ lineas: [{ t: "EL NUEVO", y: 0.28, k: 0.22, c: "#fff6df" }, { t: "SALARIO", y: 0.53, k: 0.25, c: "#ffc53d" }, { t: "MÍNIMO", y: 0.79, k: 0.25, c: "#ffc53d" }] }) }; for (const k in it) { esc.add(it[k]); it[k].visible = false; }
+const T = [
+ () => { VI.g.visible = VG.root.visible = true; const s = VI.sDeZ(-3.9); VG.ver({}); VG.pon(10000, 0); VI.coloca(VG.root, s); VG.root.updateMatrixWorld(true); LI.root.position.copy(VG.root.localToWorld(VG.asiento.clone())); LI.root.quaternion.copy(VG.root.quaternion); LI.root.scale.setScalar(0.62); LI.POSES.barra = [[-0.55, 0.5, 1.12], [0.55, 0.5, 1.12]]; LI.actualizar(0.4, { expr: "sorpresa", pose: "barra", acc: ["gorroFiesta"] }); return [[2.2, 12.0, 6.6], [0, 13.2, -3.6], 45]; },
+ () => { VI.g.visible = VG.root.visible = true; VG.ver({}); VG.pon(9036, -1); VI.coloca(VG.root, VI.sDeZ(0.6)); VG.root.updateMatrixWorld(true); LI.root.position.copy(VG.root.localToWorld(VG.asiento.clone())); LI.root.quaternion.copy(VG.root.quaternion); LI.actualizar(0.4, { expr: "preocupado", pose: "barra", acc: ["gorroFiesta", "barba"], accK: { barba: 0.6 } }); return [[3.4, 4.2, 7.6], [0, 3.9, 0.6], 36]; },
+ () => { VI.g.visible = VG.root.visible = true; return [[19, 5, 2], [0, 9, 2], 62]; },
+ () => { LI.root.position.set(0, 0, 0); LI.root.quaternion.identity(); LI.root.scale.setScalar(1); LI.actualizar(0.4, { expr: "preocupado", pose: "pulgar", acc: ["gorroFiesta", "barba", "baston"], accK: { barba: 1 } }); it.arco.visible = true; it.arco.position.z = -4; it.glo.visible = true; it.glo.position.set(-2.4, 0, -1); return [[1.6, 2.6, 9], [0, 2.4, 0], 42]; },
+ () => { it.cas.visible = it.carpa.visible = true; it.cas.position.set(-1.6, 0, 0); it.carpa.position.set(4, 0, -7); return [[1.6, 2.6, 10], [0, 2.4, 0], 42]; },
+ () => { it.p1.visible = it.p2.visible = true; it.p1.position.set(-1.35, 0, 0); it.p2.position.set(1.35, 0, 0); return [[0, 1.4, 12], [0, 2.6, 0], 42]; },
+ () => { it.ma.visible = true; return [[2.4, 1.0, 9], [0, 5.6, 0], 62]; },
+ () => { it.me.visible = true; it.me.userData.sale(2.2); return [[0.5, 1.4, 7], [0, 0.9, 0], 42]; },
+ () => { it.di.visible = true; it.di.userData.gira(0.5); return [[0.5, 2.4, 10], [0, 3.2, 0], 42]; },
+ () => { it.te.visible = true; it.te.userData.abre(0.8); return [[0.5, 2.4, 11], [0, 3.4, 0], 42]; }];
+window.DURACION = 10; window.renderAt = (t) => { VI.g.visible = VG.root.visible = false; for (const k in it) it[k].visible = false; LI.root.position.set(0, -50, 0); const [p, m, f] = T[Math.floor(t + 1e-3)](); cam.position.set(...p); cam.fov = f; cam.updateProjectionMatrix(); cam.lookAt(...m); cam.updateMatrixWorld(); sky.position.set(p[0], 0, p[2]); C.encuadraSombra(V(...m), 9); C.dibuja({ foco: V(...p).distanceTo(V(...m)), zona: 5, apert: 0.6, expo: 0.85 }); };
+window.renderAt(0); window.listo = true;
+</script></body></html>
