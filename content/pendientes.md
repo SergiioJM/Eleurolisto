@@ -2,7 +2,7 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
-| (nada pendiente) | | | | |
+| **Reel vie 1-ene 19:00 · «Lo que se queda Hacienda» #10 (el salario mínimo de 2027)** · uploadId con portada a8ebb3a0-b13e-44f3-b932-adb8a20b1353 · sin portada 4f655eb7-b0dc-4aec-823a-054d50a11111 · texto en `reels/2027-01-01_1900_salario_minimo/caption.txt` («Desde hoy, 1 de enero»: si sale otro día, cambiar esa línea) | Reel nocturno del 29-dic | 29-dic ~22:50 | vie 1-ene 18:55 (si llega tarde, hasta las 22:00) | 0 |
 
 Nota 22-dic (nocturna): **caducados** sin publicar — el reel del Gordo del lun 21 (aprobado; el modo automático bloqueó la publicación a las 18:58 y no hubo confirmación antes del sorteo → `content/reserva.md`) y la decisión del IG del reel de la basura del 16-dic (límite 16-dic; desde el 20-dic IG admite la etiqueta de IA en el borrador, así que si Sergio lo pide se puede publicar con etiqueta).
 

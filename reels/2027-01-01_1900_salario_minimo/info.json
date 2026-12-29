@@ -104,10 +104,20 @@
   "lufs": -14.3,
   "pico": "-2.3"
  },
- "estado": "pendiente de aprobación",
+ "estado": "ENVIADO a aprobar el 29-dic ~22:50 (chat + correo + aviso)",
  "elevenlabs": {
   "flow_id": "vFObf5gwYVzvkRFMAdU7",
   "generation_id": "ONFOJ5l03j0RadqnOU5n",
   "caracteres": 408
- }
+ },
+ "vidiq": {
+  "con_portada": {
+   "uploadId": "a8ebb3a0-b13e-44f3-b932-adb8a20b1353"
+  },
+  "sin_portada": {
+   "uploadId": "4f655eb7-b0dc-4aec-823a-054d50a11111"
+  }
+ },
+ "sha": "8f89e23c6c094347271c9936692f72b3a364cac1",
+ "correo": "hilo 1a2c3c420e22a3a3 (eleurolisto@gmail.com)"
 }
