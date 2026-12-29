@@ -82,7 +82,7 @@
     millonario: ['corona', 'gafas', 'cadena', 'billetes'],
     arruinado: ['gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca'],
   };
-  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'uvas', 'cotillon', 'matasuegras', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano', 'pistola', 'baston', 'bola', 'tarjeta'];
+  const ACCESORIOS = ['gafas', 'monoculo', 'chistera', 'corona', 'cadena', 'pajarita', 'billetes', 'mando', 'decimo', 'bolsa', 'gorroRoto', 'parche', 'bufandaRota', 'bolsillos', 'mosca', 'gorroLana', 'cucurucho', 'lingote', 'regalo', 'copa', 'uvas', 'cotillon', 'matasuegras', 'palomitas', 'mancuerna', 'llave', 'auriculares', 'platano', 'pistola', 'baston', 'bola', 'tarjeta', 'escudo'];
   const kA = (n) => (ACCK[n] == null ? 1 : Math.max(0, Math.min(1, ACCK[n]))); // progreso de entrada (0..1) de cada accesorio
   const LINEA = () => ST.soloLinea;
   function relleno(c, col) { if (LINEA()) { c.strokeStyle = ST.borde; c.lineWidth = 3; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
@@ -693,5 +693,77 @@
     c.save(); c.imageSmoothingEnabled = false; c.drawImage(off, x - W * px / 2 + ox, y - (H - Math.ceil(60 * s / px)) * px + oy, W * px, H * px); c.restore();
   }
 
-  window.Listo2D = { dibujar, pixel, anim, POSES, ESTILOS: Object.keys(ESTILOS).concat(['pixel']), MODOS, ACCESORIOS, ANIMACIONES: ['entrada', 'salto', 'giro', 'baile', 'temblor', 'cohete', 'desinfla', 'rebote', 'asoma', 'mirarAtras', 'sellazo', 'brindis', 'asco'] };
+
+  // ==================== PÍXEL DE 16 BITS (R6 v2 «tu nómina es un videojuego», 1-ene-2027) ====================
+  // Modelado nuevo, luminoso: cristal verde claro con 5 tonos y luz fija arriba a la izquierda, contorno berenjena, brazos claros y manos redondas SIN DEDOS.
+  // Se rasteriza a su tamaño (el píxel mide siempre k), así que vale igual en un general que en un primer plano. Necesita toolkit/escena2d/pixel16_nucleo.js (window.P16).
+  //   Listo2D.pixel16(ctx, { x, y, s, k: 4, …lo mismo que dibujar(): expr, pose, manos, pies, mira, rot, sqx, sqy, dx, dy, flip, anim, acc })
+  //   x, y en píxeles de salida (pies); s = 1 ≈ 320 px de salida de alto; pivote: 'pies' | 'centro' (para girar en el aire)
+  //   expr nuevas: 'duro' (cejas de «ven aquí») y 'esfuerzo' (dientes apretados, ojos cerrados)
+  //   espalda: true (de espaldas: sin cara y con el € del revés) · gota: 0…1 (sudor)
+  //   acc: ['escudo'] con escudo: { k: tamaño (1 = le tapa el cuerpo; 0,3 = una chapa), x, y (unidades de Listo desde el centro del cristal), rot, cinta: Lz con el rótulo, detras: bool }
+  const N16 = '#1c1436', R16 = { vidrio: ['#0f7d55', '#2cbd72', '#6ae597', '#aaf5c0', '#e2ffe6'], mano: ['#8c9bd0', '#c9d6f0', '#ffffff', '#ffffff'], acero: ['#4a4f80', '#8390ba', '#bfcbe4', '#f2f6fd'], zapa: ['#0c6a4c', '#1fa65f', '#3fd47f', '#9df2b6'], azul: ['#1b2768', '#2a47ae', '#3f7fe6', '#6fb0fa', '#b5dcff'], oro: ['#7a3a14', '#b9621a', '#ec971c', '#ffc62f', '#ffe873'], cinta: ['#c08a4e', '#e6c88e', '#fdf4d9', '#fffdf2'] };
+  /** el escudo «DEDUCCIÓN» suelto, dibujado en un Lz con su transformación actual (alto ≈ 230 unidades a k = 1) */
+  function escudo16(g, o = {}) {
+    const P = window.P16, z = o.k == null ? 1 : o.k; g.push(); g.mueve(o.x || 0, o.y || 0); if (o.rot) g.gira(o.rot); g.escala(z * (o.sx || 1), z);
+    const F = 'M0,-118 C30,-100 62,-94 98,-96 C104,-20 84,66 0,120 C-84,66 -104,-20 -98,-96 C-62,-94 -30,-100 0,-118 Z', I = 'M0,-92 C26,-78 52,-73 78,-74 C82,-14 64,52 0,94 C-64,52 -82,-14 -78,-74 C-52,-73 -26,-78 0,-92 Z', u = Math.hypot(g.m[0], g.m[1]);
+    g.f(F, { c: R16.oro, b: Math.max(2, 13 * u), bd: N16, bw: u > 0.3 ? 2 : 1, dit: 0.2 });
+    if (o.dorso) { // visto desde dentro: tablas y correa
+      g.f(I, { c: ['#4a2340', '#7a3a45', '#a9553f', '#d07f45', '#eda95c'], b: Math.max(2, 20 * u), v: -0.04, bd: '#7a3a14', dit: 0.3, fn: (X, Y, v) => v - (((X - Math.round(g.m[4])) % Math.max(6, Math.round(30 * u)) + 400) % Math.max(6, Math.round(30 * u)) < 1 ? 0.3 : 0) }); for (const q of [-52, 26]) { g.f(P.tira(P.curva([-70, q], [0, q + 22], [70, q], 8), 9), { c: R16.azul.slice(0, 4), b: Math.max(2, 9 * u), bd: N16 }); for (const w of [-66, 66]) g.f(P.el(w, q, 9), { c: R16.oro.slice(1), esf: true, bd: N16 }); } g.pop(); return; }
+    g.f(I, { c: R16.azul, b: Math.max(2, 26 * u), v: -0.06, gan: 0.8, bd: '#7a3a14', dit: 0.4 });
+    if (u > 0.1) { g.f('M0,-92 C26,-78 52,-73 78,-74 C82,-14 64,52 0,94 Z', { c: R16.azul.slice(0, 4), b: Math.max(2, 22 * u), v: -0.2, dit: 0.4 }); }
+    if (u > 0.16) for (const [a, b] of [[0, -104], [-86, -84], [86, -84], [-84, 6], [84, 6], [-50, 74], [50, 74], [0, 106]]) g.f(P.el(a, b, 7, 7), { c: R16.oro.slice(1), esf: true, bd: u > 0.3 ? '#7a3a14' : null });
+    if (!o.cinta && u > 0.05) g.f('M-34,0 L-8,28 L40,-30 L24,-46 L-8,-6 L-20,-18 Z', { c: '#ffffff', bd: '#1b2768' }); // visto bueno
+    g.pop();
+    if (o.cinta) { const c = o.cinta, q = g.pt((o.x || 0), (o.y || 0) - 6 * z), w = c.w / 2 + 5, h = Math.max(6, (c.tam || 10) * 0.5 + 5), t = g.m; g.m = [1, 0, 0, 1, q[0], q[1]]; const d = o.dobla == null ? 4 : o.dobla; // cinta con el nombre: siempre legible y sin girar
+      for (const sx of [-1, 1]) g.f([[sx * (w - 3), -h + d, sx * (w + 11), -h + d + 1, sx * (w + 5), d + 1, sx * (w + 11), h + d + 1, sx * (w - 3), h + d]], { c: R16.cinta.slice(0, 2), b: 2, bd: N16 });
+      g.f(P.re(-w, -h, w * 2, h * 2, 2), { c: R16.cinta, b: 2, v: 0.12, bd: N16 }); g.m = t; g.pega(c, q[0] - (c.ax || c.w / 2), q[1] - (c.ay || c.h / 2)); }
+  }
+  let _l16 = null;
+  /** Listo en un Lz nuevo o en el que se le pase (g, con (gx, gy) = pies en píxeles de arte) */
+  function pinta16(g, o = {}) {
+    const P = window.P16, { el, re, tira, curva } = P, s = (o.s == null ? 1 : o.s) / (o.k || 4), t = o.t || 0, { expr = 'normal', pose = 'reposo', mira = [0, 0], flip = false, dx = 0, dy = 0, sqx = 1, sqy = 1, rot = 0 } = o, bob = o.quieto ? 0 : Math.sin(t * 2.4) * 4, acc = new Set([...(o.modo ? MODOS[o.modo] || [] : []), ...(o.acc || [])]), es = o.escudo || {};
+    g.push(); g.mueve(o.gx + dx * s, o.gy + dy * s); if (o.pivote === 'centro') { g.mueve(0, -190 * s); g.gira(rot); g.escala(s * sqx * (flip ? -1 : 1), s * sqy); g.mueve(0, 190); } else { g.gira(rot); g.escala(s * sqx * (flip ? -1 : 1), s * sqy); }
+    const fino = Math.max(5.2, 1.05 / s), CY = -126 + bob, BR = ['#aebbe0', '#f4f8ff'], brazoL = (a, b, sx) => { const j = pose === 'manosCadera' && !o.manos, m = [(a[0] + b[0]) / 2 + sx * (j ? 78 : 18), (a[1] + b[1]) / 2 + (j ? -4 : 22)]; g.f(tira(curva(a, m, b, 9), fino), { c: BR, b: 2, bd: N16 }); g.f(el(b[0], b[1], 21, 21), { c: R16.mano, esf: true, bd: N16, dit: 0.1 }); };
+    if (!o.sinPiernas) for (const sx of [-1, 1]) { const q = (o.pies && o.pies[sx < 0 ? 0 : 1]) || [sx * 24, 0, 0], [fx, fy, fr = 0] = q, h = [sx * 15, -50 + bob * 0.5]; g.f(tira(curva(h, [(h[0] + fx) / 2 + sx * 6, (h[1] + fy) / 2 + 2], [fx, fy - 10], 6), fino), { c: BR, b: 2, bd: N16 });
+      g.push(); g.mueve(fx, fy); g.gira(fr); g.f(re(-24 + sx * 6 * (o.pies ? 1 : 1), -25, 50, 25, 12), { c: R16.zapa, b: Math.max(2, 9 * s), bd: N16, dit: 0.1 }); g.f(re(-23 + sx * 6, -7, 48, 7, 3), { c: '#ffffff' }); g.pop(); }
+    const M = o.manos || POSES[pose] || POSES.reposo; let [m0, m1] = [M[0].slice(), M[1].slice()]; if (!o.manos) { if (pose === 'saludo') { m1[0] += Math.sin(t * 9) * 22; m1[1] += Math.cos(t * 9) * 6; } if (pose === 'celebra') { m0[1] += Math.sin(t * 7 - 1) * 8; m1[1] += Math.sin(t * 7 + 1) * 8; } }
+    g.push(); g.mueve(0, -78 + bob); // casquillo
+    g.f(re(-15, 32, 30, 17, 7), { c: ['#2e2358', '#4a4f80'], b: 2, bd: N16 }); [[-36, -8, 72, 13], [-34, 4, 68, 12], [-36, 15, 72, 12], [-31, 26, 62, 11]].forEach(([a, b, c, d], i) => g.f(re(a, b, c, d, 5), { c: i % 2 ? R16.acero.slice(0, 3) : R16.acero, bd: i ? null : N16, fn: (X, Y, v) => { const u = (X + 0.5 - g.m[4]) / (36 * s) * (Math.abs(rot) > 1.2 ? 0 : 1); return 0.62 - u * 0.5 - (u > 0.7 ? -0.25 : 0) + (i % 2 ? -0.12 : 0.08); } })); g.f(re(-36, -8, 72, 45, 6), { c: 'x', bd: N16, fn: () => null, ...{ c: ['#000000'] } }); g.pop();
+    g.push(); g.mueve(0, CY); if (acc.has('escudo') && es.detras) escudo16(g, es); brazoL([-86, -50], m0, -1);
+    const B = 'M-36,40 C-40,10 -96,-10 -98,-88 C-100,-150 -52,-190 0,-190 C52,-190 100,-150 98,-88 C96,-10 40,10 36,40 Z', cx = g.pt(0, -88);
+    g.f(B, { c: R16.vidrio, esf: [0, -84, 106, 112], v: 0.05, gan: 0.92, bd: N16, bw: s > 0.42 ? 2 : 1, dit: 0.45, fn: (X, Y, v) => { const u = (X - cx[0]) / (100 * s), w = (Y - cx[1]) / (100 * s), r = Math.hypot(u, w); return v + (r > 0.8 && u * 0.7 + w * 0.5 > 0.45 && w < 0.7 ? 0.17 : 0) + (w > 0.55 ? 0.13 : 0) + 0.2 * Math.exp(-((u - 0.06) ** 2 + (w - 0.54) ** 2) * 7); } }); // rebote de luz en el borde de abajo a la derecha
+    // filamento: el € verde
+    if (o.espalda) { g.push(); g.escala(-1, 1); } const E = (r, c, bd, d = 0) => { const a = [], R = 33; for (let i = 0; i <= 18; i++) { const q = Math.PI * (0.25 + 1.5 * i / 18); a.push([8 + d + Math.cos(q) * R, -34 + d + Math.sin(q) * R]); } const e = Math.max(0.46 / s, r * 0.8), h = Math.max(1.6 / s, 8.5); g.f([...tira(a, r), ...tira([[-40 + d, -34 + d - h], [12 + d, -34 + d - h]], e), ...tira([[-40 + d, -34 + d + h], [6 + d, -34 + d + h]], e)], { c, bd }); };
+    for (const q of [[[0, -4], [-8, 36]], [[20, -6], [16, 36]]]) g.f(tira(q, Math.max(1.6, 0.45 / s)), { c: '#1f9d63' });
+    if (s < 0.27) E(Math.max(6, 1.02 / s), '#00703c', null); else { E(8, '#0fae5c', '#064a35'); E(2.6, '#e2ffe6', null); }
+    if (o.espalda) g.pop();
+    g.f(tira(curva([-74, -92], [-74, -142], [-40, -164], 7), Math.max(5, 0.9 / s)), { c: '#ffffff' }); g.f(el(-77, -70, Math.max(5, 0.8 / s)), { c: '#ffffff' }); // brillo de cristal
+    if (!o.espalda) {
+    // ojos
+    const ph = (t + 0.7) % 3.4, parp = ph < 0.12 ? Math.sin(ph / 0.12 * Math.PI) : 0, mx = mira[0] * 8, my = mira[1] * 8;
+    for (const sx of [-1, 1]) { const X0 = sx * 37, Y0 = -131, arco = expr === 'feliz' || (expr === 'guino' && sx === 1), w = Math.max(4.4, 0.85 / s);
+      if (arco) g.f(tira(curva([X0 - 19, Y0 + 7], [X0, Y0 - 24], [X0 + 19, Y0 + 7], 8), w), { c: N16 }); else if (expr === 'esfuerzo') { g.f(tira([[X0 - sx * 16, Y0 - 13], [X0 + sx * 12, Y0], [X0 - sx * 16, Y0 + 12]], w), { c: N16 }); }
+      else { const so = expr === 'sorpresa', ry = (so ? 33 : 28) * (1 - 0.88 * parp), rx = so ? 26 : 24; g.f(el(X0, Y0, rx, Math.max(3, ry)), { c: '#ffffff', bd: N16, bw: s > 0.42 ? 2 : 1 }); if (ry > 8) { const pr = so ? 9 : 13; g.f(el(X0 + mx, Y0 + my + 2, pr, pr + 1), { c: N16 }); if (s > 0.4) g.f(el(X0 + mx, Y0 + my + 6, pr * 0.62, pr * 0.5), { c: '#463a7c' }); g.f(el(X0 + mx + 4.5, Y0 + my - 4, Math.max(3.8, 0.62 / s)), { c: '#ffffff' }); }
+        if (expr === 'duro') g.f([[X0 - 26, Y0 - (sx < 0 ? 40 : 22), X0 + 26, Y0 - (sx < 0 ? 22 : 40), X0 + 26, Y0 - (sx < 0 ? 12 : 31), X0 - 26, Y0 - (sx < 0 ? 31 : 12)]], { c: N16 }); if (expr === 'preocupado') g.f(tira([[X0 - sx * 18, Y0 - 44], [X0 + sx * 18, Y0 - 36]], w), { c: N16 }); if (so || expr === 'idea') g.f(tira(curva([X0 - 17, Y0 - 39], [X0, Y0 - 50], [X0 + 17, Y0 - 39], 6), w * 0.9), { c: N16 }); } }
+    for (const sx of [-1, 1]) g.f(el(sx * 64, -100, 14, 8), { c: '#ff8fa3' });
+    // boca
+    const by = -96, bw = Math.max(3.6, 0.72 / s);
+    if (expr === 'feliz' || expr === 'idea' || expr === 'guino') { g.f(`M-19,${by - 6} Q0,${by + 2} 19,${by - 6} C18,${by + 18} -18,${by + 18} -19,${by - 6} Z`, { c: '#5c1038', bd: N16 }); g.f(el(1, by + 7, 9, 4.6), { c: '#ff6f7d' }); }
+    else if (expr === 'sorpresa') g.f(el(0, by + 4, 8.5, 12), { c: '#5c1038', bd: N16 }); else if (expr === 'habla') { const a = 5 + 9 * Math.abs(Math.sin(t * 13)) * (0.6 + 0.4 * Math.sin(t * 5.3)); g.f(el(0, by + 3, 12, a), { c: '#5c1038', bd: N16 }); }
+    else if (expr === 'esfuerzo') { g.f(re(-19, by - 6, 38, 17, 5), { c: '#ffffff', bd: N16 }); for (const q of [-9, 1, 10]) g.f(tira([[q, by - 5], [q, by + 10]], 0.4 / s), { c: '#8c9bd0' }); }
+    else if (expr === 'preocupado') g.f(tira(curva([-14, by + 8], [0, by - 8], [14, by + 8], 7), bw), { c: N16 }); else if (expr === 'duro') g.f(tira([[-13, by + 3], [14, by - 2]], bw), { c: N16 }); else g.f(tira(curva([-14, by], [0, by + 14], [14, by], 7), bw), { c: N16 });
+    }
+    if (o.gota) for (const [a, b] of [[-104, -170], [106, -150]]) g.f(`M${a},${b - 16 + 10 * o.gota} C${a + 12},${b + 4 + 10 * o.gota} ${a + 8},${b + 14 + 10 * o.gota} ${a},${b + 14 + 10 * o.gota} C${a - 8},${b + 14 + 10 * o.gota} ${a - 12},${b + 4 + 10 * o.gota} ${a},${b - 16 + 10 * o.gota} Z`, { c: '#7fd0fb', bd: N16 });
+    const esc = acc.has('escudo') && !es.detras ? { ...es, x: es.x == null ? m1[0] : es.x, y: es.y == null ? m1[1] : es.y } : null, grande = esc && (esc.k == null ? 1 : esc.k) > 0.5; // grande: la mano va por detrás, en la correa; pequeño: se ve la mano que lo sujeta
+    if (esc && grande) { brazoL([86, -50], m1, 1); escudo16(g, esc); } else { brazoL([86, -50], m1, 1); if (esc) escudo16(g, { ...esc, y: esc.y - 26 }); }
+    g.pop(); g.pop(); return g;
+  }
+  function pixel16(c, o = {}) {
+    if (!window.P16) throw new Error('Listo2D.pixel16 necesita toolkit/escena2d/pixel16_nucleo.js'); if (o.anim) { const a = anim(o.anim, o.animT == null ? (o.t || 0) : o.animT); o = Object.assign({}, o, a.trans, a.pose && !o.fijarPose ? { pose: a.pose } : {}, a.expr && !o.fijarExpr ? { expr: a.expr } : {}, { anim: null }); }
+    const k = o.k || 4, s = (o.s == null ? 1 : o.s) / k, W = Math.ceil(820 * s) + 8, H = Math.ceil(760 * s) + 8, mg = o.margen || 1; const w = Math.ceil(W * mg), h = Math.ceil(H * mg); if (!_l16 || _l16.w !== w || _l16.h !== h) _l16 = new window.P16.Lz(w, h); const g = _l16.limpia(), gx = Math.round(w / 2), gy = Math.round(h * 0.66);
+    pinta16(g, { ...o, dx: 0, dy: 0, gx, gy }); c.imageSmoothingEnabled = false; if (o.alpha != null) c.globalAlpha = o.alpha; c.drawImage(g.lienzo(), Math.round(o.x + (o.dx || 0) * s * k - gx * k), Math.round(o.y + (o.dy || 0) * s * k - gy * k), w * k, h * k); if (o.alpha != null) c.globalAlpha = 1;
+  }
+
+  window.Listo2D = { dibujar, pixel, pixel16, pinta16, escudo16, anim, POSES, ESTILOS: Object.keys(ESTILOS).concat(['pixel', 'pixel16']), MODOS, ACCESORIOS, ANIMACIONES: ['entrada', 'salto', 'giro', 'baile', 'temblor', 'cohete', 'desinfla', 'rebote', 'asoma', 'mirarAtras', 'sellazo', 'brindis', 'asco'] };
 })();

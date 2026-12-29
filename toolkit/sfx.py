@@ -273,7 +273,92 @@ def gong_feria(dur=1.0):
     n = int(dur * SR); t = np.arange(n) / SR; s = sum(a * np.sin(2 * np.pi * 620 * q * t + q) * np.exp(-t * d) for q, a, d in ((1, 1, 6), (1.62, 0.6, 9), (2.41, 0.45, 13), (3.7, 0.3, 20), (0.5, 0.4, 5))); s[:30] *= np.linspace(0, 1, 30); return s / np.max(np.abs(s)) * 0.6
 
 
-SOUNDS = {"traca": traca, "ventolera": ventolera, "railes": railes, "frenovia": frenovia, "gong_feria": gong_feria,  # 31-dic (montaña rusa), originales
+def _crush(x, bits=5, paso=3):
+    """Baja a pocos bits y pocas muestras: el grano de consola de los efectos de R6 v2."""
+    y = np.repeat(x[::paso], paso)[:len(x)]; q = 2 ** (bits - 1); return np.round(y * q) / q
+
+
+def _pul(f, t, duty=0.5):
+    ph = np.cumsum(f) / SR if np.ndim(f) else f * t; return np.where(ph % 1.0 < duty, 1.0, -1.0)
+
+
+def salto16(dur=0.2, f0=230.0, f1=760.0):
+    """Salto: pulso que sube en curva y se cierra. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur; x = _pul(f0 + (f1 - f0) * k ** 0.6, t, 0.5 - 0.3 * k) * np.minimum(1, t / 0.004) * (1 - k) ** 0.8; return _lp(_crush(x), 6000) * 0.5
+
+
+def moneda16(dur=0.26):
+    """Moneda propia: campanita FM que tintinea en tres toques desiguales (sol–re–la, sin la pareja si–mi de siempre). Original."""
+    n = int(dur * SR); x = np.zeros(n)
+    for d, f, g in ((0, 1568.0, 0.7), (0.035, 1174.7, 0.55), (0.07, 1760.0, 1.0)):
+        a = int(d * SR); q = np.arange(n - a) / SR; x[a:] += np.sin(2 * np.pi * f * q + 1.7 * np.exp(-q * 40) * np.sin(2 * np.pi * f * 2.76 * q)) * np.exp(-q * 22) * g
+    return _crush(x / np.max(np.abs(x)), 6, 2) * 0.45
+
+
+def golpe16(dur=0.3):
+    """Golpe seco: ruido de consola y tono que se hunde. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; r = np.repeat(_rng.standard_normal(n // 5 + 1), 5)[:n]; x = _pul(52 + 260 * np.exp(-t * 34), t) * np.exp(-t * 15) * 0.8 + np.sign(r) * np.exp(-t * 30) * 0.6; return _lp(_crush(x / 1.4, 5, 4), 4200) * 0.8
+
+
+def losa16(dur=0.16, f=300.0):
+    """Loseta que encaja en su sitio: «toc» de piedra con clic de pulso. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; r = _rng.standard_normal(n); x = np.sin(2 * np.pi * np.cumsum(f * 0.5 + f * np.exp(-t * 90)) / SR) * np.exp(-t * 32) + _pul(f * 2.02, t, 0.25) * np.exp(-t * 85) * 0.35 + (_lp(r, 5000) - _lp(r, 900)) * np.exp(-t * 170) * 0.8; return _crush(x / np.max(np.abs(x)), 6, 2) * 0.7
+
+
+def sube16(dur=0.62):
+    """Subir de nivel: escalera de siete pulsos en modo lidio con eco, y brillo al final. Original."""
+    n = int((dur + 0.3) * SR); x = np.zeros(n)
+    for i, s in enumerate((0, 4, 6, 7, 11, 14, 18)):
+        a = int(i * dur / 9 * SR); q = np.arange(n - a) / SR; f = 392.0 * 2 ** (s / 12); x[a:] += _pul(f, q, 0.25) * np.exp(-q * (13 if i < 6 else 6)) * (0.6 + 0.06 * i)
+    d = int(0.11 * SR); x[d:] += x[:-d] * 0.35; return _lp(_crush(x / np.max(np.abs(x)), 6, 2), 6500) * 0.5
+
+
+def encoge16(dur=0.34):
+    """Encoger: pulso que baja a escalones y se afina. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; k = np.floor(t / dur * 7) / 7; x = _pul(880 * 2 ** (-1.5 * k) * (1 + 0.02 * np.sin(2 * np.pi * 31 * t)), t, 0.5 - 0.34 * k) * (1 - t / dur) ** 0.6 * (0.6 + 0.4 * ((t / dur * 7) % 1 < 0.7)); return _lp(_crush(x), 5200) * 0.5
+
+
+def bocado16(dur=0.36):
+    """Bocado de máquina: mandíbula que cierra, metal que cruje y tres dentelladas. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; x = _pul(48 + 190 * np.exp(-t * 30), t) * np.exp(-t * 13) * 0.8
+    for d in (0.0, 0.05, 0.105): a = int(d * SR); q = t[:n - a]; r = np.repeat(_rng.standard_normal((n - a) // 6 + 1), 6)[:n - a]; x[a:] += np.sign(r) * np.exp(-q * 55) * 0.8 + _pul(1230 - 4000 * d, q, 0.3) * np.exp(-q * 70) * 0.35
+    return _lp(_crush(x / np.max(np.abs(x)), 5, 3), 5600) * 0.8
+
+
+def escudo16(dur=0.75):
+    """Rebote en el escudo: campanazo FM de acero que sube medio tono y muelle de pulso. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; x = sum(g * np.sin(2 * np.pi * f * t * (1 + 0.05 * np.minimum(1, t / 0.08)) + 2.2 * np.exp(-t * 16) * np.sin(2 * np.pi * f * 1.41 * t)) * np.exp(-t * d) for f, g, d in ((523, 1, 6), (1046, 0.5, 9), (1390, 0.45, 12), (2210, 0.25, 18))); x += _pul(170 + 420 * np.minimum(1, t / 0.2) * (1 + 0.12 * np.sin(2 * np.pi * 17 * t)), t, 0.3) * np.exp(-t * 9) * 0.35; r = _rng.standard_normal(n); x += (r - _lp(r, 2400)) * np.exp(-t * 120) * 1.1; return _crush(x / np.max(np.abs(x)), 7, 1) * 0.75
+
+
+def rompe16(dur=1.0, k=60):
+    """Bloque que estalla en píxeles: estampido y lluvia de chasquidos de consola que se apaga. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; r = np.repeat(_rng.standard_normal(n // 7 + 1), 7)[:n]; x = np.sign(r) * np.exp(-t * 17) * 0.7 + _pul(44 + 170 * np.exp(-t * 26), t) * np.exp(-t * 10) * 0.7
+    for i in range(k): a = int((0.02 + 0.85 * dur * _rng.random() ** 1.6) * SR); m = min(n - a, int(0.05 * SR)); q = np.arange(m) / SR; x[a:a + m] += _pul(_rng.uniform(500, 2600), q, 0.4) * np.exp(-q * _rng.uniform(80, 200)) * _rng.uniform(0.1, 0.42) * (1 - a / n)
+    return _lp(_crush(x / np.max(np.abs(x)), 5, 2), 6500) * 0.8
+
+
+def jefa16(dur=0.8):
+    """La jefa aterriza: gruñido grave de FM, planchazo de chapa y cable que vibra. Original."""
+    n = int(dur * SR); t = np.arange(n) / SR; f = 58 + 40 * np.exp(-t * 14); ph = 2 * np.pi * np.cumsum(f) / SR; x = np.sin(ph + 3.2 * np.exp(-t * 5) * np.sin(ph * 1.5)) * np.exp(-t * 5.5); r = _rng.standard_normal(n); x += (_lp(r, 3000) - _lp(r, 300)) * np.exp(-t * 26) * 1.3 + sum(np.sin(2 * np.pi * q * t) * np.exp(-t * d) for q, d in ((311, 9), (497, 13), (803, 19))) * 0.28; return _crush(x / np.max(np.abs(x)), 6, 3) * 0.85
+
+
+def barra16(dur=0.42, k=16):
+    """La barra de vida de la jefa que se llena: repique de pulsos que sube. Original."""
+    n = int((dur + 0.06) * SR); x = np.zeros(n)
+    for i in range(k): a = int(i / k * dur * SR); m = int(0.02 * SR); q = np.arange(m) / SR; x[a:a + m] += _pul(330 * 2 ** (i / k * 1.2), q, 0.3) * np.exp(-q * 120)
+    return _lp(_crush(x, 5, 3), 5000) * 0.4
+
+
+def boton16(dur=0.22):
+    """Pulsador gordo de recreativa: clac al hundirse y cloc al volver. Original."""
+    n = int(dur * SR); x = np.zeros(n)
+    for d, f, g in ((0, 210.0, 1.0), (0.1, 340.0, 0.55)): a = int(d * SR); q = np.arange(n - a) / SR; r = _rng.standard_normal(n - a); x[a:] += (np.sin(2 * np.pi * np.cumsum(f * (0.6 + 0.8 * np.exp(-q * 80))) / SR) * np.exp(-q * 38) + (r - _lp(r, 2600)) * np.exp(-q * 240) * 0.7) * g
+    return _crush(x / np.max(np.abs(x)), 7, 1) * 0.75
+
+
+SOUNDS = {"salto16": salto16, "moneda16": moneda16, "golpe16": golpe16, "losa16": losa16, "sube16": sube16, "encoge16": encoge16, "bocado16": bocado16, "escudo16": escudo16, "rompe16": rompe16, "jefa16": jefa16, "barra16": barra16, "boton16": boton16,  # 1-ene (R6 v2, el salario mínimo), originales
+          **{f"losa16_{i}": (lambda f=f: losa16(0.16, f)) for i, f in enumerate((220, 262, 294, 349, 440))}, **{f"salto16_{i}": (lambda k=k: salto16(0.19, 230 * k, 760 * k)) for i, k in enumerate((0.85, 1.0, 1.12, 1.26))}, **{f"encoge16_{i}": (lambda k=k: _lp(encoge16(0.3), 5200)[::1] * k) for i, k in enumerate((1.0, 0.9))},
+          "traca": traca, "ventolera": ventolera, "railes": railes, "frenovia": frenovia, "gong_feria": gong_feria,  # 31-dic (montaña rusa), originales
           **{f"campana{i + 1}": (lambda f=f: campana(1.4, f) * np.linspace(1, 0, int(1.4 * SR)) ** 1.5) for i, f in enumerate((392.0, 440.0, 493.9, 523.3, 587.3, 659.3))},  # campanadas cortas, de grave a aguda: para muchas seguidas
           "inflar": inflar, "goma": goma, "pellizco": pellizco, "mordisco": mordisco, "fichar": fichar, "reventon": reventon, "soplido": soplido, "avalancha": avalancha, "latigo": latigo,  # 30-dic (el conductor de la app), originales
           "rasgon": rasgon, "toctoc": toctoc, "lamas": lamas, "silbido": silbido,  # 29-dic (la herencia de un piso), originales

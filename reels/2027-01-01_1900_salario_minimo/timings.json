@@ -1,0 +1,442 @@
+{
+ "total": 25.4333,
+ "voz": "ElevenLabs · Carmen (iHGx33VgO2KQ1Fdw6noG, eleven_v4)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.051,
+   "dur": 5.755,
+   "text": "Te suben el salario mínimo: mil doscientos ochenta y seis euros. ¿Hacienda te quita mil al año… o cero?",
+   "words": [
+    {
+     "w": "Te",
+     "start": 0.051,
+     "end": 0.187
+    },
+    {
+     "w": "suben",
+     "start": 0.255,
+     "end": 0.458
+    },
+    {
+     "w": "el",
+     "start": 0.526,
+     "end": 0.594
+    },
+    {
+     "w": "salario",
+     "start": 0.661,
+     "end": 1.0
+    },
+    {
+     "w": "mínimo:",
+     "start": 1.068,
+     "end": 1.388
+    },
+    {
+     "w": "mil",
+     "start": 1.589,
+     "end": 1.724
+    },
+    {
+     "w": "doscientos",
+     "start": 1.792,
+     "end": 2.267
+    },
+    {
+     "w": "ochenta",
+     "start": 2.335,
+     "end": 2.606
+    },
+    {
+     "w": "y",
+     "start": 2.64,
+     "end": 2.673
+    },
+    {
+     "w": "seis",
+     "start": 2.741,
+     "end": 2.877
+    },
+    {
+     "w": "euros.",
+     "start": 3.012,
+     "end": 3.265
+    },
+    {
+     "w": "¿Hacienda",
+     "start": 3.458,
+     "end": 3.827
+    },
+    {
+     "w": "te",
+     "start": 3.861,
+     "end": 3.895
+    },
+    {
+     "w": "quita",
+     "start": 3.962,
+     "end": 4.234
+    },
+    {
+     "w": "mil",
+     "start": 4.437,
+     "end": 4.573
+    },
+    {
+     "w": "al",
+     "start": 4.64,
+     "end": 4.708
+    },
+    {
+     "w": "año…",
+     "start": 4.776,
+     "end": 5.17
+    },
+    {
+     "w": "o",
+     "start": 5.345,
+     "end": 5.481
+    },
+    {
+     "w": "cero?",
+     "start": 5.617,
+     "end": 5.806
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 6.067,
+   "dur": 1.668,
+   "text": "La Seguridad Social se lleva su parte.",
+   "words": [
+    {
+     "w": "La",
+     "start": 6.067,
+     "end": 6.135
+    },
+    {
+     "w": "Seguridad",
+     "start": 6.203,
+     "end": 6.542
+    },
+    {
+     "w": "Social",
+     "start": 6.61,
+     "end": 6.949
+    },
+    {
+     "w": "se",
+     "start": 7.017,
+     "end": 7.084
+    },
+    {
+     "w": "lleva",
+     "start": 7.152,
+     "end": 7.288
+    },
+    {
+     "w": "su",
+     "start": 7.355,
+     "end": 7.423
+    },
+    {
+     "w": "parte.",
+     "start": 7.491,
+     "end": 7.735
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 7.967,
+   "dur": 2.794,
+   "text": "¿Y Hacienda? Cero: tienes un escudo.",
+   "words": [
+    {
+     "w": "¿Y",
+     "start": 7.967,
+     "end": 8.002
+    },
+    {
+     "w": "Hacienda?",
+     "start": 8.036,
+     "end": 8.432
+    },
+    {
+     "w": "Cero:",
+     "start": 9.189,
+     "end": 9.453
+    },
+    {
+     "w": "tienes",
+     "start": 9.835,
+     "end": 10.098
+    },
+    {
+     "w": "un",
+     "start": 10.234,
+     "end": 10.369
+    },
+    {
+     "w": "escudo.",
+     "start": 10.471,
+     "end": 10.761
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 11.107,
+   "dur": 2.03,
+   "text": "Te llegan mil ciento ochenta y ocho.",
+   "words": [
+    {
+     "w": "Te",
+     "start": 11.107,
+     "end": 11.108
+    },
+    {
+     "w": "llegan",
+     "start": 11.176,
+     "end": 11.785
+    },
+    {
+     "w": "mil",
+     "start": 11.853,
+     "end": 11.988
+    },
+    {
+     "w": "ciento",
+     "start": 12.124,
+     "end": 12.327
+    },
+    {
+     "w": "ochenta",
+     "start": 12.395,
+     "end": 12.666
+    },
+    {
+     "w": "y",
+     "start": 12.734,
+     "end": 12.802
+    },
+    {
+     "w": "ocho.",
+     "start": 12.87,
+     "end": 13.137
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 13.588,
+   "dur": 5.778,
+   "text": "Pero, ¡ojo! Si ganas algo más, el escudo se encoge: de dos mil euros de subida, te queda menos de la mitad.",
+   "words": [
+    {
+     "w": "Pero,",
+     "start": 13.588,
+     "end": 13.836
+    },
+    {
+     "w": "¡ojo!",
+     "start": 13.904,
+     "end": 14.197
+    },
+    {
+     "w": "Si",
+     "start": 14.482,
+     "end": 14.549
+    },
+    {
+     "w": "ganas",
+     "start": 14.617,
+     "end": 14.821
+    },
+    {
+     "w": "algo",
+     "start": 14.888,
+     "end": 15.024
+    },
+    {
+     "w": "más,",
+     "start": 15.092,
+     "end": 15.36
+    },
+    {
+     "w": "el",
+     "start": 15.485,
+     "end": 15.553
+    },
+    {
+     "w": "escudo",
+     "start": 15.655,
+     "end": 15.96
+    },
+    {
+     "w": "se",
+     "start": 16.028,
+     "end": 16.096
+    },
+    {
+     "w": "encoge:",
+     "start": 16.163,
+     "end": 16.627
+    },
+    {
+     "w": "de",
+     "start": 16.923,
+     "end": 16.99
+    },
+    {
+     "w": "dos",
+     "start": 17.058,
+     "end": 17.126
+    },
+    {
+     "w": "mil",
+     "start": 17.194,
+     "end": 17.329
+    },
+    {
+     "w": "euros",
+     "start": 17.397,
+     "end": 17.6
+    },
+    {
+     "w": "de",
+     "start": 17.634,
+     "end": 17.668
+    },
+    {
+     "w": "subida,",
+     "start": 17.736,
+     "end": 18.12
+    },
+    {
+     "w": "te",
+     "start": 18.245,
+     "end": 18.26
+    },
+    {
+     "w": "queda",
+     "start": 18.327,
+     "end": 18.531
+    },
+    {
+     "w": "menos",
+     "start": 18.666,
+     "end": 18.87
+    },
+    {
+     "w": "de",
+     "start": 18.938,
+     "end": 18.971
+    },
+    {
+     "w": "la",
+     "start": 19.005,
+     "end": 19.073
+    },
+    {
+     "w": "mitad.",
+     "start": 19.141,
+     "end": 19.366
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 19.793,
+   "dur": 2.085,
+   "text": "¿Tú subirías? Comenta uno o dos.",
+   "words": [
+    {
+     "w": "¿Tú",
+     "start": 19.793,
+     "end": 19.843
+    },
+    {
+     "w": "subirías?",
+     "start": 19.91,
+     "end": 20.415
+    },
+    {
+     "w": "Comenta",
+     "start": 20.587,
+     "end": 20.989
+    },
+    {
+     "w": "uno",
+     "start": 21.125,
+     "end": 21.328
+    },
+    {
+     "w": "o",
+     "start": 21.505,
+     "end": 21.598
+    },
+    {
+     "w": "dos.",
+     "start": 21.78,
+     "end": 21.878
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 22.131,
+   "dur": 2.776,
+   "text": "Y sígueme: el próximo, el sueldo de un futbolista.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 22.131,
+     "end": 22.165
+    },
+    {
+     "w": "sígueme:",
+     "start": 22.199,
+     "end": 22.588
+    },
+    {
+     "w": "el",
+     "start": 22.761,
+     "end": 22.829
+    },
+    {
+     "w": "próximo,",
+     "start": 22.863,
+     "end": 23.27
+    },
+    {
+     "w": "el",
+     "start": 23.416,
+     "end": 23.483
+    },
+    {
+     "w": "sueldo",
+     "start": 23.619,
+     "end": 23.89
+    },
+    {
+     "w": "de",
+     "start": 23.924,
+     "end": 23.958
+    },
+    {
+     "w": "un",
+     "start": 24.026,
+     "end": 24.094
+    },
+    {
+     "w": "futbolista.",
+     "start": 24.161,
+     "end": 24.907
+    }
+   ]
+  }
+ ]
+}

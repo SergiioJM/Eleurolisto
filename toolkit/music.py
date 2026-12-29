@@ -7,6 +7,7 @@ estilo: 'upbeat' (por defecto), 'chill', 'chip' (chiptune de 8 bits, para el loo
 'maquina' (28-dic: ragtime mecánico de oficina antigua: tuba, clarinete picado, armonio, máquina de escribir y tic-tac; 4 compases en menor y luego mayor) o
 'patio' (29-dic: palmas sordas y claras, cajón, guitarra de nailon seca con picados y contrabajo que se escurre; pillo y sureño, sin cadencia andaluza) o
 'globo' (30-dic: pizzicatos a contratiempo, contrabajo de puntillas, clarinete que pregunta y se calla, escobillas y caja china; juguetón, de tensión que se hincha) o
+'chip16' (1-ene: chiptune de 16 bits original que cambia con el juego: nivel, jefa, victoria, agua y nivel 2; secciones en OPC) o
 'feria' (31-dic: vals de carrusel: órgano de vapor con aire y trémolo, tuba «um-pa-pa», caja con escobilla, triángulo y campanillas; 12 compases en mayor y 6 en menor, cromáticos y de vértigo)
 """
 import sys
@@ -484,7 +485,76 @@ def render_feria(duration, bpm=162, seed=1):
     d = int(0.011 * SR); return np.stack([out, np.concatenate([np.zeros(d), (org + mel + cam + per)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
 
 
+OPC = {}  # opciones por estilo que el sonido.py de un reel puede fijar antes de mezclar. chip16: {"secciones": [(segundo, "nivel"|"jefa"|"victoria"|"agua"|"nivel2"), …]}
+
+
+def render_chip16(duration, bpm=138, seed=1):
+    """Chiptune de 16 bits (R6 v2 «tu nómina es un videojuego»): bajo de pulso que salta, piano FM a contratiempo, melodía de onda de pulso con eco y batería pequeña.
+    La música juega la partida: cada sección (OPC["secciones"]) cambia de dibujo en su sitio exacto. Melodía, armonía y dibujos originales."""
+    rng = np.random.default_rng(seed); n = int(duration * SR); st = 60 / bpm / 4; lead, eco, pia, baj, bat = (np.zeros(n) for _ in range(5)); sec = OPC.get("secciones") or [(0.0, "nivel")]; tono = [0, 2, -2, 3, -3][seed % 5]
+
+    def pon(pista, t0, x, g):
+        i = int(t0 * SR)
+        if 0 <= i < n: m = min(len(x), n - i); pista[i:i + m] += x[:m] * g
+
+    def pul(f, dur, duty=0.25, a=0.004, dec=5.0, vib=0.0):  # pulso suavizado (menos áspero que el de 8 bits)
+        L = int(dur * SR); t = np.arange(L) / SR; ph = np.cumsum(f * (1 + vib * np.sin(2 * np.pi * 5.6 * t) * np.minimum(1, t / 0.12))) / SR; w = np.tanh((np.sin(2 * np.pi * ph) - np.cos(np.pi * duty)) * 5)
+        return (w - w.mean()) * np.minimum(1, t / a) * np.exp(-t * dec) * np.minimum(1, np.maximum(0, dur - t) / 0.012)
+
+    def fm(f, dur, r=2.0, i0=2.4, dec=6.0):
+        L = int(dur * SR); t = np.arange(L) / SR; return np.sin(2 * np.pi * f * t + i0 * np.exp(-t * 11) * np.sin(2 * np.pi * f * r * t)) * np.exp(-t * dec) * np.minimum(1, t / 0.003) * np.minimum(1, np.maximum(0, dur - t) / 0.02)
+
+    def bombo(): t = np.arange(int(0.16 * SR)) / SR; return np.sin(2 * np.pi * np.cumsum(46 + 130 * np.exp(-t * 42)) / SR) * np.exp(-t * 20)
+    def caja(): t = np.arange(int(0.12 * SR)) / SR; r = np.repeat(rng.standard_normal(len(t) // 3 + 1), 3)[:len(t)]; return (r - lp(r, 700)) * np.exp(-t * 34) * 0.5 + np.sin(2 * np.pi * 196 * t) * np.exp(-t * 40) * 0.5
+    def plato(): t = np.arange(int(0.05 * SR)) / SR; r = rng.standard_normal(len(t)); return (r - lp(r, 6000)) * np.exp(-t * 90)
+
+    # tema (4 compases de 16): (paso, nota, pasos)
+    MEL = [[(0, 78, 2), (3, 81, 1), (4, 83, 2), (7, 81, 1), (8, 78, 3), (12, 76, 1), (13, 78, 1), (14, 74, 2)], [(0, 71, 2), (3, 74, 1), (4, 76, 2), (7, 79, 1), (8, 78, 2), (10, 76, 2), (12, 74, 3)],
+           [(0, 78, 1), (1, 79, 1), (2, 81, 2), (5, 86, 2), (8, 85, 2), (10, 81, 2), (12, 78, 2), (14, 81, 2)], [(0, 79, 3), (4, 76, 2), (6, 73, 2), (8, 76, 1), (9, 79, 1), (10, 83, 2), (13, 81, 3)]]
+    ARM = [(38, [66, 69, 74, 76]), (43, [67, 71, 74, 78]), (47, [66, 69, 74, 78]), (45, [67, 73, 76, 79])]; BAJ = [0, None, None, 12, None, 0, None, 7, 0, None, 12, None, None, 7, 0, 12]
+    JEF = [0, 0, 1, 0, 3, 0, 6, 5, 0, 0, 1, 0, 8, 7, 6, 3]
+    for q, (t0, que) in enumerate(sec):
+        t1 = sec[q + 1][0] if q + 1 < len(sec) else duration; k = 0
+        while t0 + k * st < t1 - 0.02:
+            t = t0 + k * st; c, p = (k // 16) % 4, k % 16; tr = tono + (2 if que == "nivel2" else 0); ra, ac = ARM[c]; corta = min(1.0, (t1 - t) / (4 * st))
+            if que in ("nivel", "nivel2"):
+                if BAJ[p] is not None: pon(baj, t, pul(midi(ra + BAJ[p] + tr), st * 1.5, 0.5, dec=7), 0.30)
+                if p in (2, 6, 10, 14) or que == "nivel2" and p in (5, 13):
+                    for z in ac[:3]: pon(pia, t, fm(midi(z + tr), st * 1.6), 0.085)
+                for (a, z, d) in MEL[c]:
+                    if a == p: pon(lead, t, pul(midi(z + tr), min(d * st * 0.92, t1 - t), 0.25, dec=3.2, vib=0.005 if d > 2 else 0), 0.125)
+                if p in (0, 7, 8) or que == "nivel2" and p == 11: pon(bat, t, bombo(), 0.42)
+                if p in (4, 12): pon(bat, t, caja(), 0.26)
+                if p % 2 == 0 or que == "nivel2": pon(bat, t, plato(), 0.10 if p % 4 == 2 else 0.055)
+            elif que == "jefa":
+                pon(baj, t, pul(midi(38 + tono + JEF[p]), st * 0.9, 0.35, dec=9), 0.34)
+                if p in (0, 6, 12):
+                    for z in (50, 56, 59): pon(pia, t, pul(midi(z + tono + (1 if p == 12 else 0)), st * 1.8, 0.12, dec=10), 0.06)
+                if p % 4 == 0: pon(bat, t, bombo(), 0.5)
+                if p % 4 == 2: pon(bat, t, caja(), 0.16)
+            elif que == "victoria":
+                arp = [62, 66, 69, 73, 76, 78, 81, 85]
+                if k < 8: pon(lead, t, pul(midi(arp[k] + tono + 5), st * 1.3, 0.25, dec=6), 0.13)
+                if k == 0:
+                    for z in (43, 55, 62, 66, 71): pon(pia, t, fm(midi(z + tono), 1.6, 1.0, 1.6, 2.2), 0.11)
+                if k >= 8 and p % 2 == 0: pon(pia, t, fm(midi(ac[(k // 2) % 4] + 12 + tono), st * 2.4, 3.0, 1.2, 7), 0.10)
+                if k >= 8 and p in (0, 6, 8): pon(baj, t, pul(midi(ra + tono), st * 1.8, 0.5, dec=5), 0.26)
+                if p in (0, 8): pon(bat, t, bombo(), 0.4)
+                if p in (4, 12): pon(bat, t, caja(), 0.2)
+            elif que == "agua":
+                pon(pia, t, fm(midi([74, 78, 81, 85, 88, 85, 81, 78][k % 8] + tono - (0 if (k // 16) % 2 == 0 else 3)), st * 3.2, 3.5, 0.9, 6), 0.075)
+                if p in (0, 6, 10): pon(baj, t, pul(midi((43 if (k // 16) % 2 == 0 else 40) + tono), st * 2.4, 0.5, dec=4), 0.24)
+                if p in (4, 12): pon(bat, t, plato(), 0.14)
+                if p in (0, 10): pon(bat, t, bombo(), 0.3)
+            k += 1
+    d1 = int(3 * st * SR); eco[d1:] += lp(lead, 2600)[:-d1] * 0.34; eco[2 * d1:] += lp(lead, 1800)[:-2 * d1] * 0.15
+    out = lp(lead, 7500) + pia + lp(baj, 2600) + bat; fi, fo = int(0.01 * SR), int(0.5 * SR); out[:fi] *= np.linspace(0, 1, fi); out[-fo:] *= np.linspace(1, 0, fo); out = np.tanh(out * 1.2); m = np.max(np.abs(out)) + 1e-9; out /= m; eco /= m
+    d = int(0.012 * SR); der = np.concatenate([np.zeros(d), (pia + lead * 0.5)[:-d]]) / m; return np.stack([out * 0.9 + eco * 0.9, out * 0.72 + der * 0.35 + eco * 0.6], axis=1) * 0.8
+
+
 def render(duration, bpm=100, style="upbeat", seed=1):
+    if style == "chip16":
+        return render_chip16(duration, bpm, seed)
     if style == "feria":
         return render_feria(duration, bpm, seed)
     if style == "globo":

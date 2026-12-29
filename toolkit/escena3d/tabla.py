@@ -7,12 +7,13 @@ Mide cada fotograma con lum.mjs y escribe <carpeta>/revelado.js (export const GA
 En la escena: import { GANANCIA } from "./revelado.js" (créalo antes con []), y multiplica la exposición por GANANCIA[Math.floor(t * 30 + 1e-3)] ?? 1
 (con cine.js: C.dibuja({ ..., expo: ganancia })). Repítelo SIEMPRE que cambies cámara, colores o tiempos, justo antes del render final (~2 min por pase).
 --fuerza: cuánto contraste entre planos se conserva (0 = todo igual, 1 = sin corregir); --bucle: iguala también el último fotograma con el primero;
---expo: 2 en 3D (revelado con curva); 1 en 2D (la ganancia es lineal: multiply / color-dodge, como en el reel del 29-dic)."""
+--expo: 2 en 3D (revelado con curva); 1 en 2D (la ganancia es lineal: multiply / color-dodge, como en el reel del 29-dic);
+--tope: corrección máxima (0.14 = nunca más de ±14 %): sin tope, en un plano que se oscurece por algo grande que se acerca, el personaje se va aclarando a la vista (1-ene)."""
 import argparse, json, os, subprocess, tempfile
 import numpy as np
 
 a = argparse.ArgumentParser(); a.add_argument("carpeta"); a.add_argument("--pases", type=int, default=2); a.add_argument("--centro", type=float, default=120)
-a.add_argument("--fuerza", type=float, default=0.42); a.add_argument("--bucle", action="store_true"); a.add_argument("--expo", type=float, default=2.0); a = a.parse_args()
+a.add_argument("--fuerza", type=float, default=0.42); a.add_argument("--bucle", action="store_true"); a.add_argument("--expo", type=float, default=2.0); a.add_argument("--tope", type=float, default=0.0); a = a.parse_args()
 AQUI = os.path.dirname(os.path.abspath(__file__)); HTML = os.path.join(a.carpeta, "escena.html"); TMP = tempfile.mkdtemp()
 
 
@@ -46,4 +47,4 @@ def informe(nombre, l):
 pon([]); N = lee(*lanza("n", 0, 1))["total"]; G = np.ones(N); L = mide(N); informe("sin corregir", L)
 META = suave(a.centro + a.fuerza * (L - a.centro))
 for i in range(a.pases):
-    G = np.clip(G * (META / L) ** a.expo, 0.45, 1.8); pon(G); L = mide(N); informe(f"pase {i + 1}", L)
+    G = np.clip(G * (META / L) ** a.expo, 1 / (1 + a.tope) if a.tope else 0.45, 1 + a.tope if a.tope else 1.8); pon(G); L = mide(N); informe(f"pase {i + 1}", L)
