@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-28 21:12 (nocturna: IG y TikTok medidos)",
+ "actualizado": "2026-12-29 19:00 (alta del reel de la herencia de un piso)",
  "cuenta": {
   "ig_seguidores": 1,
   "ig_5dias": {
@@ -1801,6 +1801,47 @@
     "comp": 0,
     "guard": 0,
     "nota": "publicado 28-dic ~19:00 (isAiGenerated true) · medido 28-dic ~21:12"
+   }
+  },
+  {
+   "id": "2026-12-29_1900_herencia_piso",
+   "fecha": "2026-12-29",
+   "hora": "19:00",
+   "tema": "Lo que se queda Hacienda #9: la herencia de un piso (200.000 € en Sevilla: de tu madre 0 €, de tu tía 44.430 €; entre hermanos, −99 % desde 2027)",
+   "pilar": "Dinero y ley / impuestos",
+   "look": "R9 v2 cómic edificio",
+   "voz": "ElevenLabs Lucía",
+   "dur": 29.9,
+   "duracion_exp": "normal",
+   "gancho": "Heredas un piso de 200.000 €. ¿De tu madre o de tu tía?",
+   "gancho_exp": "pregunta",
+   "serie": "Lo que se queda Hacienda",
+   "cta": "1o2",
+   "portada": true,
+   "produccion": "v2",
+   "carpeta": "reels/2026-12-29_1900_herencia_piso",
+   "ig": {
+    "code": "Dhiq0u1Ptwp",
+    "mediaId": "18149206531721873",
+    "post_vidiq": "c3f8e2f0-1cf9-4236-b1d1-84726ed1adaa",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 29-dic ~19:10 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (IG tardó ~11 min en procesar: 50,5 MB)"
+   },
+   "tt": {
+    "id": "7724786837805403425",
+    "post_vidiq": "c3f8e2f0-1cf9-4236-b1d1-84726ed1adaa",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 29-dic ~18:59 (isAiGenerated true)"
    }
   }
  ],

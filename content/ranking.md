@@ -1,6 +1,6 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2026-12-28 21:12 (nocturna: IG y TikTok medidos). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2026-12-29 19:00 (alta del reel de la herencia de un piso). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
 **Cuenta:** IG 1 seguidores · TikTok 7 seguidores · IG último periodo medido: alcance 436, vistas 478, visitas al perfil s/d (clics 0), interacciones 2
 
@@ -65,12 +65,16 @@ Actualizado: 2026-12-28 21:12 (nocturna: IG y TikTok medidos). Generado con `pyt
 
 **Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
 
-- Lo que se queda Hacienda: TOTAL medio 47 (n=8 medidos, 0 sin medir) · vistas IG+TT 4643 · comentarios 0 · compartidos 0
+- Lo que se queda Hacienda: TOTAL medio 47 (n=8 medidos, 1 sin medir) · vistas IG+TT 4643 · comentarios 0 · compartidos 0
 - Polémica: TOTAL medio 49 (n=9 medidos, 0 sin medir) · vistas IG+TT 7459 · comentarios 0 · compartidos 1
 - ¿Cuánto se lleva…?: TOTAL medio 52 (n=6 medidos, 0 sin medir) · vistas IG+TT 4633 · comentarios 4 · compartidos 1
 - ¿X o la bolsa?: TOTAL medio 51 (n=9 medidos, 0 sin medir) · vistas IG+TT 5770 · comentarios 0 · compartidos 1
 
 - Comentarios totales: 6 · compartidos: 5 · guardados: 17 en 48 vídeos medidos.
+
+## Sin medir (fuera del ranking y de las medias; no son ceros)
+
+- 12-29 19:00 · Lo que se queda Hacienda #9: la herencia de un piso (200.000 € en Sevilla: de tu madre 0 €, de tu tía 44.430 €; entre hermanos, −99 % desde 2027) · Lo que se queda Hacienda · R9 v2 cómic edificio · ElevenLabs Lucía · CTA 1o2
 
 ## Posts de imágenes (carruseles)
 
