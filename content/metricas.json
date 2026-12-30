@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-29 21:15 (nocturna: IG y TikTok; carrusel del 1 de enero, 6.700 en TikTok)",
+ "actualizado": "2026-12-30 19:01 (alta del reel del conductor de la app)",
  "cuenta": {
   "ig_seguidores": 1,
   "ig_5dias": {
@@ -1843,6 +1843,48 @@
     "comp": 0,
     "guard": 0,
     "nota": "publicado 29-dic ~18:59 (isAiGenerated true) · medido 29-dic ~21:15"
+   }
+  },
+  {
+   "id": "2026-12-30_1900_conductor_app",
+   "fecha": "2026-12-30",
+   "hora": "19:00",
+   "tema": "¿Cuánto se lleva…? #7: el conductor de la app en Nochevieja (15 → 40 €; de los 25 € de más: Hacienda 2,27 · app 6,25 · conductor 0 · empresa del coche 16,48)",
+   "pilar": "Economía del día a día",
+   "look": "R11 v2 plano vivo",
+   "voz": "ElevenLabs Juanjo",
+   "dur": 24.8,
+   "duracion_exp": "corto",
+   "gancho": "Tu viaje en Nochevieja: 15 € → 40 €. ¿Quién se lleva la subida?",
+   "gancho_exp": "pregunta",
+   "serie": "¿Cuánto se lleva…?",
+   "cta": "1o2",
+   "portada": true,
+   "produccion": "v2",
+   "carpeta": "reels/2026-12-30_1900_conductor_app",
+   "ig": {
+    "code": "DhlPi_cB8aU",
+    "mediaId": "18076854050610356",
+    "post_vidiq": "9d11b3c4-d8e8-4602-ad0f-774a20445315",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "seg_vistos": null,
+    "nota": "publicado 30-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA"
+   },
+   "tt": {
+    "id": null,
+    "post_vidiq": "9d11b3c4-d8e8-4602-ad0f-774a20445315",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "30-dic ~19:00: TikTok lo dejó en BORRADORES (deliveredAsDraft), no publicado; pedido a Sergio que lo termine en la app. Falta el id"
    }
   }
  ],
