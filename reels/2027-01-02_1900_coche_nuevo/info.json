@@ -112,10 +112,22 @@
   "pico": "-2.8"
  },
  "revision": "Mezcla final transcrita con Whisper en local: coincide con el guion. Render final mirado tramo a tramo, con el fotograma de antes y el de después de cada corte. Ronda 5 (revisión de la dirección): rehechos los planos 6, 7, 8, 11, 13 y 15; «31.812 €» cae a los 15,50 s, con «treinta», y se lee 0,97 s; márgenes de letreros medidos en píxeles sobre el vídeo final.",
- "estado": "PENDIENTE de enviar",
+ "estado": "ENVIADO a aprobar el 31-dic ~01:12 (chat + correo + aviso)",
  "elevenlabs": {
   "flow_id": "Vie41wwnx9m0qybKL0hi",
   "generation_id": "KqZl6Wp1I9u1ilUtxdV6",
   "caracteres": 440
+ },
+ "sha": "0d53e783635e526df7cae498aba78d0d942e0aa6",
+ "vidiq": {
+  "con_portada": {
+   "uploadId": "b10241fd-6e4a-42ea-b86a-023608ad33c0"
+  },
+  "sin_portada": {
+   "uploadId": "86306ec2-48a0-43af-b280-3d91701f9f62"
+  }
+ },
+ "correo": {
+  "threadId": "1a2c9698511b969f"
  }
 }

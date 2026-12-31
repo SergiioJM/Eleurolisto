@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-30 19:01 (alta del reel del conductor de la app)",
+ "actualizado": "2026-12-30 21:13 (IG 14 reels y TikTok 10 posts)",
  "cuenta": {
   "ig_seguidores": 1,
   "ig_5dias": {
@@ -1571,7 +1571,7 @@
     "post_vidiq": "9c5db153-76a2-49c0-b0ed-6fc840914768",
     "vistas": 7,
     "visto": 8.8,
-    "skip": 50,
+    "skip": 50.0,
     "likes": 1,
     "coment": 0,
     "comp": 0,
@@ -1824,25 +1824,25 @@
     "code": "Dhiq0u1Ptwp",
     "mediaId": "18149206531721873",
     "post_vidiq": "c3f8e2f0-1cf9-4236-b1d1-84726ed1adaa",
-    "vistas": 109,
-    "visto": 39.7,
-    "skip": 40.8,
+    "vistas": 110,
+    "visto": 40.0,
+    "skip": 41.3,
     "likes": 0,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 29-dic ~19:10 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (IG tardó ~11 min en procesar: 50,5 MB) · medido 29-dic ~21:15",
-    "seg_vistos": 11.5
+    "nota": "publicado 29-dic ~19:10 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (IG tardó ~11 min en procesar: 50,5 MB) · medido 29-dic ~21:15 · medido 30-dic ~21:13",
+    "seg_vistos": 11.6
    },
    "tt": {
     "id": "7724786837805403425",
     "post_vidiq": "c3f8e2f0-1cf9-4236-b1d1-84726ed1adaa",
-    "vistas": 185,
+    "vistas": 764,
     "likes": 1,
     "coment": 0,
-    "comp": 0,
+    "comp": 1,
     "guard": 0,
-    "nota": "publicado 29-dic ~18:59 (isAiGenerated true) · medido 29-dic ~21:15"
+    "nota": "publicado 29-dic ~18:59 (isAiGenerated true) · medido 29-dic ~21:15 · medido 30-dic ~21:13 (26 h)"
    }
   },
   {
@@ -1866,15 +1866,15 @@
     "code": "DhlPi_cB8aU",
     "mediaId": "18076854050610356",
     "post_vidiq": "9d11b3c4-d8e8-4602-ad0f-774a20445315",
-    "vistas": null,
-    "visto": null,
-    "skip": null,
-    "likes": null,
-    "coment": null,
-    "comp": null,
-    "guard": null,
-    "seg_vistos": null,
-    "nota": "publicado 30-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA"
+    "vistas": 78,
+    "visto": 25.2,
+    "skip": 59.2,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "seg_vistos": 6.0,
+    "nota": "publicado 30-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 30-dic ~21:13"
    },
    "tt": {
     "id": null,
@@ -2129,12 +2129,12 @@
    },
    "tt": {
     "id": "7724648891601177878",
-    "vistas": 6700,
-    "likes": 27,
+    "vistas": 8500,
+    "likes": 37,
     "coment": 2,
     "comp": 2,
-    "guard": 16,
-    "nota": "publicado 29-dic 10:00 · medido 29-dic ~21:15 (11 h): RÉCORD de la cuenta en TikTok"
+    "guard": 17,
+    "nota": "publicado 29-dic 10:00 · medido 29-dic ~21:15 (11 h): RÉCORD de la cuenta en TikTok · medido 30-dic ~21:13"
    }
   }
  ],

@@ -2,7 +2,8 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
-| **TikTok del reel del mié 30-dic** (el conductor de la app): quedó en los borradores de TikTok; Sergio tiene que publicarlo en la app con el texto de `reels/2026-12-30_1900_conductor_app/caption.txt`. No reenviar desde vidIQ | Nocturna del 27-dic | 30-dic ~19:01 (chat + aviso + correo) | 31-dic 19:00 (es de Nochevieja) | — |
+| **TikTok del reel del mié 30-dic** (el conductor de la app): quedó en los borradores de TikTok; Sergio tiene que publicarlo en la app con el texto de `reels/2026-12-30_1900_conductor_app/caption.txt`. No reenviar desde vidIQ | Nocturna del 27-dic | 30-dic ~19:01 (chat + aviso + correo) | 31-dic 19:00 (es de Nochevieja) | 30-dic ~21:35 (aviso + chat) y 31-dic ~01:12 (correo) |
+| **Reel del sáb 2-ene, 19:00** «¿X o la bolsa?» #9 (tu coche nuevo). Con portada: uploadId b10241fd-6e4a-42ea-b86a-023608ad33c0; sin portada: 86306ec2-48a0-43af-b280-3d91701f9f62; texto exacto en `reels/2027-01-02_1900_coche_nuevo/caption.txt` | Nocturna del 30-dic | 31-dic ~01:12 (chat + aviso + correo) | 2-ene 19:00 (tardía hasta las 22:00) | — |
 
 Nota 22-dic (nocturna): **caducados** sin publicar — el reel del Gordo del lun 21 (aprobado; el modo automático bloqueó la publicación a las 18:58 y no hubo confirmación antes del sorteo → `content/reserva.md`) y la decisión del IG del reel de la basura del 16-dic (límite 16-dic; desde el 20-dic IG admite la etiqueta de IA en el borrador, así que si Sergio lo pide se puede publicar con etiqueta).
 

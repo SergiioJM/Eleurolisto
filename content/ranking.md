@@ -1,6 +1,6 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2026-12-30 19:01 (alta del reel del conductor de la app). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2026-12-30 21:13 (IG 14 reels y TikTok 10 posts). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
 **Cuenta:** IG 1 seguidores · TikTok 7 seguidores · IG último periodo medido: alcance 436, vistas 478, visitas al perfil s/d (clics 0), interacciones 2
 
@@ -16,16 +16,16 @@ Actualizado: 2026-12-30 19:01 (alta del reel del conductor de la app). Generado 
 | 8 | 11-28 19:00 | ¿La tele del Black Friday o la bolsa? | R3 ilustración en corte | ElevenLabs Juanjo | ¿La tele del Black Friday de 2016… o 1.500 € hoy? | 488+— | 66 | 41 | 82 | 15 | **58** |
 | 9 | 11-24 19:00 | ¿Burbuja de la IA? (polémica, actualidad Nvidia) | Terminal + montaña rusa | ElevenLabs Carmen | Nvidia: −43 % en un mes… y el lunes llegó a subir más de un 30 % | 134+1800 | 58 | 30 | 100 | 13 | **58** |
 | 10 | 11-20 20:30 | Fondos indexados vs gestión activa | R5 3D plastilina | ElevenLabs Carmen | 97,6 % de los fondos no bate a su índice | 128+723 | 64 | 27 | 89 | 19 | **57** |
-| 11 | 11-22 18:00 | GTA 6 parte 3: ¿1 empresa o 500? | R8b neón tropical de noche | ElevenLabs Juanjo | ¿1 empresa o 500? (GTA, parte tres) | 149+733 | 52 | 36 | 90 | 31 | **57** |
-| 12 | 11-17 20:30 | Regla 50/30/20 (cocina, tres tarros) | 3D de bloques (R7) | Javier | Regla 50/30/20 con una nómina de 1.400 € | 160+0 | 63 | 52 | 67 | 28 | **57** |
-| 13 | 11-16 20:30 | Estos dos cobran lo mismo (págate primero) | 2D A vs B con personajes | Javier | Estos dos cobran lo mismo | 149+1 | 42 | 34 | 66 | 100 | **57** |
-| 14 | 12-03 19:00 | ¿Cuánto se lleva…? #1: el bar de tu caña | R11 plano técnico | local k_santa | ¿Cuánto se lleva el bar de tu caña? | 955+— | 45 | 34 | 91 | 42 | **56** |
-| 15 | 11-27 19:00 | La paga extra no es un regalo (12 → 14 pagas) | R11 plano técnico | ElevenLabs Lucía | La paga extra no es un regalo de tu empresa | 141+720 | 44 | 31 | 89 | 42 | **55** |
-| 16 | 12-09 19:00 | ¿X o la bolsa? #3: 100 € cada Reyes… ¿cuánto a los 18? | R3 plano de corte | local k_santa | 100 € cada Reyes… ¿cuánto a los 18? | 137+1400 | 47 | 32 | 97 | 18 | **54** |
-| 17 | 11-22 20:30 | ¿Comprar o alquilar e invertir? (polémica) | R1 monigotes | ElevenLabs Lucía | Alquilar ya se come el 39 %… comprar, el 29 %. ¿Entonces compro? | 134+697 | 48 | 31 | 89 | 32 | **54** |
-| 18 | 12-12 19:00 | ¿X o la bolsa? #4: ¿pagas el gimnasio… y no vas? (35 €/mes → 17,50 € por entreno → 10 años 4.200 € o ≈ 6.000 € en un índice mundial) | R3 ilustración en corte | local v1 | ¿Pagas el gimnasio… y no vas? | 138+524 | 51 | 32 | 86 | 16 | **52** |
-| 19 | 11-23 13:30 | El Gordo no son 400.000 € (Lotería, parte 1) | R9 cómic | ElevenLabs Juanjo | El Gordo no son 400.000 € | 141+0 | 47 | 42 | 65 | 53 | **52** |
-| 20 | 12-29 19:00 | Lo que se queda Hacienda #9: la herencia de un piso (200.000 € en Sevilla: de tu madre 0 €, de tu tía 44.430 €; entre hermanos, −99 % desde 2027) | R9 v2 cómic edificio | ElevenLabs Lucía | Heredas un piso de 200.000 €. ¿De tu madre o de tu tía? | 109+185 | 59 | 40 | 75 | 5 | **52** |
+| 11 | 12-29 19:00 | Lo que se queda Hacienda #9: la herencia de un piso (200.000 € en Sevilla: de tu madre 0 €, de tu tía 44.430 €; entre hermanos, −99 % desde 2027) | R9 v2 cómic edificio | ElevenLabs Lucía | Heredas un piso de 200.000 €. ¿De tu madre o de tu tía? | 110+764 | 59 | 40 | 89 | 10 | **57** |
+| 12 | 11-22 18:00 | GTA 6 parte 3: ¿1 empresa o 500? | R8b neón tropical de noche | ElevenLabs Juanjo | ¿1 empresa o 500? (GTA, parte tres) | 149+733 | 52 | 36 | 90 | 31 | **57** |
+| 13 | 11-17 20:30 | Regla 50/30/20 (cocina, tres tarros) | 3D de bloques (R7) | Javier | Regla 50/30/20 con una nómina de 1.400 € | 160+0 | 63 | 52 | 67 | 28 | **57** |
+| 14 | 11-16 20:30 | Estos dos cobran lo mismo (págate primero) | 2D A vs B con personajes | Javier | Estos dos cobran lo mismo | 149+1 | 42 | 34 | 66 | 100 | **57** |
+| 15 | 12-03 19:00 | ¿Cuánto se lleva…? #1: el bar de tu caña | R11 plano técnico | local k_santa | ¿Cuánto se lleva el bar de tu caña? | 955+— | 45 | 34 | 91 | 42 | **56** |
+| 16 | 11-27 19:00 | La paga extra no es un regalo (12 → 14 pagas) | R11 plano técnico | ElevenLabs Lucía | La paga extra no es un regalo de tu empresa | 141+720 | 44 | 31 | 89 | 42 | **55** |
+| 17 | 12-09 19:00 | ¿X o la bolsa? #3: 100 € cada Reyes… ¿cuánto a los 18? | R3 plano de corte | local k_santa | 100 € cada Reyes… ¿cuánto a los 18? | 137+1400 | 47 | 32 | 97 | 18 | **54** |
+| 18 | 11-22 20:30 | ¿Comprar o alquilar e invertir? (polémica) | R1 monigotes | ElevenLabs Lucía | Alquilar ya se come el 39 %… comprar, el 29 %. ¿Entonces compro? | 134+697 | 48 | 31 | 89 | 32 | **54** |
+| 19 | 12-12 19:00 | ¿X o la bolsa? #4: ¿pagas el gimnasio… y no vas? (35 €/mes → 17,50 € por entreno → 10 años 4.200 € o ≈ 6.000 € en un índice mundial) | R3 ilustración en corte | local v1 | ¿Pagas el gimnasio… y no vas? | 138+524 | 51 | 32 | 86 | 16 | **52** |
+| 20 | 11-23 13:30 | El Gordo no son 400.000 € (Lotería, parte 1) | R9 cómic | ElevenLabs Juanjo | El Gordo no son 400.000 € | 141+0 | 47 | 42 | 65 | 53 | **52** |
 | 21 | 11-19 13:30 | ¿Cuánto efectivo puedes guardar en casa? | R6 pixel art | local k_santa | ¿Cuánto dinero en efectivo puedes guardar en casa? | 163+13 | 55 | 41 | 68 | 26 | **52** |
 | 22 | 12-28 19:00 | ¿X o la bolsa? #8: ¿las comisiones de tu banco… o la bolsa? (hasta 240 €/año → 2.400 € en 10 años; 20 €/mes en el índice español con dividendos 2016–2025 ≈ 5.400 €; casi 4 de cada 10 € del índice son bancos) | 3D lámina de tinta (R3 v2) | ElevenLabs Carmen | Tu banco te cobra hasta 240 € al año. ¿Pagas… o cobras? | 108+243 | 60 | 27 | 77 | 13 | **52** |
 | 23 | 11-18 20:30 | Subida de sueldo: ahorra la mitad | Tipografía cinética v2 | Javier | Si te suben 150 €, ahorra al menos la mitad | 168+19 | 45 | 45 | 69 | 40 | **51** |
@@ -53,29 +53,26 @@ Actualizado: 2026-12-30 19:01 (alta del reel del conductor de la app). Generado 
 | 45 | 11-20 13:30 | ¿Te piden pagar para sacar tu dinero? (estafa) | R4 móviles en abanico | local v1 | ¿Te piden pagar para sacar tu dinero? | 101+5 | 37 | 21 | 62 | 28 | **40** |
 | 46 | 12-01 19:00 | Pagar a plazos: ¿1.000 € o 1.500 €? (revolving, cuota mínima) | R1 monigotes | local k_santa | Tus regalos: ¿1.000 € o 1.500 €? | 115+— | 43 | 16 | 63 | 13 | **39** |
 | 47 | 11-25 19:00 | Black Friday: ese −40 % puede ser mentira (3 trampas) | R10 papel recortado | local v1 | Ese −40 % del Black Friday… puede ser mentira | 115+4 | 35 | 27 | 63 | 13 | **38** |
-| 48 | 12-07 19:00 | Polémica #2: trading con apalancamiento | Terminal de bolsa | local k_santa | Más de 7 de cada 10 pierden dinero con esto | 82+— | 36 | 16 | 58 | 18 | **36** |
-| 49 | 12-05 19:00 | Lo que se queda Hacienda #2: tu lleno de gasolina | R9 cómic | local k_santa | ¿Cuánto se queda Hacienda de tu lleno de gasolina? | 119+— | 34 | 19 | 63 | 0 | **35** |
+| 48 | 12-30 19:00 | ¿Cuánto se lleva…? #7: el conductor de la app en Nochevieja (15 → 40 €; de los 25 € de más: Hacienda 2,27 · app 6,25 · conductor 0 · empresa del coche 16,48) | R11 v2 plano vivo | ElevenLabs Juanjo | Tu viaje en Nochevieja: 15 € → 40 €. ¿Quién se lleva la subida? | 78+— | 41 | 25 | 58 | 0 | **37** |
+| 49 | 12-07 19:00 | Polémica #2: trading con apalancamiento | Terminal de bolsa | local k_santa | Más de 7 de cada 10 pierden dinero con esto | 82+— | 36 | 16 | 58 | 18 | **36** |
+| 50 | 12-05 19:00 | Lo que se queda Hacienda #2: tu lleno de gasolina | R9 cómic | local k_santa | ¿Cuánto se queda Hacienda de tu lleno de gasolina? | 119+— | 34 | 19 | 63 | 0 | **35** |
 
 ## Comparativas automáticas (media de la puntuación TOTAL)
 
-- **Voz premium (Javier/ElevenLabs) vs local:** premium: 55 (n=25) · local: 46 (n=24)
-- **3D vs 2D:** 3D: 55 (n=9) · 2D/otros: 49 (n=40)
-- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 50 (n=32) · afirmación: 51 (n=17)
-- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 50 (n=45)
-- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 49 (n=35)
+- **Voz premium (Javier/ElevenLabs) vs local:** premium: 54 (n=26) · local: 46 (n=24)
+- **3D vs 2D:** 3D: 55 (n=9) · 2D/otros: 49 (n=41)
+- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 50 (n=33) · afirmación: 51 (n=17)
+- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 50 (n=46)
+- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 49 (n=36)
 
 **Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
 
-- Lo que se queda Hacienda: TOTAL medio 47 (n=9 medidos, 0 sin medir) · vistas IG+TT 4938 · comentarios 0 · compartidos 0
+- Lo que se queda Hacienda: TOTAL medio 48 (n=9 medidos, 0 sin medir) · vistas IG+TT 5518 · comentarios 0 · compartidos 1
 - Polémica: TOTAL medio 49 (n=9 medidos, 0 sin medir) · vistas IG+TT 7459 · comentarios 0 · compartidos 1
-- ¿Cuánto se lleva…?: TOTAL medio 52 (n=6 medidos, 1 sin medir) · vistas IG+TT 4640 · comentarios 4 · compartidos 1
+- ¿Cuánto se lleva…?: TOTAL medio 50 (n=7 medidos, 0 sin medir) · vistas IG+TT 4718 · comentarios 4 · compartidos 1
 - ¿X o la bolsa?: TOTAL medio 52 (n=9 medidos, 0 sin medir) · vistas IG+TT 5933 · comentarios 0 · compartidos 1
 
-- Comentarios totales: 6 · compartidos: 5 · guardados: 17 en 49 vídeos medidos.
-
-## Sin medir (fuera del ranking y de las medias; no son ceros)
-
-- 12-30 19:00 · ¿Cuánto se lleva…? #7: el conductor de la app en Nochevieja (15 → 40 €; de los 25 € de más: Hacienda 2,27 · app 6,25 · conductor 0 · empresa del coche 16,48) · ¿Cuánto se lleva…? · R11 v2 plano vivo · ElevenLabs Juanjo · CTA 1o2
+- Comentarios totales: 6 · compartidos: 6 · guardados: 17 en 50 vídeos medidos.
 
 ## Posts de imágenes (carruseles)
 
@@ -94,4 +91,4 @@ Actualizado: 2026-12-30 19:01 (alta del reel del conductor de la app). Generado 
 | BCE: este jueves sube los tipos (previa) | carrusel noticia | 5 | 2 | 268 |
 | BCE: confirmado, sube los tipos al 2,75 % | carrusel noticia | 11 | 2 | 769 |
 | Gasolina en enero: la rebaja baja de 20 a 15 céntimos | carrusel noticia | — | — | 262 |
-| Lo que cambia en tu bolsillo el 1 de enero de 2027 (SMI, pensiones, MEI, jubilación, gasolina, abono) | carrusel noticia | — | — | 6700 |
+| Lo que cambia en tu bolsillo el 1 de enero de 2027 (SMI, pensiones, MEI, jubilación, gasolina, abono) | carrusel noticia | — | — | 8500 |
