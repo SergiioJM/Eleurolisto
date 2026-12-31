@@ -1,0 +1,508 @@
+{
+ "total": 26.969,
+ "voz": "ElevenLabs · Lucía (s4NXWwstm4IwAI2dMQ6M, eleven_v4)",
+ "tempo": 1.18,
+ "pausa": [
+  7.676,
+  9.077
+ ],
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.12,
+   "dur": 4.995,
+   "text": "Tu coche nuevo: veintisiete mil euros. En cinco años… ¿vale veinte mil, o trece mil?",
+   "words": [
+    {
+     "w": "Tu",
+     "start": 0.12,
+     "end": 0.256
+    },
+    {
+     "w": "coche",
+     "start": 0.289,
+     "end": 0.459
+    },
+    {
+     "w": "nuevo:",
+     "start": 0.527,
+     "end": 0.994
+    },
+    {
+     "w": "veintisiete",
+     "start": 1.062,
+     "end": 1.469
+    },
+    {
+     "w": "mil",
+     "start": 1.604,
+     "end": 1.672
+    },
+    {
+     "w": "euros.",
+     "start": 1.74,
+     "end": 2.233
+    },
+    {
+     "w": "En",
+     "start": 2.301,
+     "end": 2.369
+    },
+    {
+     "w": "cinco",
+     "start": 2.436,
+     "end": 2.572
+    },
+    {
+     "w": "años…",
+     "start": 2.708,
+     "end": 3.354
+    },
+    {
+     "w": "¿vale",
+     "start": 3.422,
+     "end": 3.625
+    },
+    {
+     "w": "veinte",
+     "start": 3.659,
+     "end": 3.829
+    },
+    {
+     "w": "mil,",
+     "start": 3.964,
+     "end": 4.303
+    },
+    {
+     "w": "o",
+     "start": 4.371,
+     "end": 4.439
+    },
+    {
+     "w": "trece",
+     "start": 4.574,
+     "end": 4.778
+    },
+    {
+     "w": "mil?",
+     "start": 4.846,
+     "end": 5.115
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 5.16,
+   "dur": 3.926,
+   "text": "Cada cumpleaños sopla una vela… y pierde un trozo.",
+   "words": [
+    {
+     "w": "Cada",
+     "start": 5.16,
+     "end": 5.251
+    },
+    {
+     "w": "cumpleaños",
+     "start": 5.319,
+     "end": 5.929
+    },
+    {
+     "w": "sopla",
+     "start": 5.963,
+     "end": 6.2
+    },
+    {
+     "w": "una",
+     "start": 6.268,
+     "end": 6.336
+    },
+    {
+     "w": "vela…",
+     "start": 6.403,
+     "end": 6.768
+    },
+    {
+     "w": "y",
+     "start": 6.802,
+     "end": 6.836
+    },
+    {
+     "w": "pierde",
+     "start": 6.904,
+     "end": 7.107
+    },
+    {
+     "w": "un",
+     "start": 7.175,
+     "end": 7.209
+    },
+    {
+     "w": "trozo.",
+     "start": 7.243,
+     "end": 9.086
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 9.153,
+   "dur": 1.864,
+   "text": "Trece mil. Lo dice la tabla de Hacienda.",
+   "words": [
+    {
+     "w": "Trece",
+     "start": 9.153,
+     "end": 9.289
+    },
+    {
+     "w": "mil.",
+     "start": 9.357,
+     "end": 9.729
+    },
+    {
+     "w": "Lo",
+     "start": 9.763,
+     "end": 9.797
+    },
+    {
+     "w": "dice",
+     "start": 9.865,
+     "end": 10.0
+    },
+    {
+     "w": "la",
+     "start": 10.068,
+     "end": 10.136
+    },
+    {
+     "w": "tabla",
+     "start": 10.238,
+     "end": 10.339
+    },
+    {
+     "w": "de",
+     "start": 10.373,
+     "end": 10.407
+    },
+    {
+     "w": "Hacienda.",
+     "start": 10.475,
+     "end": 11.017
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 11.153,
+   "dur": 2.158,
+   "text": "Son ocho euros al día. ¡Aparcado!",
+   "words": [
+    {
+     "w": "Son",
+     "start": 11.153,
+     "end": 11.289
+    },
+    {
+     "w": "ocho",
+     "start": 11.356,
+     "end": 11.56
+    },
+    {
+     "w": "euros",
+     "start": 11.627,
+     "end": 11.899
+    },
+    {
+     "w": "al",
+     "start": 11.966,
+     "end": 12.034
+    },
+    {
+     "w": "día.",
+     "start": 12.136,
+     "end": 12.42
+    },
+    {
+     "w": "¡Aparcado!",
+     "start": 12.487,
+     "end": 13.311
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 13.334,
+   "dur": 3.092,
+   "text": "¿Y ese dinero, en un bono del Estado? Casi treinta y dos mil.",
+   "words": [
+    {
+     "w": "¿Y",
+     "start": 13.334,
+     "end": 13.379
+    },
+    {
+     "w": "ese",
+     "start": 13.481,
+     "end": 13.583
+    },
+    {
+     "w": "dinero,",
+     "start": 13.65,
+     "end": 14.125
+    },
+    {
+     "w": "en",
+     "start": 14.193,
+     "end": 14.261
+    },
+    {
+     "w": "un",
+     "start": 14.294,
+     "end": 14.328
+    },
+    {
+     "w": "bono",
+     "start": 14.396,
+     "end": 14.532
+    },
+    {
+     "w": "del",
+     "start": 14.6,
+     "end": 14.667
+    },
+    {
+     "w": "Estado?",
+     "start": 14.837,
+     "end": 15.171
+    },
+    {
+     "w": "Casi",
+     "start": 15.261,
+     "end": 15.442
+    },
+    {
+     "w": "treinta",
+     "start": 15.51,
+     "end": 15.781
+    },
+    {
+     "w": "y",
+     "start": 15.849,
+     "end": 15.883
+    },
+    {
+     "w": "dos",
+     "start": 15.917,
+     "end": 15.984
+    },
+    {
+     "w": "mil.",
+     "start": 16.12,
+     "end": 16.426
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 16.493,
+   "dur": 2.012,
+   "text": "Ojo: el bono no te lleva al trabajo.",
+   "words": [
+    {
+     "w": "Ojo:",
+     "start": 16.493,
+     "end": 16.875
+    },
+    {
+     "w": "el",
+     "start": 16.942,
+     "end": 17.01
+    },
+    {
+     "w": "bono",
+     "start": 17.112,
+     "end": 17.417
+    },
+    {
+     "w": "no",
+     "start": 17.485,
+     "end": 17.553
+    },
+    {
+     "w": "te",
+     "start": 17.62,
+     "end": 17.688
+    },
+    {
+     "w": "lleva",
+     "start": 17.756,
+     "end": 17.892
+    },
+    {
+     "w": "al",
+     "start": 17.925,
+     "end": 17.959
+    },
+    {
+     "w": "trabajo.",
+     "start": 17.993,
+     "end": 18.505
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 18.572,
+   "dur": 1.928,
+   "text": "El truco: que la bajada la pague otro.",
+   "words": [
+    {
+     "w": "El",
+     "start": 18.572,
+     "end": 18.64
+    },
+    {
+     "w": "truco:",
+     "start": 18.708,
+     "end": 19.101
+    },
+    {
+     "w": "que",
+     "start": 19.135,
+     "end": 19.169
+    },
+    {
+     "w": "la",
+     "start": 19.237,
+     "end": 19.305
+    },
+    {
+     "w": "bajada",
+     "start": 19.338,
+     "end": 19.711
+    },
+    {
+     "w": "la",
+     "start": 19.779,
+     "end": 19.847
+    },
+    {
+     "w": "pague",
+     "start": 19.915,
+     "end": 20.118
+    },
+    {
+     "w": "otro.",
+     "start": 20.186,
+     "end": 20.5
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "start": 20.522,
+   "dur": 3.039,
+   "text": "¿Tú, nuevo o de segunda mano? Comenta uno o dos.",
+   "words": [
+    {
+     "w": "¿Tú,",
+     "start": 20.522,
+     "end": 20.974
+    },
+    {
+     "w": "nuevo",
+     "start": 21.008,
+     "end": 21.313
+    },
+    {
+     "w": "o",
+     "start": 21.381,
+     "end": 21.449
+    },
+    {
+     "w": "de",
+     "start": 21.483,
+     "end": 21.516
+    },
+    {
+     "w": "segunda",
+     "start": 21.584,
+     "end": 21.855
+    },
+    {
+     "w": "mano?",
+     "start": 21.923,
+     "end": 22.265
+    },
+    {
+     "w": "Comenta",
+     "start": 22.333,
+     "end": 22.672
+    },
+    {
+     "w": "uno",
+     "start": 22.74,
+     "end": 22.943
+    },
+    {
+     "w": "o",
+     "start": 23.079,
+     "end": 23.214
+    },
+    {
+     "w": "dos.",
+     "start": 23.316,
+     "end": 23.561
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "start": 23.595,
+   "dur": 2.443,
+   "text": "Y sígueme: el próximo, tu roscón de Reyes.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 23.595,
+     "end": 23.629
+    },
+    {
+     "w": "sígueme:",
+     "start": 23.697,
+     "end": 24.207
+    },
+    {
+     "w": "el",
+     "start": 24.275,
+     "end": 24.343
+    },
+    {
+     "w": "próximo,",
+     "start": 24.377,
+     "end": 24.885
+    },
+    {
+     "w": "tu",
+     "start": 24.953,
+     "end": 25.021
+    },
+    {
+     "w": "roscón",
+     "start": 25.089,
+     "end": 25.36
+    },
+    {
+     "w": "de",
+     "start": 25.394,
+     "end": 25.428
+    },
+    {
+     "w": "Reyes.",
+     "start": 25.496,
+     "end": 26.038
+    }
+   ]
+  }
+ ]
+}

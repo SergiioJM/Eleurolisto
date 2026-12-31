@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"../../toolkit/escena3d/node_modules/three/build/three.module.js","three/addons/":"../../toolkit/escena3d/node_modules/three/examples/jsm/","lib3d":"../../toolkit/escena3d/lib3d.js","letras3d":"../../toolkit/escena3d/letras3d.js","letras_slab":"../../toolkit/escena3d/letras_slab.js","letras_lilita":"../../toolkit/escena3d/letras_lilita.js","feria/":"../../toolkit/escena3d/feria/","pasteleria/":"../../toolkit/escena3d/pasteleria/","taxi/":"../../toolkit/escena3d/taxi/","listo3d":"../../toolkit/mascota/listo3d.js"}}</script>
+<style>
+@font-face{font-family:'Lilita One';src:url(../../toolkit/fuentes/lilita-one-latin-ext-400-normal.woff2);unicode-range:U+100-24F,U+1E00-1EFF}
+@font-face{font-family:'Lilita One';src:url(../../toolkit/fuentes/lilita-one-latin-400-normal.woff2);unicode-range:U+20-7E,U+A0-FF,U+2013-2026,U+20AC}
+@font-face{font-family:'Lilita One';src:url(../../toolkit/fuentes/lilita-one-extra-400-normal.woff2);unicode-range:U+2212,U+2248,U+2260}
+@font-face{font-family:'Baloo 2';font-weight:800;src:url(../../toolkit/fuentes/baloo-2-latin-ext-800-normal.woff2);unicode-range:U+100-24F,U+1E00-1EFF}
+@font-face{font-family:'Baloo 2';font-weight:800;src:url(../../toolkit/fuentes/baloo-2-latin-800-normal.woff2);unicode-range:U+20-7E,U+A0-FF,U+2013-2026,U+20AC}
+@font-face{font-family:'Baloo 2';font-weight:800;src:url(../../toolkit/fuentes/baloo-2-extra-800-normal.woff2);unicode-range:U+2212,U+2248,U+2260}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f6b49a;font-family:'Baloo 2',sans-serif}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.ov{position:absolute;pointer-events:none}
+/* gancho: etiqueta de pastelería + cifra de glaseado */
+#gancho{left:0;right:0;top:252px;text-align:center;will-change:transform}
+#gancho .k{display:inline-flex;align-items:center;background:#e62f3c;color:#fff6e6;border-radius:18px;box-shadow:0 0 0 6px #fff6e6,0 10px 22px rgba(90,30,14,.35);font:400 44px/1 'Lilita One';letter-spacing:1.5px}
+#gancho .k span{padding:12px 18px 14px 28px}
+#gancho .k b{font-weight:400;color:#ffd257;border-left:5px dotted #fff6e6;padding:12px 26px 14px 18px}
+#gancho h1{margin:14px 0 0;font-family:'Lilita One';font-weight:400;color:#fffaf0;line-height:.9;-webkit-text-stroke:22px #4a2213;paint-order:stroke fill;filter:drop-shadow(0 10px 12px rgba(90,30,14,.35))}
+#gancho .a{display:block;font-size:112px;letter-spacing:1px}
+#gancho .c{display:block;font-size:236px;color:#ffb81f;letter-spacing:-3px;white-space:nowrap;margin-top:2px}
+/* subtítulos: onza de chocolate mordida */
+#subs{left:30px;right:30px;top:1326px;height:128px;display:flex;align-items:center;justify-content:center}
+#subs .l{position:relative;display:flex;align-items:center;height:112px;padding:6px 46px 0 40px;font:800 68px/1 'Baloo 2';letter-spacing:-.6px;color:#fff4de;white-space:nowrap;filter:drop-shadow(0 9px 10px rgba(80,26,10,.42))}
+#subs .l::before{content:"";position:absolute;inset:0;border-radius:20px;background:linear-gradient(180deg,#7a4025,#5b2d1a 55%,#4a2213);box-shadow:inset 0 5px 0 rgba(255,205,160,.35),inset 0 -8px 0 rgba(35,10,4,.45);-webkit-mask:radial-gradient(circle at calc(100% - 4px) 6px,transparent 19px,#000 20px) 0 0/100% 100%,radial-gradient(circle at calc(100% - 30px) -4px,transparent 17px,#000 18px) 0 0/100% 100%,radial-gradient(circle at calc(100% + 5px) 34px,transparent 17px,#000 18px) 0 0/100% 100%;-webkit-mask-composite:source-in;mask-composite:intersect}
+#subs .l::after{content:"";position:absolute;left:14px;right:14px;top:13px;bottom:16px;border-radius:12px;box-shadow:inset 0 0 0 3px rgba(255,214,170,.16)}
+#subs .w{position:relative;z-index:1;display:inline-block;margin:0 .12em}
+#subs .w.on{color:#ffc531}
+#marca{left:0;right:0;top:1326px;height:128px;display:none;align-items:center;justify-content:center}
+#marca b{font:400 52px/1 'Lilita One';color:#fff6e6;background:#e62f3c;box-shadow:0 0 0 6px #fff6e6,0 10px 22px rgba(90,30,14,.35);padding:20px 36px 24px;border-radius:20px}
+#marca i{font-style:normal;color:#ffd257}
+</style></head>
+<body>
+<div id="gancho" class="ov"><div class="k"><span>¿X O LA BOLSA?</span><b>#9</b></div><h1><span class="a">TU COCHE NUEVO:</span><span class="c">27.320 €</span></h1></div>
+<div id="subs" class="ov"></div>
+<div id="marca" class="ov"><b>SÍGUEME · <i>@eleurolisto</i></b></div>
+<script type="module" src="./escena.js"></script>
+</body></html>

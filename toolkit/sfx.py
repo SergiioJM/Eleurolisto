@@ -356,7 +356,76 @@ def boton16(dur=0.22):
     return _crush(x / np.max(np.abs(x)), 7, 1) * 0.75
 
 
-SOUNDS = {"salto16": salto16, "moneda16": moneda16, "golpe16": golpe16, "losa16": losa16, "sube16": sube16, "encoge16": encoge16, "bocado16": bocado16, "escudo16": escudo16, "rompe16": rompe16, "jefa16": jefa16, "barra16": barra16, "boton16": boton16,  # 1-ene (R6 v2, el salario mínimo), originales
+# ---- 2-ene (la tarta de cumpleaños), originales ----
+def _res(x, f, q=6.0):
+    """resonador de dos polos (banda estrecha) para dar tono a un ruido"""
+    from scipy.signal import lfilter
+    r = np.exp(-np.pi * f / q / SR); w = 2 * np.pi * f / SR
+    return lfilter([1 - r], [1, -2 * r * np.cos(w), r * r], x)
+
+
+def aspira(dur=0.5):
+    """coger aire antes de soplar: ruido que sube de tono y se corta de golpe"""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur; r = _rng.standard_normal(n); x = (_lp(r, 900) - _lp(r, 260)) * (1 - k) + (_lp(r, 3400) - _lp(r, 1100)) * k
+    x *= k ** 1.6 * np.minimum(1, (dur - t) / 0.035); return x / np.max(np.abs(x)) * 0.6
+
+
+def soplavela(dur=0.42):
+    """soplido corto de vela con el «fsss» de la mecha"""
+    n = int((dur + 0.35) * SR); t = np.arange(n) / SR; r = _rng.standard_normal(n); a = np.minimum(1, t / 0.03) * np.where(t < dur, 1, np.exp(-(t - dur) * 26)); x = (_lp(r, 1500) - _lp(r, 240)) * a * (1 + 0.25 * np.sin(2 * np.pi * 23 * t))
+    q = np.maximum(0, t - dur * 0.86); x = x / np.max(np.abs(x)) + (r - _lp(r, 5200)) * np.where(t > dur * 0.86, np.exp(-q * 11), 0) * 0.16; return x / np.max(np.abs(x)) * 0.75
+
+
+def bizcocho(dur=0.5, tono=1.0):
+    """espachurre de bizcocho con nata: golpe blando + burbujeo húmedo que baja"""
+    n = int(dur * SR); t = np.arange(n) / SR; f = tono * (70 + 95 * np.exp(-t * 26)); gol = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 13); r = _rng.standard_normal(n); hum = np.zeros(n)
+    for i in range(11):
+        a = int((0.012 + 0.024 * i + 0.012 * _rng.random()) * SR); m = min(n - a, int(0.075 * SR)); q = np.arange(m) / SR; f0 = tono * (900 - 48 * i) * (0.8 + 0.4 * _rng.random()); hum[a:a + m] += np.sin(2 * np.pi * np.cumsum(f0 * (0.55 + 1.1 * q / 0.075)) / SR) * np.exp(-q * 52) * (1 - 0.06 * i)
+    x = gol * 0.95 + hum * 0.42 + (_lp(r, 1700) - _lp(r, 300)) * np.exp(-t * 17) * 0.9; return x / np.max(np.abs(x)) * 0.85
+
+
+def nata(dur=0.16, tono=1.0):
+    """«plop» de nata: gota gorda que sube de tono"""
+    n = int(dur * SR); t = np.arange(n) / SR; f = tono * (260 + 620 * (t / dur) ** 1.5); x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 30) * np.minimum(1, t / 0.004); r = _rng.standard_normal(n); return (x + (_lp(r, 1400) - _lp(r, 400)) * np.exp(-t * 60) * 0.4) * 0.8
+
+
+def cucharilla(dur=0.55, f=2350.0):
+    """cucharilla contra la taza"""
+    n = int(dur * SR); t = np.arange(n) / SR; x = sum(g * np.sin(2 * np.pi * f * k * t) * np.exp(-t * d) for k, g, d in ((1, 1, 9), (2.71, 0.5, 15), (5.15, 0.22, 26))); r = _rng.standard_normal(n); return (x + (r - _lp(r, 5000)) * np.exp(-t * 300) * 0.8) * 0.45
+
+
+def rodillo(dur=0.5):
+    """rodillo de madera sobre la mesa: retumbo con vueltas"""
+    n = int(dur * SR); t = np.arange(n) / SR; r = _rng.standard_normal(n); x = _res(r, 170, 3) * 5 + _res(r, 420, 5) * 2.4 + (_lp(r, 1300) - _lp(r, 500)) * 0.35; x *= (0.65 + 0.35 * np.abs(np.sin(2 * np.pi * 7 * t))) * np.sin(np.pi * np.minimum(1, t / dur)) ** 0.6; return x / np.max(np.abs(x)) * 0.75
+
+
+def tapon(dur=0.3):
+    """corcho que salta: «¡pop!» hueco"""
+    n = int(dur * SR); t = np.arange(n) / SR; f = 330 + 900 * np.exp(-((t - 0.012) / 0.012) ** 2); x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 26); r = _rng.standard_normal(n); return np.tanh((x + _res(r, 620, 4) * np.exp(-t * 40) * 6) * 1.6) * 0.85
+
+
+def subemasa(dur=0.9):
+    """el suflé que crece: goma y burbujas que suben de tono"""
+    n = int(dur * SR); t = np.arange(n) / SR; k = t / dur; f = 120 + 420 * k ** 1.7; x = (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.35 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * (0.6 + 0.4 * np.sin(2 * np.pi * (9 + 9 * k) * t)) * np.sin(np.pi * np.minimum(1, k * 1.02)) ** 0.5
+    for i in range(16):
+        a = int((0.05 + 0.05 * i) * dur * SR * 1.1); m = min(n - a, int(0.05 * SR)); q = np.arange(max(0, m)) / SR
+        if m > 0: x[a:a + m] += 0.45 * np.sin(2 * np.pi * np.cumsum((380 + 55 * i) * (1 + 8 * q)) / SR) * np.exp(-q * 70)
+    return x / np.max(np.abs(x)) * 0.6
+
+
+def campanon(dur=1.5):
+    """campana de servir que se levanta: roce metálico y brillo largo"""
+    n = int(dur * SR); t = np.arange(n) / SR; r = _rng.standard_normal(n); x = sum(g * np.sin(2 * np.pi * f * t + i) * np.exp(-t * d) for i, (f, g, d) in enumerate(((931, 1, 3.2), (1402, 0.6, 3.8), (2217, 0.5, 5), (3480, 0.3, 7), (4933, 0.16, 9)))); return (x * np.minimum(1, t / 0.006) + (r - _lp(r, 3000)) * np.exp(-t * 22) * 0.5) * 0.35
+
+
+def bocinita(dur=0.3, f=622.0):
+    """bocina de pera de juguete"""
+    n = int(dur * SR); t = np.arange(n) / SR; v = f * (1 + 0.05 * np.exp(-t * 60) - 0.05 * np.maximum(0, t - dur * 0.6) / dur); ph = 2 * np.pi * np.cumsum(v) / SR; x = np.tanh(2.2 * (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.4 * np.sin(3 * ph))); return _lp(x, 2600) * np.minimum(1, t / 0.012) * np.minimum(1, (dur - t) / 0.05) * 0.5
+
+
+SOUNDS = {"aspira": aspira, "soplavela": soplavela, "cucharilla": cucharilla, "rodillo": rodillo, "tapon": tapon, "subemasa": subemasa, "campanon": campanon, "bocinita": bocinita, "bizcocho": bizcocho, "nata": nata,  # 2-ene (la tarta de cumpleaños), originales
+          **{f"bizcocho{i + 1}": (lambda k=k: bizcocho(0.5, k)) for i, k in enumerate((1.16, 1.0, 0.86, 0.72))}, **{f"nata{i + 1}": (lambda k=k: nata(0.16, k)) for i, k in enumerate((0.8, 0.95, 1.12, 1.33, 1.6))}, **{f"cucharilla{i + 1}": (lambda f=f: cucharilla(0.55, f)) for i, f in enumerate((1568, 1760, 1976, 2093, 2349))},  # de grave a agudo: para golpes en escalera
+          "salto16": salto16, "moneda16": moneda16, "golpe16": golpe16, "losa16": losa16, "sube16": sube16, "encoge16": encoge16, "bocado16": bocado16, "escudo16": escudo16, "rompe16": rompe16, "jefa16": jefa16, "barra16": barra16, "boton16": boton16,  # 1-ene (R6 v2, el salario mínimo), originales
           **{f"losa16_{i}": (lambda f=f: losa16(0.16, f)) for i, f in enumerate((220, 262, 294, 349, 440))}, **{f"salto16_{i}": (lambda k=k: salto16(0.19, 230 * k, 760 * k)) for i, k in enumerate((0.85, 1.0, 1.12, 1.26))}, **{f"encoge16_{i}": (lambda k=k: _lp(encoge16(0.3), 5200)[::1] * k) for i, k in enumerate((1.0, 0.9))},
           "traca": traca, "ventolera": ventolera, "railes": railes, "frenovia": frenovia, "gong_feria": gong_feria,  # 31-dic (montaña rusa), originales
           **{f"campana{i + 1}": (lambda f=f: campana(1.4, f) * np.linspace(1, 0, int(1.4 * SR)) ** 1.5) for i, f in enumerate((392.0, 440.0, 493.9, 523.3, 587.3, 659.3))},  # campanadas cortas, de grave a aguda: para muchas seguidas

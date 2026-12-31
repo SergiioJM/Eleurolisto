@@ -9,13 +9,16 @@
 //                         cejas que actúan (ceja: [altura, giro] a mano), boca con lengua, € neón pegado al cristal y brillo de vidrio dibujado)
 //   expr: 'normal' | 'feliz' | 'idea' | 'sorpresa' | 'preocupado' | 'habla' | 'guino'
 //   anim: 'entrada'|'salto'|'giro'|'baile'|'temblor'|'cohete'|'desinfla'|'rebote'|'asoma' (+ animT = s desde que empieza): mismas animaciones que en 2D
-//   acc: ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','gorroRoto','parche','bufandaRota','bolsillos','mosca','sobre','gorraTaxi','hucha','gorroFiesta','barba','baston'], modo: 'vacilon'|'rico'|'millonario'|'arruinado', accK: { gafas: 0..1 }
+//   acc: ['gafas','monoculo','chistera','corona','cadena','pajarita','billetes','gorroRoto','parche','bufandaRota','bolsillos','mosca','sobre','gorraTaxi','hucha','gorroFiesta','barba','baston','gorroChef','pala'], modo: 'vacilon'|'rico'|'millonario'|'arruinado', accK: { gafas: 0..1 }
 //   sobre (26-dic): sobre crema con lacre rojo de corona; va en la mano derecha o donde digas: sobre: { pos:[x,y,z], rot:[x,y,z], k: tamaño, billete: 0..1 (asoma el billete) }
 //   gorraTaxi (27-dic): gorra de taxista genérica azul marino con banda de cuadros ámbar y visera; entra cayendo con accK: { gorraTaxi: 0..1 } y se ladea o se quita con gorra: { pos:[dx,dy,dz], rot:[x,y,z] }. Suelta en la escena: crearGorraTaxi()
 //   hucha (28-dic): cerdito genérico; va abrazado contra el pecho o donde digas: hucha: { pos:[x,y,z], rot:[x,y,z], k: tamaño, llena: 0..1 (flaco → gordo), cara: 'normal'|'susto'|'feliz' }. Suelta en la escena: crearHucha()
 //   gorroFiesta (31-dic): gorrito de cucurucho a rayas con pompón y goma. gorro: { pos:[dx,dy,dz], rot:[x,y,z], k: tamaño }; si sube (pos[1] > 0) la goma se estira y lo sujeta. Entra cayendo con accK: { gorroFiesta: 0..1 }. Suelto: crearGorroFiesta()
 //   barba (31-dic): barba, bigote y cejas blancas que CRECEN con accK: { barba: 0..1 } (0 = nada, 1 = hasta los pies); el € se enciende por delante para que siga a la vista. barba: { viento: [x, z] } la vuela
 //   baston (31-dic): bastón de madera de puño curvo en la mano derecha. baston: { pos:[x,y,z], rot:[x,y,z] } para clavarlo donde haga falta. Suelto: crearBaston()
+//   gorroChef (2-ene): gorro de pastelero alto y mullido. Entra cayendo con accK: { gorroChef: 0..1 }. chef: { pos:[dx,dy,dz], rot:[x,y,z], k: tamaño, sq: aplastado 0..1 }. Suelto: crearGorroChef()
+//   pala (2-ene): pala de servir tarta (acero y mango rojo) en la mano derecha. pala: { pos:[x,y,z], rot:[x,y,z], k: tamaño }. Suelta: crearPala()
+//   carrillos (2-ene): 0..1, hincha los mofletes para soplar o morder (opts.carrillos); con expr 'sorpresa' y boca pequeña es un soplido
 //   poseDe + poseK (0→1): funde los brazos desde otra pose, sin salto (26-dic). Poses nuevas: 'cuelga' | 'escudo' | 'empuja' | 'espalda' | 'abrazaPecho' | 'brazosAbiertos' | 'manosCadera'
 //   pose: 'reposo' | 'saludo' | 'senala' | 'senalaIzq' | 'pulgar' | 'celebra' | 'piensa' | 'abrazo' | 'brazosCruzados' | 'telefono' (mira el móvil con una gráfica)
 // Mide ~3,1 unidades (pies → punta). El brillo es estable: glow cambia despacio, nunca parpadea.
@@ -134,6 +137,18 @@ export function crearBarba() {
 export function crearBaston() {
   const g = new THREE.Group(), ma = new THREE.MeshStandardMaterial({ color: 0xb06a32, roughness: 0.45 }), add = (geo, m, p) => { const o = new THREE.Mesh(geo, m); o.position.set(...p); o.castShadow = o.receiveShadow = true; g.add(o); return o; }, p = []; for (let i = 0; i <= 16; i++) { const a = Math.PI * (1.08 - 1.08 * (i / 16)); p.push(new THREE.Vector3(0.19 + Math.cos(a) * 0.19 - 0.38, Math.sin(a) * 0.2, 0)); } p.push(new THREE.Vector3(0, -0.3, 0), new THREE.Vector3(0, -1.45, 0));
   add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 70, 0.052, 12), ma, [0, 0, 0]); add(new THREE.SphereGeometry(0.056, 14, 10), ma, [-0.38, -0.05, 0]); add(new THREE.CylinderGeometry(0.075, 0.08, 0.12, 16), new THREE.MeshStandardMaterial({ color: 0x2b2f4a, roughness: 0.6 }), [0, -1.48, 0]); add(new THREE.CylinderGeometry(0.06, 0.06, 0.07, 16), new THREE.MeshStandardMaterial({ color: 0xffc547, roughness: 0.35, metalness: 0.3 }), [0, -0.36, 0]); return g;
+}
+
+// Gorro de pastelero (2-ene): banda alta y copa mullida con pliegues. Origen en la base de la banda. userData.aplasta(k) lo chafa.
+export function crearGorroChef() {
+  const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.82, emissive: 0xffe9d6, emissiveIntensity: 0.16 }), nu = 144, rej = (fn, nv) => { const p = [], ix = []; for (let j = 0; j <= nv; j++) for (let i = 0; i < nu; i++) p.push(...fn((i / nu) * Math.PI * 2, j / nv)); for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * nu + i, b = j * nu + ((i + 1) % nu); ix.push(a, b, a + nu, b, b + nu, a + nu); } const q = new THREE.BufferGeometry(); q.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); q.setIndex(ix); q.computeVertexNormals(); const o = new THREE.Mesh(q, m); o.castShadow = o.receiveShadow = true; return o; };
+  const banda = rej((a, v) => { const r = 0.62 + 0.035 * v + 0.012 * Math.cos(a * 18); return [Math.sin(a) * r, 0.5 * v, Math.cos(a) * r]; }, 6), copa = rej((a, v) => { const k = v * Math.PI, pl = Math.cos(a * 9), r = v < 0.02 ? 0.64 : (0.62 + 0.44 * Math.sin(Math.min(1, k / 1.7) * Math.PI * 0.5)) * Math.pow(Math.max(0, Math.cos(Math.max(0, k - 1.7) / (Math.PI - 1.7) * Math.PI * 0.5)), 0.55) * (1 + 0.055 * pl * Math.sin(k)), y = 0.42 + 0.98 * (1 - Math.cos(k)) * 0.5 + 0.06 * pl * Math.sin(k); return [Math.sin(a) * r, y, Math.cos(a) * r]; }, 30);
+  const co = new THREE.Group(); co.add(copa); g.add(banda, co); const vi = new THREE.Mesh(new THREE.TorusGeometry(0.632, 0.035, 10, 64), new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.5 })); vi.rotation.x = Math.PI / 2; vi.position.y = 0.05; g.add(vi); g.userData.aplasta = (k) => { co.scale.set(1 + 0.22 * k, 1 - 0.5 * k, 1 + 0.22 * k); co.position.y = 0.21 * k; }; return g;
+}
+// Pala de servir tarta (2-ene): hoja triangular de acero hacia +y y mango rojo. Origen en el mango (donde va la mano).
+export function crearPala() {
+  const g = new THREE.Group(), ac = new THREE.MeshStandardMaterial({ color: 0xe3e8ef, roughness: 0.2, metalness: 0.75 }), ro = new THREE.MeshStandardMaterial({ color: 0xe62f3c, roughness: 0.4 }), add = (geo, m, p, r = [0, 0, 0]) => { const o = new THREE.Mesh(geo, m); o.position.set(...p); o.rotation.set(...r); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
+  add(new THREE.CapsuleGeometry(0.075, 0.62, 8, 18), ro, [0, -0.02, 0]); add(new THREE.CylinderGeometry(0.035, 0.045, 0.34, 14), ac, [0, 0.48, 0]); const s = new THREE.Shape(); s.moveTo(-0.1, 0); s.lineTo(-0.34, 0.24); s.quadraticCurveTo(-0.36, 0.34, -0.3, 0.44); s.lineTo(-0.05, 1.16); s.quadraticCurveTo(0, 1.24, 0.05, 1.16); s.lineTo(0.3, 0.44); s.quadraticCurveTo(0.36, 0.34, 0.34, 0.24); s.lineTo(0.1, 0); s.closePath(); add(new THREE.ExtrudeGeometry(s, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2 }), ac, [0, 0.62, -0.015]); return g;
 }
 
 export function crearListo({ estilo = "toon", escala = 1, luz = true, tinta = null } = {}) {
@@ -288,6 +303,9 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true, tinta = nu
   { const g = mk("gorroFiesta"), h = crearGorroFiesta(); g.add(h); const go = [-1, 1].map(() => { const o = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 1, 6), std(0xffffff)); g.add(o); return o; }); g.userData.h = h; g.userData.go = go; } // gorrito de fiesta con goma (31-dic)
   A.barba = crearBarba(); A.barba.visible = false; cuerpo.add(A.barba); // barba blanca (31-dic)
   const filD = CL ? null : fil.clone(); if (filD) { filD.visible = false; filD.position.set(0.03, 0.93, 1.1); filD.scale.setScalar(0.82); filD.children.filter((o) => o.geometry.type === "CylinderGeometry").forEach((o) => filD.remove(o)); cuerpo.add(filD); }
+  A.gorroChef = crearGorroChef(); A.gorroChef.visible = false; cuerpo.add(A.gorroChef); // gorro de pastelero (2-ene)
+  A.pala = crearPala(); A.pala.visible = false; cuerpo.add(A.pala); // pala de tarta (2-ene)
+  const mofletes = CL || LP ? null : [-1, 1].map((sx) => { const o = new THREE.Mesh(new THREE.SphereGeometry(0.27, 28, 20), new THREE.MeshStandardMaterial({ color: 0xa9ecc6, roughness: 0.25, emissive: 0x22c55e, emissiveIntensity: 0.06 })); o.position.set(sx * 0.42, 1.2, 0.8); o.visible = false; o.castShadow = true; cuerpo.add(o); const r = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), new THREE.MeshStandardMaterial({ color: 0xff8f97, roughness: 0.5 })); r.position.set(sx * 0.06, 0.03, 0.17); r.scale.z = 0.7; o.add(r); return o; }); // mofletes de soplar (2-ene)
   A.baston = crearBaston(); A.baston.visible = false; cuerpo.add(A.baston); // bastón (31-dic)
   // --- brazos (se regeneran cada fotograma) ---
   const POSES = {
@@ -324,6 +342,8 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true, tinta = nu
     if (A.gorraTaxi.visible) { const o = opts.gorra || {}, d = o.pos || [0, 0, 0], q = o.rot || [0, 0, 0]; A.gorraTaxi.position.set(d[0], 1.7 + (1 - A.gorraTaxi.userData.k) * 0.8 + d[1], -0.05 + d[2]); A.gorraTaxi.rotation.set(-0.13 + q[0], q[1], -0.09 + q[2]); }
     if (A.gorroFiesta.visible) { const o = opts.gorro || {}, d = o.pos || [0, 0, 0], q = o.rot || [0, 0, 0], ki = A.gorroFiesta.userData.k, h = A.gorroFiesta.userData.h; h.position.set(0.1 + d[0], 1.86 + (1 - ki) * 1.4 + d[1], 0.02 + d[2]); h.rotation.set(q[0], q[1], -0.13 + q[2]); h.scale.setScalar(o.k || 1); h.updateMatrix();
       A.gorroFiesta.userData.go.forEach((g, i) => { const s = i ? 1 : -1, a = new THREE.Vector3(s * 0.43, 0.02, 0).applyMatrix4(h.matrix), b = new THREE.Vector3(s * 0.93, 1.02, 0.36), v = b.clone().sub(a), L = v.length(); g.visible = ki > 0.95; g.position.copy(a).add(b).multiplyScalar(0.5); g.scale.set(1, L, 1); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize()); }); }
+    if (A.gorroChef.visible) { const o = opts.chef || {}, d = o.pos || [0, 0, 0], q = o.rot || [0, 0, 0], ki = A.gorroChef.userData.k; A.gorroChef.position.set(0.05 + d[0], 1.66 + (1 - ki) * 2.6 + d[1], -0.06 + d[2]); A.gorroChef.rotation.set(-0.1 + q[0], q[1], -0.1 + q[2]); A.gorroChef.scale.setScalar(o.k || 1); A.gorroChef.userData.aplasta(o.sq || 0); }
+    if (mofletes) { const k = clamp(opts.carrillos || 0); mofletes.forEach((o, i) => { const sx = i ? 1 : -1; o.visible = k > 0.02; o.scale.set(0.5 + 0.62 * k, 0.5 + 0.55 * k, 0.5 + 0.45 * k); o.position.set(sx * (0.36 + 0.1 * k), 1.17, 0.74 + 0.08 * k); }); }
     if (A.barba.visible) A.barba.userData.crece(A.barba.userData.k, (opts.barba || {}).viento); if (filD) filD.visible = A.barba.visible && A.barba.userData.k > 0.28;
     const gl = glow == null ? (expr === "idea" ? 1.35 : expr === "preocupado" ? 0.6 : 1) : glow;
     // animación: px de Listo 2D → unidades 3D (≈ 3,1 u / 320 px); squash con el pivote en los pies
@@ -369,6 +389,7 @@ export function crearListo({ estilo = "toon", escala = 1, luz = true, tinta = nu
       b.h.position.copy(h);
       if (sx === 1 && A.hucha.visible) { const o = opts.hucha || {}; A.hucha.position.set(...(o.pos || [0.05, 0.42, 1.2])); A.hucha.rotation.set(...(o.rot || [0, -0.5, Math.sin(t * 2.6) * 0.03])); A.hucha.scale.setScalar(o.k || 0.85); A.hucha.userData.llena(o.llena ?? 0.5); A.hucha.userData.cara(o.cara || "normal"); }
       if (sx === 1 && A.baston.visible) { const o = opts.baston || {}; A.baston.position.set(...(o.pos || [h.x + 0.1, h.y + 0.08, h.z + 0.02])); A.baston.rotation.set(...(o.rot || [0.05, 0.5, 0.06])); }
+      if (sx === 1 && A.pala.visible) { const o = opts.pala || {}; A.pala.position.set(...(o.pos || [h.x, h.y, h.z])); A.pala.rotation.set(...(o.rot || [0.15, 0, -0.35])); A.pala.scale.setScalar(o.k || 1.15); }
       if (sx === 1 && A.billetes.visible) A.billetes.position.copy(h);
       if (sx === 1 && A.sobre.visible) { const o = opts.sobre || {}; if (o.pos) A.sobre.position.set(...o.pos); else A.sobre.position.set(h.x, h.y + 0.3, h.z + 0.12); A.sobre.rotation.set(...(o.rot || [0, 0, 0.06 + Math.sin(t * 2.6) * 0.05])); A.sobre.scale.setScalar(o.k || 1); A.sobre.userData.billete(o.billete || 0); }
     });

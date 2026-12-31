@@ -8,6 +8,7 @@ estilo: 'upbeat' (por defecto), 'chill', 'chip' (chiptune de 8 bits, para el loo
 'patio' (29-dic: palmas sordas y claras, cajón, guitarra de nailon seca con picados y contrabajo que se escurre; pillo y sureño, sin cadencia andaluza) o
 'globo' (30-dic: pizzicatos a contratiempo, contrabajo de puntillas, clarinete que pregunta y se calla, escobillas y caja china; juguetón, de tensión que se hincha) o
 'chip16' (1-ene: chiptune de 16 bits original que cambia con el juego: nivel, jefa, victoria, agua y nivel 2; secciones en OPC) o
+'pasteleria' (2-ene: gypsy-swing de obrador: guitarra que hace la pompe, contrabajo en pizzicato, acordeón suave, violín en pizzicato, cucharillas y varilla de batir; alegre y ligero) o
 'feria' (31-dic: vals de carrusel: órgano de vapor con aire y trémolo, tuba «um-pa-pa», caja con escobilla, triángulo y campanillas; 12 compases en mayor y 6 en menor, cromáticos y de vértigo)
 """
 import sys
@@ -485,6 +486,52 @@ def render_feria(duration, bpm=162, seed=1):
     d = int(0.011 * SR); return np.stack([out, np.concatenate([np.zeros(d), (org + mel + cam + per)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
 
 
+def render_pasteleria(duration, bpm=176, seed=1):
+    """Gypsy-swing de obrador: guitarra que hace «la pompe» (cuerda apagada en 2 y 4), contrabajo en pizzicato, acordeón suave con la melodía, violín en pizzicato que contesta,
+    cucharillas y varilla de batir en vez de batería. 16 compases en do mayor con dominantes secundarios. Original."""
+    rng = np.random.default_rng(seed); beat, n = 60 / bpm, int(duration * SR); bar = 4 * beat; gui, baj, aco, piz, per = (np.zeros(n) for _ in range(5)); tr = [0, 2, -3, 3, -2][seed % 5]; sw = lambda q: (np.floor(q) + (q % 1) * (1.28 if q % 1 >= 0.5 else 1.0)) * beat
+    A = [(48, 43, [64, 67, 69]), (48, 43, [64, 67, 69]), (45, 40, [61, 64, 67]), (45, 40, [61, 64, 67]), (50, 45, [60, 66, 69]), (43, 50, [59, 65, 69]), (48, 43, [64, 67, 69]), (43, 47, [59, 65, 67]),
+         (48, 52, [64, 67, 70]), (41, 48, [60, 65, 69]), (42, 45, [60, 63, 69]), (43, 48, [60, 64, 67]), (45, 49, [61, 67, 69]), (50, 43, [60, 65, 66]), (48, 43, [64, 67, 69]), (43, 43, [62, 65, 71])]
+    M = [[(0, 76, 0.5), (0.5, 79, 0.5), (1, 81, 1), (2.5, 79, 0.5), (3, 76, 1)], [(0.5, 72, 0.5), (1, 74, 0.5), (1.5, 75, 0.5), (2, 76, 2)], [(0, 73, 0.5), (0.5, 76, 0.5), (1, 79, 1), (2, 81, 0.5), (2.5, 82, 0.5), (3, 81, 1)], [(0, 79, 1), (1.5, 76, 0.5), (2, 73, 2)],
+         [(0.5, 74, 0.5), (1, 78, 0.5), (1.5, 81, 0.5), (2, 84, 1), (3, 81, 1)], [(0, 83, 0.5), (0.5, 81, 0.5), (1, 77, 1), (2, 74, 1), (3, 71, 1)], [(0, 72, 1), (1.5, 76, 0.5), (2, 79, 2)], [(1, 78, 0.5), (1.5, 79, 0.5), (2, 83, 2)],
+         [(0, 82, 0.5), (0.5, 84, 0.5), (1, 82, 0.5), (1.5, 79, 0.5), (2, 76, 2)], [(0, 81, 1), (1, 77, 0.5), (1.5, 81, 0.5), (2, 84, 2)], [(0, 81, 0.5), (0.5, 78, 0.5), (1, 75, 1), (2, 78, 0.5), (2.5, 81, 0.5), (3, 84, 1)], [(0, 79, 1.5), (2, 76, 1), (3, 79, 1)],
+         [(0.5, 76, 0.5), (1, 73, 0.5), (1.5, 76, 0.5), (2, 79, 0.5), (2.5, 81, 1.5)], [(0, 78, 1), (1, 74, 1), (2, 77, 0.5), (2.5, 74, 0.5), (3, 71, 1)], [(0, 72, 0.5), (0.5, 76, 0.5), (1, 79, 0.5), (1.5, 81, 0.5), (2, 84, 2)], [(1, 79, 0.5), (1.5, 78, 0.5), (2, 79, 1)]]
+
+    def pon(pista, t0, x, g):
+        i = int(t0 * SR)
+        if 0 <= i < n: m = min(len(x), n - i); pista[i:i + m] += x[:m] * g
+
+    def pulsa(f, dur, apaga, brillo):  # Karplus-Strong vectorizado por periodos
+        P = max(2, int(SR / f)); L = int(dur * SR); buf = lp(rng.standard_normal(P), brillo); buf -= buf.mean(); out = np.zeros(L); i = 0
+        while i < L: m = min(P, L - i); out[i:i + m] = buf[:m]; buf = 0.5 * (buf + np.roll(buf, 1)); i += P
+        t = np.arange(L) / SR; return out / (np.max(np.abs(out)) + 1e-9) * np.exp(-t * apaga) * np.minimum(1, (dur - t) / 0.01)
+
+    def fuelle(f, dur):  # dos lengüetas casi iguales (batido lento), ataque de aire y fuelle que respira
+        L = int(dur * SR); t = np.arange(L) / SR; s = np.zeros(L)
+        for d in (1.0, 1.0042): ph = 2 * np.pi * f * d * t; s += sum(np.sin(k * ph + k) * a for k, a in ((1, 1), (2, 0.55), (3, 0.42), (4, 0.2), (5, 0.16), (6, 0.07), (7, 0.05)))
+        return s * np.minimum(1, t / 0.035) * np.minimum(1, np.maximum(0, dur - t) / 0.06) * (0.86 + 0.14 * np.sin(2 * np.pi * 5.2 * t + f)) * (0.75 + 0.25 * np.sin(np.pi * np.minimum(1, t / max(dur, 0.2))))
+
+    def cuchara(f):
+        t = np.arange(int(0.07 * SR)) / SR; return (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 1.51 * t)) * np.exp(-t * 95)
+
+    for b in range(int(np.ceil(duration / bar)) + 1):
+        t0, k = b * bar, b % 16; r1, r2, ac = A[k]
+        for q, nt in ((0, r1), (2, r2)): pon(baj, t0 + q * beat, pulsa(midi(nt - 12 + tr), beat * 1.7, 4.2, 900), 0.95)
+        if k % 4 == 3: pon(baj, t0 + 3 * beat, pulsa(midi(A[(k + 1) % 16][0] - 13 + tr), beat * 0.9, 6, 900), 0.7)
+        for q in range(4):
+            sec = q % 2 == 1
+            for j, nt in enumerate(ac): pon(gui, t0 + q * beat + 0.006 * j, pulsa(midi(nt - 12 * (j == 0) + tr), 0.1 if sec else 0.24, 30 if sec else 12, 3200 if sec else 2100), 0.30 if sec else 0.2)
+        for q, nt, d in M[k]: pon(aco, t0 + sw(q), fuelle(midi(nt + tr), d * beat * 0.92), 0.075)
+        for j, nt in enumerate((ac[0], ac[2])): pon(aco, t0, fuelle(midi(nt + tr), beat * 3.6), 0.02)
+        if k % 2 == 1:
+            for j, q in enumerate((2.5, 3, 3.5)): pon(piz, t0 + sw(q), pulsa(midi(ac[(j + k) % 3] + 24 + tr), 0.22, 16, 5200), 0.3)
+        for q, g in ((1, 0.17), (1.5, 0.07), (3, 0.19), (3.5, 0.09)): pon(per, t0 + sw(q), cuchara(2050 if q < 2 else 2320), g)
+        for q in (0, 1, 2, 3):  # varilla contra el cuenco: media vuelta por pulso
+            L = int(beat * 0.9 * SR); t = np.arange(L) / SR; r = rng.standard_normal(L); pon(per, t0 + q * beat, (r - lp(r, 4200)) * np.sin(np.pi * t / t[-1]) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 34 * t)), 0.03 if q % 2 else 0.045)
+    aco = lp(aco, 2600); out = baj * 0.62 + gui * 0.9 + aco * 1.0 + piz * 0.55 + per * 0.8; fi, fo = int(0.01 * SR), int(0.7 * SR); out[:fi] *= np.linspace(0, 1, fi); out[-fo:] *= np.linspace(1, 0, fo); out = np.tanh(out * 1.1); out /= np.max(np.abs(out)) + 1e-9
+    d = int(0.012 * SR); return np.stack([out, np.concatenate([np.zeros(d), (gui * 0.9 + piz + per + aco * 0.7)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
+
+
 OPC = {}  # opciones por estilo que el sonido.py de un reel puede fijar antes de mezclar. chip16: {"secciones": [(segundo, "nivel"|"jefa"|"victoria"|"agua"|"nivel2"), …]}
 
 
@@ -553,6 +600,8 @@ def render_chip16(duration, bpm=138, seed=1):
 
 
 def render(duration, bpm=100, style="upbeat", seed=1):
+    if style == "pasteleria":
+        return render_pasteleria(duration, bpm, seed)
     if style == "chip16":
         return render_chip16(duration, bpm, seed)
     if style == "feria":
