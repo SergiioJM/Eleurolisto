@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-31 19:03 (alta del reel de ¿vendes o aguantas?)",
+ "actualizado": "2026-12-31 21:13 (nocturna: IG de los 14 últimos reels y TikTok de los 10 últimos posts)",
  "cuenta": {
   "ig_seguidores": 1,
   "ig_5dias": {
@@ -1618,7 +1618,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 1,
-    "nota": "publicado 24-dic ~18:58 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (reserva del 18-dic reenviada el 22-dic) · medido 24-dic ~21:13 · medido 25-dic ~21:11 · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal) · medido 29-dic ~21:15",
+    "nota": "publicado 24-dic ~18:58 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (reserva del 18-dic reenviada el 22-dic) · medido 24-dic ~21:13 · medido 25-dic ~21:11 · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal) · medido 29-dic ~21:15 · medido 31-dic ~21:13",
     "seg_vistos": 6.0,
     "alcance": 104
    },
@@ -1660,7 +1660,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 25-dic ~19:01 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (IG tardó ~3 min en procesar) · medido 25-dic ~21:11 · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal) · medido 27-dic ~21:11 · medido 29-dic ~21:15",
+    "nota": "publicado 25-dic ~19:01 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (IG tardó ~3 min en procesar) · medido 25-dic ~21:11 · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal) · medido 27-dic ~21:11 · medido 29-dic ~21:15 · medido 31-dic ~21:13",
     "seg_vistos": 5.8,
     "alcance": 107
    },
@@ -1703,7 +1703,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 26-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal) · medido 27-dic ~21:11 · medido 28-dic ~21:12 · medido 29-dic ~21:15",
+    "nota": "publicado 26-dic ~18:59 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 26-dic ~21:11 · medido 27-dic ~11:16 (revisión semanal) · medido 27-dic ~21:11 · medido 28-dic ~21:12 · medido 29-dic ~21:15 · medido 31-dic ~21:13",
     "seg_vistos": 9.9,
     "alcance": 104
    },
@@ -1746,14 +1746,14 @@
     "coment": 0,
     "comp": 0,
     "guard": 1,
-    "nota": "publicado 27-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 27-dic ~21:11 · medido 28-dic ~21:12 · medido 29-dic ~21:15",
+    "nota": "publicado 27-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 27-dic ~21:11 · medido 28-dic ~21:12 · medido 29-dic ~21:15 · medido 31-dic ~21:13",
     "seg_vistos": 15.0,
     "alcance": null
    },
    "tt": {
     "id": "7724044621164088609",
     "post_vidiq": "01085630-f52a-499b-b317-e7fef390c2c6",
-    "vistas": 244,
+    "vistas": 252,
     "likes": 7,
     "coment": 0,
     "comp": 0,
@@ -1789,7 +1789,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 28-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 28-dic ~21:12 · medido 29-dic ~21:15",
+    "nota": "publicado 28-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 28-dic ~21:12 · medido 29-dic ~21:15 · medido 31-dic ~21:13",
     "seg_vistos": 8.3
    },
    "tt": {
@@ -1831,7 +1831,7 @@
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 29-dic ~19:10 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (IG tardó ~11 min en procesar: 50,5 MB) · medido 29-dic ~21:15 · medido 30-dic ~21:13",
+    "nota": "publicado 29-dic ~19:10 con vidiq_social_post_draft_create + publish, CON etiqueta de IA (IG tardó ~11 min en procesar: 50,5 MB) · medido 29-dic ~21:15 · medido 30-dic ~21:13 · medido 31-dic ~21:13",
     "seg_vistos": 11.6
    },
    "tt": {
@@ -1866,15 +1866,15 @@
     "code": "DhlPi_cB8aU",
     "mediaId": "18076854050610356",
     "post_vidiq": "9d11b3c4-d8e8-4602-ad0f-774a20445315",
-    "vistas": 78,
-    "visto": 25.2,
-    "skip": 59.2,
+    "vistas": 120,
+    "visto": 26.5,
+    "skip": 54.5,
     "likes": 0,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "seg_vistos": 6.0,
-    "nota": "publicado 30-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 30-dic ~21:13"
+    "seg_vistos": 6.4,
+    "nota": "publicado 30-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 30-dic ~21:13 · medido 31-dic ~21:13"
    },
    "tt": {
     "id": null,
@@ -1908,14 +1908,15 @@
     "code": "Dhn0XeNhWCv",
     "mediaId": "18160169662534208",
     "post_vidiq": "a0389768-12e2-487d-a6f8-69862468fbd0",
-    "vistas": null,
-    "visto": null,
-    "skip": null,
-    "likes": null,
-    "coment": null,
-    "comp": null,
-    "guard": null,
-    "nota": "publicado 31-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA"
+    "vistas": 24,
+    "visto": 26.3,
+    "skip": 57.1,
+    "likes": 0,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "publicado 31-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 31-dic ~21:13",
+    "seg_vistos": 7.9
    },
    "tt": {
     "id": null,
@@ -2170,12 +2171,12 @@
    },
    "tt": {
     "id": "7724648891601177878",
-    "vistas": 8500,
+    "vistas": 8700,
     "likes": 37,
     "coment": 2,
     "comp": 2,
     "guard": 17,
-    "nota": "publicado 29-dic 10:00 · medido 29-dic ~21:15 (11 h): RÉCORD de la cuenta en TikTok · medido 30-dic ~21:13"
+    "nota": "publicado 29-dic 10:00 · medido 29-dic ~21:15 (11 h): RÉCORD de la cuenta en TikTok · medido 30-dic ~21:13 · medido 31-dic ~21:13"
    }
   }
  ],

@@ -3,6 +3,20 @@
 Investigación semanal con vidIQ (`vidiq_instagram_tiktok_outlier_search`, 5 créditos). Aquí se guardan los patrones, no se copian vídeos:
 cada recreación usa guion, cifras, diseño y voz propios de El Euro Listo.
 
+## Jueves 31-dic-2026 (outliers del 18 al 31-dic, español, España)
+
+| Cuenta | Vistas (x su mediana) | Gancho (0–3 s) | Edición |
+|---|---|---|---|
+| @atentooaesto (IG, 2.800 seguidores) | 170 K (22x) | «Más locales que [la gran cadena]… y podría desaparecer» (auge y caída de una cadena de comida) | Pantalla partida: cara abajo, archivo arriba; corte rápido, cifras en rótulo y pregunta final |
+| @enplata.tv (IG) | 225 K (17x) | «El Congreso lo confirma» (lo que cambia en enero: pensiones, abono de tren) | Animación sin cara; sello «CONFIRMADO», un icono por medida, muchos zooms y efectos |
+| @noticias_explicadas (IG) | 98 K (14x) | «Agujero de 20.000 millones» | Animación 3D: monedas que caen en un agujero rojo desde el segundo 0; metáfora literal + balanzas |
+| @d8p500 (IG, 7.500 seguidores) | 123 K (40x) | «¿Qué harías con 328.000 € si te llegaran mañana?» | Pantalla partida, plan en 4 pasos con gráfico |
+| @lareinadelashipotecas (TikTok) | 313 K (3,7x) | «Cuota 900 €/mes: ¿quién se la puede permitir?» (sueldos por puesto de un súper) | A cámara delante de un piso, rótulo fijo, un caso por puesto |
+| @martinafinanzas.es (TikTok, 3.000 seguidores) | 30 K (67x) | «¿Tú pagarías 474 € al mes por ir a trabajar?» (autónomos societarios, 2027) | A cámara, rótulo con la cifra |
+| Donación al hijo (@tuexpertafiscal 1,9 M, @tu_blog_fiscal 1,6 M, @lawtips 962 K) | hasta 892x | «Hacienda confirma…» | Ya usado (Hacienda #8, 26-dic) |
+
+**Ideas para nuestras series**: «¿Cuánto se lleva…?» · la franquicia de tu pizza (genérica, sin marca) · «¿Quién puede pagar un piso de 900 €/mes?» por sueldos (Hacienda o X, con el salario mínimo de 2027) · «Lo que se queda Hacienda» · la cuota de autónomos de 2027 (verificar los 474 € en el BOE antes de usarlo). Quedan fuera los de políticos con nombre.
+
 ## 28-dic-2026 (lunes; bolsa y caídas, España, 14 → 28-dic; 5 créditos)
 - **@laplataconhistoriaa** (IG, **5,7 M** · 4,8×) y **@rikiruizz** (IG, 480 K · **184×** · 15,8 K seguidores): «La bolsa, explicada como si tuvieras 2 años» → personaje animado sobre bloques de colores, metáfora física y subtítulos dinámicos. **Edición**: muñeco 3D/2D simpático + decorado de juguete + una idea por plano; es nuestro terreno (Listo). Idea para enero: «Los fondos indexados, explicados como si tuvieras 5 años», sin nombrar valores.
 - **@baijavier** (TT, 91 K · 20,5×): «El peor enemigo del inversor» (no hacer nada suele ganar) → justo el debate vender/aguantar; nosotros enseñamos también cuando aguantar costó 18 años.
