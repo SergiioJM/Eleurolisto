@@ -1,6 +1,6 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2026-12-30 21:13 (IG 14 reels y TikTok 10 posts). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2026-12-31 19:03 (alta del reel de ¿vendes o aguantas?). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
 **Cuenta:** IG 1 seguidores · TikTok 7 seguidores · IG último periodo medido: alcance 436, vistas 478, visitas al perfil s/d (clics 0), interacciones 2
 
@@ -68,11 +68,15 @@ Actualizado: 2026-12-30 21:13 (IG 14 reels y TikTok 10 posts). Generado con `pyt
 **Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
 
 - Lo que se queda Hacienda: TOTAL medio 48 (n=9 medidos, 0 sin medir) · vistas IG+TT 5518 · comentarios 0 · compartidos 1
-- Polémica: TOTAL medio 49 (n=9 medidos, 0 sin medir) · vistas IG+TT 7459 · comentarios 0 · compartidos 1
+- Polémica: TOTAL medio 49 (n=9 medidos, 1 sin medir) · vistas IG+TT 7459 · comentarios 0 · compartidos 1
 - ¿Cuánto se lleva…?: TOTAL medio 50 (n=7 medidos, 0 sin medir) · vistas IG+TT 4718 · comentarios 4 · compartidos 1
 - ¿X o la bolsa?: TOTAL medio 52 (n=9 medidos, 0 sin medir) · vistas IG+TT 5933 · comentarios 0 · compartidos 1
 
 - Comentarios totales: 6 · compartidos: 6 · guardados: 17 en 50 vídeos medidos.
+
+## Sin medir (fuera del ranking y de las medias; no son ceros)
+
+- 12-31 19:00 · Polémica #6: ¿vendes o aguantas? (10.000 € en el índice español: vender en marzo 9.036 €, aguantar 10.563 €; desde el pico de 2007, 3.735 € en 2012 y 18 Nocheviejas hasta recuperarlo) · Polémica · 3D feria de Nochevieja (montaña rusa) · ElevenLabs Mateo · CTA 1o2
 
 ## Posts de imágenes (carruseles)
 

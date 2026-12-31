@@ -112,7 +112,7 @@
   "lufs": -14.3,
   "pico": "-2.8"
  },
- "estado": "APROBADO con portada el 29-dic ~00:28 · aviso trig_01X9aUzvWiU2LNpScvua9255 (31-dic 18:57)",
+ "estado": "PUBLICADO en IG 31-dic ~19:00 https://www.instagram.com/reel/Dhn0XeNhWCv/ · TikTok en borradores (sin publicar)",
  "elevenlabs": {
   "flow_id": "SIfCUjysQcr4ASTF4HgN",
   "generation_id": "sEgVUNIDBksqHL3aeuK9",
@@ -130,5 +130,6 @@
  "correo": {
   "threadId": "1a2befa674144844"
  },
- "revision": "Mezcla final transcrita con Whisper en local: coincide con el guion. Cortes y plano estrella mirados fotograma a fotograma."
+ "revision": "Mezcla final transcrita con Whisper en local: coincide con el guion. Cortes y plano estrella mirados fotograma a fotograma.",
+ "post_vidiq": "a0389768-12e2-487d-a6f8-69862468fbd0"
 }

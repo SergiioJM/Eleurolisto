@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-30 21:13 (IG 14 reels y TikTok 10 posts)",
+ "actualizado": "2026-12-31 19:03 (alta del reel de ¿vendes o aguantas?)",
  "cuenta": {
   "ig_seguidores": 1,
   "ig_5dias": {
@@ -1885,6 +1885,47 @@
     "comp": null,
     "guard": null,
     "nota": "30-dic ~19:00: TikTok lo dejó en BORRADORES (deliveredAsDraft), no publicado; pedido a Sergio que lo termine en la app. Falta el id"
+   }
+  },
+  {
+   "id": "2026-12-31_1900_vendes_o_aguantas",
+   "fecha": "2026-12-31",
+   "hora": "19:00",
+   "tema": "Polémica #6: ¿vendes o aguantas? (10.000 € en el índice español: vender en marzo 9.036 €, aguantar 10.563 €; desde el pico de 2007, 3.735 € en 2012 y 18 Nocheviejas hasta recuperarlo)",
+   "pilar": "Inversión",
+   "look": "3D feria de Nochevieja (montaña rusa)",
+   "voz": "ElevenLabs Mateo",
+   "dur": 30.9,
+   "duracion_exp": "normal",
+   "gancho": "10.000 € en bolsa: ¿vendes o aguantas?",
+   "gancho_exp": "pregunta",
+   "serie": "Polémica",
+   "cta": "1o2",
+   "portada": true,
+   "produccion": "v2",
+   "carpeta": "reels/2026-12-31_1900_vendes_o_aguantas",
+   "ig": {
+    "code": "Dhn0XeNhWCv",
+    "mediaId": "18160169662534208",
+    "post_vidiq": "a0389768-12e2-487d-a6f8-69862468fbd0",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 31-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA"
+   },
+   "tt": {
+    "id": null,
+    "post_vidiq": "a0389768-12e2-487d-a6f8-69862468fbd0",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "31-dic ~19:01: TikTok lo dejó en BORRADORES (deliveredAsDraft), no publicado; pedido a Sergio que lo termine en la app. Falta el id"
    }
   }
  ],
