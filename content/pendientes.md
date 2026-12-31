@@ -2,7 +2,8 @@
 
 | Qué | Conversación | Enviado | Hora límite | Recordatorios |
 |---|---|---|---|---|
-| **TikTok del reel del mié 30-dic** (el conductor de la app): quedó en los borradores de TikTok; Sergio tiene que publicarlo en la app con el texto de `reels/2026-12-30_1900_conductor_app/caption.txt`. No reenviar desde vidIQ | Nocturna del 27-dic | 30-dic ~19:01 (chat + aviso + correo) | 31-dic 19:00 (es de Nochevieja) | 30-dic ~21:35 (aviso + chat) y 31-dic ~01:12 (correo) |
+| **TikTok del reel del mié 30-dic** (el conductor de la app): quedó en los borradores de TikTok; Sergio tiene que publicarlo en la app con el texto de `reels/2026-12-30_1900_conductor_app/caption.txt`. No reenviar desde vidIQ | Nocturna del 27-dic | 30-dic ~19:01 (chat + aviso + correo) | 31-dic 19:00 (es de Nochevieja) | 30-dic ~21:35 (aviso + chat), 31-dic ~01:12 (correo) y 31-dic ~09:00 (aviso, pasada de noticias) |
+| **Carrusel de noticias «La inflación baja al 3,5 %… ¿tu sueldo le ha ganado?»** (IPC adelantado de diciembre; `noticias/2026-12-31_ipc_diciembre_sueldo/`, 7 diapositivas; texto en `texto.txt`, título de TikTok en `titulo_tiktok.txt`). Con «✅»: publicar en IG y TikTok con vidIQ (URL raw con el SHA del commit) | Noticias del 31-dic mañana | 31-dic ~09:00 (chat + aviso) | sáb 2-ene 13:00 | — |
 
 Nota 22-dic (nocturna): **caducados** sin publicar — el reel del Gordo del lun 21 (aprobado; el modo automático bloqueó la publicación a las 18:58 y no hubo confirmación antes del sorteo → `content/reserva.md`) y la decisión del IG del reel de la basura del 16-dic (límite 16-dic; desde el 20-dic IG admite la etiqueta de IA en el borrador, así que si Sergio lo pide se puede publicar con etiqueta).
 
