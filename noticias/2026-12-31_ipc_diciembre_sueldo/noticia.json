@@ -1,0 +1,80 @@
+{
+ "fecha": "31 dic 2026",
+ "fuente": "INE (IPC adelantado, 30-dic) vía El Folio, Qué!, Estrella Digital y Diario Crítico · Ibex y Brent: Europa Press vía Infobae y El Folio",
+ "etiqueta": "NOTICIA FLASH · IPC",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titular": "La inflación baja al <em>3,5&nbsp;%</em>… ¿tu sueldo le ha ganado?",
+   "bajada": "Dato adelantado del INE de diciembre. Haz el test en 30 segundos."
+  },
+  {
+   "tipo": "cifra",
+   "etiqueta": "LA CIFRA",
+   "cifra": "3,5&nbsp;%",
+   "texto": "suben los precios en diciembre respecto a hace un año (en noviembre, 4,0&nbsp;%)",
+   "nota": "Baja <em>5 décimas</em> sobre todo por la gasolina, que se abarató más que hace un año. La subyacente (sin energía ni alimentos frescos) sigue en el 2,6&nbsp;%."
+  },
+  {
+   "tipo": "mito",
+   "etiqueta": "MITO VS REALIDAD",
+   "mito": "Si la inflación baja, la compra se abarata",
+   "realidad": "La compra sigue subiendo: los alimentos frescos están un <em>4,8&nbsp;%</em> más caros que hace un año, más que el 3,5&nbsp;% general.",
+   "nota": "Baja el ritmo, no los precios: lo que hace un año costaba 100&nbsp;€ hoy cuesta de media 103,50&nbsp;€."
+  },
+  {
+   "tipo": "vs",
+   "etiqueta": "SI NO TE LO HAN SUBIDO",
+   "titulo": "Un sueldo de 1.500&nbsp;€ que no ha subido",
+   "izq": {
+    "lab": "DIC 2025",
+    "icono": "🛒",
+    "nombre": "Te llegaba para",
+    "cifra": "1.500&nbsp;€",
+    "texto": "de compras",
+    "color": "azul"
+   },
+   "der": {
+    "lab": "DIC 2026",
+    "icono": "🛒",
+    "nombre": "Ahora te llega para",
+    "cifra": "≈1.449&nbsp;€",
+    "texto": "de las mismas compras",
+    "color": "rojo"
+   },
+   "nota": "Cobras lo mismo, pero con un 3,5&nbsp;% de inflación pierdes unos <em>51&nbsp;€ al mes</em> de poder de compra."
+  },
+  {
+   "tipo": "puntos",
+   "etiqueta": "EL TEST",
+   "titulo": "Subida para 2027 vs inflación de 3,5&nbsp;%",
+   "puntos": [
+    "<em>Salario mínimo</em>: +5,3&nbsp;% (1.286&nbsp;€) → le gana ✅",
+    "<em>Pensiones</em>: +3,5&nbsp;% → empate ⚖️",
+    "<em>Tu sueldo</em>: si te lo suben menos del 3,5&nbsp;%, pierdes poder de compra ❌",
+    "<em>Dinero parado al 0&nbsp;%</em>: compra un 3,5&nbsp;% menos que hace un año ❌"
+   ]
+  },
+  {
+   "tipo": "puntos",
+   "etiqueta": "TUS 3 DÍAS EN 1 POST",
+   "titulo": "Lo demás que ha pasado",
+   "puntos": [
+    "<em>Bolsa</em>: el Ibex encadena 9 subidas seguidas (19.568 puntos el 30-dic) y gana un 13&nbsp;% en 2026, a falta de la última sesión (hoy, hasta las 14:00)",
+    "<em>Petróleo</em>: el Brent, en torno a 87&nbsp;$ el barril (−2,5&nbsp;% el 30-dic)",
+    "<em>14 de enero</em>: el INE da el dato definitivo de diciembre y la media de 2026"
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "etiqueta": "QUÉ SIGNIFICA PARA TI",
+   "titulo": "Antes de que acabe el año",
+   "puntos": [
+    "Mira cuánto te han subido el sueldo este año y compáralo con el <em>3,5&nbsp;%</em>",
+    "Si te toca negociar en 2027, ya tienes la cifra: un 3,5&nbsp;% es solo <em>empatar</em>",
+    "En enero llegan el SMI de 1.286&nbsp;€ y las pensiones con +3,5&nbsp;%"
+   ],
+   "cta": "¿Te lo han subido más o menos del 3,5&nbsp;%? 👇"
+  }
+ ]
+}
