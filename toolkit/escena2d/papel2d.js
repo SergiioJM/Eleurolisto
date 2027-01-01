@@ -86,6 +86,8 @@ export class Recorte {
     const sombras = o.sinSombra ? null : NIVEL.map((d) => { const es = Math.min(e, 5.5 / d, 1.2), p = d * 2.6, q = lienzo((w + 2 * p) * es, (h + 2 * p) * es), t = ctxDe(q); t.filter = `blur(${d * es * 0.5}px)`; t.drawImage(S, 0, 0, W, H, p * es, p * es, W / e * es, H / e * es); return { cv: tinta(q, LUZ.sombra), x: x0 - p, y: y0 - p, w: q.width / es, h: q.height / es }; });
     k = { cara: C, lado, sombras, x0, y0, w: W / e, h: H / e, e }; this.hor.set(n, k); return k;
   }
+  /** suelta la memoria de lo horneado (láminas enormes que solo se usan una vez) */
+  olvida() { for (const k of this.hor.values()) { k.cara.width = k.lado.width = 0; (k.sombras || []).forEach((q) => (q.cv.width = 0)); } this.hor.clear(); return this; }
   /** dibuja la pieza. o: { rot, s, sx, sy, h (altura), g (grosor), a (alfa), sombra (0–1, fuerza), pv: [x,y] pivote } */
   pon(X, x, y, o = {}) {
     const { rot = 0, s = 1, sx = s, sy = s, h = 12, a = 1, sombra = 1, pv = null } = o; if (Math.abs(sx) < 0.004 || Math.abs(sy) < 0.004 || a <= 0) return; X.save(); X.translate(x, y); if (rot) X.rotate(rot); if (sx !== 1 || sy !== 1) X.scale(sx, sy); if (pv) X.translate(-pv[0], -pv[1]); pinta(X, this, h, (o.g ?? this.g) * (o.gs ?? 1), a, sombra); X.restore(); }
@@ -118,12 +120,12 @@ export function grupo(X, bb, fn, o = {}) { const m = X.getTransform(); if (fuera
 
 // ---------- pliegues ----------
 /** levanta una hoja por uno de sus lados. lado: "abajo" | "arriba" | "izq" | "der" (la bisagra, a la altura `eje` de la hoja); k = 0 tumbada hacia el fondo … 1 de pie (puede pasarse).
- *  Perspectiva real por lonchas; la cara se oscurece al tumbarse y la sombra se queda en la página, estirándose. D = distancia de la cámara en unidades */
+ *  Perspectiva real por lonchas; la cara se oscurece al tumbarse y la sombra se queda en la página, estirándose. D = distancia de la cámara en unidades; oscuro = cuánto se apaga la cara al tumbarse */
 export function pliega(X, H, o = {}) {
-  const { lado = "abajo", k = 1, D = 1500, h = 26, sombra = 1, n = 36 } = o, an = (1 - k) * Math.PI / 2, C = Math.cos(an), S = Math.sin(an), ver = lado === "abajo" || lado === "arriba", sg = lado === "abajo" || lado === "der" ? -1 : 1; if (Math.abs(C) < 0.015 && k < 1) return;
+  const { lado = "abajo", k = 1, D = 1500, h = 26, sombra = 1, n = 36, oscuro = 0.6 } = o, an = (1 - k) * Math.PI / 2, C = Math.cos(an), S = Math.sin(an), ver = lado === "abajo" || lado === "arriba", sg = lado === "abajo" || lado === "der" ? -1 : 1; if (Math.abs(C) < 0.015 && k < 1) return;
   const eje = o.eje ?? (lado === "abajo" ? H.y0 + H.h : lado === "arriba" ? H.y0 : lado === "izq" ? H.x0 : H.x0 + H.w), cen = o.centro ?? (ver ? H.x0 + H.w / 2 : H.y0 + H.h / 2), L0 = ver ? H.y0 : H.x0, LL = ver ? H.h : H.w, pp = ver ? H.ph : H.pw;
   const pro = (d) => { const q = D / (D + d * S); return [eje + sg * d * C * q, q]; }; // d = distancia a la bisagra dentro de la hoja
-  const os = clamp(Math.abs(S) * 0.6), T = toma(H.pw, H.ph), gt = ctxDe(T); gt.drawImage(H.cv, 0, 0, H.pw, H.ph, 0, 0, H.pw, H.ph); if (os > 0.02) { gt.globalCompositeOperation = "source-atop"; gt.globalAlpha = k > 1 ? os * 0.4 : os; gt.fillStyle = k > 1 ? "#fff3dc" : "#2a0a2c"; gt.fillRect(0, 0, T.width, T.height); gt.globalAlpha = 1; gt.globalCompositeOperation = "source-over"; } // se oscurece al tumbarse
+  const os = clamp(Math.abs(S) * oscuro), T = toma(H.pw, H.ph), gt = ctxDe(T); gt.drawImage(H.cv, 0, 0, H.pw, H.ph, 0, 0, H.pw, H.ph); if (os > 0.02) { gt.globalCompositeOperation = "source-atop"; gt.globalAlpha = k > 1 ? os * 0.4 : os; gt.fillStyle = k > 1 ? "#fff3dc" : "#2a0a2c"; gt.fillRect(0, 0, T.width, T.height); gt.globalAlpha = 1; gt.globalCompositeOperation = "source-over"; } // se oscurece al tumbarse
   const W0 = ver ? H.x0 : H.y0, WW = ver ? H.w : H.h, dm = Math.max(Math.abs(L0 - eje), Math.abs(L0 + LL - eje)), qm = Math.max(1, D / Math.max(60, D - dm * Math.abs(S))), ex = [cen + (W0 - cen) * qm - 2, cen + (W0 + WW - cen) * qm + 2], pa = [pro((L0 - eje) * sg)[0], pro((L0 + LL - eje) * sg)[0]], ey = [Math.min(...pa) - 2, Math.max(...pa) + 2], bb = ver ? [ex[0], ey[0], ex[1], ey[1]] : [ey[0], ex[0], ey[1], ex[1]];
   const F = hoja(X, bb, (G) => { const N = Math.abs(S) < 0.02 ? 1 : n; G.imageSmoothingQuality = "medium"; for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N, [p0, q0] = pro((L0 + LL * a - eje) * sg), [p1, q1] = pro((L0 + LL * b - eje) * sg), q = (q0 + q1) / 2, s0 = pp * a, s1 = pp * b; if (p1 <= p0) continue; const ov = i < N - 1 ? Math.min(1.1 / H.e, p1 - p0) : 0; if (ver) G.drawImage(T, 0, s0, H.pw, s1 - s0, cen + (W0 - cen) * q, p0, WW * q, p1 - p0 + ov); else G.drawImage(T, s0, 0, s1 - s0, H.ph, p0, cen + (W0 - cen) * q, p1 - p0 + ov, WW * q); } });
   suelta(T); ponHoja(X, F, { h: h * lerp(1, 0.45, Math.abs(S)), sombra }); F.libre(); }

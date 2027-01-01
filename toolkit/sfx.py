@@ -423,7 +423,52 @@ def bocinita(dur=0.3, f=622.0):
     n = int(dur * SR); t = np.arange(n) / SR; v = f * (1 + 0.05 * np.exp(-t * 60) - 0.05 * np.maximum(0, t - dur * 0.6) / dur); ph = 2 * np.pi * np.cumsum(v) / SR; x = np.tanh(2.2 * (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.4 * np.sin(3 * ph))); return _lp(x, 2600) * np.minimum(1, t / 0.012) * np.minimum(1, (dur - t) / 0.05) * 0.5
 
 
-SOUNDS = {"aspira": aspira, "soplavela": soplavela, "cucharilla": cucharilla, "rodillo": rodillo, "tapon": tapon, "subemasa": subemasa, "campanon": campanon, "bocinita": bocinita, "bizcocho": bizcocho, "nata": nata,  # 2-ene (la tarta de cumpleaños), originales
+def _papel(t, c0, c1, dens=0.05):  # crujido de cartulina: granos de ruido filtrado en banda
+    r = _rng.standard_normal(len(t)); g = (_rng.random(len(t)) < dens) * _rng.standard_normal(len(t)) * 3.2; x = r * 0.45 + _lp(g, 9000); return _lp(x, c1) - _lp(x, c0)
+
+
+def _nivela(x, pico=0.85):  # recorte blando y mismo pico que el resto
+    x = np.tanh(x / (np.max(np.abs(x)) + 1e-9) * 1.7); return x / (np.max(np.abs(x)) + 1e-9) * pico
+
+
+def chac(dur=0.34):
+    """Cuchillo de cartulina que se clava: chasquido seco + golpe de tabla + vibración de la hoja."""
+    t = np.arange(int(dur * SR)) / SR; return _papel(t, 1500, 9000) * np.exp(-t * 70) * 2.2 + np.sin(2 * np.pi * np.cumsum(70 + 130 * np.exp(-t * 50)) / SR) * np.exp(-t * 17) * 0.95 + np.sin(2 * np.pi * 420 * t) * np.exp(-t * 60) * 0.5 + np.sin(2 * np.pi * 1310 * t) * np.sin(2 * np.pi * 23 * t) ** 2 * np.exp(-t * 11) * 0.12
+
+
+def desplega(dur=0.36):
+    """Una pieza del libro desplegable que se levanta: aire corto, tres crujidos y el tope de cartón."""
+    t = np.arange(int(dur * SR)) / SR; k = t / dur; x = _papel(t, 500, 5200) * (np.sin(np.pi * np.minimum(1, k * 1.15)) ** 2) * 0.55
+    for a, g in ((0.10, 0.5), (0.19, 0.6), (0.26, 1.2)): u = np.maximum(0, t - a); x += (t > a) * (_papel(t, 900, 6500) * np.exp(-u * 75) * g * 1.3 + np.sin(2 * np.pi * 185 * u) * np.exp(-u * 42) * g * 0.55)
+    return x * 0.9
+
+
+def desgarra(dur=0.42):
+    """Cartulina gorda que se rasga: muchos tironcitos cada vez más seguidos."""
+    t = np.arange(int(dur * SR)) / SR; f = 46 + 190 * (t / dur) ** 1.4; d = np.maximum(0, np.sin(2 * np.pi * np.cumsum(f) / SR)) ** 5; return _papel(t, 700, 7600) * (0.25 + 1.5 * d) * np.minimum(1, t / 0.008) * np.minimum(1, (dur - t) / 0.07) * 1.15
+
+
+def plisa(dur=0.15, tono=1.0):
+    """Un pliegue de abanico que se cierra: clic doble de papel tieso."""
+    t = np.arange(int(dur * SR)) / SR; x = np.zeros(len(t))
+    for a, g in ((0.0, 1.0), (0.032, 0.7)): u = np.maximum(0, t - a); x += (t >= a) * (_papel(t, 1300 * tono, 7800) * np.exp(-u * 120) * g * 1.9 + np.sin(2 * np.pi * 760 * tono * u) * np.exp(-u * 95) * g * 0.45)
+    return x
+
+
+def enrosca(dur=0.34):
+    """Una bombilla que se enrosca: tres chirridos cortos que suben."""
+    t = np.arange(int(dur * SR)) / SR; x = np.zeros(len(t))
+    for i, a in enumerate((0.0, 0.1, 0.19)): u = np.maximum(0, t - a); q = (t >= a) * np.exp(-u * 30) * np.minimum(1, u / 0.012); f = 620 * 1.22 ** i + 900 * u; x += q * (np.sin(2 * np.pi * f * u) + 0.5 * np.sin(4 * np.pi * f * u + 1)) * 0.34
+    return x + _papel(t, 2500, 9000) * np.exp(-np.maximum(0, t - 0.25) * 60) * (t > 0.25) * 1.1
+
+
+def enguye(dur=0.46):
+    """Un horno que se traga un trozo: aire que entra, mordisco de cartón y barriga."""
+    t = np.arange(int(dur * SR)) / SR; a = 0.17; u = np.maximum(0, t - a); return _papel(t, 300, 2600) * np.minimum(1, t / a) ** 2 * (t < a) * 1.1 + (t >= a) * (_papel(t, 800, 5200) * np.exp(-u * 42) * 1.7 + np.sin(2 * np.pi * np.cumsum(62 + 120 * np.exp(-u * 30)) / SR) * np.exp(-u * 13) * 0.9)
+
+
+SOUNDS = {**{k: (lambda g=g, p=p: _nivela(g(), p)) for k, g, p in (("chac", chac, 0.9), ("desplega", desplega, 0.8), ("desgarra", desgarra, 0.85), ("enrosca", enrosca, 0.6), ("enguye", enguye, 0.9))}, **{f"plisa{i + 1}": (lambda k=k: _nivela(plisa(0.15, k), 0.7)) for i, k in enumerate((0.8, 0.9, 1.0, 1.12, 1.25))},  # 3-ene (el roscón desplegable), originales
+          "aspira": aspira, "soplavela": soplavela, "cucharilla": cucharilla, "rodillo": rodillo, "tapon": tapon, "subemasa": subemasa, "campanon": campanon, "bocinita": bocinita, "bizcocho": bizcocho, "nata": nata,  # 2-ene (la tarta de cumpleaños), originales
           **{f"bizcocho{i + 1}": (lambda k=k: bizcocho(0.5, k)) for i, k in enumerate((1.16, 1.0, 0.86, 0.72))}, **{f"nata{i + 1}": (lambda k=k: nata(0.16, k)) for i, k in enumerate((0.8, 0.95, 1.12, 1.33, 1.6))}, **{f"cucharilla{i + 1}": (lambda f=f: cucharilla(0.55, f)) for i, f in enumerate((1568, 1760, 1976, 2093, 2349))},  # de grave a agudo: para golpes en escalera
           "salto16": salto16, "moneda16": moneda16, "golpe16": golpe16, "losa16": losa16, "sube16": sube16, "encoge16": encoge16, "bocado16": bocado16, "escudo16": escudo16, "rompe16": rompe16, "jefa16": jefa16, "barra16": barra16, "boton16": boton16,  # 1-ene (R6 v2, el salario mínimo), originales
           **{f"losa16_{i}": (lambda f=f: losa16(0.16, f)) for i, f in enumerate((220, 262, 294, 349, 440))}, **{f"salto16_{i}": (lambda k=k: salto16(0.19, 230 * k, 760 * k)) for i, k in enumerate((0.85, 1.0, 1.12, 1.26))}, **{f"encoge16_{i}": (lambda k=k: _lp(encoge16(0.3), 5200)[::1] * k) for i, k in enumerate((1.0, 0.9))},

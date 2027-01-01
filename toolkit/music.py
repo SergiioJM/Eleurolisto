@@ -599,7 +599,65 @@ def render_chip16(duration, bpm=138, seed=1):
     d = int(0.012 * SR); der = np.concatenate([np.zeros(d), (pia + lead * 0.5)[:-d]]) / m; return np.stack([out * 0.9 + eco * 0.9, out * 0.72 + der * 0.35 + eco * 0.6], axis=1) * 0.8
 
 
+def render_cabalgata(duration, bpm=122, seed=1):
+    """Pasacalles de papel (roscón de Reyes, 3-ene): charanga en miniatura. Caja con bordones y redobles que llevan a cada vuelta, bombo y platillos de mano, tuba en el pulso,
+    dos clarinetes a contratiempo y la melodía en lira (glockenspiel), con un flautín que contesta. 2/4, 16 compases (8 en mayor + 8 con dominantes que bajan). Melodía original."""
+    rng = np.random.default_rng(seed); beat, n = 60 / bpm, int(duration * SR); bar = 2 * beat; lira, cla, tub, per, fla = (np.zeros(n) for _ in range(5)); tr = [0, 2, -2, 3, -3][seed % 5]
+    A = [(53, 48, [60, 65, 69]), (53, 48, [60, 65, 69]), (48, 43, [58, 64, 67]), (48, 52, [58, 64, 67]), (50, 45, [57, 62, 65]), (46, 53, [58, 62, 65]), (48, 43, [58, 64, 67]), (53, 48, [60, 65, 69]),
+         (46, 53, [58, 62, 65]), (53, 48, [57, 60, 65]), (43, 50, [59, 62, 65]), (48, 43, [58, 64, 67]), (53, 57, [60, 65, 69]), (50, 54, [60, 62, 66]), (43, 48, [58, 62, 67]), (53, 53, [60, 65, 69])]
+    M = [[(0, 77, .5), (.5, 81, .25), (.75, 84, .25), (1, 81, .5), (1.5, 84, .5)], [(0, 89, .75), (.75, 88, .25), (1, 84, 1)], [(0, 82, .5), (.5, 79, .25), (.75, 76, .25), (1, 79, .5), (1.5, 82, .5)], [(0, 88, .75), (.75, 86, .25), (1, 84, 1)],
+         [(0, 86, .25), (.25, 84, .25), (.5, 81, .5), (1, 77, .5), (1.5, 81, .5)], [(0, 82, .5), (.5, 86, .5), (1, 89, .5), (1.5, 86, .5)], [(0, 84, .25), (.25, 82, .25), (.5, 79, .25), (.75, 82, .25), (1, 84, .5), (1.5, 88, .5)], [(0, 89, 1), (1.5, 84, .5)],
+         [(0, 86, .5), (.5, 82, .25), (.75, 86, .25), (1, 89, .75), (1.75, 86, .25)], [(0, 84, .5), (.5, 81, .5), (1, 77, 1)], [(0, 83, .25), (.25, 86, .25), (.5, 83, .25), (.75, 79, .25), (1, 86, .5), (1.5, 83, .5)], [(0, 84, .5), (.5, 82, .25), (.75, 79, .25), (1, 76, 1)],
+         [(0, 81, .5), (.5, 84, .25), (.75, 89, .25), (1, 93, .75), (1.75, 91, .25)], [(0, 90, .5), (.5, 86, .5), (1, 81, .5), (1.5, 78, .5)], [(0, 79, .25), (.25, 82, .25), (.5, 86, .25), (.75, 82, .25), (1, 88, .5), (1.5, 84, .5)], [(0, 89, .5), (.5, 84, .5), (1, 89, 1)]]
+
+    def pon(pista, t0, x, g):
+        i = int(t0 * SR)
+        if 0 <= i < n: m = min(len(x), n - i); pista[i:i + m] += x[:m] * g
+
+    def barra(f, dur=1.1):  # lámina de acero con baqueta dura
+        t = np.arange(int(dur * SR)) / SR; return (np.sin(2 * np.pi * f * t) * np.exp(-t * 5.2) + 0.34 * np.sin(2 * np.pi * 2.756 * f * t) * np.exp(-t * 15) + 0.12 * np.sin(2 * np.pi * 5.4 * f * t) * np.exp(-t * 34)) * np.minimum(1, t / 0.0012)
+
+    def clarin(f, dur):  # clarinete: armónicos impares, soplo y picado corto
+        L = int(dur * SR); t = np.arange(L) / SR; ph = 2 * np.pi * np.cumsum(f * (1 - 0.012 * np.exp(-t * 60))) / SR; s = np.sin(ph) + 0.42 * np.sin(3 * ph) + 0.2 * np.sin(5 * ph) + 0.08 * np.sin(7 * ph) + 0.06 * np.sin(2 * ph)
+        r = rng.standard_normal(L); return (s + 0.05 * (r - lp(r, 2600))) * np.minimum(1, t / 0.012) * np.minimum(1, np.maximum(0, dur - t) / 0.03) * (0.75 + 0.25 * np.exp(-t * 9))
+
+    def tuba(f, dur):
+        L = int(dur * SR); t = np.arange(L) / SR; ph = 2 * np.pi * np.cumsum(f * (1 + 0.04 * np.exp(-t * 50))) / SR; s = np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.34 * np.sin(3 * ph) + 0.16 * np.sin(4 * ph)
+        return np.tanh(s * 1.1) * np.minimum(1, t / 0.018) * np.exp(-t * 3.6) * np.minimum(1, np.maximum(0, dur - t) / 0.05)
+
+    def flautin(f, dur):
+        L = int(dur * SR); t = np.arange(L) / SR; ph = 2 * np.pi * np.cumsum(f * (1 + 0.005 * np.sin(2 * np.pi * 6 * t))) / SR; r = rng.standard_normal(L)
+        return (np.sin(ph) + 0.12 * np.sin(2 * ph) + 0.10 * (r - lp(r, 3800))) * np.minimum(1, t / 0.014) * np.minimum(1, np.maximum(0, dur - t) / 0.03)
+
+    def caja(dur=0.13, duro=1.0):  # parche agudo + bordones
+        t = np.arange(int(dur * SR)) / SR; r = rng.standard_normal(len(t)); return (r - lp(r, 1700)) * np.exp(-t * 36) * 0.62 * duro + np.sin(2 * np.pi * 228 * t) * np.exp(-t * 48) * 0.5
+
+    def platillos():
+        t = np.arange(int(0.24 * SR)) / SR; r = rng.standard_normal(len(t)); return (r - lp(r, 5200)) * np.exp(-t * 15) * np.minimum(1, t / 0.003)
+
+    def bombo():
+        t = np.arange(int(0.24 * SR)) / SR; return np.sin(2 * np.pi * np.cumsum(52 + 60 * np.exp(-t * 42)) / SR) * np.exp(-t * 12)
+
+    PAT = [((0, 1.0), (.5, .42), (.75, .36), (1, .8), (1.25, .3), (1.5, .55), (1.75, .36)), ((0, 1.0), (.25, .3), (.5, .5), (1, .85), (1.5, .5), (1.75, .5))]
+    for b in range(int(np.ceil(duration / bar)) + 1):
+        t0, k = b * bar, b % 16; r1, r2, ac = A[k]
+        pon(tub, t0, tuba(midi(r1 - 12 + tr), beat * 0.86), 0.62); pon(tub, t0 + beat, tuba(midi(r2 - 12 + tr), beat * 0.8), 0.5)
+        for q in (0.5, 1.5):
+            for nt in ac[1:]: pon(cla, t0 + q * beat, clarin(midi(nt + tr), beat * 0.3), 0.062)
+        for q, nt, d in M[k]: pon(lira, t0 + q * beat, barra(midi(nt + tr)), 0.2); pon(cla, t0 + q * beat, clarin(midi(nt - 12 + tr), d * beat * 0.82), 0.05 if k < 8 else 0.072)
+        if k in (3, 7, 11, 15):
+            for j, q in enumerate((1, 1.25, 1.5, 1.75)): pon(fla, t0 + q * beat, flautin(midi(ac[(j * 2) % 3] + 24 + tr), beat * 0.22), 0.05)
+        for q, g in PAT[k % 2]: pon(per, t0 + q * beat + 0.002 * rng.standard_normal(), caja(0.13, 0.8 + 0.3 * g), 0.15 * g)
+        if k % 4 == 3:  # redoble de entrada a la vuelta
+            for j in range(12): pon(per, t0 + beat + j * beat / 12, caja(0.07, 1.1), 0.05 + 0.006 * j)
+        pon(per, t0, bombo(), 0.42); pon(per, t0 + beat, bombo(), 0.2); pon(per, t0 + beat * 0.5, platillos(), 0.028); pon(per, t0 + beat * 1.5, platillos(), 0.034)
+    out = lira * 0.95 + cla * 1.0 + tub * 0.62 + per * 0.9 + fla; fi, fo = int(0.01 * SR), int(0.7 * SR); out[:fi] *= np.linspace(0, 1, fi); out[-fo:] *= np.linspace(1, 0, fo); out = np.tanh(out * 1.15); out /= np.max(np.abs(out)) + 1e-9
+    d = int(0.012 * SR); return np.stack([out, np.concatenate([np.zeros(d), (lira + cla + per * 0.8 + fla)[:-d]]) * 0.35 + out * 0.65], axis=1) * 0.8
+
+
 def render(duration, bpm=100, style="upbeat", seed=1):
+    if style == "cabalgata":
+        return render_cabalgata(duration, bpm, seed)
     if style == "pasteleria":
         return render_pasteleria(duration, bpm, seed)
     if style == "chip16":
