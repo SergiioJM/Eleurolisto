@@ -3,6 +3,7 @@
 Cada noche se crean **dos reels originales para el día siguiente**, se envían a Sergio para que los apruebe en el chat de Claude y, si los aprueba, se publican solos a su hora. Si rechaza uno, se hace otro y se vuelve a enviar.
 
 ## NIVEL DE PRODUCCIÓN 22-dic (Sergio: «usa opus 5.6 en extra, y saca el máximo partido a la creación y edición de vídeos»)
+**Esfuerzo: MEDIANO desde el 1-ene-2027** (Sergio: «cambia la creación de los vídeos a opus 5.6 pero en mediano»; sustituye al extra): el agente que crea el vídeo va con Opus 5.6 y `effort: "medium"`. Las reglas y el proceso de esta sección no cambian.
 MANDA sobre lo que este PLAYBOOK diga de eficiencia en el vídeo, de «look fijo» por serie y de «3D como mucho 1 de cada 3». Lo demás sigue igual: 1 reel a las 19:00, las 4 series, Listo, sin cambios de luz, música baja, datos verificados y aprobación de Sergio. Se ahorra en investigación, mensajes y papeleo; **en el vídeo no**.
 
 **Por qué (37 reels nuestros medidos fotograma a fotograma con `toolkit/revisar.py` y cruzados con Instagram, 22-dic)**. Son correlaciones, mezcladas con la voz y la fecha, pero apuntan todas al mismo sitio:
