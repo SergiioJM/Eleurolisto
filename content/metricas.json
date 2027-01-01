@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2027-01-01 19:00 (alta del reel del salario mínimo)",
+ "actualizado": "2027-01-01 21:13 (nocturna del 1-ene: IG y TikTok)",
  "cuenta": {
   "ig_seguidores": 1,
   "ig_5dias": {
@@ -1753,7 +1753,7 @@
    "tt": {
     "id": "7724044621164088609",
     "post_vidiq": "01085630-f52a-499b-b317-e7fef390c2c6",
-    "vistas": 252,
+    "vistas": 260,
     "likes": 7,
     "coment": 0,
     "comp": 0,
@@ -1908,15 +1908,15 @@
     "code": "Dhn0XeNhWCv",
     "mediaId": "18160169662534208",
     "post_vidiq": "a0389768-12e2-487d-a6f8-69862468fbd0",
-    "vistas": 24,
-    "visto": 26.3,
-    "skip": 57.1,
+    "vistas": 130,
+    "visto": 27.7,
+    "skip": 58.1,
     "likes": 0,
     "coment": 0,
     "comp": 0,
     "guard": 0,
-    "nota": "publicado 31-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 31-dic ~21:13",
-    "seg_vistos": 7.9
+    "nota": "publicado 31-dic ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 31-dic ~21:13 · medido 1-ene ~21:13",
+    "seg_vistos": 8.3
    },
    "tt": {
     "id": null,
@@ -1950,14 +1950,15 @@
     "code": "DhqZHG2BQfv",
     "mediaId": "18659173936019923",
     "post_vidiq": "881fb51a-6ed5-4ef3-bafe-ee3491cde678",
-    "vistas": null,
-    "visto": null,
-    "skip": null,
-    "likes": null,
-    "coment": null,
-    "comp": null,
-    "guard": null,
-    "nota": "publicado 1-ene ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA"
+    "vistas": 119,
+    "visto": 28.2,
+    "skip": 59.3,
+    "likes": 1,
+    "coment": 0,
+    "comp": 0,
+    "guard": 0,
+    "nota": "publicado 1-ene ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA · medido 1-ene ~21:13",
+    "seg_vistos": 7.1
    },
    "tt": {
     "id": null,
@@ -2212,8 +2213,8 @@
    },
    "tt": {
     "id": "7724648891601177878",
-    "vistas": 8700,
-    "likes": 37,
+    "vistas": 8800,
+    "likes": 38,
     "coment": 2,
     "comp": 2,
     "guard": 17,

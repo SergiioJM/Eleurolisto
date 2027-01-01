@@ -1,6 +1,6 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2027-01-01 19:00 (alta del reel del salario mínimo). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2027-01-01 21:13 (nocturna del 1-ene: IG y TikTok). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
 **Cuenta:** IG 1 seguidores · TikTok 7 seguidores · IG último periodo medido: alcance 436, vistas 478, visitas al perfil s/d (clics 0), interacciones 2
 
@@ -8,7 +8,7 @@ Actualizado: 2027-01-01 19:00 (alta del reel del salario mínimo). Generado con 
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 11-20 18:00 | GTA 5 o acciones (especial parte 2) | R8b neón tropical noche | ElevenLabs Juanjo | ¿GTA 5 o acciones de Take-Two en 2013? | 1295+— | 68 | 50 | 95 | 31 | **67** |
 | 2 | 11-18 18:00 | GTA 6: ¿cuántas horas de curro cuesta? (especial) | R8 neón tropical | Javier | ¿Cuántas horas hay que currar para pagarte GTA 6? | 285+986 | 61 | 49 | 94 | 46 | **67** |
-| 3 | 12-27 19:00 | ¿Cuánto se lleva…? #6: el taxi de tu Nochevieja (23 € → le quedan ≈ 12 €; noche normal 16 € → 5,66 €; licencia casi 200.000 €) | 3D ciudad de Nochevieja | ElevenLabs Juanjo | Tu taxi en Nochevieja: 23 €. El taxista, ¿20 € o 12 €? | 1484+252 | 59 | 54 | 99 | 21 | **64** |
+| 3 | 12-27 19:00 | ¿Cuánto se lleva…? #6: el taxi de tu Nochevieja (23 € → le quedan ≈ 12 €; noche normal 16 € → 5,66 €; licencia casi 200.000 €) | 3D ciudad de Nochevieja | ElevenLabs Juanjo | Tu taxi en Nochevieja: 23 €. El taxista, ¿20 € o 12 €? | 1484+260 | 59 | 54 | 99 | 21 | **64** |
 | 4 | 11-23 20:30 | Plan de pensiones: ¿chollo o trampa? (polémica) | R3 ilustración en corte | ElevenLabs Mateo | Hacienda te devuelve 450 €… y luego te los cobra | 1125+712 | 64 | 41 | 99 | 17 | **63** |
 | 5 | 11-17 13:30 | El ladrón invisible: inflación | 3D de bloques (R7) | Javier | Hay un ladrón en tu casa (10.000 € en un cajón) | 191+2 | 68 | 57 | 70 | 39 | **62** |
 | 6 | 11-19 20:30 | Dividendos sin humo | R3 ilustración en corte | ElevenLabs Mateo | ¿Un sueldo extra cada mes sin trabajar? | 138+1800 | 64 | 28 | 100 | 22 | **61** |
@@ -49,35 +49,32 @@ Actualizado: 2027-01-01 19:00 (alta del reel del salario mínimo). Generado con 
 | 41 | 11-30 19:00 | Cyber Monday: ¿el móvil o la bolsa? (parte 2 de la tele) | R12 vaporwave | ElevenLabs Carmen | ¿El móvil del Cyber Monday de 2016… o 2.000 € hoy? | 119+— | 46 | 25 | 63 | 13 | **42** |
 | 42 | 12-16 19:00 | ¿X o la bolsa? #5: ¿cuánto dinero tiras a la basura? (24 kg/persona → 280 €/año casa de 4 → 2.800 € en 10 años; Letras 3,07 % ≈ 3.200 €; inflación ≈ 4 %) | R3 ilustración en corte | local v1 | ¿Cuánto dinero tiras a la basura? | —+244 | 50 | 0 | 73 | 12 | **41** |
 | 43 | 12-22 19:00 | Polémica #5: plan de pensiones parte 3, ¿de golpe o poco a poco? (40.000 € de golpe → 14.216 € a Hacienda; en 5 años → 12.000 €) | Terminal de bolsa | local k_santa | Sacas 40.000 € del plan de golpe… y Hacienda se queda 14.216 € | 121+238 | 40 | 16 | 78 | 4 | **41** |
-| 44 | 12-02 19:00 | Lo que se queda Hacienda #1: Wallapop | R9 cómic | local v1 | ¿Cuánto se queda Hacienda de lo que vendes en Wallapop? | 135+— | 40 | 28 | 65 | 11 | **41** |
-| 45 | 12-30 19:00 | ¿Cuánto se lleva…? #7: el conductor de la app en Nochevieja (15 → 40 €; de los 25 € de más: Hacienda 2,27 · app 6,25 · conductor 0 · empresa del coche 16,48) | R11 v2 plano vivo | ElevenLabs Juanjo | Tu viaje en Nochevieja: 15 € → 40 €. ¿Quién se lleva la subida? | 120+— | 46 | 26 | 63 | 0 | **40** |
-| 46 | 11-20 13:30 | ¿Te piden pagar para sacar tu dinero? (estafa) | R4 móviles en abanico | local v1 | ¿Te piden pagar para sacar tu dinero? | 101+5 | 37 | 21 | 62 | 28 | **40** |
-| 47 | 12-01 19:00 | Pagar a plazos: ¿1.000 € o 1.500 €? (revolving, cuota mínima) | R1 monigotes | local k_santa | Tus regalos: ¿1.000 € o 1.500 €? | 115+— | 43 | 16 | 63 | 13 | **39** |
-| 48 | 11-25 19:00 | Black Friday: ese −40 % puede ser mentira (3 trampas) | R10 papel recortado | local v1 | Ese −40 % del Black Friday… puede ser mentira | 115+4 | 35 | 27 | 63 | 13 | **38** |
-| 49 | 12-07 19:00 | Polémica #2: trading con apalancamiento | Terminal de bolsa | local k_santa | Más de 7 de cada 10 pierden dinero con esto | 82+— | 36 | 16 | 58 | 18 | **36** |
-| 50 | 12-05 19:00 | Lo que se queda Hacienda #2: tu lleno de gasolina | R9 cómic | local k_santa | ¿Cuánto se queda Hacienda de tu lleno de gasolina? | 119+— | 34 | 19 | 63 | 0 | **35** |
-| 51 | 12-31 19:00 | Polémica #6: ¿vendes o aguantas? (10.000 € en el índice español: vender en marzo 9.036 €, aguantar 10.563 €; desde el pico de 2007, 3.735 € en 2012 y 18 Nocheviejas hasta recuperarlo) | 3D feria de Nochevieja (montaña rusa) | ElevenLabs Mateo | 10.000 € en bolsa: ¿vendes o aguantas? | 24+— | 43 | 26 | 43 | 0 | **33** |
+| 44 | 01-01 19:00 | Lo que se queda Hacienda #10: el salario mínimo de 2027 (1.286 € → te llegan 1.188 €; IRPF 0 € por la deducción; de 18.004 a 20.000 €/año te quedan ≈ 620 de 2.000) | R6 v2 videojuego píxel | ElevenLabs Carmen | Te suben a 1.286 €. ¿Hacienda: 0 € o 1.033 €? | 119+— | 41 | 28 | 63 | 13 | **41** |
+| 45 | 12-02 19:00 | Lo que se queda Hacienda #1: Wallapop | R9 cómic | local v1 | ¿Cuánto se queda Hacienda de lo que vendes en Wallapop? | 135+— | 40 | 28 | 65 | 11 | **41** |
+| 46 | 12-30 19:00 | ¿Cuánto se lleva…? #7: el conductor de la app en Nochevieja (15 → 40 €; de los 25 € de más: Hacienda 2,27 · app 6,25 · conductor 0 · empresa del coche 16,48) | R11 v2 plano vivo | ElevenLabs Juanjo | Tu viaje en Nochevieja: 15 € → 40 €. ¿Quién se lleva la subida? | 120+— | 46 | 26 | 63 | 0 | **40** |
+| 47 | 11-20 13:30 | ¿Te piden pagar para sacar tu dinero? (estafa) | R4 móviles en abanico | local v1 | ¿Te piden pagar para sacar tu dinero? | 101+5 | 37 | 21 | 62 | 28 | **40** |
+| 48 | 12-31 19:00 | Polémica #6: ¿vendes o aguantas? (10.000 € en el índice español: vender en marzo 9.036 €, aguantar 10.563 €; desde el pico de 2007, 3.735 € en 2012 y 18 Nocheviejas hasta recuperarlo) | 3D feria de Nochevieja (montaña rusa) | ElevenLabs Mateo | 10.000 € en bolsa: ¿vendes o aguantas? | 130+— | 42 | 28 | 64 | 0 | **40** |
+| 49 | 12-01 19:00 | Pagar a plazos: ¿1.000 € o 1.500 €? (revolving, cuota mínima) | R1 monigotes | local k_santa | Tus regalos: ¿1.000 € o 1.500 €? | 115+— | 43 | 16 | 63 | 13 | **39** |
+| 50 | 11-25 19:00 | Black Friday: ese −40 % puede ser mentira (3 trampas) | R10 papel recortado | local v1 | Ese −40 % del Black Friday… puede ser mentira | 115+4 | 35 | 27 | 63 | 13 | **38** |
+| 51 | 12-07 19:00 | Polémica #2: trading con apalancamiento | Terminal de bolsa | local k_santa | Más de 7 de cada 10 pierden dinero con esto | 82+— | 36 | 16 | 58 | 18 | **36** |
+| 52 | 12-05 19:00 | Lo que se queda Hacienda #2: tu lleno de gasolina | R9 cómic | local k_santa | ¿Cuánto se queda Hacienda de tu lleno de gasolina? | 119+— | 34 | 19 | 63 | 0 | **35** |
 
 ## Comparativas automáticas (media de la puntuación TOTAL)
 
-- **Voz premium (Javier/ElevenLabs) vs local:** premium: 54 (n=27) · local: 46 (n=24)
-- **3D vs 2D:** 3D: 53 (n=10) · 2D/otros: 49 (n=41)
-- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 49 (n=34) · afirmación: 51 (n=17)
-- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 50 (n=47)
-- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 49 (n=37)
+- **Voz premium (Javier/ElevenLabs) vs local:** premium: 54 (n=28) · local: 46 (n=24)
+- **3D vs 2D:** 3D: 53 (n=10) · 2D/otros: 49 (n=42)
+- **Gancho en pregunta (¿…?) vs afirmación:** pregunta: 49 (n=35) · afirmación: 51 (n=17)
+- **Ahorro básico vs resto de pilares:** ahorro: 52 (n=4) · resto: 50 (n=48)
+- **13:30 vs 20:30 vs especiales:** 13:30: 49 (n=7) · 20:30: 57 (n=7) · otras horas: 49 (n=38)
 
 **Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
 
-- Lo que se queda Hacienda: TOTAL medio 48 (n=9 medidos, 1 sin medir) · vistas IG+TT 5518 · comentarios 0 · compartidos 1
-- Polémica: TOTAL medio 47 (n=10 medidos, 0 sin medir) · vistas IG+TT 7483 · comentarios 0 · compartidos 1
-- ¿Cuánto se lleva…?: TOTAL medio 50 (n=7 medidos, 0 sin medir) · vistas IG+TT 4768 · comentarios 4 · compartidos 1
+- Lo que se queda Hacienda: TOTAL medio 47 (n=10 medidos, 0 sin medir) · vistas IG+TT 5637 · comentarios 0 · compartidos 1
+- Polémica: TOTAL medio 48 (n=10 medidos, 0 sin medir) · vistas IG+TT 7589 · comentarios 0 · compartidos 1
+- ¿Cuánto se lleva…?: TOTAL medio 50 (n=7 medidos, 0 sin medir) · vistas IG+TT 4776 · comentarios 4 · compartidos 1
 - ¿X o la bolsa?: TOTAL medio 52 (n=9 medidos, 0 sin medir) · vistas IG+TT 5933 · comentarios 0 · compartidos 1
 
-- Comentarios totales: 6 · compartidos: 6 · guardados: 17 en 51 vídeos medidos.
-
-## Sin medir (fuera del ranking y de las medias; no son ceros)
-
-- 01-01 19:00 · Lo que se queda Hacienda #10: el salario mínimo de 2027 (1.286 € → te llegan 1.188 €; IRPF 0 € por la deducción; de 18.004 a 20.000 €/año te quedan ≈ 620 de 2.000) · Lo que se queda Hacienda · R6 v2 videojuego píxel · ElevenLabs Carmen · CTA 1o2
+- Comentarios totales: 6 · compartidos: 6 · guardados: 17 en 52 vídeos medidos.
 
 ## Posts de imágenes (carruseles)
 
@@ -96,4 +93,4 @@ Actualizado: 2027-01-01 19:00 (alta del reel del salario mínimo). Generado con 
 | BCE: este jueves sube los tipos (previa) | carrusel noticia | 5 | 2 | 268 |
 | BCE: confirmado, sube los tipos al 2,75 % | carrusel noticia | 11 | 2 | 769 |
 | Gasolina en enero: la rebaja baja de 20 a 15 céntimos | carrusel noticia | — | — | 262 |
-| Lo que cambia en tu bolsillo el 1 de enero de 2027 (SMI, pensiones, MEI, jubilación, gasolina, abono) | carrusel noticia | — | — | 8700 |
+| Lo que cambia en tu bolsillo el 1 de enero de 2027 (SMI, pensiones, MEI, jubilación, gasolina, abono) | carrusel noticia | — | — | 8800 |
