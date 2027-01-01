@@ -62,3 +62,9 @@
 2. **«TU ROSCÓN», en el centro, bajaba de 34 px** en los generales → el centro crece cuando la cámara se aleja; «HARINA», más grande.
 3. **Codos recortados** de Listo en jarras y «¿CUÁNTO GANA?» pegado a los bordes al entrar → corregidos.
 4. **«CÁLCULO APROXIMADO» estaba 1,7 s** → vuelve a salir en los planos 12 y 13 (3,5 s).
+
+### Ronda 4 (render completo a 1080x1920, visto a 12–15 fotogramas por segundo… y descartado)
+1. **La luz respiraba** al empezar cuatro planos (la ganancia que iguala el brillo cambiaba un 20 % en seis fotogramas; en «¡ojo!», con fondo liso, se notaba) → ganancia en línea recta dentro de cada plano (`toolkit/escena2d/rampa.py`).
+2. **Doble exposición** en 9,6 s: la cámara arrancaba a mitad del obturador → arranca en un fotograma exacto.
+3. **Azúcar por delante** de «20 €», «EL TROZO MÁS GRANDE» y del «30 €» del centro → por detrás de todo lo que se lee.
+4. **La corona de Listo pisaba «PASTELERÍA»** en «COMENTA 1 o 2» y en «2 €» iba pegado al borde → recolocado.
