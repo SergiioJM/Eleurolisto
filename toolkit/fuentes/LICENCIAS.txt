@@ -9,3 +9,5 @@ Rammetto One — © Vernon Adams / The Rammetto Project Authors — SIL Open Fon
 Barlow Condensed (700, 800, 900) — © 2017 The Barlow Project Authors (Jeremy Tribby) — SIL Open Font License 1.1 (vía @fontsource/barlow-condensed)
 
 Jersey 10, 15, 20 y 25 — © 2023 The Soft Type Project Authors (Sarah Cadigan-Fried) — SIL Open Font License 1.1 (vía @fontsource/jersey-*). Letra de píxel del look R6 v2: tamaños nativos 18,667 · 27 · 34 · 41 px (toolkit/escena2d/pixel16.js)
+Caprasimo — © 2023 The Caprasimo Project Authors — SIL Open Font License 1.1 (vía @fontsource/caprasimo). Cifras y títulos del look R10 v2 «el roscón desplegable»
+Gabarito (700, 800, 900) — © 2023 The Gabarito Project Authors — SIL Open Font License 1.1 (vía @fontsource/gabarito). Rótulos del look R10 v2

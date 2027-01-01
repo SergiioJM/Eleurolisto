@@ -1,0 +1,468 @@
+{
+ "total": 25.8,
+ "voz": "ElevenLabs · Juanjo (30jLfQdV8RTduXvosh02, eleven_v4)",
+ "segments": [
+  {
+   "i": 0,
+   "start": 0.1,
+   "dur": 4.427,
+   "text": "Tu roscón de Reyes: treinta euros. ¿Cuánto gana la pastelería: ocho… o veinte?",
+   "words": [
+    {
+     "w": "Tu",
+     "start": 0.1,
+     "end": 0.233
+    },
+    {
+     "w": "roscón",
+     "start": 0.3,
+     "end": 0.567
+    },
+    {
+     "w": "de",
+     "start": 0.6,
+     "end": 0.633
+    },
+    {
+     "w": "Reyes:",
+     "start": 0.7,
+     "end": 1.115
+    },
+    {
+     "w": "treinta",
+     "start": 1.199,
+     "end": 1.45
+    },
+    {
+     "w": "euros.",
+     "start": 1.584,
+     "end": 1.97
+    },
+    {
+     "w": "¿Cuánto",
+     "start": 2.073,
+     "end": 2.306
+    },
+    {
+     "w": "gana",
+     "start": 2.339,
+     "end": 2.506
+    },
+    {
+     "w": "la",
+     "start": 2.539,
+     "end": 2.572
+    },
+    {
+     "w": "pastelería:",
+     "start": 2.639,
+     "end": 3.165
+    },
+    {
+     "w": "ocho…",
+     "start": 3.322,
+     "end": 3.812
+    },
+    {
+     "w": "o",
+     "start": 3.935,
+     "end": 4.092
+    },
+    {
+     "w": "veinte?",
+     "start": 4.159,
+     "end": 4.527
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 4.677,
+   "dur": 1.591,
+   "text": "Los ingredientes: cinco y medio.",
+   "words": [
+    {
+     "w": "Los",
+     "start": 4.677,
+     "end": 4.812
+    },
+    {
+     "w": "ingredientes:",
+     "start": 5.045,
+     "end": 5.511
+    },
+    {
+     "w": "cinco",
+     "start": 5.601,
+     "end": 5.779
+    },
+    {
+     "w": "y",
+     "start": 5.846,
+     "end": 5.913
+    },
+    {
+     "w": "medio.",
+     "start": 6.013,
+     "end": 6.268
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 6.398,
+   "dur": 1.381,
+   "text": "Hacienda se lleva su trozo.",
+   "words": [
+    {
+     "w": "Hacienda",
+     "start": 6.398,
+     "end": 6.873
+    },
+    {
+     "w": "se",
+     "start": 6.94,
+     "end": 7.007
+    },
+    {
+     "w": "lleva",
+     "start": 7.073,
+     "end": 7.273
+    },
+    {
+     "w": "su",
+     "start": 7.34,
+     "end": 7.407
+    },
+    {
+     "w": "trozo.",
+     "start": 7.507,
+     "end": 7.779
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 7.918,
+   "dur": 1.88,
+   "text": "El local, la luz y el horno, otro.",
+   "words": [
+    {
+     "w": "El",
+     "start": 7.918,
+     "end": 7.955
+    },
+    {
+     "w": "local,",
+     "start": 8.022,
+     "end": 8.489
+    },
+    {
+     "w": "la",
+     "start": 8.522,
+     "end": 8.555
+    },
+    {
+     "w": "luz",
+     "start": 8.622,
+     "end": 8.889
+    },
+    {
+     "w": "y",
+     "start": 8.922,
+     "end": 8.955
+    },
+    {
+     "w": "el",
+     "start": 9.022,
+     "end": 9.089
+    },
+    {
+     "w": "horno,",
+     "start": 9.122,
+     "end": 9.425
+    },
+    {
+     "w": "otro.",
+     "start": 9.507,
+     "end": 9.798
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 9.946,
+   "dur": 2.37,
+   "text": "Y el trozo más grande… es para quien lo amasa.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 9.946,
+     "end": 9.978
+    },
+    {
+     "w": "el",
+     "start": 10.045,
+     "end": 10.111
+    },
+    {
+     "w": "trozo",
+     "start": 10.178,
+     "end": 10.378
+    },
+    {
+     "w": "más",
+     "start": 10.445,
+     "end": 10.578
+    },
+    {
+     "w": "grande…",
+     "start": 10.611,
+     "end": 11.092
+    },
+    {
+     "w": "es",
+     "start": 11.321,
+     "end": 11.421
+    },
+    {
+     "w": "para",
+     "start": 11.488,
+     "end": 11.621
+    },
+    {
+     "w": "quien",
+     "start": 11.688,
+     "end": 11.821
+    },
+    {
+     "w": "lo",
+     "start": 11.855,
+     "end": 11.888
+    },
+    {
+     "w": "amasa.",
+     "start": 11.955,
+     "end": 12.316
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 12.471,
+   "dur": 1.534,
+   "text": "Le quedan ocho euros.",
+   "words": [
+    {
+     "w": "Le",
+     "start": 12.471,
+     "end": 12.55
+    },
+    {
+     "w": "quedan",
+     "start": 12.616,
+     "end": 12.977
+    },
+    {
+     "w": "ocho",
+     "start": 13.28,
+     "end": 13.48
+    },
+    {
+     "w": "euros.",
+     "start": 13.613,
+     "end": 14.005
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 14.636,
+   "dur": 3.97,
+   "text": "¡Pero ojo! De media en el año, de cada treinta euros le quedan… dos.",
+   "words": [
+    {
+     "w": "¡Pero",
+     "start": 14.636,
+     "end": 14.792
+    },
+    {
+     "w": "ojo!",
+     "start": 14.859,
+     "end": 15.113
+    },
+    {
+     "w": "De",
+     "start": 15.225,
+     "end": 15.338
+    },
+    {
+     "w": "media",
+     "start": 15.404,
+     "end": 15.604
+    },
+    {
+     "w": "en",
+     "start": 15.671,
+     "end": 15.738
+    },
+    {
+     "w": "el",
+     "start": 15.771,
+     "end": 15.804
+    },
+    {
+     "w": "año,",
+     "start": 15.871,
+     "end": 16.204
+    },
+    {
+     "w": "de",
+     "start": 16.238,
+     "end": 16.271
+    },
+    {
+     "w": "cada",
+     "start": 16.338,
+     "end": 16.471
+    },
+    {
+     "w": "treinta",
+     "start": 16.604,
+     "end": 16.871
+    },
+    {
+     "w": "euros",
+     "start": 16.938,
+     "end": 17.204
+    },
+    {
+     "w": "le",
+     "start": 17.271,
+     "end": 17.338
+    },
+    {
+     "w": "quedan…",
+     "start": 17.404,
+     "end": 17.8
+    },
+    {
+     "w": "dos.",
+     "start": 18.399,
+     "end": 18.606
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "start": 19.28,
+   "dur": 2.848,
+   "text": "¿Tú, de pastelería o de súper? Comenta uno o dos.",
+   "words": [
+    {
+     "w": "¿Tú,",
+     "start": 19.28,
+     "end": 19.443
+    },
+    {
+     "w": "de",
+     "start": 19.525,
+     "end": 19.643
+    },
+    {
+     "w": "pastelería",
+     "start": 19.743,
+     "end": 20.177
+    },
+    {
+     "w": "o",
+     "start": 20.302,
+     "end": 20.353
+    },
+    {
+     "w": "de",
+     "start": 20.386,
+     "end": 20.419
+    },
+    {
+     "w": "súper?",
+     "start": 20.486,
+     "end": 20.833
+    },
+    {
+     "w": "Comenta",
+     "start": 20.94,
+     "end": 21.363
+    },
+    {
+     "w": "uno",
+     "start": 21.43,
+     "end": 21.63
+    },
+    {
+     "w": "o",
+     "start": 21.763,
+     "end": 21.83
+    },
+    {
+     "w": "dos.",
+     "start": 21.963,
+     "end": 22.128
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "start": 22.253,
+   "dur": 2.822,
+   "text": "Y sígueme: el próximo, el gimnasio de tu propósito.",
+   "words": [
+    {
+     "w": "Y",
+     "start": 22.253,
+     "end": 22.29
+    },
+    {
+     "w": "sígueme:",
+     "start": 22.357,
+     "end": 22.721
+    },
+    {
+     "w": "el",
+     "start": 22.812,
+     "end": 22.92
+    },
+    {
+     "w": "próximo,",
+     "start": 22.953,
+     "end": 23.374
+    },
+    {
+     "w": "el",
+     "start": 23.454,
+     "end": 23.542
+    },
+    {
+     "w": "gimnasio",
+     "start": 23.609,
+     "end": 24.075
+    },
+    {
+     "w": "de",
+     "start": 24.142,
+     "end": 24.175
+    },
+    {
+     "w": "tu",
+     "start": 24.209,
+     "end": 24.275
+    },
+    {
+     "w": "propósito.",
+     "start": 24.342,
+     "end": 25.075
+    }
+   ]
+  }
+ ]
+}
