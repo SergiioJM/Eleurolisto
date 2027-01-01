@@ -1,6 +1,6 @@
 {
  "_nota": "Métricas de TODOS los vídeos (IG + TikTok). La tarea nocturna las actualiza cada noche (IG: vidiq_instagram_owner_insights mode reels/media, 0 créditos; TikTok: vidiq_tiktok_profile_videos, 5 créditos) y ejecuta `python3 toolkit/ranking.py` para regenerar content/ranking.md. Campos: ig_* de Instagram (vistas, % visto, skip, likes, comentarios, compartidos, guardados), tt_* de TikTok.",
- "actualizado": "2026-12-31 21:13 (nocturna: IG de los 14 últimos reels y TikTok de los 10 últimos posts)",
+ "actualizado": "2027-01-01 19:00 (alta del reel del salario mínimo)",
  "cuenta": {
   "ig_seguidores": 1,
   "ig_5dias": {
@@ -1927,6 +1927,47 @@
     "comp": null,
     "guard": null,
     "nota": "31-dic ~19:01: TikTok lo dejó en BORRADORES (deliveredAsDraft), no publicado; pedido a Sergio que lo termine en la app. Falta el id"
+   }
+  },
+  {
+   "id": "2027-01-01_1900_salario_minimo",
+   "fecha": "2027-01-01",
+   "hora": "19:00",
+   "tema": "Lo que se queda Hacienda #10: el salario mínimo de 2027 (1.286 € → te llegan 1.188 €; IRPF 0 € por la deducción; de 18.004 a 20.000 €/año te quedan ≈ 620 de 2.000)",
+   "pilar": "Trabajo y nómina",
+   "look": "R6 v2 videojuego píxel",
+   "voz": "ElevenLabs Carmen",
+   "dur": 25.4,
+   "duracion_exp": "corto",
+   "gancho": "Te suben a 1.286 €. ¿Hacienda: 0 € o 1.033 €?",
+   "gancho_exp": "pregunta",
+   "serie": "Lo que se queda Hacienda",
+   "cta": "1o2",
+   "portada": true,
+   "produccion": "v2",
+   "carpeta": "reels/2027-01-01_1900_salario_minimo",
+   "ig": {
+    "code": "DhqZHG2BQfv",
+    "mediaId": "18659173936019923",
+    "post_vidiq": "881fb51a-6ed5-4ef3-bafe-ee3491cde678",
+    "vistas": null,
+    "visto": null,
+    "skip": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "publicado 1-ene ~19:00 con vidiq_social_post_draft_create + publish, CON etiqueta de IA"
+   },
+   "tt": {
+    "id": null,
+    "post_vidiq": "881fb51a-6ed5-4ef3-bafe-ee3491cde678",
+    "vistas": null,
+    "likes": null,
+    "coment": null,
+    "comp": null,
+    "guard": null,
+    "nota": "1-ene ~19:00: TikTok lo dejó en BORRADORES (deliveredAsDraft, 3.ª vez seguida), no publicado; pedido a Sergio que lo termine en la app. Falta el id"
    }
   }
  ],

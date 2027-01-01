@@ -1,6 +1,6 @@
 # Ranking de vídeos — @eleurolisto
 
-Actualizado: 2026-12-31 21:13 (nocturna: IG de los 14 últimos reels y TikTok de los 10 últimos posts). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
+Actualizado: 2027-01-01 19:00 (alta del reel del salario mínimo). Generado con `python3 toolkit/ranking.py` desde `content/metricas.json` (no editar a mano).
 
 **Cuenta:** IG 1 seguidores · TikTok 7 seguidores · IG último periodo medido: alcance 436, vistas 478, visitas al perfil s/d (clics 0), interacciones 2
 
@@ -68,12 +68,16 @@ Actualizado: 2026-12-31 21:13 (nocturna: IG de los 14 últimos reels y TikTok de
 
 **Por serie (reenfoque 30-nov; campo `serie` en metricas.json):**
 
-- Lo que se queda Hacienda: TOTAL medio 48 (n=9 medidos, 0 sin medir) · vistas IG+TT 5518 · comentarios 0 · compartidos 1
+- Lo que se queda Hacienda: TOTAL medio 48 (n=9 medidos, 1 sin medir) · vistas IG+TT 5518 · comentarios 0 · compartidos 1
 - Polémica: TOTAL medio 47 (n=10 medidos, 0 sin medir) · vistas IG+TT 7483 · comentarios 0 · compartidos 1
 - ¿Cuánto se lleva…?: TOTAL medio 50 (n=7 medidos, 0 sin medir) · vistas IG+TT 4768 · comentarios 4 · compartidos 1
 - ¿X o la bolsa?: TOTAL medio 52 (n=9 medidos, 0 sin medir) · vistas IG+TT 5933 · comentarios 0 · compartidos 1
 
 - Comentarios totales: 6 · compartidos: 6 · guardados: 17 en 51 vídeos medidos.
+
+## Sin medir (fuera del ranking y de las medias; no son ceros)
+
+- 01-01 19:00 · Lo que se queda Hacienda #10: el salario mínimo de 2027 (1.286 € → te llegan 1.188 €; IRPF 0 € por la deducción; de 18.004 a 20.000 €/año te quedan ≈ 620 de 2.000) · Lo que se queda Hacienda · R6 v2 videojuego píxel · ElevenLabs Carmen · CTA 1o2
 
 ## Posts de imágenes (carruseles)
 
