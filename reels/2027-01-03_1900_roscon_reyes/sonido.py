@@ -39,7 +39,7 @@ ev += [L(q.c6 - 0.03, "paper/paper-page-turn", 0.45), (pal(6, "ojo") - 0.06, "de
 # 12 los meses: un clic y un pliegue por mes, subiendo
 ev += [L(q.c7 - 0.03, "transition/swoosh-quick", 0.4), L(q.c7 + 0.2, "ui/ui-popup-dry", 0.3)] + [(q.tM0 + q.pasoM * (i + 0.62), f"plisa{1 + i * 5 // 11}", 0.5) for i in range(11)] + [L(q.tM0 + q.pasoM * (i + 0.6), "counter/clock-tick-single", 0.32) for i in range(11)] + [L(q.tM0 + q.pasoM * (1.5 + i * 1.7), "ui/ui-message-pop", 0.14) for i in range(5)]
 # 13 silencio, último pliegue, «2 €» y el haba
-ev += [L(q.c8 + 0.22, "transition/transition-soft", 0.2), (q.tDos - 0.1, "plisa1", 0.9), L(q.tDos - 0.05, "impact/bass-hit-short", 0.62), (q.tDos - 0.04, "thud", 0.55), L(q.tDos, "paper/paper-staple", 0.45), L(q.tDos + 0.12, "fluid/liquid-bubble", 0.5), (q.tDos + 0.14, "pop", 0.4), (q.tDos + 0.3, "toctoc", 0.35), (q.tDos + 0.36, "bocinita", 0.16)]
+ev += [L(q.c8 + 0.22, "transition/transition-soft", 0.2), (q.tDos - 0.1, "plisa1", 0.9), L(q.tDos - 0.05, "impact/bass-hit-short", 0.62), (q.tDos - 0.04, "thud", 0.55), L(q.tDos - 0.02, "paper/paper-staple", 0.28), L(q.tDos + 0.23, "fluid/liquid-bubble", 0.5), (q.tDos + 0.24, "pop", 0.4), (q.tDos + 0.3, "toctoc", 0.35), (q.tDos + 0.36, "bocinita", 0.16)]
 # 14-16 las cajas se montan; uno, dos
 ev += [L(q.c9 - 0.03, "paper/paper-page-turn", 0.5), (q.tB1 - 0.34, "desplega", 0.6), (q.tB1 - 0.1, "desplega", 0.4), L(q.tB1, "impact/hit-weak", 0.45), L(q.tB1 + 0.1, "ui/ui-popup-dry", 0.3), (q.tB1 + 0.02, "muelle", 0.16), L(q.c10 - 0.03, "transition/swoosh-quick", 0.4), (q.c10 + 0.0, "desplega", 0.6), L(q.tB2, "ui/ui-popup-dry", 0.3), L(q.tB2 - 0.1, "paper/paper-crumple-quick", 0.2)]
 ev += [L(q.c11 - 0.03, "transition/transition-soft", 0.35), L(q.c11 + 0.08, "ui/ui-popup-dry", 0.4), L(q.tU - 0.3, "transition/wind-swoosh-short", 0.2), L(q.tD - 0.33, "transition/wind-swoosh-short", 0.2)]
@@ -61,7 +61,7 @@ for sg in S:
 AGACHA = "1-0.77*min(1," + "+".join(f"clip((t-{a - 0.05:.3f})/0.05,0,1)*clip(({b + 0.03:.3f}-t)/0.05,0,1)" for a, b in _t) + ")"
 def _sube(i, f, k, n=0):  # finales de frase flojos: +2–3 dB solo ahí
     w = [w for w in S[i]["words"] if limpia(w["w"]) == f][n]; return f"{k}*clip((t-{w['start'] - 0.04:.3f})/0.04,0,1)*clip(({w['end'] + 0.1:.3f}-t)/0.05,0,1)"
-FLOJAS = ((0, "euros", 0.2), (0, "veinte", 0.25), (1, "medio", 0.3), (2, "trozo", 0.3), (3, "otro", 0.3), (4, "amasa", 0.35), (5, "ocho", 0.2), (5, "euros", 0.25), (6, "quedan", 0.15), (6, "dos", 0.35), (7, "súper", 0.2), (7, "dos", 0.3), (8, "propósito", 0.3))
+FLOJAS = ((0, "euros", 0.2), (0, "veinte", 0.25), (1, "medio", 0.3), (2, "trozo", 0.3), (3, "otro", 0.3), (4, "amasa", 0.35), (5, "ocho", 0.2), (5, "euros", 0.25), (6, "quedan", 0.15), (6, "dos", 0.5), (7, "súper", 0.2), (7, "dos", 0.3), (8, "propósito", 0.3))
 VOZ = "aresample=44100,acompressor=threshold=0.018:ratio=2.6:attack=6:release=110:makeup=2.3,volume='1+" + "+".join(_sube(i, f, k) for i, f, k in FLOJAS) + "':eval=frame"
 if __name__ == "__main__":
     ent = sys.argv[1] if len(sys.argv) > 1 else ("video_render.mp4" if os.path.exists("video_render.mp4") else "video.mp4")  # sin el render, reutiliza la imagen de video.mp4 (solo rehace el sonido)
