@@ -1,0 +1,15 @@
+<!doctype html><!-- muestrario del look R10 v2 «el roscón desplegable»: node toolkit/escena3d/motor.mjs toolkit/escena2d/prueba_papel.html --stills 0 --out /tmp/papel -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Caprasimo';src:url(../fuentes/caprasimo-latin-400-normal.woff2)}@font-face{font-family:'Gabarito';font-weight:900;src:url(../fuentes/gabarito-latin-900-normal.woff2)}
+html,body{margin:0}canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}</style></head><body><canvas id="cv" width="1080" height="1920"></canvas>
+<script type="module">
+import * as P from "./papel2d.js"; import * as R from "./roscon_papel.js"; import { garra } from "./garra_papel.js"; import { listo, prepara } from "../mascota/listo_papel.js";
+const X = document.getElementById("cv").getContext("2d", { willReadFrequently: true }); window.DURACION = 1;
+await Promise.all(["40px Caprasimo", "900 40px Gabarito"].map((f) => document.fonts.load(f))); await P.prepara(); prepara();
+const fondo = new P.Recorte(P.caja(-600, -1000, 1200, 2000), { c: "#8a3b7d", borde: 0 }), t = new R.Trozo(-48, 48), ab = new R.Abanico(t, 12), cifra = P.letras("30 €", 240, [{ expande: 21, c: "#4a1845", h: 20 }, { expande: 9, mat: "oro", h: 8 }, { c: "#fff4df", h: 7 }]), est = new P.Recorte(P.estrella(0, 0, 60, 28, 5, -1.57, 0.02), { mat: "oro" }), kraft = new P.Recorte(P.caja(-90, -70, 180, 140), { c: "#c2935c", mat: "kraft" }), cinta = P.washi(130, 40, "#f2c14e", "#fff3cf");
+window.renderAt = () => { P.camara(X, { x: 0, y: 0, z: 1, r: 0 }); fondo.pon(X, 0, 0, { h: 0 }); cifra.pon(X, -190, -760, { h: 30 }); est.pon(X, 180, -800, { h: 20 }); kraft.pon(X, 400, -770, { h: 34, rot: 0.15 }); cinta.pon(X, 400, -835, { h: 2, rot: -0.2 });
+  X.save(); X.translate(-230, -60); X.scale(0.5, 0.5); R.bandeja().pon(X, 0, 0, { h: 60 }); R.blonda().pon(X, 0, 0, { h: 6 }); R.cuna(60, 170, "#179a9c").pon(X, 0, 0, { h: 3 }); t.pon(X, { h: 14 }); X.restore(); X.save(); X.translate(290, 160); X.scale(0.8, 0.8); ab.pon(X, { ang: 50, h: 26 }); X.restore();
+  garra(X, { x: 330, y: -360, s: 0.7, ab: 0.5, cadena: [330, -640] }); listo(X, { x: -300, y: 760, s: 1.3, t: 1, expr: "feliz", pose: "celebra", acc: ["corona"] }); listo(X, { x: 60, y: 760, s: 1, t: 1, expr: "duro", pose: "manosCadera", acc: ["cinta"] }); listo(X, { x: 360, y: 760, s: 1, t: 1, expr: "guino", pose: "pulgar", acc: ["gorroChef"] });
+  for (let i = 0; i < 4; i++) { X.save(); X.translate(-330 + i * 220, 930); P.levanta(X, [-90, -130, 90, 8], [0.25, 0.5, 0.8, 1][i], (G) => new P.Recorte(P.caja(-80, -120, 160, 120, 8), { c: "#179a9c", sem: 9 }).pon(G, 0, 0, { h: 0 }), { h: 24 }); X.restore(); } };
+window.renderAt(); window.listo = true;
+</script></body></html>

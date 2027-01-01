@@ -27,5 +27,13 @@ window.renderAt = function(tt){
     t(lab, x0 + 180, y0 + 625, 24, est === 'boceto' ? '#1F2937' : '#fff', 800);
   });
 };
-Promise.all([document.fonts.load('800 40px Inter')]).then(()=>{ window.renderAt(0); window.listo = true; });
+Promise.all([document.fonts.load('800 40px Inter')]).then(()=>{ window.renderAt(0); window.listo = !window.PAPEL_PEND; });
+window.PAPEL_PEND = true;
+</script>
+<script type="module">
+// 'papel2' (R10 v2, 3-ene) vive en listo_papel.js y necesita toolkit/escena2d/papel2d.js: se pinta aparte, en la última casilla
+import * as P from '../escena2d/papel2d.js'; import { listo } from './listo_papel.js';
+await P.prepara(); await document.fonts.load('800 40px Inter'); const base = window.renderAt;
+window.renderAt = (tt) => { base(tt); const x0 = 720, y0 = 1500; c.save(); c.beginPath(); c.roundRect(x0 + 10, y0, 340, 660, 26); c.clip(); P.LUZ.z = 1; new P.Recorte(P.caja(0, 0, 360, 680), { c: '#8a3b7d', borde: 0 }).pon(c, x0, y0 - 10, { h: 0 }); listo(c, { x: x0 + 176, y: y0 + 584, s: 1.1, t: 0.4, expr: 'feliz', pose: 'saludo', acc: ['corona'] }); c.restore(); t('R10 V2 PAPEL', x0 + 180, y0 + 625, 24, '#fff', 800); };
+window.PAPEL_PEND = false; window.renderAt(0); window.listo = true;
 </script></body></html>

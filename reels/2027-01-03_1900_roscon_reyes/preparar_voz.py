@@ -6,11 +6,11 @@ import json, os, subprocess, sys, tempfile, numpy as np, soundfile as sf
 SRC, WJ, TMP = "voz_original.mp3", "words.json", tempfile.mkdtemp()
 WORDS = json.load(open(WJ))["words"]
 LEAD, TEMPO, KEEP, MIN = 0.1, float(sys.argv[1]) if len(sys.argv) > 1 else 1.2, 0.11, 0.13
-COLA = 0.96  # segundos finales (antes del tempo): firma y bucle
+COLA = 0.80  # segundos finales (antes del tempo): firma y bucle
 VOZ = "ElevenLabs · Juanjo (30jLfQdV8RTduXvosh02, eleven_v4)"
 # dónde acaba la pausa en la toma -> cuánto dura (antes del tempo)
-ESPECIAL = {"¿Cuánto": (3.0006, 0.13), "ocho…": (4.773, 0.20), "o veinte": (5.5719, 0.17), "Los ingredientes": (6.7983, 0.19), "cinco": (8.1062, 0.12), "Hacienda": (9.2701, 0.17), "El local": (11.315, 0.18),
-            "Y el trozo": (14.202, 0.19), "es para": (15.8466, 0.18), "Le quedan": (17.586, 0.20), "ocho": (18.2405, 0.46), "¡Pero": (19.3335, 0.84), "De media": (20.1848, 0.15),
+ESPECIAL = {"¿Cuánto": (3.0006, 0.13), "ocho…": (4.773, 0.20), "o veinte": (5.5719, 0.17), "Los ingredientes": (6.7983, 0.42), "cinco": (8.1062, 0.12), "Hacienda": (9.2701, 0.17), "El local": (11.315, 0.25),
+            "Y el trozo": (14.202, 0.36), "es para": (15.8466, 0.18), "Le quedan": (17.586, 0.20), "ocho": (18.2405, 0.46), "¡Pero": (19.3335, 0.74), "De media": (20.1848, 0.15),
             "dos.": (23.4349, 0.50), "¿Tú": (24.4257, 0.86), "Comenta": (26.852, 0.14), "Y sígueme": (28.5156, 0.17), "el próximo": (29.3905, 0.12)}
 frases = [["Tu", "veinte?"], ["Los", "medio."], ["Hacienda", "trozo."], ["El", "otro."], ["Y", "amasa."], ["Le", "euros."], ["¡Pero", "dos."], ["¿Tú,", "dos."], ["Y", "propósito."]]
 full, cut = os.path.join(TMP, "full.wav"), os.path.join(TMP, "cut.wav")
